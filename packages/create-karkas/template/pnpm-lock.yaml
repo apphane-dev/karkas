@@ -27,8 +27,8 @@ importers:
         specifier: ^6.3.0
         version: 6.3.0
       kahraman:
-        specifier: ^0.4.0
-        version: 0.4.0(@oxc-parser/binding-wasm32-wasi@0.127.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(storybook@10.6.3(@storybook/react@10.6.3)(@types/react@19.3.0)(react@19.3.1)(react-dom@19.3.1(react@19.3.1)))(typescript@6.0.2)
+        specifier: ^0.5.3
+        version: 0.5.3(@oxc-parser/binding-wasm32-wasi@0.127.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(storybook@10.6.3(@storybook/react@10.6.3)(@types/react@19.3.0)(react@19.3.1)(react-dom@19.3.1(react@19.3.1)))(typescript@6.0.2)
       lucide-react:
         specifier: ^1.61.0
         version: 1.61.0(@types/react@19.3.0)(react@19.3.1)
@@ -2912,8 +2912,8 @@ packages:
   jsonc-parser@3.3.1:
     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
 
-  kahraman@0.4.0:
-    resolution: {integrity: sha512-5Kl695GafV7P9LYYst/ip/aAcs5d61n6BLzkXh49J5Yyl6fZs9qVMHM+9ftvhNzfk4zhoHqleUwR1CMLeYED0g==}
+  kahraman@0.5.3:
+    resolution: {integrity: sha512-neAEIcTQWpK7Dvrpp9hdipgi+DMy3YvsHhznUbKhadTO8JK/my+MlxeZrK8FaH+S2ABdvRuG069RqkUyRi7P8w==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       storybook: ^9.0.0 || ^10.0.0 || ^11.0.0-0
@@ -6290,7 +6290,7 @@ snapshots:
 
   jsonc-parser@3.3.1: {}
 
-  kahraman@0.4.0(@oxc-parser/binding-wasm32-wasi@0.127.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(storybook@10.6.3(@storybook/react@10.6.3)(@types/react@19.3.0)(react@19.3.1)(react-dom@19.3.1(react@19.3.1)))(typescript@6.0.2):
+  kahraman@0.5.3(@oxc-parser/binding-wasm32-wasi@0.127.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(storybook@10.6.3(@storybook/react@10.6.3)(@types/react@19.3.0)(react@19.3.1)(react-dom@19.3.1(react@19.3.1)))(typescript@6.0.2):
     dependencies:
       storybook: 10.6.3(@oxc-parser/binding-wasm32-wasi@0.127.0)(@storybook/react@10.6.3)(@types/react@19.3.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(react@19.3.1)(react-dom@19.3.1(react@19.3.1))(typescript@6.0.2)
 

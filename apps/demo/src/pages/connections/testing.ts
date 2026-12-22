@@ -38,14 +38,14 @@ export const connectionsActor = createActor()
 	)
 	.extend((I) => ({
 		seeTestConnectionToast: async () => {
-			await I.see(role('status', /Testing connection/).within('global'))
-			await I.waitExit(role('status', /Testing connection/).within('global'))
-			await I.see(role('status', 'Connection successful').within('global'))
+			await I.see(role('status', /Testing connection/))
+			await I.waitExit(role('status', /Testing connection/))
+			await I.see(role('status', 'Connection successful'))
 		},
 		seeReconnectToast: async () => {
-			await I.see(role('status', /Reconnecting/).within('global'))
-			await I.waitExit(role('status', /Reconnecting/).within('global'))
-			await I.see(role('status', 'Reconnected successfully').within('global'))
+			await I.see(role('status', /Reconnecting/))
+			await I.waitExit(role('status', /Reconnecting/))
+			await I.see(role('status', 'Reconnected successfully'))
 		},
 		goBack: async () => {
 			await I.click((canvas) => canvas.findByLabelText('Back to connections'))

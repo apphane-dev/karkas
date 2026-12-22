@@ -35,9 +35,9 @@ export const pricingActor = createActor()
 			await I.see(pricingLoc.currentPlanBadge.within(card))
 		},
 		seeSubscribeToast: async (planName: string) => {
-			await I.see(role('status', `Switching to ${planName}…`).within('global').wait())
-			await I.waitExit(role('status', `Switching to ${planName}…`).within('global'))
-			await I.see(role('status', `You're now on the ${planName} plan`).within('global').wait())
+			await I.see(role('status', `Switching to ${planName}…`).wait())
+			await I.waitExit(role('status', `Switching to ${planName}…`))
+			await I.see(role('status', `You're now on the ${planName} plan`).wait())
 		},
 		subscribe: async (card: ReturnType<typeof role>, buttonLabel: string) => {
 			await I.click(button(buttonLabel).within(card))

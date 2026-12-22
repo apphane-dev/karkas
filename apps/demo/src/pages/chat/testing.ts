@@ -78,8 +78,9 @@ export const chatActor = createActor()
 					expect(await bubbleCount()).toBe(count)
 				}, 25)
 			},
+			// Toasts render outside `main`, so escape the scope the caller may have active.
 			seeSendErrorToast: async () => {
-				await I.retryTo(() => I.see(text(m.chat_send_error()).within('global')), 25)
+				await I.retryTo(() => I.see(text(m.chat_send_error()).within(document.body)), 25)
 			},
 			// The search input carries a placeholder but no label/aria-label, so its
 			// accessible name is empty — target it by placeholder text instead.

@@ -87,12 +87,12 @@ await I.see(role('alert'))
 
 Locator modifiers: `.wait()` (element will appear), `.all()` (collection),
 `.maybe()` (nullable optional lookup), `.within(container)` (scope to a
-locator/`HTMLElement`), `.within('global')` (escape the current scope — used for
-global toasts).
+locator/`HTMLElement`; `.within(document.body)` escapes the current scope).
 
 ### Scoping
 
-Scope feature assertions so global chrome and toasts don't cause false matches:
+Locators search the whole document body by default, including portalled dialogs,
+menus, and toasts. Scope feature assertions so global chrome and toasts don't cause false matches:
 
 - `I.scope(locator, async () => { … })` — run a block scoped to a region.
 - `I.within(locator, () => …)` — same, but returns the callback's value.
@@ -105,7 +105,9 @@ await I.scope(role('main'), async () => {
 })
 ```
 
-Toasts live in a global toaster, so assert them with `.within('global')`.
+Toasts live in a global toaster outside `main`. Outside a scope, a plain locator
+finds them. Inside `I.scope` / `I.within`, or in a page-actor helper called from
+one, assert them with `.within(document.body)`.
 
 **Accessible-name gaps.** A few controls legitimately lack an accessible name
 (e.g. the connection search input has only a placeholder, the detail back-link).
@@ -121,7 +123,7 @@ express the target.
   its loading UI (`seeLoading`) instead of a broad `waitExit(role('status'))`.
 - Use `locator.wait()` only when there is no stable exit signal.
 - Use `I.retryTo(fn, tries)` for a documented eventual transition with no better
-  signal — explain why in a comment (see the stale-toast note in
+  signal — explain why in a comment (see the save-toast note in
   `Articles.detail.stories.tsx`).
 
 ## Reusable actor vocabulary
@@ -136,11 +138,13 @@ base methods it needs. Shared extensions in `pageActor.ts`:
 Per-page actors compose these and add domain methods (`src/pages/*/testing.ts`).
 
 Beyond `see`/`dontSee`/`click`/`fill`, the actor also models: `seeInField`,
-`seeNumberOfElements`, `selectOption`, `clear`, `press`, `grabTextFrom(All)`,
+`seeNumberOfElements`, `selectOption` (by the option's accessible name), `clear`,
+`press`, `focus`, `seeFocused`, `tab`, `grabTextFrom(All)`,
 `grabValueFrom`, and controlled resilience `tryTo` / `retryTo` / `hopeThat`
 (finish a `hopeThat` batch with `I.hopeThat.noErrors()`). Reach for raw
 `storybook/test` / browser APIs only for things the actor doesn't model —
-focus, history, geometry, screenshots. See `src/shared/test/actor.test.stories.tsx`
+history, geometry, screenshots, or an immediate focus check (`seeFocused` waits,
+which can hide a focus loss). See `src/shared/test/actor.test.stories.tsx`
 for a worked reference of these.
 
 ## MSW server states
@@ -241,7 +245,7 @@ runner configured.
 
 - Story initializes the actor in `loaders` and uses the preview-factory format.
 - Locators use roles + accessible names; feature assertions are scoped; toasts
-  use `.within('global')`.
+  asserted inside a scope use `.within(document.body)`.
 - Async assertions wait on lifecycle (`waitExit` / `.wait()` / `retryTo`), never
   sleeps; persistent-loading stories assert loading UI.
 - MSW overrides touch a single handler key; defaults stay intact.
