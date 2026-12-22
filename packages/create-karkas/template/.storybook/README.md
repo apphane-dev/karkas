@@ -204,6 +204,9 @@ so manual Storybook rendering is untouched.
 - **Persisted-state reset** — under `__vitest_worker__` the decorator calls
   `window.localStorage.clear()` so `withLocalStorage` atoms (theme, locale,
   top-bar toggles, auth) don't leak state between stories on the shared origin.
+- **Toaster reset** — `beforeEach` calls `toaster.remove()`. The toaster store is
+  module-level and locators search the whole body, so a leftover toast would
+  match `role('status')` in the next story.
 - **Abort guard** (`abortErrorGuard.ts`) — the `beforeEach` teardown drains
   Reatom `AbortError`s and **throws** if any leaked during a story; the decorator
   clears them on unmount. A story that leaks an abort will fail loudly.

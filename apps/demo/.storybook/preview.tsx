@@ -20,6 +20,7 @@ import { useEffect, useMemo, type PropsWithChildren } from 'react'
 import { handlersArray } from '#app/mocks/handlers'
 import { authSessionAtom } from '#entities/auth'
 import { authMockSession } from '#entities/auth/mocks/data'
+import { toaster } from '#shared/components'
 import { css } from '#styled-system/css'
 
 import { setupStorybookUrl } from './setupStorybookUrl'
@@ -112,6 +113,9 @@ const preview = definePreview({
 			})
 		}
 		clearAbortErrors()
+		// The toaster store is module-level, so its toasts outlive the story that raised
+		// them and would match `role('status')` in the next one.
+		toaster.remove()
 		if (!(globalThis as Record<string, unknown>)['__vitest_worker__']) return
 		const { page } = await import('vite-plus/test/browser')
 		const viewportGlobal = globals['viewport'] as { value?: string } | string | undefined
