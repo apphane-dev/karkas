@@ -53,7 +53,9 @@ export default meta
 export const HandlesLoadServerError = meta.story({
 	name: 'Connections Load Server Error',
 	play: () => I.waitExit(role('status')),
-	parameters: { msw: { handlers: { connectionList: connectionList.error } } },
+	beforeEach({ msw }) {
+		msw.use(connectionList.error)
+	},
 })
 
 HandlesLoadServerError.test('shows error state when the request fails', async () => {
@@ -70,7 +72,8 @@ Story-level parameters this project understands:
 
 - `initialPath` — path the router boots at (`setupStorybookUrl`).
 - `authenticated` — defaults to `true`; set `false` to boot signed out.
-- `msw.handlers` — override individual handler keys (see below).
+
+Override server responses in `beforeEach`, not in `parameters` (see below).
 
 ## Address the UI as a user would
 
@@ -160,16 +163,13 @@ export const connectionList = {
 }
 ```
 
-Defaults are registered globally (`preview.tsx` → `parameters.msw.handlers`).
-In a story, override **only the affected key** and keep the rest intact:
+Defaults are registered globally (`handlersArray` in `preview.tsx`). In a story,
+override **only the affected handler** and keep the rest intact. This story format
+ignores `parameters.msw`:
 
 ```tsx
-parameters: {
-	msw: {
-		handlers: {
-			connectionList: connectionList.error
-		}
-	}
+beforeEach({ msw }) {
+	msw.use(connectionList.error)
 }
 ```
 
@@ -183,14 +183,14 @@ not to fill a matrix. Widths live in `.storybook/viewports.ts` (Panda default
 breakpoints `sm|md|lg|xl|2xl`; `FALLBACK_VIEWPORT` = 1280×720). Update that map
 if the Panda breakpoints change.
 
-A mobile story reuses its desktop counterpart's parameters and selects a
+A mobile story reuses its desktop counterpart's `beforeEach` and selects a
 viewport global; prefix the test name with `[mobile]`:
 
 ```tsx
 export const HandlesLoadServerErrorMobile = meta.story({
 	name: 'Connections Load Server Error (Mobile)',
 	globals: { viewport: { value: 'sm', isRotated: false } },
-	parameters: HandlesLoadServerError.input.parameters,
+	beforeEach: HandlesLoadServerError.input.beforeEach,
 	play: () => I.waitExit(role('status')),
 })
 ```
@@ -248,7 +248,7 @@ runner configured.
   asserted inside a scope use `.within(document.body)`.
 - Async assertions wait on lifecycle (`waitExit` / `.wait()` / `retryTo`), never
   sleeps; persistent-loading stories assert loading UI.
-- MSW overrides touch a single handler key; defaults stay intact.
+- MSW overrides touch a single handler; defaults stay intact.
 - Shared actor helpers stay generic; domain steps and copy stay in the story.
 - Test names state the user-visible outcome; comments explain non-obvious
   synchronization or regressions.
