@@ -54,10 +54,8 @@ RedirectsProtectedRoutes.test(
 
 export const HandlesLoginError = meta.story({
 	name: 'Login Error',
-	parameters: {
-		msw: {
-			handlers: { authLogin: authHandlers.loginError },
-		},
+	beforeEach({ msw }) {
+		msw.use(authHandlers.loginError)
 	},
 })
 
@@ -99,9 +97,9 @@ export const SignOutWhenApiFails = meta.story({
 	parameters: {
 		authenticated: true,
 		initialPath: 'dashboard',
-		msw: {
-			handlers: { authLogout: authHandlers.logoutError },
-		},
+	},
+	beforeEach({ msw }) {
+		msw.use(authHandlers.logoutError)
 	},
 	play: () => I.waitExit(role('status')),
 })

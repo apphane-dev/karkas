@@ -213,7 +213,7 @@ Each entity exposes handlers in `apps/demo/src/entities/<entity>/mocks/handlers.
 - `.error`: failing response
 - `.loading`: never resolves
 
-Default handlers are aggregated in `apps/demo/src/app/mocks/handlers.ts` and used by Storybook preview. Story-level overrides replace only specific keys.
+Default handlers are aggregated in `apps/demo/src/app/mocks/handlers.ts` and used by Storybook preview. Story-level overrides call `msw.use(...)` in `beforeEach` and replace only specific handlers.
 
 ### Stateful handler factories
 
@@ -234,9 +234,9 @@ const usersFetchAbortProbe = createRouteFetchAbortProbe(USERS_API_PATH, 'users')
 
 export const AbortsPendingUsersRequestOnNavigation = meta.story({
 	name: 'Aborts Pending Users Request On Navigation',
-	beforeEach: routeFetchAbortLifecycle(usersFetchAbortProbe),
-	parameters: {
-		msw: { handlers: { users: users.loading } },
+	beforeEach({ msw }) {
+		msw.use(users.loading)
+		return routeFetchAbortLifecycle(usersFetchAbortProbe)()
 	},
 })
 
@@ -338,6 +338,6 @@ Some branches are intentionally left uncovered because they cannot be exercised 
 ## Adding Coverage for an Entity Model Branch
 
 1. Find or create an error-variant MSW handler in `apps/demo/src/entities/<entity>/mocks/handlers.ts` that triggers the branch (e.g. `logoutError` returning HTTP 500).
-2. Add a story to the existing integration file (`apps/demo/src/app/integration/<Entity>.stories.tsx`) with `msw.handlers` overriding the relevant endpoint.
+2. Add a story to the existing integration file (`apps/demo/src/app/integration/<Entity>.stories.tsx`) with a `beforeEach` that calls `msw.use(...)` for the relevant endpoint.
 3. Assert the user-visible outcome (e.g. redirect to login despite API failure).
 4. If the branch cannot be reached from the UI, document it under "Known uncovered branches" in the Coverage section above.
