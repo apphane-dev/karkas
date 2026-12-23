@@ -1,7 +1,7 @@
 #!/usr/bin/env nub
 /// <reference types="node" />
 // Lists the tasks in specs/backlog, grouped by who can act on them.
-import { execFileSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
@@ -43,10 +43,13 @@ function readTask(file: string): Task | string {
 	return task
 }
 
-const git = (...args: string[]) =>
-	execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
-		.split('\n')
-		.filter(Boolean)
+/** The lines Git prints. None when it fails, as in a project without a repository. */
+function git(...args: string[]): string[] {
+	const { status, stdout } = spawnSync('git', ['-c', 'core.quotePath=false', ...args], {
+		encoding: 'utf8',
+	})
+	return status === 0 ? stdout.split('\n').filter(Boolean) : []
+}
 
 const main = ['origin/main', 'main'].find((ref) => git('for-each-ref', `refs/*/${ref}`).length > 0)
 
@@ -68,13 +71,19 @@ function takenTasks(): Map<string, string> {
 }
 
 function deletedSince(base: string, branch: string): string[] {
-	try {
-		const [fork = ''] = git('merge-base', base, branch)
-		return git('diff', '--name-only', '--no-renames', '--diff-filter=D', fork, branch, '--', directory)
-	} catch {
-		// A branch without common history, such as published pages.
-		return []
-	}
+	const [fork] = git('merge-base', base, branch)
+	// Published pages, for example, share no history with the app.
+	if (!fork) return []
+	return git(
+		'diff',
+		'--name-only',
+		'--no-renames',
+		'--diff-filter=D',
+		fork,
+		branch,
+		'--',
+		directory,
+	)
 }
 
 const files = existsSync(directory)

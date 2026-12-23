@@ -16,7 +16,7 @@ Open the project in your harness and talk to it:
 | You write                                | What happens                                                                             |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
 | "Shape the product from specs/brief.md." | The agent asks what the brief leaves open, then writes the specs and a backlog of tasks  |
-| "Take the next task."                    | It designs the change, asks if a choice is yours, builds it, and gets a review. The result is a branch, or a pull request when the project has a remote |
+| "Take the next task."                    | It designs the change, asks if a choice is yours, builds it, and gets it reviewed. The result is a reviewed branch or pull request |
 | "People should be able to share a week." | The same, for something that was never in the backlog                                    |
 | "What should I work on?"                 | It reads the backlog and recommends                                                      |
 | "Test the app against the spec."         | It performs every scenario in a real browser and records what fails                      |
