@@ -64,7 +64,8 @@ Split the work into tasks in the format of `specs/backlog/README.md`.
 - The first task removes the template's sample screens and puts the app shell, the theme and the
   smallest useful path in place.
 - Each task names the scenarios it delivers. Every scenario is in a task.
-- Use `after` only for a real dependency. Tasks without one can be built at the same time.
+- Use `after` for a real dependency. Tasks without one can be built at the same time, but two tasks that rework
+  the same screen conflict: draw the borders between tasks along screens where you can.
 - Size a task so that one reviewer can hold its diff in their head.
 
 ## 6. Hand over

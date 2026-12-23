@@ -50,7 +50,8 @@ findings and the new changes. After three rounds without approval, stop and give
 
 ## 5. Hand it over
 
-Update the branch from the main branch and run the checks again if that changed code. Push and open a
+Update the branch from the main branch and run the checks again if that changed code. When another branch is
+in progress, try a merge with it and name the files that conflict and the order you recommend. Push and open a
 pull request when the project has a remote and the user's request or `AGENTS.md` allows it. Otherwise
 leave the branch and say so.
 
