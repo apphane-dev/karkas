@@ -1,0 +1,51 @@
+# Agent skills for working on this repository. `mise install` fetches them, locks their commits in
+# mise.lock and links them into the directories below, which are gitignored.
+# The skills that Karkas gives to generated projects are in skills/.
+
+[settings]
+experimental = true
+lockfile = true
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+prune = true
+
+# Not `auto_sync`: it would also link the skills into each project of the monorepo.
+[deps.skills]
+auto = true
+sources = [".config/mise/conf.d/skills.toml", "mise.lock"]
+outputs = [".agents/skills", ".claude/skills"]
+run = "mise skills sync"
+
+[skills.reatom]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-async]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-jsx]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-review]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+# The tag matches the installed kahraman version; `mise run lint:skills` checks it.
+[skills.kahraman-storybook-testing]
+source = "github:apphane-dev/kahraman"
+ref = "v0.5.3"
+
+[skills.unslop]
+source = "github:cursor/plugins"
+path = "pstack/skills/unslop"
+ref = "main"
+frontmatter_remove = ["disable-model-invocation"]
+
+[skills.typescript-best-practices]
+source = "github:cursor/plugins"
+path = "pstack/skills/typescript-best-practices"
+ref = "main"
+frontmatter_remove = ["disable-model-invocation"]

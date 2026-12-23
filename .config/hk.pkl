@@ -34,15 +34,14 @@ local fastSteps = new Mapping<String, Step> {
   ["typecheck"] = typecheck
 }
 
-local skillsLock = new Step {
-  check = "scripts/sync-skills.sh --check"
-  fix = "scripts/sync-skills.sh"
+local skills = new Step {
+  check = "mise run lint:skills"
 }
 
 local checkSteps = new Mapping<String, Step> {
   ...fastSteps
   ["fallow"] = fallow
-  ["skills-lock"] = skillsLock
+  ["skills"] = skills
 }
 
 hooks {

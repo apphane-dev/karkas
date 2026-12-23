@@ -115,30 +115,15 @@ Review newly requested scripts with `nub ignored-builds` before changing these d
 
 ## Agent skills
 
-Agent skills are declared in `apm.yml` (Microsoft APM) and materialized into
-`.agents/skills/`, which is gitignored. mise runs the install automatically as
-the `skills` dependency provider whenever `apm.yml` changes:
+Two sets of skills live here:
 
-```sh
-mise deps install skills   # run manually
-mise deps --explain skills # inspect the freshness decision
-```
+- `skills/` holds the Karkas process skills. Generated projects install them from this repository's `main`
+  branch, so a merge publishes them. See [Workflow](workflow.md).
+- `.config/mise/conf.d/skills.toml` declares the skills for working on this repository. `mise install`
+  fetches them, locks their commits in `mise.lock`, and links them into `.agents/skills/` and
+  `.claude/skills/`. Both directories are gitignored.
 
-`apm.lock.yaml` pins resolved git commits and content hashes and is committed.
-The `apm` CLI is pinned in `_config.toml` (0.33.0+ is required to install
-skill-bundle packages such as `reatom/reatom`).
-
-Skill deps are coupled to the npm packages that ship them:
-`scripts/sync-skills.sh` syncs `apm.yml` refs from the installed
-`node_modules` versions (kahraman tracks its exact release tag; reatom
-re-resolves the v1001 branch head when `@reatom/core` moves, recorded in
-`.config/skill-deps.txt`). It runs automatically from the mise `skills`
-dependency provider whenever package manifests or the lockfile change, and the
-hk `skills-lock` check (in `hk check` / pre-push and CI) fails on drift.
-`mise run skills:update` still bumps refs to the latest upstream tags manually.
-
-Two fetched skills (unslop, typescript-best-practices) have
-`disable-model-invocation: true` upstream; `scripts/patch-skills.sh` strips it
-via an `apm.yml` post-install lifecycle hook so agents can auto-apply them.
-Fresh clones must run `apm lifecycle trust` once to enable the hook (apm will
-warn and skip it until then).
+`mise run skills:update` moves the declared skills to the newest commits of their refs. The kahraman skill
+follows a release tag instead: change its `ref` here and in the template's `mise.toml` together with the npm
+package. `mise run lint:skills` fails when they differ or when the lockfile is stale. It runs in `hk check`,
+before a push and in CI.

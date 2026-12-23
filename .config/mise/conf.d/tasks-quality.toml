@@ -47,9 +47,12 @@ description = "Type check all TypeScript projects"
 alias = "tc"
 run = ["mise run //apps/demo:typecheck", "mise run //packages/create-karkas:typecheck"]
 
-[tasks."lint:skills-lock"]
-description = "Check APM skill refs and lockfile are in sync"
-run = "scripts/sync-skills.sh --check"
+[tasks."lint:skills"]
+description = "Check that the kahraman skill matches the npm package and that every skill is locked"
+run = [
+	"nub .config/scripts/check-skill-versions.ts",
+	"mise lock --check >/dev/null",
+]
 
 [tasks."lint:steiger"]
 description = "Check demo FSD architecture with steiger"
@@ -108,7 +111,7 @@ env = { VITE_CONNECT_LOGGER = "false" }
 run = [
 	{ task = "prepare" },
 	{ task = "format:check" },
-	{ task = "lint:skills-lock" },
+	{ task = "lint:skills" },
 	{ task = "lint" },
 	{ task = "test:ci" },
 	{ tasks = ["typecheck", "lint:steiger", "lint:fallow"] },

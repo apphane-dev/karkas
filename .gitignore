@@ -54,8 +54,6 @@ __screenshots__/
 .vitest-attachments/
 .vitest/
 
-# APM dependencies
-apm_modules/
-
-# APM-materialized agent skills (generated from apm.yml, do not edit)
+# Agent skills that mise links (see .config/mise/conf.d/skills.toml)
 .agents/skills/
+.claude/skills/

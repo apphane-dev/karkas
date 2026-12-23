@@ -1,0 +1,107 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      codemod:
+        specifier: 1.18.6
+        version: 1.18.6
+
+packages:
+
+  '@codemod.com/cli-darwin-arm64@1.18.6':
+    resolution: {integrity: sha512-uI1rnUMWDPNSJqJWLd8Ny/QIRgu/eOUBi0WhQLYtghHwMtWBcHi/Tj2DVS06MV3oBkgnvDQ5bAjk1jAC/lj08Q==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@codemod.com/cli-darwin-x64@1.18.6':
+    resolution: {integrity: sha512-fk4O3MHRzBsO9NoSEyTsAQnAqsD9+H+9hzXkDvH/aF3ty+woHD7nODy66LfkKIgpGz9xK9VfyU2vrPrFC3jehg==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@codemod.com/cli-linux-arm64-gnu@1.18.6':
+    resolution: {integrity: sha512-dCmspZYPDVBX8EW93AR5ZHlllxF0bSBHCdkOib9i9Z1Xj8lBXuPZNfutL/BdRzoO37L618Hror9pNbXyYoqCvg==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@codemod.com/cli-linux-arm64-musl@1.18.6':
+    resolution: {integrity: sha512-OnKJpNEFp2MeF4zJRb8CwE1baalr16PNJHGSCsMhYY/HNRP5RLS+/w05e7nx0RMm4FMA5hFCBhHBA2D+9vk0Zg==}
+    engines: {node: '>= 10'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@codemod.com/cli-linux-x64-gnu@1.18.6':
+    resolution: {integrity: sha512-vKlGc40CBePeweGtstNt2wmMmhUT4D1as4sPV9IKKitchG5CEFI5HIizvVC1PkPmME7edGr9gT5huHex6Y5zLQ==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@codemod.com/cli-linux-x64-musl@1.18.6':
+    resolution: {integrity: sha512-4fFToEd8p5FJ27CWVJzGFWp9ys/bwAHTLrlAh7ms6sXcHFnq17s1YmuKbmCfTbfpjkKtpkwrExhNMq0RRqJPvw==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@codemod.com/cli-win32-x64-msvc@1.18.6':
+    resolution: {integrity: sha512-/l/na7Vg7BaJn0m6QzbnfLZKjHrdDWacE9YVvfx2gG3v7wWCNiBxLcGX1ZqldlrxSJ2yayNa3ZpHdeyJupGV+A==}
+    engines: {node: '>= 10'}
+    cpu: [x64]
+    os: [win32]
+
+  codemod@1.18.6:
+    resolution: {integrity: sha512-1ZgVgBuzXGVH/G/6rupovWGCbYCZyl+BZJ6LZdpG9vMILucCtZORtqqoELwDmVbJ5Zb9De+3remZjjG8v2q0nA==}
+    engines: {node: '>= 16.0.0'}
+    hasBin: true
+
+  detect-libc@2.1.2:
+    resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
+    engines: {node: '>=8'}
+
+snapshots:
+
+  '@codemod.com/cli-darwin-arm64@1.18.6':
+    optional: true
+
+  '@codemod.com/cli-darwin-x64@1.18.6':
+    optional: true
+
+  '@codemod.com/cli-linux-arm64-gnu@1.18.6':
+    optional: true
+
+  '@codemod.com/cli-linux-arm64-musl@1.18.6':
+    optional: true
+
+  '@codemod.com/cli-linux-x64-gnu@1.18.6':
+    optional: true
+
+  '@codemod.com/cli-linux-x64-musl@1.18.6':
+    optional: true
+
+  '@codemod.com/cli-win32-x64-msvc@1.18.6':
+    optional: true
+
+  codemod@1.18.6:
+    dependencies:
+      detect-libc: 2.1.2
+    optionalDependencies:
+      '@codemod.com/cli-darwin-arm64': 1.18.6
+      '@codemod.com/cli-darwin-x64': 1.18.6
+      '@codemod.com/cli-linux-arm64-gnu': 1.18.6
+      '@codemod.com/cli-linux-arm64-musl': 1.18.6
+      '@codemod.com/cli-linux-x64-gnu': 1.18.6
+      '@codemod.com/cli-linux-x64-musl': 1.18.6
+      '@codemod.com/cli-win32-x64-msvc': 1.18.6
+
+  detect-libc@2.1.2: {}
