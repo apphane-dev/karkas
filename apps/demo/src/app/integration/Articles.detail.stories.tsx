@@ -186,9 +186,8 @@ EditArticle.test('changing status persists and reflects on return', async () => 
 		await I.selectOption(role('combobox'), 'In Progress')
 		await I.saveArticle()
 		await I.seeArticleSavedToast()
-		// A prior save test in this story leaves a stale "Article saved" toast
-		// in the global toaster, so `seeArticleSavedToast` can resolve against it
-		// before this save transitions to read mode. Wait for the real transition.
+		// The "Article saved" toast appears before the form switches to read mode,
+		// so wait for the transition itself.
 		await I.retryTo(() => I.see(button('Edit')), 25)
 		await I.seeArticleDetailStatus('In Progress')
 	})

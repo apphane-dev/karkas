@@ -3,7 +3,7 @@ version: 1.0.0
 dependencies:
   apm:
     - reatom/reatom#v1001
-    - apphane-dev/kahraman#v0.4.0
+    - apphane-dev/kahraman#v0.5.3
     - cursor/plugins/pstack/skills/unslop#main
     - cursor/plugins/pstack/skills/typescript-best-practices#main
 targets:

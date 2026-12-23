@@ -133,8 +133,9 @@ Key base methods:
 
 - `I.see(locator)` / `I.dontSee(locator)` — assert element presence or absence
 - `I.waitExit(locator)` — wait for an element to disappear (stabilization)
-- `I.click(locator)` / `I.fill(locator, value)` / `I.selectOption(locator, value)` / `I.clear(locator)` / `I.press(key)` — interactions
+- `I.click(locator)` / `I.fill(locator, value)` / `I.selectOption(locator, optionName)` / `I.clear(locator)` / `I.press(key)` — interactions
 - `I.scope(locator, callback)` / `I.within(locator, callback)` — scoped queries (aliases, both restore scope on exit)
+- `I.focus(locator)` / `I.tab({ shift })` / `I.seeFocused(locator)` — move focus, and wait until an element has it
 - `I.seeInField(locator, value)` / `I.dontSeeInField(locator, value)` — assert input/select value
 - `I.seeChecked(locator)` / `I.dontSeeChecked(locator)` — assert checked state for checkboxes/radios/switches
 - `I.seeDisabled(locator)` / `I.dontSeeDisabled(locator)` — assert disabled state

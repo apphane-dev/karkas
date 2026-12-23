@@ -41,11 +41,10 @@ export const settingsActor = createActor()
 				await I.click(settingsLoc.saveButton)
 			})
 		const seeSavedToast = async (title: string) => {
-			// The "Saving…" loading toast is transient and the global toaster is
-			// shared across stories, so observe it best-effort, then firmly wait
-			// for the persistent success toast.
-			await I.tryTo(() => I.retryTo(() => I.see(role('status', 'Saving…').within('global')), 5))
-			await I.retryTo(() => I.see(role('status', title).within('global')), 25)
+			// The "Saving…" loading toast is transient, so observe it best-effort,
+			// then firmly wait for the persistent success toast.
+			await I.tryTo(() => I.retryTo(() => I.see(role('status', 'Saving…')), 5))
+			await I.retryTo(() => I.see(role('status', title)), 25)
 		}
 
 		return {
@@ -60,7 +59,7 @@ export const settingsActor = createActor()
 			seeProfileSavedToast: async () => seeSavedToast('Profile saved'),
 			seeNotificationsSavedToast: async () => seeSavedToast('Notification preferences saved'),
 			seeSaveErrorToast: async () => {
-				await I.retryTo(() => I.see(text("Couldn't save. Try again.").within('global')), 25)
+				await I.retryTo(() => I.see(text("Couldn't save. Try again.")), 25)
 			},
 		}
 	})

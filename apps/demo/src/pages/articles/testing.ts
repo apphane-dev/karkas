@@ -130,15 +130,14 @@ export const articlesActor = createActor()
 		saveArticle: async () => {
 			await I.click(editLoc.saveButton)
 		},
+		// Toasts render outside `main`, so escape the scope the caller may have active.
 		seeArticleSavedToast: async () => {
-			// Require the current save's loading toast before accepting success, so a
-			// stale global success toast from another story/test cannot satisfy this helper.
-			await I.retryTo(() => I.see(role('status', 'Saving…').within('global')), 25)
-			await I.retryTo(() => I.see(role('status', 'Article saved').within('global')), 25)
+			await I.retryTo(() => I.see(role('status', 'Saving…').within(document.body)), 25)
+			await I.retryTo(() => I.see(role('status', 'Article saved').within(document.body)), 25)
 		},
 		seeArticleSaveErrorToast: async () => {
 			await I.retryTo(
-				() => I.see(text("Couldn't save the article. Try again.").within('global')),
+				() => I.see(text("Couldn't save the article. Try again.").within(document.body)),
 				25,
 			)
 		},
