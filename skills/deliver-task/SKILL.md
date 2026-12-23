@@ -10,8 +10,8 @@ One task, one branch, one pull request.
 ## 1. Take it
 
 - Work in your own worktree or branch, up to date with the main branch. Never on the main branch.
-- For a backlog task, run `git fetch` and `mise run backlog`. Take the named task, or the best one from
-  "ready". Delete its file in the first commit: that marks the task as taken for everyone who can see the
+- For a backlog task, run `git fetch --prune` when there is a remote, then `mise run backlog`. Take the named
+  task, or the best one from "ready". When the named task is taken or blocked, tell the user and stop. Delete its file in the first commit: that marks the task as taken for everyone who can see the
   branch. Keep its text at hand.
 - A request that is not in the backlog needs no task file.
 

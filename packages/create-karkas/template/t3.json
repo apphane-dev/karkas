@@ -13,17 +13,14 @@
 			"name": "App",
 			"command": "mise run dev",
 			"icon": "play",
-			"async": true,
-			"previewUrl": "http://localhost:5173",
-			"autoOpenPreview": true
+			"async": true
 		},
 		{
 			"id": "storybook",
 			"name": "Storybook",
 			"command": "mise run storybook",
 			"icon": "play",
-			"async": true,
-			"previewUrl": "http://localhost:6006"
+			"async": true
 		},
 		{
 			"id": "validate",

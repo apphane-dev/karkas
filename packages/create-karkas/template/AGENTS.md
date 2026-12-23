@@ -56,7 +56,7 @@ nor sign-in has a reason to stay.
 
 - `mise run dev -p <port>` starts the app. Pick a free port and stop the server when done.
 - `mise run test:run <file>` runs the tests in one file.
-- `mise run validate` fixes format and lint, then runs every check. Run it before you finish.
+- `mise run validate` fixes format and lint, then runs every check. Run it before you finish a change.
 - `mise run backlog` lists the work that is left.
 - `mise tasks` lists the rest.
 

@@ -11,16 +11,15 @@ The brief is `specs/brief.md` or what the user wrote. `specs/README.md` says wha
 
 ## 1. Start from a green base
 
-In a new project, run `mise run ci`. Then commit what the setup and this run created, such as `mise.lock` and
+In a new project, run `nub exec playwright install chromium` and `mise run ci`. Then commit what the setup and this run created, such as `mise.lock` and
 `.storybook/storybook.lock`. Otherwise each parallel task creates its own copy, and they conflict.
 
 ## 2. Talk about what the brief leaves open
 
 Read the brief, `AGENTS.md` and the existing source. List the choices the brief does not make.
 
-Ask the user only about choices that change what gets built and that the brief gives no hint for.
-Ask them together, in one message, each with your recommendation. Decide the rest yourself. When the
-user said to decide everything, ask nothing.
+Ask the user about the open questions, as `AGENTS.md` defines them: together, in one message, each with your
+recommendation. Decide the rest yourself. When the user said to decide everything, ask nothing.
 
 ## 3. Write `specs/product.md`
 

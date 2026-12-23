@@ -44,4 +44,4 @@ A task with `worth: no` has no `next`.
 ## Taking a task
 
 The first commit of a task's branch deletes its file. `mise run backlog` compares the branches of this clone
-with the main branch, and shows such a task as taken. Run `git fetch` first to see the branches of others.
+with the main branch, and shows such a task as taken. Run `git fetch --prune` first to see the branches of others.

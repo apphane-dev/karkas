@@ -40,6 +40,7 @@ The app follows a Feature-Sliced Design (FSD) layout under `src/`:
 ```bash
 mise trust && mise install
 mise run prepare
+nub exec playwright install chromium # once per machine, for the tests
 ```
 
 The first command installs the tools and the agent skills and writes `mise.lock`, which belongs in Git. The second

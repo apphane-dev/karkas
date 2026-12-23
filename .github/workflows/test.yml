@@ -115,7 +115,7 @@ jobs:
           mise run //packages/create-karkas:build
           git config --global user.name ci
           git config --global user.email ci@example.com
-          node packages/create-karkas/dist/cli.js "$RUNNER_TEMP/app" --git
+          node packages/create-karkas/dist/cli.js "$RUNNER_TEMP/app" --brief docs/briefs/weekly-planner.md
 
       - name: Use the skills of this commit
         working-directory: ${{ runner.temp }}/app

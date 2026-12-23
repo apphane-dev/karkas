@@ -30,7 +30,7 @@ export default defineConfig({
 			],
 		},
 		sortPackageJson: { sortScripts: true },
-		ignorePatterns: ['.mise/**', 'public/mockServiceWorker.js'],
+		ignorePatterns: ['.mise/**', 'public/mockServiceWorker.js', 'specs/brief.md'],
 	},
 	lint: {
 		plugins: ['import', 'react'],

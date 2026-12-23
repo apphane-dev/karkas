@@ -12,7 +12,7 @@ const configs = [
 ]
 
 for (const { config, manifest } of configs) {
-	const tag = /source = "github:apphane-dev\/kahraman"\nref = "v([^"]+)"/.exec(
+	const tag = /source = "github:apphane-dev\/kahraman"\r?\nref = "v([^"]+)"/.exec(
 		readFileSync(config, 'utf8'),
 	)?.[1]
 	const { dependencies, devDependencies } = JSON.parse(readFileSync(manifest, 'utf8'))
