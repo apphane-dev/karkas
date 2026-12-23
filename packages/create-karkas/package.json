@@ -1,13 +1,15 @@
 {
 	"name": "create-karkas",
 	"version": "0.1.0",
-	"description": "Create a production-ready React application with the Karkas stack.",
+	"description": "Scaffold a React project that coding agents can build and maintain: specs, a backlog, skills and checks.",
 	"keywords": [
+		"agents",
 		"create",
 		"karkas",
 		"react",
 		"reatom",
-		"scaffold"
+		"scaffold",
+		"software-factory"
 	],
 	"homepage": "https://karkas.apphane.dev/",
 	"bugs": "https://github.com/apphane-dev/karkas/issues",

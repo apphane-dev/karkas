@@ -1,4 +1,15 @@
-min_version = "2026.4.18"
+min_version = "2026.12.9"
+
+[settings]
+experimental = true # for [deps] and [skills]
+lockfile = true
+# mise waits 24 hours before it uses a new commit. The Karkas skills are trusted as they are.
+minimum_release_age_excludes = ["github:apphane-dev/karkas"]
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+auto_sync = true
+prune = true
 
 [tools]
 "npm:@nubjs/nub" = "0.11.5"
@@ -52,8 +63,42 @@ sources = ["pnpm-lock.yaml", "package.json"]
 outputs = ["node_modules/.modules.yaml"]
 run = "nub install"
 
+# Agent skills. `mise install` fetches them, locks their commits in mise.lock and links them into
+# the directories above. `mise skills upgrade` moves them to the newest commits.
+[skills.karkas]
+source = "github:apphane-dev/karkas"
+path = "skills/*"
+ref = "main"
+
+[skills.reatom]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-async]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-review]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+# The tag matches the kahraman version in package.json.
+[skills.kahraman-storybook-testing]
+source = "github:apphane-dev/kahraman"
+ref = "v0.5.3"
+
+[skills.typescript-best-practices]
+source = "github:cursor/plugins"
+path = "pstack/skills/typescript-best-practices"
+ref = "main"
+frontmatter_remove = ["disable-model-invocation"]
+
 [shell_alias]
 mr = "mise run"
+
+[tasks.backlog]
+description = "List the backlog tasks: ready, taken, blocked, or waiting for an answer"
+run = "nub .config/scripts/backlog.ts"
 
 [tasks."prepare:panda"]
 description = "Run Panda code generation"
@@ -116,7 +161,18 @@ run = "WEBAPP_OUT_DIR=${usage_dir?} WEBAPP_BASE_URL=${usage_base?} nub exec vp b
 description = "Build the web application"
 depends = ["prepare:codegen"]
 run = "mise run build:webapp:base"
-sources = ["src/**/*.{ts,tsx}", "index.html", "vite.config.ts"]
+sources = [
+	"src/**/*.{ts,tsx,css}",
+	"messages/**/*.json",
+	"theme/**/*.ts",
+	"index.html",
+	"package.json",
+	"pnpm-lock.yaml",
+	"panda.config.ts",
+	"postcss.config.cjs",
+	"project.inlang/settings.json",
+	"vite.config.ts",
+]
 outputs = ["{{ vars.webapp_out_dir }}/**/*"]
 
 [tasks."build:storybook:base"]
@@ -171,12 +227,13 @@ run = "nub exec vp test"
 
 [tasks."test:run"]
 description = "Run tests once"
+env = { VITE_CONNECT_LOGGER = "false" }
 alias = "tr"
 run = "nub exec vp test run"
 
 [tasks."test:coverage"]
 description = "Run tests with coverage"
-env = { NODE_OPTIONS = "--max-old-space-size=1024" }
+env = { NODE_OPTIONS = "--max-old-space-size=1024", VITE_CONNECT_LOGGER = "false" }
 alias = "tcov"
 run = "nub exec vp test run --coverage"
 
@@ -222,7 +279,10 @@ run = "nub scripts/check-tree-shaking.ts"
 
 [tasks."lint:fallow"]
 description = "Check dead code, duplication, and coverage-aware complexity"
-run = [{ tasks = ["lint:fallow:dead-code", "lint:fallow:dupes", "lint:fallow:health"] }]
+run = [
+	{ task = "test:coverage" },
+	{ tasks = ["lint:fallow:dead-code", "lint:fallow:dupes", "lint:fallow:health"] },
+]
 
 [tasks."lint:fallow:audit"]
 description = "Audit changes against the target/default branch"
@@ -237,11 +297,8 @@ description = "Check duplicate-code findings against the Fallow baseline"
 run = "nub exec fallow dupes --config .config/fallow.toml --fail-on-issues"
 
 [tasks."lint:fallow:health"]
-description = "Check coverage-aware complexity/CRAP findings"
-run = [
-	"mise run test:coverage",
-	"nub exec fallow health --config .config/fallow.toml --complexity --coverage .var/coverage --fail-on-issues",
-]
+description = "Check complexity/CRAP findings against the coverage that test:coverage wrote"
+run = "nub exec fallow health --config .config/fallow.toml --complexity --coverage .var/coverage --fail-on-issues"
 
 [tasks."lint:fallow:fix:preview"]
 description = "Preview Fallow unused-export and dependency fixes"
@@ -279,7 +336,9 @@ run = [
 	{ tasks = [
 		"typecheck",
 		"lint:steiger",
-		"lint:fallow",
+		"lint:fallow:dead-code",
+		"lint:fallow:dupes",
+		"lint:fallow:health",
 	] },
 	{ task = "lint:paraglide-tree-shaking" },
 ]
@@ -295,7 +354,9 @@ run = [
 	{ tasks = [
 		"typecheck",
 		"lint:steiger",
-		"lint:fallow",
+		"lint:fallow:dead-code",
+		"lint:fallow:dupes",
+		"lint:fallow:health",
 	] },
 	{ task = "build" },
 	{ task = "lint:paraglide-tree-shaking" },

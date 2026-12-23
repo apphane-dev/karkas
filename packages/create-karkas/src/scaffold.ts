@@ -12,6 +12,8 @@ const renamedTemplateFiles = new Map([
 export type ScaffoldOptions = {
 	targetDirectory: string
 	packageName: string
+	/** Markdown that says what the app is for. */
+	brief?: string
 	force?: boolean
 	initializeGit?: boolean
 }
@@ -68,6 +70,9 @@ export async function scaffoldProject(options: ScaffoldOptions): Promise<Scaffol
 		'{{project-name}}': packageName,
 		'{{project-title}}': projectTitle(packageName),
 	})
+	if (options.brief !== undefined) {
+		await writeFile(join(targetDirectory, 'specs/brief.md'), options.brief)
+	}
 
 	const gitInitialized = options.initializeGit ? initializeGitRepository(targetDirectory) : false
 	return { targetDirectory, packageName, gitInitialized }
@@ -108,18 +113,17 @@ async function copyTemplateDirectory(
 }
 
 function initializeGitRepository(targetDirectory: string): boolean {
-	const git = spawnSync('git', ['init', '--initial-branch=main'], {
-		cwd: targetDirectory,
-		stdio: 'ignore',
-	})
-	if (git.status !== 0) return false
+	if (spawnSync('git', ['--version']).error) return false
 
-	spawnSync('git', ['add', '.'], { cwd: targetDirectory, stdio: 'ignore' })
-	spawnSync('git', ['commit', '-m', 'Initial commit'], {
-		cwd: targetDirectory,
-		stdio: 'ignore',
-	})
+	git(targetDirectory, 'init', '--quiet', '--initial-branch=main')
+	git(targetDirectory, 'add', '.')
+	git(targetDirectory, 'commit', '--quiet', '-m', 'Initial commit')
 	return true
+}
+
+function git(cwd: string, ...args: string[]) {
+	const result = spawnSync('git', args, { cwd, encoding: 'utf8' })
+	if (result.status !== 0) throw new Error(`git ${args[0]} failed: ${result.stderr}`)
 }
 
 function isMissingPathError(error: unknown): error is NodeJS.ErrnoException {

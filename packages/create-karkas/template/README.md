@@ -7,7 +7,7 @@ A production-ready React application built on the [Karkas](https://github.com/ap
 - Package Manager: Nub
 - Framework: React 19
 - State Management & Routing: Reatom
-- Styling: Panda CSS with Park UI components
+- Styling: Panda CSS
 - Internationalization: ParaglideJS
 - UI Development & Testing: Storybook with Vitest integration
 - Testing: Vitest browser mode with Playwright, written as Storybook stories
@@ -16,6 +16,11 @@ A production-ready React application built on the [Karkas](https://github.com/ap
 - Build Tooling: Vite+ (`vite-plus`)
 - Git Hooks & Quality Orchestration: `hk`
 - Task Workflows: `mise`
+
+## Working with agents
+
+[`AGENTS.md`](AGENTS.md) has the process and the code rules, [`specs/`](specs/README.md) what the app must do,
+and `mise run backlog` what is left. `mise install` gives agents their skills. `mise skills upgrade` updates them.
 
 ## Architecture
 
@@ -32,12 +37,14 @@ The app follows a Feature-Sliced Design (FSD) layout under `src/`:
 
 ## Setup
 
-Install dependencies (this also generates Panda CSS, compiles ParaglideJS,
-generates the MSW worker, and installs `hk` Git hooks):
-
 ```bash
-nub install
+mise trust && mise install
+mise run prepare
 ```
+
+The first command installs the tools and the agent skills and writes `mise.lock`, which belongs in Git. The second
+one installs the packages, generates Panda CSS, the ParaglideJS messages and the MSW worker, and installs the `hk`
+Git hooks.
 
 ## Development
 

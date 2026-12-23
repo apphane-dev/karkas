@@ -2,6 +2,10 @@ import * as p from '@clack/prompts'
 import { readFile } from 'node:fs/promises'
 import { relative, resolve } from 'node:path'
 
+import type { CliOptions } from './options'
+import type { ScaffoldOptions, ScaffoldResult } from './scaffold'
+
+import { parseOptions } from './options'
 import {
 	isDirectoryEmpty,
 	normalizePackageName,
@@ -9,31 +13,20 @@ import {
 	scaffoldProject,
 } from './scaffold'
 
-type CliOptions = {
-	target?: string
-	force: boolean
-	git?: boolean
-	help?: boolean
-	version?: boolean
-}
-
 const help = `create-karkas [directory] [options]
 
 Options:
-  --force     replace a non-empty target directory
-  --git       initialize a Git repository
-  --no-git    do not initialize Git
-  --help      show this help
-  --version   show the package version`
+  --brief <file>  Markdown that says what the app is for; implies --git
+  --force         replace a non-empty target directory
+  --git           initialize a Git repository
+  --no-git        do not initialize Git
+  --help          show this help
+  --version       show the package version`
 
 async function main() {
-	const options = parseArgs(process.argv.slice(2))
-	if (options.help) {
-		console.log(help)
-		return
-	}
-	if (options.version) {
-		console.log(await readPackageVersion())
+	const options = parseOptions(process.argv.slice(2))
+	if (options.info) {
+		console.log(options.info === 'help' ? help : await readPackageVersion())
 		return
 	}
 
@@ -42,61 +35,23 @@ async function main() {
 	const context = await prepareScaffoldContext(options)
 	const result = await runScaffold(context)
 
-	displayNextSteps(result, context.initializeGit)
-}
-
-function parseArgs(args: string[]): CliOptions {
-	const options: CliOptions = { force: false }
-	const handlers = createHandlers()
-
-	for (const arg of args) {
-		processArg(arg, options, handlers)
-	}
-	return options
-}
-
-function createHandlers(): Record<string, (o: CliOptions) => void> {
-	return {
-		'--help': (o) => {
-			o.help = true
-		},
-		'--version': (o) => {
-			o.version = true
-		},
-		'--force': (o) => {
-			o.force = true
-		},
-		'--git': (o) => {
-			o.git = true
-		},
-		'--no-git': (o) => {
-			o.git = false
-		},
-	}
-}
-
-function processArg(
-	arg: string,
-	options: CliOptions,
-	handlers: Record<string, (o: CliOptions) => void>,
-) {
-	const handler = handlers[arg]
-	if (handler) {
-		handler(options)
-		return
-	}
-	if (arg.startsWith('-')) throw new Error(`Unknown option: ${arg}`)
-	if (options.target) throw new Error(`Unexpected argument: ${arg}`)
-	options.target = arg
+	displayNextSteps(result, context)
 }
 
 async function prepareScaffoldContext(options: CliOptions) {
+	const brief = options.brief === undefined ? undefined : await readFile(options.brief, 'utf8')
 	const targetDirectory = await resolveTargetDirectory(options.target)
 	const packageName = getPackageName(targetDirectory)
 	const force = await resolveForceMode(targetDirectory, options.force)
 	const initializeGit = await resolveGitMode(options.git)
 
-	return { targetDirectory, packageName, force, initializeGit }
+	return {
+		targetDirectory,
+		packageName,
+		force,
+		initializeGit,
+		...(brief !== undefined && { brief }),
+	}
 }
 
 async function resolveTargetDirectory(target?: string): Promise<string> {
@@ -127,12 +82,7 @@ async function resolveGitMode(gitOption?: boolean): Promise<boolean> {
 	return process.stdin.isTTY ? await promptForGit() : false
 }
 
-async function runScaffold(context: {
-	targetDirectory: string
-	packageName: string
-	force: boolean
-	initializeGit: boolean
-}) {
+async function runScaffold(context: ScaffoldOptions) {
 	const progress = p.spinner()
 	progress.start('Scaffolding project')
 	const result = await scaffoldProject(context)
@@ -141,13 +91,19 @@ async function runScaffold(context: {
 }
 
 function displayNextSteps(
-	result: { targetDirectory: string; gitInitialized: boolean },
-	initializeGit: boolean,
+	result: ScaffoldResult,
+	{ brief, initializeGit = false }: ScaffoldOptions,
 ) {
 	const relativePath = relative(process.cwd(), result.targetDirectory)
 	const displayPath =
 		relativePath && !relativePath.startsWith('..') ? relativePath : result.targetDirectory
-	p.note(`cd ${displayPath}\nnub install\nmise run dev`, 'Next steps')
+	const install = `cd ${displayPath}\nmise trust && mise install`
+	p.note(
+		brief === undefined
+			? `${install}\nmise run dev`
+			: `${install}\n\nThen open the project in T3 Code or another agent harness and write:\n"Shape the product from specs/brief.md."`,
+		'Next steps',
+	)
 	warnIfGitUnavailable(initializeGit, result.gitInitialized)
 	p.outro('Built on the Karkas stack — https://karkas.apphane.dev')
 }

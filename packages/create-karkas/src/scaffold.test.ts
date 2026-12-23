@@ -62,7 +62,11 @@ test('replaces a non-empty directory when forced', async () => {
 	await mkdir(targetDirectory)
 	await writeFile(join(targetDirectory, 'remove.txt'), 'remove me')
 
-	await scaffoldProject({ targetDirectory, packageName: 'existing-project', force: true })
+	await scaffoldProject({
+		targetDirectory,
+		packageName: 'existing-project',
+		force: true,
+	})
 
 	await expect(readFile(join(targetDirectory, 'remove.txt'), 'utf8')).rejects.toThrow()
 	expect(await readFile(join(targetDirectory, 'package.json'), 'utf8')).toContain(
@@ -79,6 +83,14 @@ test('runs the built CLI without interactive prompts', async () => {
 	})
 
 	expect(await readPackageName(targetDirectory)).toBe('cli-project')
+})
+
+test('puts the brief where the specs are', async () => {
+	const root = await createTemporaryDirectory()
+	const targetDirectory = join(root, 'briefed')
+	await scaffoldProject({ targetDirectory, packageName: 'briefed', brief: '# Planner' })
+
+	expect(await readFile(join(targetDirectory, 'specs/brief.md'), 'utf8')).toBe('# Planner')
 })
 
 async function readPackageName(targetDirectory: string): Promise<string> {

@@ -56,3 +56,7 @@ progress*.txt
 __screenshots__/
 .vitest-attachments/
 .vitest/
+
+# Agent skills that mise links from the [skills] entries in mise.toml
+.agents/skills
+.claude/skills
