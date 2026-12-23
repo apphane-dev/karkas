@@ -39,6 +39,7 @@ export default defineConfig({
 			exclude: [
 				'src/**/*.stories.tsx',
 				'src/**/*.test.{ts,tsx}',
+				'src/**/*.d.ts',
 				'src/shared/styled-system/**',
 				'src/shared/components/ui/**',
 				'src/main.tsx',

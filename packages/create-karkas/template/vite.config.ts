@@ -133,7 +133,12 @@ export default defineConfig({
 	},
 	plugins: [
 		react(),
-		paraglideVitePlugin({ project: './project.inlang', outdir: './src/paraglide' }),
+		paraglideVitePlugin({
+			project: './project.inlang',
+			outdir: './src/paraglide',
+			// `prepare:paraglide` writes the same directory with this layout.
+			outputStructure: 'message-modules',
+		}),
 	],
 	server: { allowedHosts: true },
 	base,

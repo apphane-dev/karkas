@@ -14,6 +14,9 @@ ignoreDependencies = [
 	"storybook",
 ]
 
+# npm scripts call mise, which is installed outside node_modules.
+ignoreBinaries = ["mise"]
+
 # The skeleton keeps these shared extension points even when its starter screens do not
 # consume them yet.
 ignoreExports = [

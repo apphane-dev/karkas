@@ -22,20 +22,20 @@
 		"site"
 	],
 	"devDependencies": {
-		"@changesets/cli": "^3.0.3",
-		"fallow": "^3.35.0"
+		"@changesets/cli": "^3.2.0",
+		"fallow": "^3.59.1"
 	},
 	"overrides": {
-		"vite": "npm:@voidzero-dev/vite-plus-core@^1.4.0"
+		"vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4001"
 	},
 	"devEngines": {
 		"packageManager": {
 			"name": "nub",
-			"version": "^0.9.7",
+			"version": "^0.11.5",
 			"onFail": "warn"
 		}
 	},
-	"packageManager": "nub@0.9.7",
+	"packageManager": "nub@0.11.5",
 	"allowScripts": {
 		"sharp": false,
 		"esbuild": true,

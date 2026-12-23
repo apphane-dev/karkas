@@ -1,4 +1,4 @@
-export type AuthUser = {
+type AuthUser = {
 	id: string
 	name: string
 	email: string
