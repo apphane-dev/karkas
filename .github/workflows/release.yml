@@ -26,12 +26,12 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Nub
-        uses: nubjs/setup-nub@c7b970ec04655a2f0a111cd436cc182a3b660e7a # v0.6.0
+        uses: nubjs/setup-nub@87aa020050aa77053a070a6b66aad61234298d2a # v0.7.0
         with:
           cache-dependency-path: '**/pnpm-lock.yaml'
 
       - name: Setup mise
-        uses: jdx/mise-action@82a612c5ab8bcda7cc5db6b7e81a8e7584c3dc6e # v5.2.3
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           install: true
           # Child configs use `vars.repo_root`, which `mise install --monorepo` cannot resolve.
@@ -51,7 +51,7 @@ jobs:
         run: mise run //packages/create-karkas:build
 
       - name: Create release PR or publish to npm
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           version-script: nub exec changeset version
           publish-script: nub run release

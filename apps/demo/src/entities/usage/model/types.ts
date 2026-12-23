@@ -1,4 +1,4 @@
-export type UsageBreakdown = {
+type UsageBreakdown = {
 	documents: number
 	media: number
 	other: number

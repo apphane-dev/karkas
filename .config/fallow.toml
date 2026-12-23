@@ -12,6 +12,9 @@ ignoreDependencies = [
 	"storybook",
 ]
 
+# npm scripts call mise, which is installed outside node_modules.
+ignoreBinaries = ["mise"]
+
 # Park UI and generated assets are committed vendor/generated code.
 ignorePatterns = [
 	"apps/demo/public/mockServiceWorker.js",

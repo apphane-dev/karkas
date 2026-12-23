@@ -12,15 +12,15 @@
 		"prepare": "mise run --no-deps prepare"
 	},
 	"devDependencies": {
-		"astro": "^7.4.2",
-		"vite-plus": "^1.4.0"
+		"astro": "^7.5.3",
+		"vite-plus": "^1.11.1"
 	},
 	"devEngines": {
 		"packageManager": {
 			"name": "nub",
-			"version": "^0.9.7",
+			"version": "^0.11.5",
 			"onFail": "warn"
 		}
 	},
-	"packageManager": "nub@0.9.7"
+	"packageManager": "nub@0.11.5"
 }

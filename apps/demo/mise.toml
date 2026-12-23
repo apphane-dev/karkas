@@ -158,7 +158,7 @@ run = "nub {{ vars.repo_root }}/node_modules/@typescript/native/bin/tsc -b"
 
 [tasks."lint:steiger"]
 description = "Check demo FSD architecture with steiger"
-run = "cd scripts/steiger && ../../node_modules/.bin/steiger ../../src"
+run = "nub exec steiger --config scripts/steiger/steiger.config.ts src"
 
 [tasks."lint:paraglide-tree-shaking"]
 description = "Verify unused translations are tree-shaken"

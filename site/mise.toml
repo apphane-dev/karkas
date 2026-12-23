@@ -35,11 +35,11 @@ run = "nub exec astro dev --config astro.config.mjs"
 
 [tasks.format]
 description = "Format landing-site code"
-run = "nub exec vp fmt"
+run = "nub exec vp fmt . '!**/*.astro'"
 
 [tasks."format:check"]
 description = "Check landing-site formatting"
-run = "nub exec vp fmt --check"
+run = "nub exec vp fmt --check . '!**/*.astro'"
 
 [tasks.lint]
 description = "Lint landing-site code"

@@ -40,6 +40,7 @@ styled-system-studio
 
 # ParaglideJS generated output
 **/src/paraglide/
+**/project.inlang/cache/
 
 # Storybook
 *storybook.log

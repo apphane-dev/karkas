@@ -26,15 +26,6 @@ import { css } from '#styled-system/css'
 import { setupStorybookUrl } from './setupStorybookUrl'
 import { FALLBACK_VIEWPORT, getViewportSize } from './viewports'
 
-// Storybook 10.5's test preview replaces `HTMLElement.prototype.focus` with an
-// accessor for interaction instrumentation. Zag's focus-visible manager reads
-// that property from the prototype, invoking the accessor with an invalid
-// receiver and causing `TypeError: Illegal invocation`. Keep the native method
-// and restore it before each story until the upstream compatibility issue is resolved.
-const nativeHTMLElementFocus = globalThis.HTMLElement
-	? Object.getOwnPropertyDescriptor(globalThis.HTMLElement.prototype, 'focus')?.value
-	: undefined
-
 // MSW worker setup. The default request handlers (`handlersArray`) are passed
 // as initial handlers so they survive the addon's per-story `resetHandlers()`
 // — every story gets the full route set mocked by default, with individual
@@ -105,13 +96,6 @@ const preview = definePreview({
 	},
 	// fallow-ignore-next-line complexity
 	beforeEach: async ({ globals }) => {
-		// Run before a story mounts, so Zag observes the native focus method.
-		if (nativeHTMLElementFocus) {
-			Object.defineProperty(HTMLElement.prototype, 'focus', {
-				configurable: true,
-				value: nativeHTMLElementFocus,
-			})
-		}
 		clearAbortErrors()
 		// The toaster store is module-level, so its toasts outlive the story that raised
 		// them and would match `role('status')` in the next one.
