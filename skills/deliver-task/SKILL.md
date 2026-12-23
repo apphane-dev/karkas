@@ -1,0 +1,60 @@
+---
+name: deliver-task
+description: Use when asked to build, fix or finish something in the app through to a reviewed branch or pull request, including "take the next task" and a named backlog task.
+---
+
+# Deliver a task
+
+One task, one branch, one pull request.
+
+## 1. Take it
+
+- Work in your own worktree or branch, up to date with the main branch. Never on the main branch.
+- For a backlog task, run `git fetch` and `mise run backlog`. Take the named task, or the best one from
+  "ready". Delete its file in the first commit: that marks the task as taken for everyone who can see the
+  branch. Keep its text at hand.
+- A request that is not in the backlog needs no task file.
+
+## 2. Design it
+
+Use `design-change`. An open question goes to the user now, not after the code.
+
+## 3. Build it
+
+1. Build the whole path: storage, state, interface, texts in every locale, and the states from the
+   design.
+2. Cover each scenario with a story test that does what the person does and checks what they see. Put
+   rules with edge cases in unit tests with literal expected values. For a defect, see the test fail
+   first.
+3. Open the running app and perform the scenarios at a laptop and a phone width. Look at it: overlap,
+   cut-off text, weak contrast. When the change stores data, reload and check again.
+4. Remove what the change makes unused.
+5. Run `mise run validate` and fix what it reports. Never disable a rule, lower a threshold or skip a
+   test to pass. When a check is wrong for this project, fix the check and say why in the pull request.
+
+## 4. Get it reviewed
+
+Commit, then ask for a review as `AGENTS.md` describes. Tell the reviewer to use `review-change`, and
+give it the repository path, the base commit, the intent, and the results of the checks. Do not argue
+your case in the brief.
+
+Verify each finding before you act on it.
+
+- It is real: make the smallest fix. Prefer deleting to adding.
+- It is wrong: answer with a file and line, a test or a command output.
+- It is real but does not belong here: record it with `manage-backlog`.
+
+Ask again only when a blocker or a `should` was open or behaviour changed. The follow-up covers the open
+findings and the new changes. After three rounds without approval, stop and give the user both sides.
+
+## 5. Hand it over
+
+Update the branch from the main branch and run the checks again if that changed code. Push and open a
+pull request when the project has a remote and the user's request or `AGENTS.md` allows it. Otherwise
+leave the branch and say so.
+
+The description says what a person can do now, the choices you made yourself, what you checked and
+where, what you could not check, and the backlog tasks you added. Attach screenshots of a visible change
+at both widths.
+
+The user merges, unless they told you to.
