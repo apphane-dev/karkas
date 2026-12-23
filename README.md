@@ -77,8 +77,8 @@ get the same project and can start from a conversation.
 
 `mise install` writes `mise.lock`. Commit it: it pins the tools and the skills.
 
-In T3 Code, `t3.json` prepares each new worktree and adds buttons for the app, Storybook, the checks and
-the backlog. By hand:
+In T3 Code, import the actions of `t3.json` once under Settings → Projects → Actions. T3 Code then prepares each
+new worktree and has buttons for the app, Storybook, the checks and the backlog. By hand:
 
 ```bash
 mise run dev         # the app on http://localhost:5173

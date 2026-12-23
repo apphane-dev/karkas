@@ -72,5 +72,5 @@ Split the work into tasks in the format of `specs/backlog/README.md`.
 Get a review as `AGENTS.md` describes, with the brief as the measure: what is missing, what was
 invented, which scenario cannot be checked, which one no task delivers.
 
-Commit the specs and the backlog. Then show the user the purpose, the assumptions and the task list,
+Commit the specs and the backlog. On a branch, tasks can start once it is merged: say so. Then show the user the purpose, the assumptions and the task list,
 and say which tasks can start now. Do not start one unless the user asked for it.

@@ -93,6 +93,13 @@ path = "pstack/skills/typescript-best-practices"
 ref = "main"
 frontmatter_remove = ["disable-model-invocation"]
 
+# Links the skills on the first `mise run` in a new worktree.
+[deps.skills]
+auto = true
+sources = ["mise.toml", "mise.lock"]
+outputs = [".agents/skills", ".claude/skills"]
+run = "mise skills sync"
+
 [shell_alias]
 mr = "mise run"
 
