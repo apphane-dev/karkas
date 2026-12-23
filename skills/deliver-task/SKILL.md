@@ -51,9 +51,11 @@ findings and the new changes. After three rounds without approval, stop and give
 ## 5. Hand it over
 
 Update the branch from the main branch and run the checks again if that changed code. When another branch is
-in progress, try a merge with it and name the files that conflict and the order you recommend. Push and open a
-pull request when the project has a remote and the user's request or `AGENTS.md` allows it. Otherwise
-leave the branch and say so.
+in progress, check it with `git merge-tree --write-tree --name-only HEAD <branch>`, which changes nothing. Name the
+files that conflict and the merge order you recommend.
+
+Push and open a pull request when the project has a remote and the user's request or `AGENTS.md` allows it.
+Otherwise leave the branch and say so.
 
 The description says what a person can do now, the choices you made yourself, what you checked and
 where, what you could not check, and the backlog tasks you added. Attach screenshots of a visible change
