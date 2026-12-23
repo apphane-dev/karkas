@@ -52,6 +52,9 @@ choice this project defends. Keep, restyle or replace them as the design needs.
 There is no server. An app that needs none stores its data in the browser, and then neither MSW
 nor sign-in has a reason to stay.
 
+Reatom drops a stored value about 25 days after its last change unless the `time` option of its storage extension
+says otherwise. Set `time` for everything a person would miss.
+
 ## Commands
 
 - `mise run dev -p <port>` starts the app. Pick a free port and stop the server when done.
