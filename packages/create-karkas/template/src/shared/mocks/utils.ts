@@ -29,7 +29,7 @@ export const to500 = (message = 'Internal Server Error') => {
 
 export function withRetrySuccess<TResolver extends HttpResponseResolver>(
 	resolver: TResolver,
-	failures = 2,
+	failures = 1,
 ): TResolver {
 	let errorCount = 0
 

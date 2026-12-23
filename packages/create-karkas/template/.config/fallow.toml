@@ -21,45 +21,18 @@ ignoreBinaries = ["mise"]
 # consume them yet.
 ignoreExports = [
 	# PostCSS reads `plugins` off the CJS config object; fallow sees a named export.
-	{ file = "postcss.config.cjs", exports = [
-		"plugins",
-	] },
-	{ file = "src/shared/api/index.ts", exports = [
-		"isApiError",
-	] },
-	{ file = "src/shared/components/CollectionSelect.tsx", exports = [
-		"CollectionSelect",
-	] },
-	{ file = "src/shared/components/index.ts", exports = [
-		"CollectionSelect",
-	] },
-	{ file = "src/shared/model/index.ts", exports = [
-		"reatomLoc",
-		"withMatchMobileHeaderOverride",
-	] },
-	{ file = "src/shared/model/locale.ts", exports = [
-		"reatomLoc",
-	] },
-	{ file = "src/shared/router.ts", exports = [
-		"createSearchParamsPath",
-	] },
-	{ file = "src/shared/test/index.ts", exports = [
-		"link",
-		"withDetailError",
-	] },
-	{ file = "src/shared/test/pageActor.ts", exports = [
-		"withDetailError",
-	] },
-	{ file = "src/widgets/data-page/index.ts", exports = [
-		"ListToolbar",
-		"NoSelectionState",
-	] },
-	{ file = "src/widgets/data-page/ui/ListToolbar.tsx", exports = [
-		"ListToolbar",
-	] },
-	{ file = "src/widgets/data-page/ui/NoSelectionState.tsx", exports = [
-		"NoSelectionState",
-	] },
+	{ file = "postcss.config.cjs", exports = ["plugins"] },
+	{ file = "src/shared/api/index.ts", exports = ["isApiError"] },
+	{ file = "src/shared/components/CollectionSelect.tsx", exports = ["CollectionSelect"] },
+	{ file = "src/shared/components/index.ts", exports = ["CollectionSelect"] },
+	{ file = "src/shared/model/index.ts", exports = ["reatomLoc", "withMatchMobileHeaderOverride"] },
+	{ file = "src/shared/model/locale.ts", exports = ["reatomLoc"] },
+	{ file = "src/shared/router.ts", exports = ["createSearchParamsPath"] },
+	{ file = "src/shared/test/index.ts", exports = ["link", "withDetailError"] },
+	{ file = "src/shared/test/pageActor.ts", exports = ["withDetailError"] },
+	{ file = "src/widgets/data-page/index.ts", exports = ["ListToolbar", "NoSelectionState"] },
+	{ file = "src/widgets/data-page/ui/ListToolbar.tsx", exports = ["ListToolbar"] },
+	{ file = "src/widgets/data-page/ui/NoSelectionState.tsx", exports = ["NoSelectionState"] },
 ]
 
 # Park UI and generated assets are committed vendor/generated code.

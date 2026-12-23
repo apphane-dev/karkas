@@ -24,8 +24,6 @@ const meta = preview.meta({
 
 export default meta
 
-const dashboardStatsRetryHandler = dashboardStats.retrySucceeds()
-
 export const Default = meta.story({
 	name: 'Default',
 	play: () => I.waitExit(role('status')),
@@ -130,7 +128,7 @@ export const RecoversAfterDashboardLoadRetry = meta.story({
 	name: 'Dashboard Load Retry Success',
 	play: () => I.waitExit(role('status')),
 	beforeEach({ msw }) {
-		msw.use(dashboardStatsRetryHandler)
+		msw.use(dashboardStats.retrySucceeds())
 	},
 })
 
