@@ -1,56 +1,59 @@
 # Karkas
 
-Karkas is an opinionated React 19 starter and a working demo app built on it. Most
-templates stop once the app boots. Karkas also ships the conventions for growing the app and
-the checks that enforce them. A lint rule bans importing React's state and effect hooks in
-favor of Reatom, Steiger guards the Feature-Sliced Design layers, and the Storybook stories
-you browse are the browser test suite. Run `npm create karkas@latest` and you start with
-those decisions made and checked. The demo shows each one handling loading, errors,
-retries, and cancelled requests.
+Karkas is an opinionated software factory for React apps. It is not a program that runs agents. It is what
+makes agents work well in your project: specs, a backlog, process skills, code rules, and checks that say
+no. You keep using your own agent harness. We design for [T3 Code](https://github.com/pingdotgg/t3code), and
+nothing in the project depends on it.
 
-Try the [live demo](https://karkas.apphane.dev/demo/), browse its
-[Storybook](https://karkas.apphane.dev/storybook/), or read the
-[landing site](https://karkas.apphane.dev/).
+```bash
+npm create karkas@latest my-app -- --brief brief.md
+cd my-app
+mise trust && mise install
+```
+
+Open the project in your harness and talk to it:
+
+| You write                                | What happens                                                                             |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| "Shape the product from specs/brief.md." | The agent asks what the brief leaves open, then writes the specs and a backlog of tasks  |
+| "Take the next task."                    | It designs the change, asks if a choice is yours, builds it, gets a review, opens a pull request |
+| "People should be able to share a week." | The same, for something that was never in the backlog                                    |
+| "What should I work on?"                 | It reads the backlog and recommends                                                      |
+| "Test the app against the spec."         | It performs every scenario in a real browser and records what fails                      |
+
+Start several threads to build independent tasks at the same time. Each has its own worktree, and
+`mise run backlog` shows what a branch has already taken. Say "decide yourself" when you do not want
+questions: the agent then lists its choices in the pull request. Merging stays with you.
+
+The process is six [skills](skills) that mise installs and locks in your project. When our opinions change,
+`mise skills upgrade` brings the change as a diff in `mise.lock`. The code rules
+([`AGENTS.md`](packages/create-karkas/template/AGENTS.md)) and the specs are yours to edit.
+[How it works](docs/workflow.md) gives the reason for each opinion.
+
+The generated project is also a normal React starter. People and agents follow the same rules:
 
 - **State lives in Reatom.** Atoms, actions, forms, persistence, async loaders, and routes
   share one reactive model. An oxlint rule rejects named imports of `useState`,
   `useEffect`, `useMemo`, seven other React hooks, and `memo`.
 - **Stories are the tests.** Vitest runs Storybook stories in Chromium through Playwright.
-  The demo has 142 integration stories with 262 tests that find elements by role and
-  accessible name.
-- **One mock backend.** MSW handlers serve the dev server, Storybook, the tests, and the
-  published demo. None of them need a real API.
-- **Enforced architecture.** Steiger checks Feature-Sliced Design layer and import
-  boundaries. Fallow reports dead code, duplication, and complexity weighted by test
-  coverage.
-- **Localized from the start.** ParaglideJS compiles English and Spanish catalogs, and a
-  build check fails if a canary message the app never imports ends up in the bundle.
-- **One gate.** `mise run validate` formats, lints, tests with coverage thresholds,
-  typechecks, and runs Steiger and Fallow. `hk check` is the fast pass: format, lint,
-  typecheck, and a Fallow audit, without tests. hk runs it before every push.
+  They find elements by role and accessible name.
+- **Steiger and Fallow check the structure.** Steiger checks Feature-Sliced Design layers and
+  imports. Fallow reports dead code, duplication, and complexity weighted by test coverage.
+- **Every text is localized.** ParaglideJS compiles the message catalogs, and a build check
+  fails if a canary message the app never imports ends up in the bundle.
+- **One command decides.** `mise run validate` formats, lints, tests with coverage thresholds,
+  typechecks, and runs Steiger and Fallow. Agents and people answer to the same command.
 
-A story from the demo. Storybook renders its error screen, and Vitest runs the same story as
-a test in Chromium:
+The component library is not one of the opinions. The template starts with Park UI components on
+Ark UI so the first screen has buttons, and the design of your app may replace them.
 
-```tsx
-export const HandlesArticlesLoadServerError = meta.story({
-	beforeEach({ msw }) {
-		msw.use(articleList.error) // the articles API answers 500
-	},
-	play: () => I.waitExit(role('status')),
-})
-
-HandlesArticlesLoadServerError.test('keeps error state when retry also fails', async () => {
-	await I.seeError()
-	await I.retry()
-	await I.waitExit(role('status'))
-	await I.seeError()
-})
-```
+The [live demo](https://karkas.apphane.dev/demo/) and its
+[Storybook](https://karkas.apphane.dev/storybook/) show the rules in a larger app that people
+wrote.
 
 ## Contents
 
-- [Getting started](#getting-started)
+- [Set up a project](#set-up-a-project)
 - [Stack](#stack)
 - [Working on this repository](#working-on-this-repository)
 - [Demo architecture](#demo-architecture)
@@ -59,62 +62,35 @@ HandlesArticlesLoadServerError.test('keeps error state when retry also fails', a
 
 ---
 
-## Getting started
+## Set up a project
 
-You need [mise](https://mise.jdx.dev/getting-started.html) installed and activated in your
-shell, and Node.js 20.12 or newer to run the initializer. mise installs the rest of the
-project's toolchain, including Nub.
+You need:
 
-1. Enable mise experimental features. The generated `mise.toml` uses mise's `[deps]` block,
-   which requires them.
+- [mise](https://mise.jdx.dev/getting-started.html) 2026.12.9 or newer, activated in your shell. It installs
+  everything else, the agent skills included.
+- Node.js 20.12 or newer to run the initializer.
+- An agent harness. A second model from another vendor makes the reviews better.
 
-   ```bash
-   mise settings experimental=true
-   ```
+Write the brief the way you would explain the app to a colleague: who it is for, what they do with it, how it
+should feel, what to leave out. [This one](docs/briefs/weekly-planner.md) is a good size. Without `--brief` you
+get the same project and can start from a conversation.
 
-2. Create the project. The initializer asks whether to set up a Git repository; pass `--git`
-   or `--no-git` to skip the question.
+`mise install` writes `mise.lock`. Commit it: it pins the tools and the skills.
 
-   ```bash
-   npm create karkas@latest my-app
-   cd my-app
-   ```
-
-3. Trust the project's mise config and install its tools: Node, Nub, Vite+, hk, and a few
-   helpers.
-
-   ```bash
-   mise trust
-   mise install
-   ```
-
-4. Install dependencies. Nub's prepare step also generates Panda CSS output, compiles
-   ParaglideJS messages, and writes the MSW worker. Inside a Git repository it installs hk
-   Git hooks too.
-
-   ```bash
-   nub install
-   ```
-
-5. Start the app at <http://localhost:5173>. The login form comes pre-filled with the mock
-   account.
-
-   ```bash
-   mise run dev
-   ```
-
-Before running tests, install the Chromium build Playwright uses:
+In T3 Code, `t3.json` prepares each new worktree and adds buttons for the app, Storybook, the checks and
+the backlog. By hand:
 
 ```bash
-nub exec playwright install chromium
+mise run dev         # the app on http://localhost:5173
+mise run storybook   # Storybook on port 6006
+mise run validate    # every check
+mise run backlog     # what is left to do
 ```
 
-Then `mise run storybook` opens Storybook on port 6006, `mise run test` runs the stories as
-tests in watch mode, and `mise run validate` runs the full local gate.
+The login form of the sample app comes pre-filled with the mock account. The tests need Chromium once per machine:
+`nub exec playwright install chromium`.
 
-The initializer is published on npm as
-[`create-karkas`](https://www.npmjs.com/package/create-karkas); see its
-[README](packages/create-karkas/README.md) for every option.
+[`create-karkas`](packages/create-karkas/README.md) documents every option.
 
 ---
 
@@ -125,7 +101,7 @@ The initializer is published on npm as
 | Framework         | React 19                                           |
 | State and routing | Reatom                                             |
 | Architecture      | Feature-Sliced Design, checked by Steiger          |
-| Styling           | Panda CSS with Park UI                             |
+| Styling           | Panda CSS                                          |
 | Localization      | ParaglideJS                                        |
 | UI development    | Storybook                                          |
 | Testing           | Vitest browser mode with Playwright and Kahraman   |
@@ -139,12 +115,12 @@ The initializer is published on npm as
 
 ## Working on this repository
 
-This repository holds the demo app, the documentation site, and the `create-karkas`
-initializer.
+This repository holds the skills, the project template, the demo app, and the documentation site.
 
 ```text
 apps/demo/                 Reference React application
-packages/create-karkas/    npm initializer and curated project template
+packages/create-karkas/    npm initializer and project template
+skills/                    Process skills that generated projects install
 site/                      Astro documentation and landing site
 .config/                   Monorepo-wide mise, hk, and Fallow configuration
 docs/                      Source-first stack documentation
@@ -203,6 +179,7 @@ User-observable integration tests live in `apps/demo/src/app/integration/*.stori
 
 ## Documentation
 
+- [Workflow](docs/workflow.md): the process, its reasons, and how to test a change to it
 - [Tooling](docs/tooling.md): Vite+, mise, Nub, and hk responsibilities
 - [Testing](docs/testing.md): Storybook integration stories, Kahraman, and coverage
 - [Localization](docs/localization.md): ParaglideJS and message catalogs
@@ -214,7 +191,8 @@ User-observable integration tests live in `apps/demo/src/app/integration/*.stori
 ## CI, deployment, and releases
 
 `.github/workflows/test.yml` runs a Fallow audit and `mise run ci` on pushes and pull
-requests to `main`. `.github/workflows/deploy.yml` assembles the landing site, demo, and
+requests to `main`. A second job scaffolds a project from the template and runs that project's
+own `mise run ci`. `.github/workflows/deploy.yml` assembles the landing site, demo, and
 Storybook into one Cloudflare Pages artifact.
 
 `.github/workflows/release.yml` versions and publishes `create-karkas` with Changesets. npm

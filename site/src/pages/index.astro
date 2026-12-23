@@ -17,9 +17,9 @@ const stack = [
 	},
 	{
 		n: 'S-02',
-		title: 'Panda CSS + Park UI',
-		role: 'typed styling, accessible primitives',
-		body: 'Build-time, type-safe styling meets accessible Ark UI primitives. Tokens, recipes, and semantic light/dark themes are owned by the repository, not inherited from a framework default.',
+		title: 'Panda CSS',
+		role: 'typed styling, tokens you own',
+		body: 'The build turns typed styles into CSS. Tokens, recipes, and the light and dark themes are files in the project. The component library on top is replaceable, and the design step may replace it.',
 	},
 	{
 		n: 'S-03',
@@ -70,28 +70,28 @@ const explore = [
 ---
 
 <Base
-	title="Karkas — a modern React reference architecture"
-	description="Karkas is an opinionated React 19 reference application: Reatom, Panda CSS, Park UI, Storybook, Vitest, MSW, and an adapted Feature-Sliced Design wired together with enforceable conventions."
+	title="Karkas: an opinionated software factory"
+	description="Specs, a backlog, process skills, code rules and checks that let coding agents build and maintain a React app in the harness you already use."
 >
 	{/* HERO -------------------------------------------------------------- */}
 	<section class="hero">
 		<div class="wrap hero-grid">
 			<div class="hero-copy">
-				<span class="tag tag--steel">An opinionated React reference application</span>
-				<h1>A React stack where the tools agree with each other.</h1>
+				<span class="tag tag--steel">An opinionated software factory</span>
+				<h1>Write a brief. Get a React app you can maintain.</h1>
 				<p class="lede">
-					Karkas is a production-shaped example of React 19, Reatom, Panda CSS, Park UI, Storybook,
-					Vitest, Playwright, MSW, and an adapted Feature-Sliced Design — wired together with
-					enforceable conventions instead of a pile of disconnected defaults.
+					Karkas gives your coding agents specs, a backlog, process skills and checks. You talk to
+					them in T3 Code or the harness you already use. They design each change, build it, and get
+					it reviewed by another model before you see a pull request.
 				</p>
 				<div class="hero-actions">
-					<a class="btn btn--steel" href="/demo/">Try the demo <span class="arrow">→</span></a>
-					<a class="btn" href="https://github.com/apphane-dev/karkas">Read the source</a>
+					<a class="btn btn--steel" href="https://github.com/apphane-dev/karkas#set-up-a-project">Set up a project <span class="arrow">→</span></a>
+					<a class="btn" href="/demo/">See the demo app</a>
 					<a class="tlink hero-tlink" href="/storybook/">Browse executable stories →</a>
 				</div>
 				<p class="hero-foot">
-					State, routes, server scenarios, accessible tests, localization, architecture checks, and
-					deployment are all part of the same example.
+					The specs, code rules and checks are files in your project. The process skills update with
+					one command, as a change you can review.
 				</p>
 			</div>
 
@@ -108,37 +108,37 @@ const explore = [
 		<div class="wrap">
 			<div class="section-head">
 				<span class="tag">Why it exists</span>
-				<h2>More than a starter. Less than a framework.</h2>
+				<h2>Agents write code quickly. The process decides whether you can keep it.</h2>
 				<p>
-					Most templates show how to boot an app. Karkas shows how to keep one coherent as it grows —
-					concrete choices about state, routing, styling, testing, localization, file boundaries,
-					quality gates, and deployment, demonstrated across realistic screens and failure states.
+					Left alone, an agent guesses what you meant, skips the empty state, and grades its own
+					work. Karkas works against each of those habits.
 				</p>
 			</div>
 
 			<div class="grid grid--3">
 				<div class="cell">
 					<span class="idx">01</span>
-					<h3>See the decisions in context</h3>
+					<h3>Intent comes first</h3>
 					<p>
-						The demo includes authenticated navigation, master–detail screens, forms, loading
-						states, failures, retries, responsive behavior, and persisted preferences.
+						The agent turns your brief into rules and scenarios that anyone with the app can check. It
+						asks when a choice is yours and lists the ones it made, so you correct a sentence and not a
+						codebase.
 					</p>
 				</div>
 				<div class="cell">
 					<span class="idx">02</span>
-					<h3>Read behavior as documentation</h3>
+					<h3>Commands go before opinions</h3>
 					<p>
-						Storybook stories are reproducible user journeys, not screenshots. The same scenarios run
-						as browser integration tests.
+						Types, lint, browser tests, layer boundaries, dead code and coverage must pass before a
+						reviewer reads the diff.
 					</p>
 				</div>
 				<div class="cell">
 					<span class="idx">03</span>
-					<h3>Let tooling protect the architecture</h3>
+					<h3>Someone else approves</h3>
 					<p>
-						Formatting, linting, types, FSD boundaries, dead code, duplication, complexity, coverage,
-						and translation tree-shaking are all checked automatically.
+						A different model reviews each change. Before a release, an agent opens the production build and performs
+						every scenario. You merge.
 					</p>
 				</div>
 			</div>
@@ -203,29 +203,29 @@ const explore = [
 	<section id="workflow" class="section-pad">
 		<div class="wrap">
 			<div class="section-head">
-				<span class="tag tag--steel">From clone to confidence</span>
-				<h2>A short local loop and a strict full gate.</h2>
+				<span class="tag tag--steel">From brief to app</span>
+				<h2>Two commands, then a conversation.</h2>
 			</div>
 			<ol class="steps">
 				<li>
+					<span class="step-k">Create</span>
+					<code>npm create karkas@latest my-app -- --brief brief.md &amp;&amp; cd my-app</code>
+					<p>Makes a project that holds your brief, a place for specs and tasks, and the code rules.</p>
+				</li>
+				<li>
 					<span class="step-k">Install</span>
-					<code>nub install</code>
-					<p>Generates Panda output, compiles messages, verifies the MSW worker, installs hooks.</p>
+					<code>mise trust &amp;&amp; mise install</code>
+					<p>Installs the toolchain and the agent skills, and locks both.</p>
 				</li>
 				<li>
-					<span class="step-k">Run</span>
-					<code>nub run dev</code>
-					<p>Starts the application through the repository's mise workflow.</p>
+					<span class="step-k">Shape</span>
+					<code>"Shape the product from specs/brief.md."</code>
+					<p>The agent asks what the brief leaves open, then writes the spec and a backlog of tasks.</p>
 				</li>
 				<li>
-					<span class="step-k">Check</span>
-					<code>hk check</code>
-					<p>Validates changed files; <code>hk fix</code> applies safe formatting and lint fixes.</p>
-				</li>
-				<li>
-					<span class="step-k">Prove</span>
-					<code>mise run validate</code>
-					<p>Coverage, types, architecture checks, Fallow analysis, production builds, and tree-shaking.</p>
+					<span class="step-k">Build</span>
+					<code>"Take the next task."</code>
+					<p>Ends in a reviewed pull request. Open more threads to build independent tasks together.</p>
 				</li>
 			</ol>
 		</div>
@@ -238,7 +238,7 @@ const explore = [
 		<div class="wrap">
 			<div class="section-head">
 				<span class="tag">Explore the project</span>
-				<h2>Three ways to inspect the same architecture.</h2>
+				<h2>Inspect the rules in a larger app.</h2>
 			</div>
 			<div class="grid grid--3">
 				{

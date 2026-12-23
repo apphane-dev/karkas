@@ -1,0 +1,97 @@
+# Workflow
+
+## Overview
+
+Karkas gives a project what coding agents need to build and maintain it: specs, a backlog, process skills,
+code rules, and checks. It does not run the agents. You work in a harness of your choice. T3 Code is the one
+we design for, because it shows many threads side by side and lets an agent on one vendor's model ask
+another vendor's model for a review.
+
+## Read source first
+
+| File                                                        | Why it matters                                                |
+| ----------------------------------------------------------- | ------------------------------------------------------------- |
+| `skills/*/SKILL.md`                                         | The process: shape, design, deliver, review, accept, backlog  |
+| `packages/create-karkas/template/AGENTS.md`                 | Which skill applies when, who decides, who reviews, code rules |
+| `packages/create-karkas/template/specs/README.md`           | Which document owns what                                      |
+| `packages/create-karkas/template/specs/backlog/README.md`   | The task format                                               |
+| `packages/create-karkas/template/.config/scripts/backlog.ts` | `mise run backlog`                                           |
+| `packages/create-karkas/template/t3.json`                   | How T3 Code prepares a worktree and starts the app            |
+
+## Who owns what
+
+| Part                                    | Owner       | How it changes                                             |
+| --------------------------------------- | ----------- | ---------------------------------------------------------- |
+| Process skills                          | Karkas      | `mise skills upgrade` in the project, a reviewable lock change |
+| `AGENTS.md`, `specs/`, checks, `t3.json` | the project | edit it                                                    |
+
+A project that disagrees with one skill declares its own under the same name:
+`[skills.deliver-task]` with `source = "path:skills/deliver-task"`. mise prefers it to the one from Karkas.
+
+## Opinions and their reasons
+
+**The harness runs the agents.** You see each thread, answer it and redirect it. A program that starts agents
+in the background can do none of that, and works only for a project it starts from nothing.
+
+**The backlog is files.** An agent in any harness can read them, and a task disappears in the same merge as
+its code arrives. The branch that deletes the file has taken the task, so parallel agents need no tracker.
+
+**Say what before how.** `product.md` has no screens and no code in it. You can compare it with your brief, and
+a tester can check the app against it without knowing how the app was built.
+
+**Ask early, or record the guess.** An agent asks when the answers lead to different approaches, before it
+writes code. When you tell it to decide, it lists its choices, and you correct a sentence and not a codebase.
+
+**Design before code.** An agent names the empty and failed states and the owner of each fact first. These are
+expensive to add to finished code.
+
+**Tasks are slices.** A task goes from storage to interface and leaves the app usable. A plan by layers shows its
+mistakes only at the end.
+
+**Commands first, opinions second.** `mise run validate` passes before the review, so a reviewer never spends a
+round on something a linter can say.
+
+**Another model reviews.** A model tends to accept the mistakes it makes. A finding needs a consequence, and
+a follow-up stays on the open findings, or reviews never end.
+
+**Simplify the rule, not the code around it.** Agents answer a rare case with a mechanism, and the mechanism has
+rare cases of its own. When a rule costs more than a person gains from it, the rule changes.
+
+**The app is tested, not the tests.** `accept-app` performs every scenario in the production build and then lives
+through a week with the clock moved forward. Scenarios can all pass while the page left open since Friday fails
+on Monday.
+
+**You merge.** Agents stop at a pull request.
+
+## Not opinions
+
+- The harness and the models. The skills name T3 Code tools only where they save a step.
+- The component library. The template's components are there so the first screen has buttons.
+- A backend. The template keeps data in the browser and has no rules for a server.
+
+## Workflows
+
+### Try a change to the skills
+
+Point a scratch project at your branch or your clone instead of `main`:
+
+```toml
+[settings]
+minimum_release_age_excludes = ["git::file:///path/to/karkas"]
+
+[skills.karkas]
+source = "git::file:///path/to/karkas"
+path = "skills/*"
+ref = "my-branch"
+```
+
+`mise install` takes the last commit of that branch. After another commit, run `mise skills upgrade`.
+[A brief to try](briefs/weekly-planner.md).
+
+When agents repeat a mistake, prefer a lint rule or a check to another sentence in a skill.
+
+### Publish a change to the skills
+
+Merge it to `main`. New projects take it when they are created, others when they run `mise skills upgrade`.
+Skills must work with the `AGENTS.md` and `specs/` of older projects, so keep the names of files and commands
+that they mention.
