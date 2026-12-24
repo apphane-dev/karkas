@@ -63,7 +63,8 @@ another thread.
 
 For the prompt or transcript, add "after approval" to a yes, and the agent shows you the checked text and waits for your answer
 before each upload. We recommend that for a public repository. For example,
-`Transcript: publish messages only, after approval`.
+`Transcript: publish messages only, after approval`. If you require approval for the prompt,
+the agent also asks before uploading a transcript because it can contain the prompt.
 
 Everyone who can read the pull request can read them. Agents check the text first and
 [mark what they remove](../skills/deliver-task/SKILL.md#original-prompt-and-transcript).

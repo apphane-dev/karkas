@@ -87,36 +87,34 @@ test('a retry keeps each original line and its UTC timestamp, including after a 
 	)
 })
 
-test(
-	'a partial write leaves the journal readable and the event can be retried',
-	{
-		skip: process.platform === 'win32',
-	},
-	() => {
-		const cwd = repo()
-		run(cwd, start, 'first')
-		const before = journal(cwd)
-		const input = 'x'.repeat(4096)
-		const command = 'change m1 person'
-		const result = spawnSync(
-			'sh',
-			[
-				'-c',
-				'trap "" XFSZ && ulimit -f 1 && exec "$@"',
-				'sh',
-				process.execPath,
-				script,
-				...command.split(' '),
-			],
-			{ cwd, input, encoding: 'utf8' },
-		)
-		assert.equal(result.status, 1)
-		assert.match(result.stderr, /EFBIG/)
-		assert.equal(journal(cwd), before)
-		run(cwd, command, input)
-		assert.equal(JSON.parse(journal(cwd).slice(before.length)).text, input)
-	},
-)
+function limitedWrite(cwd, command, input = '', limit = 1) {
+	const shell = 'trap "" XFSZ && ulimit -f "$1" && shift && exec "$@" > export'
+	const args = ['-c', shell, 'sh', String(limit), process.execPath, script, ...command.split(' ')]
+	const result = spawnSync('sh', args, { cwd, input, encoding: 'utf8' })
+	assert.equal(result.status, 1)
+	assert.match(result.stderr, /EFBIG/)
+}
+
+const needsUlimit = { skip: process.platform === 'win32' }
+
+test('a failed append preserves the journal for a retry', needsUlimit, () => {
+	const cwd = repo()
+	run(cwd, start, 'first')
+	const before = journal(cwd)
+	const input = 'x'.repeat(4096)
+	const command = 'change m1 person'
+	limitedWrite(cwd, command, input)
+	assert.equal(journal(cwd), before)
+	run(cwd, command, input)
+	assert.equal(JSON.parse(journal(cwd).slice(before.length)).text, input)
+})
+
+test('an incomplete export returns failure so callers keep their saved file', needsUlimit, () => {
+	const cwd = repo()
+	run(cwd, start, 'x'.repeat(4096))
+	limitedWrite(cwd, 'prompt')
+	limitedWrite(cwd, 'prepare ' + head + ' none', '', 0)
+})
 
 test('a concurrent writer must retry after the journal lock is released', () => {
 	const cwd = repo()

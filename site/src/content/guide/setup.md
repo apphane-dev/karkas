@@ -50,7 +50,7 @@ The agent asks three separate questions about what to keep with each pull reques
 - **Transcript.** We recommend no. If you want one, choose messages only. It holds what you and the agents wrote, without tool calls and reasoning. A transcript in full has those too, and long tool output makes secrets easy to miss. A transcript can contain your prompt, but it does not replace it. If an agent wrote the brief, your words can be in another thread.
 - **Journal snapshot.** We recommend no unless you want to share who started the work, your merge decision and any standing merge permission. A yes includes a summary in the description.
 
-For the prompt and transcript, choose whether you must approve the text first. The agent then shows you the checked text and waits for your answer before each upload. We recommend this for a public repository.
+For the prompt and transcript, choose whether you must approve the text first. The agent then shows you the checked text and waits for your answer before each upload. We recommend this for a public repository. If you require approval for the prompt, the agent also asks before uploading a transcript because it can contain the prompt.
 
 Everyone who can read the pull request can read these texts, and older versions can stay visible after an update. The agent checks them for secrets and private data first and [marks what it removes](/skills/deliver-task/#original-prompt-and-transcript). `KARKAS.md` holds your answers, so you can change them later.
 

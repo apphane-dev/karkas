@@ -73,7 +73,8 @@ choices. Omit optional additions until requested.
   For each text the project wants to publish, ask whether a person must approve it before upload.
   Recommend approval for a public repository. Record each answer as its own line in **Verification**, such as "Original prompt:
   publish", "Transcript: publish messages only, after approval" and "Transcript: do not publish".
-  Each item needs its own yes.
+  Each item needs its own yes. Explain that requiring approval for the prompt also requires approval
+  for any transcript, because it can contain the prompt.
 - For comments, prose and domain terms, link the project's style guide and glossary from
   **Review** and **Specs**. If it has none, propose short rules and a glossary. Keep the format of
   an existing glossary.

@@ -25,6 +25,7 @@ import {
 	renameSync,
 	rmSync,
 	rmdirSync,
+	writeFileSync,
 } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 
@@ -123,14 +124,15 @@ function decision(item, head) {
 	return { mergeDecision: item.value, decidedHead: item.head, decidedOn: item.date }
 }
 
+// A caller may replace a saved export only if every byte reached stdout.
+const output = (value) => writeFileSync(1, value + '\n')
+
 function prepare(events, head, standingMergePermission) {
 	check(sha(head), 'prepare needs the full SHA of a commit')
 	check(permission(standingMergePermission), 'The permission is granted, none or unknown')
 	const [{ origin: startedBy }] = events
 	const latest = events.findLast((item) => item.event === 'decision')
-	console.log(
-		JSON.stringify({ startedBy, ...decision(latest, head), standingMergePermission }, null, 2),
-	)
+	output(JSON.stringify({ startedBy, ...decision(latest, head), standingMergePermission }, null, 2))
 }
 
 function prompt({ source, text }) {
@@ -170,7 +172,7 @@ const commands = {
 		lengths: [0],
 		run: (events) => {
 			const texts = list(events).filter((item) => item.event !== 'decision')
-			console.log(texts.map(prompt).join('\n\n'))
+			output(texts.map(prompt).join('\n\n'))
 		},
 	},
 }
