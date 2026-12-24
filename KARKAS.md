@@ -36,5 +36,9 @@ the last fix included. The reviewer did not write the change. Run a review loop 
 with the `sol-loop` skill if your harness has it. [AGENTS.md](AGENTS.md#decisions) permits that delegation.
 If Astra is unavailable, say so and leave the change unapproved. Do not substitute a model.
 
+This is stricter than `deliver-task`, which accepts a small fix after an approval without another
+round. Its limit of three rounds in a row applies here too. A change that reaches the limit stays
+unapproved, and the user decides what happens next.
+
 Use `review-change` for severity and verdicts. Check text against
 [Shared rules](AGENTS.md#shared-rules).

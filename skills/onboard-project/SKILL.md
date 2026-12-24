@@ -43,6 +43,11 @@ choices. Omit optional additions until requested.
 - In `AGENTS.md`, record project boundaries, language, supported platforms, delegation
   and publication permissions. Compatibility needs a project rule or user decision
   when it affects the implementation.
+- Ask once whether agents may push their own branches, open and update pull requests and publish
+  evidence there. Write the answer under "How a change lands" in `AGENTS.md`. With permission, an
+  agent stays with its pull request until CI finishes. Without it, the agent stops at a reviewed
+  local branch. Say that review repeats until approval, up to three rounds in a row, and that each
+  round is at least one more model run.
 - In `KARKAS.md`, link the backlog format and reader, spec map, verification procedure
   and review rules. Keep the project's severity, specialist and review loop triggers.
   Use the shared defaults only for omitted decisions.

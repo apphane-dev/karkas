@@ -33,6 +33,8 @@ by side and lets one vendor's model ask another's for a review.
 
 - A request is enough to start work. It needs no spec and no backlog entry.
   [Why](../docs/workflow.md#this-is-not-spec-driven-development).
+- A request to build a change is a request to finish it. The agent takes it through checks, an independent
+  review and, when the project permits, the pull request and CI. It reports what prevents that.
 - A project's own rules take precedence over the skill defaults.
 - The user decides whether to merge, publish or delete data.
 - A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
