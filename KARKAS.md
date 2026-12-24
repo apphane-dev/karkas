@@ -14,13 +14,13 @@ Run `mise run backlog` to list the entries.
 
 ## Verification
 
-`hk check --all` runs formatting, lint, types, the skill lock, the spec checks and the audit of
+`hk check --all` runs formatting, lint, the skill lock, the spec checks and the audit of
 changed code. Run it for every change, with the tests of the parts you touched:
 
 | Change | Also run |
 | --- | --- |
 | `skills/` | `mise run //site:test`. When behaviour changes, compare revisions with the [evals](evals/README.md). |
-| Generator or slices | `mise run //packages/create-karkas:test`. Then generate an affected project and run `mise run ci` in it. |
+| `skills/onboard-project/references/project/`, `checks/` or `evals/` | `mise run test` |
 | `site/` | `mise run //site:test`. Look at both languages at phone and laptop widths. |
 
 `mise run ci` is the full pipeline. `mise run verify` runs it and saves local evidence. The

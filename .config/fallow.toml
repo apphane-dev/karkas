@@ -1,12 +1,11 @@
-entry = ["packages/**/*.ts"]
-# `github-slugger` and `marked`: imported by the spec scripts in the ignored slices.
+entry = ["checks/*.mjs", "evals/*.mjs"]
+# `github-slugger` and `marked`: imported by the spec scripts in the ignored project files.
 ignoreDependencies = ["github-slugger", "marked"]
 
 # npm scripts call mise, which is installed outside node_modules.
 ignoreBinaries = ["mise"]
 
-# CI checks the slice imports in the projects that own their dependencies.
-ignorePatterns = ["packages/create-karkas/slices/**", "site/**"]
+ignorePatterns = ["skills/onboard-project/references/project/**", "site/**"]
 
 [duplicates]
 ignoreImports = true

@@ -1,4 +1,4 @@
-import rules from "../../../packages/create-karkas/slices/core/AGENTS.md?raw";
+import rules from "../../../skills/onboard-project/references/project/AGENTS.md?raw";
 import deliver from "../../../skills/deliver-task/SKILL.md?raw";
 import review from "../../../skills/review-change/SKILL.md?raw";
 import { locale } from "./i18n";
@@ -115,14 +115,14 @@ export function parts(lang?: string) {
 				"“Done” means the agent says it is done.",
 				"«Готово» значит только то, что агент написал «готово».",
 			),
-			from: "mise run lint",
+			from: "oxlint",
 			proof: "'useState' import from 'react' is restricted. Use Reatom for state and actions.",
 			note: t(
 				"From a React project, where state belongs to Reatom.",
 				"Это проект на React: состоянием в нём управляет Reatom.",
 			),
 			href: prefix + "/docs/verification/",
-			link: t("Every check, by stack", "Все проверки по стекам"),
+			link: t("Every check", "Все проверки"),
 		},
 		{
 			id: "review",

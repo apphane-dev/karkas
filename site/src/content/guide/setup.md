@@ -1,32 +1,31 @@
 ---
 title: Set up a project
-summary: Pick a stack and copy two things, a command for your terminal and a request for your agent. This page runs nothing and saves nothing.
+summary: Copy two things, settings for mise and a request for your agent. This page runs nothing and saves nothing.
 order: 1
 part: start
 ---
 
-## Prepare the project
+## Install the skills
 
-Use Node 20.12 or later for the initializer, Git with a configured name and email, and mise 2026.12.9 or later. Replace `my-app` with a new directory name. If you include a brief, put `brief.md` in the directory where you run the initializer. Remove private data first.
-
-Review the generated project and its mise configuration. In a checkout you trust, run these commands from the project root.
+Use mise 2026.12.9 or later. Start in a repository with an app or in an empty one. For a new app, create the repository with `git init`. Merge the settings into `mise.toml`. Review the checkout. If you trust it, run these commands from its root.
 
 ```sh
 mise trust
 mise install
-mise run prepare
-nub exec playwright install chromium
-mise run backlog
-mise run verify
+mise skills sync
 ```
 
-Check the report under `.var/verification/`. Commit the package and mise lockfiles. For an [existing app](/docs/adopt/), run its own install and verification commands.
+mise links each skill to a path on your machine. Add `.agents/skills` and `.claude/skills` to `.gitignore`. The chapter on an [existing repository](/docs/adopt/) shows how to install single skills and keep your own commands.
 
-## Open the project
+## Ask for the setup
 
-In T3 Code, import the actions from `t3.json`. Check that new threads use Worktree mode. Start a thread for setup. Review the checkout before running **Prepare**. Use **App** to start the server and open its printed URL. Other agent tools can run the same mise tasks.
+For a new app, put a brief in `specs/brief.md` if you have one. Say who the app is for, what they do with it and what to leave out. Remove private data first. The agent recommends a [stack](/docs/stack/) and waits for your choice.
 
-Give the [onboarding skill](/skills/onboard-project/) your request. Include any local setup steps, platform requirements or [project rules](/docs/rules/). Check its report before starting product work.
+Commit `.gitignore`, `mise.toml`, `mise.lock` and the brief. A new worktree has only committed files.
+
+Open the repository in your agent tool. In T3 Code, check that new threads use Worktree mode, and start a thread. The new worktree does not have the skills yet. Run the three commands above in it, then paste the request.
+
+The request starts the [onboarding skill](/skills/onboard-project/). Include any local setup steps, platform requirements or [project rules](/docs/rules/). Check its report before starting product work.
 
 ## Start a feature
 

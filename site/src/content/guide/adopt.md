@@ -11,7 +11,7 @@ Open a clean worktree. Run the existing task reader and project checks. Save the
 
 ## Install the skills
 
-Use mise 2026.12.9 or later. Merge these keys into `mise.toml`. Keep your active skill directories and sync settings. For the full set, use the [setup form](/docs/setup/) and choose **Existing repository**.
+Use mise 2026.12.9 or later. Merge these keys into `mise.toml`. Keep your active skill directories and sync settings. For the full set, copy the settings from [the setup page](/docs/setup/).
 
 ```toml
 [settings]

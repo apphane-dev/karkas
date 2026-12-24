@@ -11,17 +11,13 @@
 		"format": "mise run format",
 		"lint": "mise run lint",
 		"prepare": "mise run --no-deps prepare",
-		"release": "changeset publish",
 		"test": "mise run test",
-		"typecheck": "mise run typecheck",
 		"validate": "mise run validate"
 	},
 	"workspaces": [
-		"packages/*",
 		"site"
 	],
 	"devDependencies": {
-		"@changesets/cli": "^3.2.0",
 		"fallow": "^3.59.1",
 		"github-slugger": "2.0.0",
 		"marked": "18.4.4"

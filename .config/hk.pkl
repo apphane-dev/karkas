@@ -11,10 +11,6 @@ local lint = new Step {
   fix = "mise run lint:fix"
 }
 
-local typecheck = new Step {
-  check = "mise run typecheck"
-}
-
 local fallow = new Step {
   check = "mise run lint:fallow:audit >/dev/null"
 }
@@ -31,7 +27,6 @@ local fastSteps = new Mapping<String, Step> {
   ...hygieneSteps
   ["format"] = format
   ["lint"] = lint
-  ["typecheck"] = typecheck
 }
 
 local skills = new Step {

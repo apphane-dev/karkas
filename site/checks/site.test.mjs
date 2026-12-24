@@ -7,14 +7,14 @@ import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { inspectPages, translations } from "./pages.mjs";
-import { setup, presets, clipboard, withoutScripts } from "./setup.mjs";
+import { setup, clipboard, withoutScripts } from "./setup.mjs";
 
 const origin = "https://karkas.test";
 const output = resolve("../.var/dist/site");
 const paths = readdirSync(output, { recursive: true })
 	.filter((file) => file.endsWith("index.html"))
 	.map((file) => "/" + file.slice(0, -"index.html".length));
-const slices = resolve("../packages/create-karkas/slices");
+const project = resolve("../skills/onboard-project/references/project");
 
 async function visit(t, browser, options = {}) {
 	const page = await browser.newPage({ viewport: { width: 320, height: 700 }, ...options });
@@ -51,7 +51,7 @@ function evidence(pageText) {
 		join(tasks, "share-note.md"),
 		"---\nadded: 2026-01-01\nworth: yes\nnext: ready\n---\n\n# Share a note\n\nSee S9.\n",
 	);
-	const scripts = join(slices, "core/.config/scripts");
+	const scripts = join(project, ".config/scripts");
 	const specs = failure([join(scripts, "specs.mjs")]);
 	assert.ok(specs.includes(pageText["mise run check:specs"]), specs);
 	writeFileSync(join(cwd, "example.ts"), 'import {useState} from "react";\nexport {useState};\n');
@@ -62,12 +62,12 @@ function evidence(pageText) {
 		"--format",
 		"json",
 		"--config",
-		join(slices, "web/.oxlintrc.json"),
+		join(project, ".oxlintrc.json"),
 		"example.ts",
 	]);
 	const diagnostics = JSON.parse(report).diagnostics;
 	assert.ok(
-		diagnostics.some((d) => [d.message, d.help].join(" ") === pageText["mise run lint"]),
+		diagnostics.some((d) => [d.message, d.help].join(" ") === pageText.oxlint),
 		report,
 	);
 }
@@ -89,7 +89,7 @@ async function backlogEntries(page, prefix, listing) {
 	writeFileSync(join(cwd, "specs/backlog/README.md"), "# Backlog");
 	for (const [file, text] of entries) writeFileSync(join(cwd, file), text);
 	const run = (script) =>
-		spawnSync(process.execPath, [join(slices, "core/.config/scripts", script)], {
+		spawnSync(process.execPath, [join(project, ".config/scripts", script)], {
 			cwd,
 			encoding: "utf8",
 		});
@@ -131,9 +131,8 @@ test("built site", { concurrency: 4 }, async (t) => {
 	for (const prefix of ["", "/ru"]) {
 		const lang = prefix ? "ru" : "en";
 		run(lang + " commands, requests and downloads", (page) => setup(page, origin, prefix));
-		run(lang + " setup links and language switch", (page) => presets(page, origin, prefix));
 		run(
-			lang + " navigation and recipes without JavaScript",
+			lang + " navigation and setup without JavaScript",
 			(page) => withoutScripts(page, origin, prefix),
 			{ javaScriptEnabled: false },
 		);

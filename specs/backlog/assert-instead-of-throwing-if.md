@@ -6,7 +6,7 @@ added: 2026-12-24
 
 # A failed precondition reads as one assert, not an if that only throws
 
-Generated projects get a helper, `assert(value, failure, ErrorConstructor = Error): asserts value`. `failure` is a
+Projects get a helper, `assert(value, failure, ErrorConstructor = Error): asserts value`. `failure` is a
 string, or a function that runs only when the check fails. The function returns the message or a ready error, so
 `cause` and extra fields survive.
 
@@ -22,9 +22,9 @@ Traps when converting code:
 
 Decide first:
 
-- Where does the helper live? Astro projects have no Reatom or shared page model, so a slice that all projects
-  get is one option.
-- Which linter runs the rule? The small templates run
-  [oxlint](../../packages/create-karkas/slices/web/.oxlintrc.json) with built-in rules only. Check whether it can hold
+- Where does the helper live? Karkas ships no app code, so an agent needs either a rule that describes the helper or
+  a file to copy. Astro projects have no Reatom, so the helper cannot depend on it.
+- Which linter runs the rule? The [settings for a project](../../skills/onboard-project/references/project/.oxlintrc.json) use
+  oxlint with built-in rules only. Check whether it can hold
   a custom rule before adding a second linter.
 - Does the code of this repository follow the rule too?

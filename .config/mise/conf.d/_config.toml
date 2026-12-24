@@ -9,6 +9,10 @@ hk = "latest"
 [task_config]
 dir = "{{ config_root }}"
 
+[vars]
+# The files that onboard-project carries for a project. Karkas runs their scripts and checks.
+project = "skills/onboard-project/references/project"
+
 [env]
 '_'.path = { path = "{{ config_root }}/node_modules/.bin" }
 HK_PKL_BACKEND = "pklr"
@@ -16,7 +20,7 @@ HK_MISE = 1
 
 [deps.nub]
 auto = true
-sources = ["pnpm-lock.yaml", "package.json", "packages/*/package.json", "site/package.json"]
+sources = ["pnpm-lock.yaml", "package.json", "site/package.json"]
 outputs = ["node_modules/.modules.yaml"]
 run = "nub install"
 

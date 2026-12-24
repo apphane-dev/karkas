@@ -4,7 +4,7 @@ next: decision
 added: 2026-12-24
 ---
 
-# Generated projects use Effect for what Reatom does not own
+# Projects use Effect for what Reatom does not own
 
 Reatom owns state and processes: atoms, actions, async work, forms, routes and lifecycle. Effect describes plain
 values. An agent that parses a response or adds a variant then has one known tool for it.
@@ -24,9 +24,9 @@ Limits to keep:
 
 Decide first:
 
-- Does the rule also apply to projects without Reatom, such as Astro, and to the code of the generator?
-- What is the first use in the small templates? The REST client that checks a response by hand is a candidate:
-  [its source](../../packages/create-karkas/slices/rest-msw/src/entities/prompts/index.ts).
+- Does the rule also apply to projects without Reatom, such as Astro?
+- Which app proves it first? Karkas has no app code. A client that parses a REST response in a
+  [demo app](demo-apps-built-with-the-factory.md) is a candidate.
 - How much may it add to the bundle? Measure the first use.
 - Which part can a linter check, for example `Match` in place of an `else if` chain?
 

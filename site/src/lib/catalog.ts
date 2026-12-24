@@ -11,7 +11,7 @@ export async function guide(lang?: string) {
 	const { t } = locale(lang);
 	const entries = await chapters(lang);
 	const titles = {
-		start: t("Create a project", "Создать проект"),
+		start: t("Get started", "С чего начать"),
 		shape: t("Fit it to your repository", "Подключить к своему"),
 		work: t("Hand out work", "Раздать задачи"),
 		check: t("Check the result", "Проверить результат"),
