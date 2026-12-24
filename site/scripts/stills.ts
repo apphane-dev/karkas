@@ -38,9 +38,9 @@ for (const ru of [false, true]) {
 		);
 	}
 }
-for (let step = 0; step <= 5; step++) {
+for (const [step, pose] of [0, 1, 2, 3.2, 4, 5].entries()) {
 	pictures[`giraffe-${step}`] = still(420, 490, 2, [
-		{ body: giraffe(step), x: 30, y: 432, unit: 340 },
+		{ body: giraffe(pose), x: 30, y: 432, unit: 340 },
 	]);
 }
 const bead: Body = {

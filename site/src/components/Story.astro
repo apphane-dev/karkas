@@ -96,7 +96,8 @@ const steps = [
 </section>
 
 <script>
-	import { giraffe } from "../figure/giraffe";
+	import { mix, span } from "../figure/body";
+	import { giraffe, storyPosition } from "../figure/giraffe";
 	import { renderer } from "../figure/render";
 
 	const track = document.querySelector<HTMLElement>(".story .track")!;
@@ -107,27 +108,21 @@ const steps = [
 	let queued = 0;
 	let shown = -1;
 
-	/** Reading position as a story step: 2 when the third step is in the middle of the window. */
-	function position() {
-		const centers = steps.map((step) => {
-			const { top, height } = step.getBoundingClientRect();
-			return top + height / 2 - innerHeight / 2;
-		});
-		const next = centers.findIndex((center) => center > 0);
-		if (next === 0) return 0;
-		if (next < 0) return steps.length - 1;
-		const [before, after] = [centers[next - 1]!, centers[next]!];
-		return next - 1 + before / (before - after);
-	}
 	function paint() {
 		queued = 0;
-		const step = position();
+		const centers = steps.map((step) => {
+			const { top, height } = step.getBoundingClientRect();
+			return (top + height / 2) / innerHeight;
+		});
+		const step = storyPosition(centers);
 		if (!draw || Math.abs(step - shown) < 0.002) return;
 		shown = step;
 		const { clientWidth: width, clientHeight: height } = canvas;
 		const unit = Math.min(width / 1.18, height / 1.44);
+		// Center the lump beside the copy, then make room above it for the neck.
+		const ground = mix(height / 2 + unit * 0.2, height - unit * 0.17, span(step, 0.15, 0.54));
 		draw(width, height, Math.min(devicePixelRatio, 1.75), [
-			{ body: giraffe(step), x: (width - unit * 0.98) / 2, y: height - unit * 0.17, unit },
+			{ body: giraffe(step), x: (width - unit * 0.98) / 2, y: ground, unit },
 		]);
 	}
 	function queue() {
