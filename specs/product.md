@@ -11,7 +11,11 @@ setup. They start in one of two places:
 
 - **A repository with an app.** They keep the stack, commands and task format, install the skills they
   want and point them at the project with a `KARKAS.md`.
-- **An empty repository.** The agent asks about the stack or takes it from the brief, then sets up the project.
+- **An empty repository.** The agent recommends a stack from the brief and waits for their choice. Then it
+  creates the smallest app that runs.
+
+In both, the agent adds the rules, specs guide, backlog format and scripts that the repository lacks. It never
+replaces a file.
 
 They work in a harness that they choose. We design for T3 Code, because it shows many threads side
 by side and lets one vendor's model ask another's for a review.
@@ -21,7 +25,7 @@ by side and lets one vendor's model ask another's for a review.
 | Part | Owner | How it reaches a project |
 | --- | --- | --- |
 | Process skills in `skills/` | Karkas | mise installs and locks them. An upgrade is a reviewable lock change. |
-| `AGENTS.md`, `KARKAS.md`, `specs/`, checks, `t3.json` | The project | The skill `onboard-project` carries [starting points and scripts](../skills/onboard-project/references/project). The project edits its own copy. |
+| `AGENTS.md`, `KARKAS.md`, `specs/`, checks, `t3.json` | The project | The skill `onboard-project` carries [starting points and scripts](../skills/onboard-project/references/project) and copies the missing ones. The project owns its copy, and an upgrade of the skills does not change it. |
 | [Stack](../docs/stack.md) and [Reatom](../docs/reatom.md) opinions | Karkas | As documents and in the guide |
 | Guide and skill pages on the site | Karkas | In English and Russian |
 
@@ -31,6 +35,8 @@ by side and lets one vendor's model ask another's for a review.
   [Why](../docs/workflow.md#this-is-not-spec-driven-development).
 - A project's own rules take precedence over the skill defaults.
 - The user decides whether to merge, publish or delete data.
+- A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
+  change must be a day old. A project can [override that](../docs/workflow.md#add-the-skills-to-a-repository).
 - An opinion can change when practice shows a better one. Its reason is in
   [the workflow](../docs/workflow.md#defaults).
 
@@ -55,5 +61,5 @@ by side and lets one vendor's model ask another's for a review.
 - **Spec-driven development.** Nothing is generated from a spec, and a spec cannot block a change.
 - **A component library or a design system.**
 - **A demo app.** Demo apps belong in their own repositories.
-- **A command that creates a project, and app templates.** An agent does the setup.
-  [Why, and what would change it](backlog/no-command-for-new-projects.md).
+- **A command that creates a project, and app templates.** An agent does the setup until a demo app
+  [proves a template](backlog/command-creates-an-app-from-a-template.md).

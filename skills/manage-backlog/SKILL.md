@@ -14,6 +14,10 @@ listing, fields, duplicates, consent and retirement. Use the defaults below only
 for decisions the project leaves open. If a named source is unavailable, report it and pause
 the affected step. The default format lives in `specs/backlog/README.md`.
 
+If the project has neither that file nor a task format of its own, offer to add the format and its
+reader. "Add the project files" in `onboard-project` names them. Until the user agrees, give the text
+of an entry in your answer. If that skill is not installed, say so.
+
 ## Choose work
 
 Use this when the user leaves the choice to you. Fetch with `git fetch --prune` when there is a

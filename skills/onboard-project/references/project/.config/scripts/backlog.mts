@@ -1,4 +1,4 @@
-#!/usr/bin/env nub
+#!/usr/bin/env node
 /// <reference types="node" />
 // List tasks by next step and outstanding dependencies.
 import { spawnSync } from 'node:child_process'

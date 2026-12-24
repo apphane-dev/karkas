@@ -34,13 +34,15 @@ mise install
 mise skills sync
 ```
 
-mise links each skill to a path on your machine. Add those links to `.gitignore`, and run both commands again in every new clone and worktree.
+mise links each skill to a path on your machine. Add `.agents/skills/` and `.claude/skills/` to `.gitignore`, or only the links and `.mise-skills.json` if you keep your own skills there. Run both commands again in every new clone and worktree. The setup page explains [the 24-hour wait and a `403` error](/docs/setup/#install-the-skills).
 
-Check the installed files against the pinned source. Commit `mise.toml` and `mise.lock`. Keep local paths and credentials out of Git.
+Check the installed files against the pinned source. Commit `.gitignore`, `mise.toml` and `mise.lock`. Keep local paths and credentials out of Git.
 
 ## Map your commands
 
-Write [project rules](/docs/rules/) that name the actual task reader and verification steps. Skill installation supplies instructions. Your repository supplies the commands. For example, an app that uses `work/` can keep its own reader and link to `work/README.md`.
+Write [project rules](/docs/rules/) that name the actual task reader and verification steps. For example, an app that uses `work/` can keep its own reader and link to `work/README.md`.
+
+If you have no task format, [onboard-project](/skills/onboard-project/) adds ours, together with the command `mise run backlog`. It works in a repository without Node too.
 
 Run the reader again. Compare the output with the baseline. Ask “What can start now?” Check the recommendation and the working tree. Try a read-only review before you request delivery.
 

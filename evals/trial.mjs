@@ -23,7 +23,7 @@ function git(cwd, ...args) {
 }
 
 function backlog(cwd, dir) {
-	const result = spawnSync(process.execPath, [join(dir, 'backlog.ts')], { cwd, encoding: 'utf8' })
+	const result = spawnSync(process.execPath, [join(dir, 'backlog.mts')], { cwd, encoding: 'utf8' })
 	return { status: result.status, stdout: result.stdout, stderr: result.stderr }
 }
 
@@ -56,7 +56,7 @@ function cloneStarter(source, dir) {
 	git(cwd, 'branch', '-M', 'main')
 	git(cwd, 'config', 'user.name', 'Trial')
 	git(cwd, 'config', 'user.email', 'trial@example.org')
-	writeFileSync(join(dir, 'backlog.ts'), git(cwd, 'show', 'HEAD:.config/scripts/backlog.ts'))
+	writeFileSync(join(dir, 'backlog.mts'), git(cwd, 'show', 'HEAD:.config/scripts/backlog.mts'))
 	if (existsSync(join(cwd, 'specs/product.md'))) throw new Error('Use an unshaped starter.')
 	const initial = backlog(cwd, dir)
 	if (initial.status !== 0 || initial.stdout.trim() !== 'The backlog is empty.') {

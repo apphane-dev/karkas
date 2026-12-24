@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, test } from 'node:test'
 
-const script = resolve('skills/onboard-project/references/project/.config/scripts/backlog.ts')
+const script = resolve('skills/onboard-project/references/project/.config/scripts/backlog.mts')
 let root
 
 beforeEach(async () => {
@@ -46,6 +46,14 @@ decision (1)
 	)
 })
 
+test('a copy runs in a CommonJS project', async () => {
+	await writeFile(join(root, 'package.json'), '{ "type": "commonjs" }')
+	const copy = join(root, 'backlog.mts')
+	await copyFile(script, copy)
+	const { stdout, stderr } = spawnSync(process.execPath, [copy], { cwd: root, encoding: 'utf8' })
+	assert.equal(stdout, 'The backlog is empty.\n', stderr)
+})
+
 test('a nested project waits for a prerequisite to land on main', async () => {
 	const app = join(root, 'apps/planner')
 	await mkdir(app, { recursive: true })
@@ -66,7 +74,7 @@ test('a nested project waits for a prerequisite to land on main', async () => {
 test('reports a failure to verify prerequisites on main', async () => {
 	await writeTask('share', 'worth: yes\nnext: ready\nafter: notes')
 	commit('tasks')
-	const result = spawnSync('nub', [script], {
+	const result = spawnSync(process.execPath, [script], {
 		cwd: root,
 		env: { ...process.env, GIT_DIR: join(root, 'missing') },
 		encoding: 'utf8',
@@ -95,7 +103,7 @@ function includes(text, part) {
 	assert.ok(text.includes(part), text)
 }
 
-const list = (cwd = root) => spawnSync('nub', [script], { cwd, encoding: 'utf8' })
+const list = (cwd = root) => spawnSync(process.execPath, [script], { cwd, encoding: 'utf8' })
 
 function commit(message) {
 	git('add', '--all')

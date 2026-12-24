@@ -95,7 +95,7 @@ async function backlogEntries(page, prefix, listing) {
 		});
 	const specs = run("specs.mjs");
 	assert.equal(specs.status, 0, specs.stderr);
-	const backlog = run("backlog.ts");
+	const backlog = run("backlog.mts");
 	assert.equal(backlog.status, 0, backlog.stderr);
 	assert.ok(backlog.stdout.startsWith(listing), backlog.stdout);
 }

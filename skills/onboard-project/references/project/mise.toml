@@ -1,3 +1,4 @@
+# Parts for a project's mise configuration. `onboard-project` merges the ones that the project needs.
 min_version = "2026.12.9"
 
 [tools]
@@ -8,8 +9,6 @@ node = "lts"
 [settings]
 experimental = true # for [deps] and [skills]
 lockfile = true
-# mise waits 24 hours before it uses a new commit. The Karkas skills are trusted as they are.
-minimum_release_age_excludes = ["github:apphane-dev/karkas"]
 
 [settings.skills]
 dirs = [".agents/skills", ".claude/skills"]
@@ -175,11 +174,12 @@ run = "modern-web-guidance"
 
 [tasks.backlog]
 description = "List ready tasks, dependencies and pending decisions"
-run = "nub .config/scripts/backlog.ts"
+run = "node .config/scripts/backlog.mts"
+tools = { node = "24" } # runs TypeScript as it is, whatever Node the project uses
 
 [tasks."check:specs"]
 description = "Check document links, scenario IDs, the glossary and task dependencies"
-run = ["node .config/scripts/specs.mjs", "nub .config/scripts/backlog.ts"]
+run = ["node .config/scripts/specs.mjs", { task = "backlog" }]
 
 [tasks.verify]
 description = "Run CI and save local evidence for this revision"

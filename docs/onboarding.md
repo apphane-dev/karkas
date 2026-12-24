@@ -7,7 +7,9 @@
 commands in the verification section.
 
 **An empty repository.** Add the skills in the same way and ask an agent to set up the project. Put a brief in
-`specs/brief.md` if you have one. It becomes part of Git history, so remove private data first.
+`specs/brief.md` if you have one. Write it the way you would explain the app to a colleague: who it is for, what
+they do with it, how it should feel and what to leave out. [This one](briefs/weekly-planner.md) is a good size.
+It becomes part of Git history, so remove private data first.
 [Choose a stack](stack.md) yourself or let the agent recommend one.
 
 ## Set the rules
@@ -56,12 +58,14 @@ After you review the checkout, run its install, preparation and CI commands. Com
 lockfiles. For an existing app, compare the backlog with the original and try a read-only review
 before you start a change. For a new app, ask the agent to shape the brief.
 
-The skill `onboard-project` carries [scripts](../skills/onboard-project/references/project/.config/scripts) and the
-[mise tasks](../skills/onboard-project/references/project/mise.toml) that run them. A project that has both can also use the tasks below.
-`check:specs` needs the packages `marked` and `github-slugger`.
+The skill `onboard-project` [copies files into the project](../skills/onboard-project/SKILL.md#add-the-project-files)
+that it lacks, and never replaces one. The copies belong to the project. To take a later fix from us, ask an agent to
+compare them with the installed skill.
 
+- `mise run backlog` lists the deferred work. It needs no Node in the project, because the task brings its own.
 - `mise run check:specs` checks the [spec format](../skills/onboard-project/references/project/specs/README.md)
-  and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md).
+  and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md). It needs the
+  packages `marked` and `github-slugger`, so the skill adds it only to a project with a `package.json`.
 - `mise run verify` runs `mise run ci` and returns its exit status. It prints a directory under
   `.var/verification/`. Each run records the command, timestamps, revision and dirty state before and after the
   checks, the log and a list of files.
