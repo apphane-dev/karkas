@@ -1,0 +1,57 @@
+# Install project files
+
+`references/project/` in this skill holds starting points. Copy the ones that the project lacks to
+the same path. A copy belongs to the project, and a skill upgrade does not change it.
+
+| Files | Add them when |
+| --- | --- |
+| `KARKAS.md` | The project has none |
+| `AGENTS.md` | The project has no agent instructions |
+| `CLAUDE.md`, which imports `AGENTS.md` | The project has none, and the user's harness reads that name |
+| `specs/backlog/README.md`, `.config/scripts/backlog.mts`, task `backlog` | The project has no task format |
+| `specs/README.md` | The project has no place for product rules |
+| `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has `specs/README.md`, our backlog format and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
+| `.config/scripts/verify.mjs`, task `verify` | The project has Node and a task `ci` |
+| Task `journal` | The project has `deliver-task` and no task named `journal` |
+| Task `clean` | The project follows "Generated files", has no task `clean` and keeps nothing in `.var/` that a command cannot make again |
+| `t3.json` | The user asks for worktree actions in T3 Code |
+| `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
+| Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors. `modern-web-guidance` also needs its tool, the task `web-guidance` and `.config/mise/modern-web-guidance.patch` |
+
+- Never replace a file that the project has. Add to an existing `AGENTS.md` a link to `KARKAS.md` and
+  the rules that the user agreed to.
+- `KARKAS.md` links to the sections "Process" and "Writing" of our `AGENTS.md`. In a project with its
+  own `AGENTS.md`, link to the project's rules there, or add those sections if the user agrees.
+- Merge tasks and settings into the project's mise configuration. Do not copy `mise.toml` over it.
+  Then run `mise install` and commit `mise.lock`, or the next clone starts with a changed lockfile.
+- Installed files are read-only, and so is a plain copy. Make each copy writable.
+- The copied documents name commands, files and skills. Change or remove each mention of one that the
+  project does not have. Every task they name must appear in `mise tasks`.
+- `backlog` and `journal` supply their own Node. Point the `file` of `journal` at
+  `scripts/pr-journal.mjs` in the installed `deliver-task` directory. Check `mise run journal --help`.
+  If another task uses that name, keep it and run the journal by path as `deliver-task` describes.
+- Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. They hold links to paths on one machine,
+  and Git shows them after a first sync in a linked worktree. If the project keeps its own skills
+  there, ignore only the links and `.mise-skills.json`.
+- Add `.var/` to `.gitignore` in every new app and whenever you install `verify`. Otherwise propose
+  it for the work journal of `deliver-task`.
+
+## Optional additions
+
+Apply only the choices in the request. Explain any missing prerequisite.
+
+- **PR template.** Inspect the forge's active template locations. Adapt the
+  [template](pull-request-template.md) to the project and its place for
+  evidence. Merge requested sections into the active template. For a new GitHub template,
+  use `.github/pull_request_template.md`. Keep release and review requirements in their
+  owning documents.
+- **Local skill.** Put project verification steps in `skills/verify-app/SKILL.md`.
+  Include the environments, sign-in with sample data, storage and service checks, and
+  expected observations. Register it with mise using `source = "path:skills/verify-app"`
+  under `[skills.verify-app]`. Link it from **Verification**. Check the installed copy.
+- **Worktree actions.** In T3 Code, use Worktree mode and the project's `t3.json`
+  actions. For a custom app, map Prepare, App, Test and Validate to existing commands.
+  Keep setup manual. Review the checkout before trusting and running it.
+- **Review specialists.** Match the selected skills to the affected parts of the
+  stack. Document the triggers, scope and severity rules in **Review**. Follow the
+  user's limits on delegation.

@@ -34,9 +34,8 @@ When the user asks to build now, start the first row at once with `deliver-task`
 and does not wait for the plan. Put the plan and the entries for the other rows in its pull request
 and review them there. If they landed earlier, an entry that builds on the first row would look ready.
 
-Use `manage-backlog` to reuse or add an entry for each row that nobody builds yet. In the
-default format, link the plan by slug and set `next`. Use `after` only for another entry that
-must land first. Check that each prerequisite exists and that the order has no cycle. Flag shared files for
+For each deferred row, use `manage-backlog` for consent, duplicate checks and fields.
+Link the plan by slug and set `next` in the default format. List only prerequisites in `after`. Check that each prerequisite exists and that the order has no cycle. Flag shared files for
 `coordinate-work` even when rows have no logical dependency. Keep status out of the plan.
 
 Use the project reader (default `mise run backlog`). Compare the entries with the plan. Show the

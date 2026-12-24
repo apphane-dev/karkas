@@ -39,7 +39,7 @@ The skill finds the platform that hosts your pull requests and records one line 
 `Evidence: the merge request description, with media as attachments`. The
 [starting point](../skills/onboard-project/references/project/KARKAS.md) has a line that says the place is not recorded.
 
-Agents follow the [evidence rules](../skills/deliver-task/SKILL.md#evidence) on every
+Agents follow the [evidence rules](../skills/deliver-task/references/evidence.md) on every
 platform. To publish on GitHub, install the
 [PR artifacts extension](https://github.com/github/gh-pr-artifact) and use an account with
 write access. Without them, the evidence goes in the pull request description.
@@ -50,7 +50,7 @@ The setup report mentions three options. Each is off by default. To enable one, 
 under **Verification** in `KARKAS.md`. For example, `Original prompt: publish, after approval`
 lets you check your words and later task changes before each upload.
 
-See [the publication rules](../skills/deliver-task/SKILL.md#evidence) for the journal snapshot,
+See [the publication rules](../skills/deliver-task/references/evidence.md) for the journal snapshot,
 transcript modes and privacy checks.
 
 ## Select optional additions
@@ -72,7 +72,7 @@ After you review the checkout, run its install, preparation and CI commands. Com
 lockfiles. For an existing app, compare the backlog with the original and try a read-only review
 before you start a change. For a new app, ask the agent to shape the brief.
 
-The skill `onboard-project` [copies files into the project](../skills/onboard-project/SKILL.md#add-the-project-files)
+The skill `onboard-project` [copies files into the project](../skills/onboard-project/references/installation.md)
 that it lacks, and never replaces one. The copies belong to the project. To take a later fix from us, ask an agent to
 compare them with the installed skill.
 
@@ -93,4 +93,4 @@ The project supplies `prepare`, `dev`, `test:run`, `validate` and `ci` for its s
 A missing Git revision is recorded as `null`. A dirty checkout needs a diff to explain
 what the checks covered. `KARKAS_EVIDENCE` holds the path of the directory during the run, so a browser test can save
 its last page there. Agents check logs and images before they publish them as
-[evidence](../skills/deliver-task/SKILL.md#evidence).
+[evidence](../skills/deliver-task/references/evidence.md).

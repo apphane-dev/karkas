@@ -77,43 +77,12 @@ Commit the work. Follow **Review** for when to start a review, who reviews each 
 comment checks, replies and when to stop. Unless it says otherwise, review, fix and ask again
 until the reviewer approves. Respect delegation limits. Give reviewers the project rules,
 repository path, base and head commits, intent, scope, check results and the path to the evidence.
-If the project keeps the [original prompt](#original-prompt-and-transcript), give them the checked
+If the project keeps the [original prompt](references/evidence.md#original-prompt-and-transcript), give them the checked
 copy too.
 
-### Default review process
-
-Ask for review as `AGENTS.md` describes. Use one general `review-change` reviewer. On the first
-pass add a focused review for each affected area below, within the project's delegation rules
-and budget:
-
-- Changes to reactive state, persistence or actions: use `reatom-review` when installed.
-- Visible changes, interaction or text: give the interface reviewer the relevant scenarios
-  and UX skills. One reviewer covers the interaction across those skills.
-- Other areas: use specialists the project names for the affected code.
-
-Run reviews sequentially unless parallel work is authorized. If a specialist is unavailable,
-give the general reviewer those checks and report the gap. A specialist checks only its area.
-
-Keep one list across reviewers. Record the reviewed head, reviewer, severity, location and
-outcome of each finding. Verify each finding and check for the same defect across the diff.
-
-- For a confirmed defect, make the smallest fix. Prefer deleting to adding.
-- For a false alarm, give a file and line, test or command output.
-- For a real finding that is unrelated or deferred, add an entry with `manage-backlog` in this pull
-  request. Do the same for a declined one when its reason should stop the question from returning.
-  Give the reason for any other declined finding in the review list.
-
-Ask again only when a blocker or a `should` was open or behaviour changed. Include the general
-review and only the specialists with open findings or changed code in their area. Give them the
-open findings and the new changes.
-
-After three consecutive rounds without approval, stop before you push. Give the user both
-positions and your recommendation. The limit ends the loop and approves nothing. After an
-approval, the count starts again.
-
-If no independent reviewer is available, say so. When you may push and **Review** does not require
-approval first, open the pull request and write at the top that it waits for a person's review.
-Otherwise hand over the branch as unapproved.
+For defaults, follow the [review loop](references/review.md) from reviewer selection
+through fixes and follow-ups. Stop before pushing after three consecutive rounds without
+approval. A limit never grants approval.
 
 ## 5. Hand it over
 
@@ -160,116 +129,13 @@ decides about the merge, [record it](#work-journal) first.
 
 ## Evidence
 
-Follow the project's evidence rules first. The defaults are the same on every platform.
-Only the place of publication changes.
-
-Write the report in Markdown next to the files it shows. Use the folder that `mise run verify`
-printed or another directory that Git ignores. Follow the project's writing rules. The report
-records one commit, so it can compare the result with the base.
-
-- **Commit.** Name the full SHA that you tested. In `report.json` from `mise run verify`,
-  `before` and `after` must have the same `head` and `dirty: false`. Never relabel an old run.
-- **Results.** List the scenarios with what you saw, the commands with their exit codes, and the
-  gaps. Quote the log lines that matter instead of pasting the log.
-- **Screenshots.** Show a visible change before and after at both widths. Take the first one from
-  the base commit with the same data, locale and state. A new screen has only the second.
-- **Recordings.** Record motion and behaviour that takes several steps.
-- **Privacy.** Before any upload, read the text and open each file. Look for secrets, personal
-  data, internal addresses and home directory paths. Repeat the capture with sample data if you
-  find any. Older versions can stay visible after an update.
-- **New commits.** When the head moves past the tested commit, during the review too, ask whether the
-  new commits can affect what a report shows. If they can, repeat the checks or captures. If they
-  cannot, keep the content. Its first line then names the commit it was captured on and what changed
-  since. After each push to the pull request, publish every report again for the new head, or a reader
-  of that head may not see it. Update the published report and do not add a second one.
-
-### Where to publish
-
-Publishing needs the same permission as pushing and opening the pull request. Use the place
-recorded in **Verification**. If none is recorded, go by the host in the pull request's URL.
-
-| Platform                                               | Place                                                                        |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| github.com                                             | PR artifacts. Follow `references/github-pr-artifacts.md` in this skill       |
-| Another platform that attaches reports to a request    | That feature                                                                 |
-| No such feature, or you cannot use it here             | The description. Upload media as the platform's own attachments              |
-| No remote, no pull request or no permission to publish | Local files. Give the same content and the file paths in your handoff report |
-
-Keep one `## Evidence` section in the description of the pull or merge request, or use the title
-that the project's template gives it. State the tested commit and the result in a line or two,
-then link the published report. Without a report to link, put the whole text there and use `###`
-or lower headings. On a rerun, read the current description and replace only the text from that
-heading to the next `##` heading.
-
-If the usual place fails, use the description and say why. If media cannot be uploaded, list the
-local files by their path in the project. Never commit them to the repository as a substitute.
-Read the published result back before you say that the evidence is attached.
+Use [reporting and publication rules](references/evidence.md) when collecting evidence,
+sharing a checked prompt or updating the pull request. Read [artifact commands](references/github-pr-artifacts.md)
+for GitHub. Check permission and privacy before each upload. Keep optional texts private
+unless individually enabled. Obtain any required human approval for each version.
 
 ### Work journal
 
-Each worktree has one append-only journal in `.var/deliver-task/`. It holds the request, the messages that
-changed the task, who started the thread and what a person decided about the merge. Write only with the journal task,
-which adds the time. If `journal` names this task, run `mise run journal --help` for examples.
-Otherwise run it by path as described in `references/work-journal.md`. Never publish the journal.
-
-| When | What to do |
-| --- | --- |
-| The work starts | `start` with the origin and the request |
-| A message changes the task | `change` with that message |
-| A person decides about the merge | `decision`, then `prepare` for the current PR head and publish if enabled before anyone merges |
-| Before every push | `prepare` a snapshot for the commit that you push |
-| After the push, when the pull request is open | If enabled, update the snapshot in place |
-
-Record nothing else. Status, pushes, CI, reviews and tool output stay out.
-
-**Origin.** Decide from the launch record of your harness and the brief. A task in a person's words does
-not show that they asked for a thread. A missing request does not show the agent's own initiative. Never
-guess. Later messages, retries and CI events do not change the origin.
-
-**Decision.** Count only a person's clear words about this pull request, in their own message or quoted by
-the agent that passes them on. A reviewer's APPROVE, green CI, a recommended order, a request to fix or
-rebase, and silence are not decisions. A decision with a condition counts once the condition is met.
-
-**Snapshot.** Publish only if **Verification** in `KARKAS.md` says "Journal snapshot: publish".
-Check before each upload or update. Otherwise keep the snapshot local and omit the summary and link,
-even when the project publishes the original prompt or transcript.
-
-When enabled, publish a separate artifact. In the evidence section, say who started the work and what
-a person decided about the merge. Link the artifact there. If artifacts are unavailable, give only
-the summary and the reason. Never put the JSON in the description. The snapshot gives no permission
-to merge and does not say whether the merge happened.
-
-### Original prompt and transcript
-
-A project can keep two more texts with its pull requests. Each is a separate choice. Publish one
-only if **Verification** records a yes for it. They go to the same place as the evidence, need the
-same permission and get a link in the same section.
-
-- **Original prompt.** The person's own words that started the work, verbatim and in their language,
-  then each later message that changed the task. The command `prompt` of the [work journal](#work-journal)
-  prints it, with a label where an agent quoted the words or wrote the brief. Without the journal, put it
-  together from your messages with the same labels.
-- **Transcript.** The record of the thread that did the work, as the harness gives it. "Messages only"
-  keeps what the person and the agents wrote to each other and leaves out tool calls, their output
-  and reasoning. "In full" keeps those too. If the yes names neither, use messages only. Start with
-  the mode and the time of the last message. If the harness gives no record, say so. Never write one
-  from memory.
-- **Form.** Put the text in a fenced code block, so that nothing in it renders or mentions anyone. Make
-  the fence longer than any run of backticks in the text.
-- **Privacy.** Make the check above. Look also for names of customers and other projects, and for the
-  person's private instructions. Replace each find with a marker such as `[removed: customer name]`
-  and change nothing else. Do it before you record a text in the journal, because entries stay as they
-  are. Read a transcript to the end, tool output included. A search for secrets
-  finds only the formats it knows. If you cannot read all of it or make it safe, do not publish it
-  and say so.
-- **After approval.** If the recorded yes says "after approval", show the person the checked file and
-  what you removed. Upload it only after they approve that version. Another agent cannot approve it.
-  Ask again for each new version. A transcript can contain the prompt, so a prompt that needs approval
-  makes the transcript need it too. Finish the other work meanwhile. Say in the handoff whether the
-  person approved the text, refused it or has not answered.
-- **Updates.** Keep one of each. They describe no commit, so a new commit alone changes neither. Add a
-  message that changes the task to the prompt and publish it again. Publish the transcript when you hand
-  over. Update it only from the same thread. An agent in another thread leaves it alone.
-- **No place for it.** Without another place, put the prompt at the end of the evidence section in the
-  description, and keep it there on a rerun. A transcript never goes there. If the platform cannot take
-  the whole transcript, do not cut or split it. Say why it is missing and give the path of the local file.
+Follow [journal events and commands](references/work-journal.md) from the start.
+Check privacy before recording. Append only the request, changes to it and a person's
+merge decisions. Never publish the journal. Publish a snapshot only when enabled.

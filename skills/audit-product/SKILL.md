@@ -24,5 +24,5 @@ app against user scenarios use `accept-app`. For one diff use `review-change`.
 4. Combine duplicates, check the backlog and rank by consequence. Group related fixes by
    the code they would touch. Report coverage, gaps, and which questions need a decision.
 
-An audit ends with findings. Propose backlog entries for the ones worth keeping. Use
-`manage-backlog` when the user agrees to record them and `coordinate-work` if asked to organize fixes.
+Stop at findings and proposed entries. Hand agreed entries to `manage-backlog`.
+Use `coordinate-work` only if asked to organize fixes.

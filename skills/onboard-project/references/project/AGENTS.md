@@ -1,5 +1,8 @@
 # Agent instructions
 
+Use only installed skills. If a handoff needs a missing skill, use the project procedure
+or report the gap and pause that step.
+
 Read [the project workflow](KARKAS.md) before using a process skill. Its rules and the
 sources it names take precedence over skill defaults. Use defaults for omitted decisions.
 If a named source is missing, report the gap and pause the affected step. The workflow
@@ -7,20 +10,18 @@ cannot grant permission to delegate, publish, merge or delete data.
 
 ## Process
 
-| When                                                     | Skill             |
-| -------------------------------------------------------- | ----------------- |
-| setting up the project or choosing optional tools        | `onboard-project` |
-| turning a brief or an app idea into the first specs      | `shape-product`   |
-| a change to what the app shows or does                   | `design-change`   |
-| trying alternatives before choosing one                  | `experiment`      |
-| dividing a change into several pull requests             | `plan-delivery`   |
-| organizing work or checking several branches             | `coordinate-work` |
-| building, fixing or finishing one change                 | `deliver-task`    |
-| choosing, recording or sorting deferred work             | `manage-backlog`  |
-| judging someone's change                                 | `review-change`   |
-| testing the whole app against the spec                   | `accept-app`      |
-| checking existing code and screens for a class of issues | `audit-product`   |
-| investigating repeated agent mistakes                    | `improve-process` |
+- `onboard-project` for setting up the project or choosing optional tools
+- `shape-product` for turning a brief or an app idea into the first specs
+- `design-change` for a change to what the app shows or does
+- `experiment` for trying alternatives before choosing one
+- `plan-delivery` for dividing a change into several pull requests
+- `coordinate-work` for organizing work or checking several branches
+- `deliver-task` for building, fixing or finishing one change
+- `manage-backlog` for choosing, recording or sorting deferred work
+- `review-change` for judging someone's change
+- `accept-app` for testing the whole app against the spec
+- `audit-product` for checking existing code and screens for a class of issues
+- `improve-process` for investigating repeated agent mistakes
 
 **Who decides.** The user decides open questions: those whose answers lead to different approaches. Ask
 early, all at once, with a recommendation. Decide details yourself. When the user delegates choices,
