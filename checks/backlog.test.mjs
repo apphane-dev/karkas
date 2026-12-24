@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, test } from 'node:test'
 
-const script = resolve('skills/onboard-project/references/project/.config/scripts/backlog.ts')
+const script = resolve('skills/onboard-project/references/project/.config/scripts/backlog.mts')
 let root
 
 beforeEach(async () => {
@@ -44,6 +44,14 @@ decision (1)
 
 `,
 	)
+})
+
+test('a copy runs in a CommonJS project', async () => {
+	await writeFile(join(root, 'package.json'), '{ "type": "commonjs" }')
+	const copy = join(root, 'backlog.mts')
+	await copyFile(script, copy)
+	const { stdout, stderr } = spawnSync(process.execPath, [copy], { cwd: root, encoding: 'utf8' })
+	assert.equal(stdout, 'The backlog is empty.\n', stderr)
 })
 
 test('a nested project waits for a prerequisite to land on main', async () => {

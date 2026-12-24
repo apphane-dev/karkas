@@ -1,7 +1,7 @@
 # Karkas
 
 Karkas gives coding agents a way of working in your repository: twelve skills, project rules, specs, a backlog and
-checks. You ask for a change in one sentence. What you agree on stays in the repository, where the next agent reads it.
+checks. You ask for a change in one sentence. What you agree on stays in the repository, where any agent can read it.
 Unlike spec-driven tools, Karkas needs no spec before the work starts. Unlike a starter, it keeps the stack you have.
 
 Looking for the earlier React starter with its demo app? It is in the branch
@@ -15,8 +15,8 @@ Looking for the earlier React starter with its demo app? It is in the branch
 - **Plain files.** Specs and backlog entries are Markdown in Git. The scripts are copies that you own.
 - **No agent runner.** You work in [T3 Code](https://github.com/pingdotgg/t3code) or another agent tool, and you merge.
 
-You tell the agent: "Long notes get cut off. Not now, put it in the backlog." It writes
-`specs/backlog/long-note-loses-its-end.md`, and any later agent finds it:
+You tell the agent: "Long notes get cut off. Not now, put it in the backlog." The skill tells it how to record the
+defect. This is from a trial in a small notes app, where the entry became `specs/backlog/long-note-loses-its-end.md`:
 
 ```console
 $ mise run backlog
@@ -75,7 +75,7 @@ git commit -m "Add the Karkas skills"
 
 The agent adds only what the repository lacks and never replaces a file.
 
-**5. Check the result.** A new backlog prints "The backlog is empty."
+**5. Check the result.** If you have your own task list, run its command. A new backlog prints "The backlog is empty."
 
 ```bash
 mise run backlog

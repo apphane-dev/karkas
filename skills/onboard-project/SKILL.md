@@ -67,13 +67,13 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `KARKAS.md` | The project has none |
 | `AGENTS.md` | The project has no agent instructions |
 | `CLAUDE.md`, which imports `AGENTS.md` | The project has none, and the user's harness reads that name |
-| `specs/backlog/README.md`, `.config/scripts/backlog.ts`, task `backlog` | The project has no task format |
+| `specs/backlog/README.md`, `.config/scripts/backlog.mts`, task `backlog` | The project has no task format |
 | `specs/README.md` | The project has no place for product rules |
 | `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has both files above from `specs/` and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
 | `.config/scripts/verify.mjs`, task `verify` | The project has Node and a task `ci` |
-| `t3.json` | The user works in T3 Code |
+| `t3.json` | The user asks for worktree actions in T3 Code |
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
-| Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors |
+| Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors. `modern-web-guidance` also needs its tool, the task `web-guidance` and `.config/mise/modern-web-guidance.patch` |
 
 - Never replace a file that the project has. Add to an existing `AGENTS.md` a link to `KARKAS.md` and
   the rules that the user agreed to.

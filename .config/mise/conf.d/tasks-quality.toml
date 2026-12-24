@@ -44,7 +44,7 @@ run = "mise lock --check >/dev/null"
 
 [tasks.backlog]
 description = "List ready tasks, dependencies and pending decisions"
-run = "node {{ vars.project }}/.config/scripts/backlog.ts"
+run = "node {{ vars.project }}/.config/scripts/backlog.mts"
 
 [tasks."check:specs"]
 description = "Check document links, scenario IDs, the glossary and task dependencies"

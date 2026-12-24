@@ -38,7 +38,7 @@ The agent adds only what your repository lacks. The files are copies that you ow
 | `specs/backlog/` and the command `mise run backlog` | A task format                                    |
 | `specs/README.md`, which says what goes where       | A place for product rules                        |
 
-Run `mise run backlog` to check the result. A new backlog prints "The backlog is empty."
+To check the result, run the command of your own task list, or `mise run backlog` if the agent added ours. A new backlog prints "The backlog is empty."
 
 ## Start a feature
 

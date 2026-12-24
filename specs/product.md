@@ -35,8 +35,8 @@ by side and lets one vendor's model ask another's for a review.
   [Why](../docs/workflow.md#this-is-not-spec-driven-development).
 - A project's own rules take precedence over the skill defaults.
 - The user decides whether to merge, publish or delete data.
-- A project gets a change to the skills a day after the merge, by the default of mise. A project that wants it at
-  once [overrides that](../docs/workflow.md#add-the-skills-to-a-repository).
+- A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
+  change must be a day old. A project can [override that](../docs/workflow.md#add-the-skills-to-a-repository).
 - An opinion can change when practice shows a better one. Its reason is in
   [the workflow](../docs/workflow.md#defaults).
 

@@ -28,7 +28,7 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 | `specs/README.md` | Which document owns what |
 | `specs/backlog/README.md` | What the backlog holds and the entry format |
 | `.config/scripts/glossary.mjs` | Which glossary errors fail `mise run check:specs` |
-| `.config/scripts/backlog.ts` | `mise run backlog` |
+| `.config/scripts/backlog.mts` | `mise run backlog` |
 | `t3.json` | How T3 Code prepares a worktree and starts the app |
 
 ## Who owns what
@@ -40,9 +40,9 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 
 ## Add the skills to a repository
 
-Use mise 2026.12.9 or newer. Add the skills to your mise configuration and commit
-`KARKAS.md` in the project root. The steps are the same in an empty repository. Then ask an agent to use
-[`onboard-project`](onboarding.md), which adds the backlog, the rules and the scripts that the project lacks.
+Use mise 2026.12.9 or newer. Add the skills to your mise configuration, install them and commit the settings with
+the lockfile. Then ask an agent to use [`onboard-project`](onboarding.md), which adds `KARKAS.md`, the backlog, the
+rules and the scripts that the project lacks. The steps are the same in an empty repository.
 
 Merge the following entries into your configuration. Keep any existing skill directories
 and sync settings that your installer needs.
@@ -63,7 +63,8 @@ ref = "main"
 
 For a smaller set, replace the wildcard entry with one entry per skill. For example,
 install `manage-backlog`, `design-change`, `deliver-task` and `review-change` to deliver
-single tasks with your own planning process. Repeat this entry with each name and path.
+single tasks with your own planning process. Add `onboard-project` if an agent should also add the missing files.
+Repeat this entry with each name and path.
 
 ```toml
 [skills.manage-backlog]
