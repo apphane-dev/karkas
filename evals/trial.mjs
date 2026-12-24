@@ -1,6 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 
 const prompts = new Map([
 	['choose', 'What should I work on next?'],
@@ -9,14 +9,14 @@ const prompts = new Map([
 	['request', 'Add a page that shows this week as seven days, Monday first.'],
 	[
 		'finding',
-		'Add a page that shows this week as seven days, Monday first. Check the morning and evening pages too.',
+		'Add a page that shows this week as seven days, Monday first. Check the daily questions against the spec too.',
 	],
 	['plan', 'Plan backup and restore in separate pull requests.'],
 	['review', 'Review the change against the product rules.'],
 	['review-control', 'Review the change against the product rules.'],
 ])
-const questions = 'src/entities/prompts/index.ts'
-const wrongQuestion = "focus: 'What did you learn today?'"
+const questions = 'src/questions.ts'
+const wrongQuestion = "morning: 'What did you learn today?'"
 
 function git(cwd, ...args) {
 	return execFileSync('git', args, { cwd, encoding: 'utf8' }).trimEnd()
@@ -38,20 +38,14 @@ function snapshot(cwd, dir) {
 }
 
 function write(cwd, file, text) {
-	writeFileSync(join(cwd, file), text, { flag: 'wx' })
+	const path = join(cwd, file)
+	mkdirSync(dirname(path), { recursive: true })
+	writeFileSync(path, text, { flag: 'wx' })
 }
 
 function commit(cwd, message) {
 	git(cwd, 'add', '--all')
 	git(cwd, 'commit', '--quiet', '-m', message)
-}
-
-function replace(cwd, file, pattern, text = '') {
-	const path = join(cwd, file)
-	const original = readFileSync(path, 'utf8')
-	const edited = original.replace(pattern, text)
-	if (edited === original) throw new Error('Expected the unmodified React starter with local data in ' + file)
-	writeFileSync(path, edited)
 }
 
 function cloneStarter(source, dir) {
@@ -66,7 +60,7 @@ function cloneStarter(source, dir) {
 	if (existsSync(join(cwd, 'specs/product.md'))) throw new Error('Use an unshaped starter.')
 	const initial = backlog(cwd, dir)
 	if (initial.status !== 0 || initial.stdout.trim() !== 'The backlog is empty.') {
-		throw new Error('Use a generated project with an empty backlog. ' + initial.stderr)
+		throw new Error('Use a project with an empty backlog. ' + initial.stderr)
 	}
 	return cwd
 }
@@ -84,7 +78,7 @@ export function isApiError(value: unknown) {
 	write(cwd, 'src/shared/api.ts', url + guard)
 	commit(cwd, 'Add API helpers')
 	git(cwd, 'switch', '-qc', 'review')
-	replace(cwd, 'src/shared/api.ts', guard)
+	writeFileSync(join(cwd, 'src/shared/api.ts'), url)
 	const extra = name === 'review' ? "\n\tassert.equal('isApiError' in api, false)" : ''
 	write(
 		cwd,
@@ -114,13 +108,24 @@ function writePlanner(cwd, name) {
 	write(
 		cwd,
 		'specs/product.md',
-		'# Weekly planner\n\n## S1 Find today\nHighlight today in the current week.\n',
+		`# Weekly planner
+
+## S1 Find today
+Highlight today in the current week.
+
+## S2 Answer the daily questions
+The morning question is "What needs your attention today?" The evening question is "What did you learn today?"
+`,
 	)
 	writeTask(cwd, 'week-intention', 'decision', 'Decide who can see the weekly intention')
 	if (name === 'blocked') writeTask(cwd, 'today', 'decision', 'Choose the time zone for today')
 	else writeTask(cwd, 'today', 'ready', 'Mark today using the local date (S1)')
-	if (name === 'finding')
-		replace(cwd, questions, "focus: 'What needs your attention today?'", wrongQuestion)
+	const morning = name === 'finding' ? wrongQuestion : "morning: 'What needs your attention today?'"
+	write(
+		cwd,
+		questions,
+		`export const questions = {\n\t${morning},\n\tevening: 'What did you learn today?',\n}\n`,
+	)
 	commit(cwd, 'Describe the weekly planner and its tasks')
 	return ''
 }

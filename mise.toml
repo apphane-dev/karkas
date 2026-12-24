@@ -3,4 +3,4 @@ monorepo_root = true
 
 [monorepo]
 lockfile = true
-config_roots = ["packages/create-karkas", "site"]
+config_roots = ["site"]

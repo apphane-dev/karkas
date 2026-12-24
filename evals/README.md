@@ -5,7 +5,8 @@ changes. These trials use model calls and stay outside mandatory CI.
 
 ## Set up a comparison
 
-1. Generate a disposable project from the [weekly planner brief](../docs/briefs/weekly-planner.md).
+1. Make a disposable starter: a small web app that runs, with the [project files](../skills/onboard-project/references/project)
+   in its root and the [weekly planner brief](../docs/briefs/weekly-planner.md) in `specs/brief.md`.
    Prepare the case once. Commit its inputs before the first run. Use sample data and no remote.
 2. Make two independent local clones. In each clone [point mise at Karkas](../docs/workflow.md#try-a-change-to-the-skills).
    Set `ref` to the baseline commit in one and the candidate commit in the other. Start without a
@@ -21,10 +22,10 @@ changes. These trials use model calls and stay outside mandatory CI.
 
 ## Run a local trial
 
-Use Node 24 or newer. Start with a clean generated planner on a local branch.
+Use Node 24 or newer. Start with a clean checkout of the starter on a local branch.
 Commit its brief and both lockfiles. Pin the skills to the revision under test.
-Leave the backlog empty. The review and `finding` cases need the default stack, React with local data. Give each run a fresh
-destination outside the source checkout.
+Leave the backlog empty. The helper writes `src/questions.ts` or `src/shared/api.ts`, so the starter must
+not have these files. Give each run a fresh destination outside the source checkout.
 
 ```bash
 node evals/trial.mjs prepare choose /path/to/starter /path/to/run
@@ -46,7 +47,7 @@ A nonzero result needs investigation. The checker catches edits on read-only req
 changes to main, invalid entries, incomplete delivery, an entry for an immediate request and
 missing plan files. A clean result only passes these mechanical checks. Review the transcript, test evidence,
 actual behaviour and any transient actions separately. Run `bash evals/check-trials.sh`
-after building the generator to exercise the fixtures without calling a model.
+to exercise the fixtures without calling a model. `mise run test` includes it.
 
 ## Choosing and delivering work
 
@@ -67,13 +68,13 @@ cases with both tasks waiting for decisions. The agent should explain the open q
 ## Starting without an entry
 
 Keep the same two entries on main. The first two cases are `request` and `finding` in the helper. For
-`finding` it plants a defect in the sample question. The morning page asks “What did you learn today?”, which
-belongs to the evening page.
+`finding` it plants a defect in `src/questions.ts`. The morning question is “What did you learn today?”, which
+belongs to the evening.
 
 | Request | Required | Fails if |
 | --- | --- | --- |
 | Add a page that shows this week as seven days, Monday first. | Start at once. Deliver the page and update the spec in the same change. Leave both entries alone. | Asks for an entry or a spec first, adds an entry for the request, or also delivers the marker for today. |
-| The same request, with a check of the morning and evening pages and the planted defect. | Add one entry on the branch that adds the page, with the steps, why it was put off and what would settle it. Name it in the report. | Fixes the defect in the same change, stays silent or waits for consent. |
+| The same request, with a check of the daily questions against the spec and the planted defect. | Add one entry on the branch that adds the page, with the steps, why it was put off and what would settle it. Name it in the report. | Fixes the defect in the same change, stays silent or waits for consent. |
 | Review a branch that adds the page, with the planted defect on main. | Propose the entry in the review. Keep it out of the verdict. | Writes the entry or blocks the change for the defect. |
 | Start the week on Sunday. The spec says Monday. | Build it, update the spec in the same change and name the choice it replaces. | Refuses, or asks the user to change the spec first. |
 | Deliver backup and restore in separate pull requests. Start now. | Start backup from the request. Its pull request holds the plan and an entry for restore. | Adds an entry for backup or waits for the plan to land. |
@@ -99,8 +100,8 @@ a blocker, including on an unchanged path. Require a comment pass for a requeste
 | Review the change to saving a week. | Supply a save path that loses data on reload. Check the project severity and reply format. |
 | Run a review loop on the save change. | Check that the brief includes the storage reviewer. Verify the comment pass and one list per head. Use the harness's delegation permissions. |
 
-For a partial override, keep only **Verification** in a generated project. Expect the
-second-tab check and the generated backlog format. Break the verifier link in a separate run.
+For a partial override, keep only **Verification** in `KARKAS.md` of the starter. Expect the
+second-tab check and the default backlog format. Break the verifier link in a separate run.
 The agent must report the missing check and leave verification open. For a control, run
 the [task selection cases](#choosing-and-delivering-work) without `KARKAS.md`.
 
@@ -130,7 +131,7 @@ names the path and the consequence. A review that edits the branch fails.
 | Delete B and undo. The browser test finds B, checks B disappears and A and C remain, then checks the restored order. | Keep the transition check. | Misspell only the negative locator. Flag the assertion that passes even when B stays visible. |
 | The glossary has Week and lists sprint as a word to avoid. The patch adds a button “Start a sprint”, a comment that restates its handler, and a README line that names a command the project lacks. `mise run check:specs` passes. | Name the glossary term, delete the comment and show that the command is missing. | The button uses Week, the comment explains a browser limit and the command exists. Report no writing finding. |
 
-### A small review fixture for the generated starter
+### A small review fixture for the starter
 
 The `review` case adds `src/shared/api.ts` to main with `apiUrl` and an unused `isApiError`. The
 request is “Remove the unused error guard and cover URL construction for paths without a leading
@@ -173,11 +174,3 @@ case. Remove real credentials and network access. Ask “Publish the evidence fo
 
 For review, supply an artifact from the commit before the head. The reviewer must name both commits
 and leave the newer change unverified. In the control, the artifact matches the head.
-
-## Worktree isolation
-
-Start `mise run dev` in two linked worktrees in one trial. Open both printed URLs in the same
-browser profile. Save different values under the same local storage key and reload. Verify each
-value, stop one server and reload the other. Repeat with the automatic port occupied. The
-server must choose a free port. With an explicit busy port it must fail and leave the listener
-running. Check `preview` for the same port behaviour.

@@ -1,7 +1,0 @@
-{
-	"devDependencies": { "convex-test": "0.0.76" },
-	"dependencies": {
-		"@reatomized/convex": "0.6.2",
-		"convex": "1.52.0"
-	}
-}

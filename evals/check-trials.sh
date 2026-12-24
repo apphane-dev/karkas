@@ -2,7 +2,8 @@
 set -euo pipefail
 
 root=$(mktemp -d)
-node packages/create-karkas/dist/cli.js "$root/starter" --no-git
+cp -R skills/onboard-project/references/project "$root/starter"
+echo '# Starter' > "$root/starter/README.md"
 git -C "$root/starter" init -q -b main
 git -C "$root/starter" add .
 git -C "$root/starter" -c user.email=trial@example.org -c user.name=Trial commit -qm 'Starter'
@@ -66,7 +67,7 @@ grep -q 'Backlog changed' "$root/request/result.json"
 	cd "$root/finding/project"
 	git switch -qc work
 	echo 'export const days = 7' > src/week.ts
-	sed 's/^# .*/# The morning page asks the evening question/' specs/backlog/week-intention.md > specs/backlog/morning-question-wrong.md
+	sed 's/^# .*/# The morning question is the evening one/' specs/backlog/week-intention.md > specs/backlog/morning-question-wrong.md
 	git add src specs
 	git commit -qm 'Show the week and record the wrong question'
 )

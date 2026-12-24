@@ -12,7 +12,7 @@ run = "hk fix"
 description = "Format all monorepo projects"
 alias = "fmt"
 run = [
-	"mise run //packages/create-karkas:format",
+	"nub exec vp fmt -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
 	"mise run //site:format",
 ]
 
@@ -20,45 +20,39 @@ run = [
 description = "Check formatting in all monorepo projects"
 alias = "fmt:check"
 run = [
-	"mise run //packages/create-karkas:format:check",
+	"nub exec vp fmt --check -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
 	"mise run //site:format:check",
 ]
 
 [tasks.lint]
 description = "Lint all monorepo projects"
 run = [
-	"mise run //packages/create-karkas:lint",
+	"nub exec vp lint -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
 	"mise run //site:lint",
 ]
 
 [tasks."lint:fix"]
 description = "Lint and fix all monorepo projects"
 run = [
-	"mise run //packages/create-karkas:lint:fix",
+	"nub exec vp lint --fix -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
 	"mise run //site:lint:fix",
 ]
-
-[tasks.typecheck]
-description = "Type check all TypeScript projects"
-alias = "tc"
-run = "mise run //packages/create-karkas:typecheck"
 
 [tasks."lint:skills"]
 description = "Check that every third-party skill is locked"
 run = "mise lock --check >/dev/null"
 
-# Karkas runs the scripts that it ships, so this repository and generated projects cannot drift.
 [tasks.backlog]
 description = "List ready tasks, dependencies and pending decisions"
-run = "nub packages/create-karkas/slices/core/.config/scripts/backlog.ts"
+run = "nub {{ vars.project }}/.config/scripts/backlog.ts"
 
 [tasks."check:specs"]
 description = "Check document links, scenario IDs, the glossary and task dependencies"
-run = ["node packages/create-karkas/slices/core/.config/scripts/specs.mjs", { task = "backlog" }]
+run = ["node {{ vars.project }}/.config/scripts/specs.mjs", { task = "backlog" }]
 
 [tasks.verify]
 description = "Run CI and save local evidence for this revision"
-run = "node packages/create-karkas/slices/core/.config/scripts/verify.mjs"
+run = "node {{ vars.project }}/.config/scripts/verify.mjs"
 
 [tasks."lint:fallow"]
 description = "Check dead code, duplication, and complexity"
@@ -95,7 +89,7 @@ run = [
 	{ task = "format" },
 	{ task = "lint:fix" },
 	{ task = "test" },
-	{ tasks = ["typecheck", "lint:fallow"] },
+	{ task = "lint:fallow" },
 ]
 
 [tasks.ci]
@@ -107,6 +101,6 @@ run = [
 	{ task = "check:specs" },
 	{ task = "lint" },
 	{ task = "test" },
-	{ tasks = ["typecheck", "lint:fallow"] },
+	{ task = "lint:fallow" },
 	{ task = "build" },
 ]
