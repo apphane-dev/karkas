@@ -7,7 +7,7 @@ summary: Compare two revisions on the same request. The trial helper prepares Gi
 
 ## Prepare a trial
 
-Use Node 24 or later in a Karkas checkout. Generate a clean local project from the [planner brief](https://github.com/apphane-dev/karkas/blob/main/docs/briefs/weekly-planner.md). Pin the skills under test. Commit the brief and both lockfiles on a local branch. Leave the backlog empty and the product unshaped. The review cases and `finding` need a React SPA with local data, which is the default.
+Use Node 24 or later in a Karkas checkout. Make a small web app that runs. Add the [project files](https://github.com/apphane-dev/karkas/tree/main/skills/onboard-project/references/project) to its root and the [planner brief](https://github.com/apphane-dev/karkas/blob/main/docs/briefs/weekly-planner.md) as `specs/brief.md`. Pin the skills under test. Commit the brief and both lockfiles on a local branch. Leave the backlog empty and the product unshaped.
 
 ```sh
 node evals/trial.mjs prepare choose /path/to/starter /path/to/run
@@ -38,4 +38,4 @@ node evals/trial.mjs check /path/to/run /path/to/worktree
 
 Omit the final path if the trial used the printed checkout. Inspect `changes.patch` and `result.json`. A nonzero exit means a mechanical check failed. Review the transcript, temporary actions, tests and visible result even when the exit code is zero.
 
-Run each case at least three times per revision. Keep the model, tool, permissions, browser data and answers consistent. Count setup failures separately. The [eval guide](https://github.com/apphane-dev/karkas/tree/main/evals) includes controls for compatibility, workflow overrides, evidence and worktree isolation.
+Run each case at least three times per revision. Keep the model, tool, permissions, browser data and answers consistent. Count setup failures separately. The [eval guide](https://github.com/apphane-dev/karkas/tree/main/evals) includes controls for compatibility, workflow overrides and evidence.

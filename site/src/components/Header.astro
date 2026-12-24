@@ -32,15 +32,10 @@ const other = ru ? path.slice(3) : "/ru" + path;
 			</a>
 		))}
 	</nav>
-	<a class="language" href={other} hreflang={t("ru", "en")} lang={t("ru", "en")} data-language>
+	<a class="language" href={other} hreflang={t("ru", "en")} lang={t("ru", "en")}>
 		{t("Русский", "English")}
 	</a>
 </header>
-<script>
-	// Setup choices live in the query, so the other language opens the same setup.
-	for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-language]"))
-		link.search = location.search;
-</script>
 <style>
 	header {
 		display: flex;

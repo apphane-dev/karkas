@@ -3,30 +3,24 @@ import { locale } from "../lib/i18n";
 const { t, prefix } = locale(Astro.params.lang);
 const fails = [
 	{
-		stack: t("Every generated project", "Любой созданный проект"),
+		topic: t("Specs", "Спецификации"),
 		items: [
 			t("A link in the specs that leads nowhere", "Ссылка в спецификации, которая никуда не ведёт"),
-			t("Two tasks that wait for each other", "Две задачи, которые ждут друг друга"),
-			t("A type error or a circular import", "Ошибка типов или циклический импорт"),
 			t("A glossary that defines a term twice", "Глоссарий, где у термина два определения"),
 		],
 	},
 	{
-		stack: "React",
+		topic: t("Backlog", "Бэклог"),
+		items: [t("Two tasks that wait for each other", "Две задачи, которые ждут друг друга")],
+	},
+	{
+		topic: t("Imports", "Импорты"),
+		items: [t("Two files that import each other", "Два файла, которые импортируют друг друга")],
+	},
+	{
+		topic: "React",
 		items: [
 			t("A useState import. State belongs to Reatom", "Импорт useState. Состоянием управляет Reatom"),
-		],
-	},
-	{
-		stack: "SSR",
-		items: [
-			t("Two requests that get each other’s page", "Два запроса, которые получили чужие страницы"),
-		],
-	},
-	{
-		stack: "Astro",
-		items: [
-			t("A note that opens only with JavaScript", "Заметка, которая открывается только с JavaScript"),
 		],
 	},
 ];
@@ -84,9 +78,9 @@ const stops = [
 			<div>
 				<h3>{t("A command stops this", "Это остановит команда")}</h3>
 				<dl>
-					{fails.map(({ stack, items }) => (
+					{fails.map(({ topic, items }) => (
 						<div>
-							<dt>{stack}</dt>
+							<dt>{topic}</dt>
 							<dd>
 								<ul>
 									{items.map((item) => (
@@ -98,7 +92,7 @@ const stops = [
 					))}
 				</dl>
 				<a href={prefix + "/docs/verification/"}>
-					{t("All checks, by stack", "Все проверки по стекам")}
+					{t("All checks", "Все проверки")}
 				</a>
 			</div>
 			<div>

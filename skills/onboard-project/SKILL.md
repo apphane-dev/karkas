@@ -75,8 +75,8 @@ Apply only the choices in the request. Explain any missing prerequisite.
 
 ## Verify the setup
 
-Run the trusted project's install, preparation and CI commands. For generated projects
-use `mise install`, `mise run prepare`, `nub exec playwright install chromium` and
+Run the trusted project's install, preparation and CI commands. With the Karkas
+tasks, use `mise install`, `mise run prepare`, `nub exec playwright install chromium` and
 `mise run verify`. Check the backlog output and links to the owning documents.
 Compare the original and resulting task lists for an existing app. Report the stack,
 commands run, evidence, changes to lockfiles and any unverified integrations.

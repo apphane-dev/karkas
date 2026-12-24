@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Letters from "../../components/Letters.astro";
 import Limits from "../../components/Limits.astro";
 import SkillWall from "../../components/SkillWall.astro";
-import Starters from "../../components/Starters.astro";
+import Start from "../../components/Start.astro";
 import Story from "../../components/Story.astro";
 import { indexPaths, locale } from "../../lib/i18n";
 import { updates } from "../../lib/catalog";
@@ -21,8 +21,8 @@ const [latest] = await updates(lang);
 		"Karkas: каркас для проектов, которые пишут агенты",
 	)}
 	description={t(
-		"Karkas sets up a web project that coding agents can keep building: specs, a backlog, rules, twelve skills, checks and review.",
-		"Karkas создаёт веб-проект, который агенты могут развивать дальше: спецификации, бэклог, правила, двенадцать навыков, проверки и ревью.",
+		"Karkas gives a web project what coding agents need to keep building it: specs, a backlog, rules, twelve skills, checks and review.",
+		"Karkas даёт веб-проекту то, что нужно агентам для его развития: спецификации, бэклог, правила, двенадцать навыков, проверки и ревью.",
 	)}
 >
 	<div class="hero">
@@ -31,10 +31,10 @@ const [latest] = await updates(lang);
 			<div class="intro">
 				<p>
 					{t(
-						"Karkas generates a web project with tests, specs, a backlog and twelve skills for your coding agent. That is the frame. Without one, code that agents pile on fast starts to sag.",
-						"Karkas создаёт веб-проект с тестами, спецификациями, бэклогом и двенадцатью навыками для вашего агента. Это и есть каркас. Без него код, который агенты быстро наращивают, оседает.",
+						"Karkas gives your web project specs, a backlog, rules, checks and twelve skills for your coding agent. That is the frame. Without one, code that agents pile on fast starts to sag.",
+						"Karkas даёт вашему веб-проекту спецификации, бэклог, правила, проверки и двенадцать навыков для агента. Это и есть каркас. Без него код, который агенты быстро наращивают, оседает.",
 					)}
-					{" "}<a href={prefix + "/docs/setup/"}>{t("Set up a project", "Создать проект")}</a>
+					{" "}<a href={prefix + "/docs/setup/"}>{t("Set up a project", "Настроить проект")}</a>
 				</p>
 				<p>
 					{t(
@@ -47,7 +47,7 @@ const [latest] = await updates(lang);
 		</div>
 	</div>
 	<Story />
-	<Starters />
+	<Start />
 	<Limits />
 	<section class="skills">
 		<div class="wrap">

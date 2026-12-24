@@ -7,9 +7,9 @@ summary: Check what a person can do, what a caller receives and what happens whe
 
 ## Select interface guidance
 
-Use `modern-web-guidance` before changing HTML, CSS or web APIs. Run `mise run web-guidance` for the installed platform reference. Check browser support and fallbacks against the project targets.
+Use `modern-web-guidance` before changing HTML, CSS or web APIs. Check browser support and fallbacks against the project targets.
 
-Generated projects install focused UX skills. Choose the ones that fit the interaction.
+The [mise settings for a project](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/mise.toml) list this skill and the focused UX skills below. Install the ones that fit the interaction.
 
 | Question                                                          | Skills                                                          |
 | ----------------------------------------------------------------- | --------------------------------------------------------------- |

@@ -2,28 +2,25 @@
 title: Deterministic checks
 order: 10
 part: check
-summary: See which rules can fail a build, which scenarios each stack exercises and what still needs a reviewer.
+summary: See which mistakes a command finds and what still needs a reviewer.
 ---
 
-## Every generated project
+## Commands
 
-Run `mise run ci` in the project root. Each check has a pass condition in code. The table gives the individual tasks to run with `mise run`. Projects that adopt only the skills keep their own checks.
+The skill `onboard-project` carries [the scripts and the linter settings](https://github.com/apphane-dev/karkas/tree/main/skills/onboard-project/references/project) behind this table. Each check has a pass condition in code. Your project adds its own formatting, types, build and browser scenarios, and `mise run ci` runs them all.
 
-| Task           | What fails the check                                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `check:specs`  | A missing spec map or backlog guide, a Markdown spec without exactly one top-level title, or a broken local link or heading reference |
-| `check:specs`  | A duplicate or invalid scenario ID in a product heading, or a reference to an undefined scenario in prose                             |
-| `check:specs`  | An unreadable, incomplete or contradictory [glossary](#writing-rules) under the `<!-- glossary -->` marker                            |
-| `backlog`      | An invalid task slug, missing title, repeated or unknown field, invalid date, or incompatible `worth` and `next` values               |
-| `backlog`      | A malformed or repeated prerequisite, a dependency cycle, or open work that depends on a declined task                                |
-| `format:check` | A file in the formatter's scope differs from the configured format                                                                    |
-| `lint`         | A correctness error, circular import or restricted named import from React                                                            |
-| `typecheck`    | A type error reported by TypeScript or the Astro checker                                                                              |
-| `build`        | The selected renderer cannot produce its production output. SSR builds both browser assets and the server renderer                    |
+| Task          | What fails the check                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `check:specs` | A missing spec map or backlog guide, a Markdown spec without exactly one top-level title, or a broken local link or heading reference |
+| `check:specs` | A duplicate or invalid scenario ID in a product heading, or a reference to an undefined scenario in prose                             |
+| `check:specs` | An unreadable, incomplete or contradictory [glossary](#writing-rules) under the `<!-- glossary -->` marker                            |
+| `backlog`     | An invalid task slug, missing title, repeated or unknown field, invalid date, or incompatible `worth` and `next` values               |
+| `backlog`     | A malformed or repeated prerequisite, a dependency cycle, or open work that depends on a declined task                                |
+| `oxlint`      | A correctness error, circular import or restricted named import from React                                                            |
 
 `check:specs` also runs `backlog`. The checker reads local links in `KARKAS.md`. It skips external URLs and the original brief. A prerequisite missing from both the checkout and main counts as complete. See the [task format](/docs/specs/) for details.
 
-React projects restrict named imports of `useState`, `useEffect`, `useLayoutEffect`, `useMemo`, `useCallback`, `useRef`, `useContext`, `useReducer`, `useImperativeHandle`, `useDebugValue` and `memo`. Reviewers check whether the model actually owns the state.
+The linter settings restrict named imports of `useState`, `useEffect`, `useLayoutEffect`, `useMemo`, `useCallback`, `useRef`, `useContext`, `useReducer`, `useImperativeHandle`, `useDebugValue` and `memo`. Reviewers check whether the model actually owns the state.
 
 ## Writing rules
 
@@ -45,29 +42,15 @@ specs/product.md:14: ru "Неделя" already translates "Week" on line 12. Giv
 
 The check compares words in any script and ignores case. Column headings can be in any language. On success it prints the number of glossary terms. If the count is 0, check that the marker is there and the table has rows. The last column always holds the words to avoid, whatever its heading says.
 
-## Scenarios by stack
-
-Run `mise run test:run`. These tests use explicit assertions. Browser timing, fixture setup and available services can affect a run. Reproduce a failure before changing the product.
-
-| Slice                             | What the supplied tests exercise                                                                             |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Astro                             | Open the first note at phone width with JavaScript disabled                                                  |
-| React SPA, native JSX SPA and SSR | Open a direct link, show and hide a question with Enter, and check for page errors                           |
-| SSR                               | Request two URLs concurrently and check the heading in each HTML response before hydration                   |
-| REST with MSW                     | Confirm that the development service worker serves the HTTP response and the app shows the expected question |
-| Convex                            | Insert two records in memory and check that the query returns the newest pair of public fields               |
-
 Mocked requests and in-memory queries leave live permissions and persistence unverified. Add scenarios for your own product. Use [the review rules](/docs/opinions/) to judge whether each assertion protects a current requirement.
 
 ## Factory checks
 
-The Karkas repository tests the initializer, assembles each supported stack and compares installed skills with their source. Its [eval helper](/docs/evals/) can detect changes to main, edits during read-only requests, invalid entries, an entry for an immediate request, missing plan files and incomplete delivery. A reviewer still checks the agent's actions and the result in the app.
+The Karkas repository tests these scripts. Its [eval helper](/docs/evals/) can detect changes to main, edits during read-only requests, invalid entries, an entry for an immediate request, missing plan files and incomplete delivery. A reviewer still checks the agent's actions and the result in the app.
 
-## Run the generated tasks
+## Keep a record
 
-Run `mise run prepare` in a trusted checkout. Use `mise run dev` for development and `mise run preview` to inspect the built app. Run `mise run validate` before review.
-
-Run `mise run verify` to keep a record. It runs the CI checks, saves their output and returns the CI exit status.
+Run `mise run verify`. It runs `mise run ci`, saves its output and returns its exit status.
 
 ## Read a report
 
@@ -75,7 +58,7 @@ Open the printed folder under `.var/verification/`. Each run has a separate dire
 
 - `report.json` lists the command, timestamps, exit code, files and Git state before and after the checks. A missing revision appears as `null`.
 - `checks.log` combines standard output and errors. Start at the first failing command.
-- Screenshots show the last page that a browser test opened. A test that only sends requests has none.
+- The variable `KARKAS_EVIDENCE` holds the path of the folder. Browser tests can save screenshots there.
 
 If the tree was dirty, inspect the diff or rerun on a clean commit.
 

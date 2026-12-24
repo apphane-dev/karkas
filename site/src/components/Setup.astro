@@ -2,10 +2,8 @@
 import english from "../../../skills/onboard-project/references/pull-request-template.md?raw";
 import russian from "../content/ru/pull-request-template.md?raw";
 import { locale } from "../lib/i18n";
-import { projectOptions } from "../lib/project";
 
 const { t, prefix } = locale(Astro.params.lang);
-const { renderers, sources, recipes, parts } = projectOptions(Astro.params.lang);
 const template = "data:text/markdown;charset=utf-8," + encodeURIComponent(t(english, russian));
 const extras = [
 	{
@@ -69,7 +67,10 @@ const start = t(
 	"Use onboard-project to set up this repository.",
 	"Настрой репозиторий с помощью навыка onboard-project.",
 );
-const newRequest = t("Document the stack and setup steps.", "Опиши стек и порядок настройки.");
+const emptyRequest = t(
+	"The repository is empty. Recommend a stack, using specs/brief.md if it exists, and wait for my choice. Document the stack and setup steps.",
+	"Репозиторий пустой. Предложи стек, учти specs/brief.md, если он есть, и дождись моего решения. Опиши стек и порядок настройки.",
+);
 const existingRequest = t(
 	"Keep the stack, commands, specs and task format. Compare the backlog before and after setup.",
 	"Сохрани стек, команды, спецификации и формат задач. Сравни список задач до и после настройки.",
@@ -82,53 +83,28 @@ const finish = t(
 	"Run the project checks. Report the results and any gaps. Stop before product work.",
 	"Запусти проверки проекта. Покажи результаты и укажи, что осталось без проверки. К разработке пока не приступай.",
 );
-const create = t("Create my-app", "Создайте my-app");
 const merge = t("Merge into mise.toml", "Добавьте в mise.toml");
-const prepare = t(
-	"Use an empty folder. Review the files in the new Git repository before you run the preparation steps below.",
-	"Выберите пустой каталог. Проверьте файлы в новом репозитории Git перед подготовкой проекта.",
-);
 const sync = t(
-	"Keep your current settings. Review the checkout, then run mise install and mise skills sync.",
-	"Сохраните свои настройки. Проверьте файлы проекта. Выполните mise install и mise skills sync.",
+	"Keep your current settings. Review the checkout, then run mise trust, mise install and mise skills sync.",
+	"Сохраните свои настройки. Проверьте файлы проекта. Выполните mise trust, mise install и mise skills sync.",
 );
 const ask = t("Ask your agent", "Запрос для агента");
 const download = t("Download the PR template", "Скачать шаблон PR");
-const existing = t("Existing repository", "Свой репозиторий");
+const withApp = t("Repository with an app", "Репозиторий с приложением");
+const empty = t("Empty repository", "Пустой репозиторий");
 const additions = t("Optional additions", "Дополнения");
 ---
 
 <div class="setup">
 	<section id="recipes">
-		<h2>{create}</h2>
-		<p>{prepare}</p>
-		<p>
-			{t(
-				"To include a brief, put brief.md in the current folder and add",
-				"Чтобы добавить описание проекта, положите brief.md в текущий каталог. В конце первой команды укажите",
-			)}{" "}
-			<code>--brief brief.md</code>.
-		</p>
-		{recipes.map(({ label, command, names, id, backend }) => (
-			<details
-				data-command={command}
-				data-render={id}
-				data-backend={backend}
-				data-parts={names.join(" ")}
-			>
-				<summary>{label}</summary>
-				<pre>{command + "\ncd my-app"}</pre>
-				<p>{names.join(", ")}</p>
-			</details>
-		))}
-		<h3>{ask}</h3>
-		<p>{[start, newRequest, rules, finish].join(" ")}</p>
-		<h2>{existing}</h2>
-		<h3>{merge}</h3>
+		<h2>{merge}</h2>
 		<pre>{install}</pre>
 		<p>{sync}</p>
-		<h3>{ask}</h3>
+		<h2>{ask}</h2>
+		<h3>{withApp}</h3>
 		<p>{[start, existingRequest, rules, finish].join(" ")}</p>
+		<h3>{empty}</h3>
+		<p>{[start, emptyRequest, rules, finish].join(" ")}</p>
 		<h3>{additions}</h3>
 		<p>
 			{t(
@@ -152,63 +128,26 @@ const additions = t("Optional additions", "Дополнения");
 		<fieldset class="modes">
 			<legend>{t("Starting point", "С чего начать")}</legend>
 			<label>
-				<input name="mode" type="radio" value="new" checked />
-				{t("New project", "Новый проект")}
+				<input name="mode" type="radio" value="app" checked />
+				{withApp}
 			</label>
 			<label>
-				<input name="mode" type="radio" value="existing" />
-				{existing}
+				<input name="mode" type="radio" value="empty" />
+				{empty}
 			</label>
 		</fieldset>
-		<div id="new-project">
-			<fieldset id="stack">
-				<legend>{t("Choose a stack", "Выберите стек")}</legend>
-				<div class="patterns">
-					{Object.entries(renderers).map(
-						([id, renderer]) =>
-							"pattern" in renderer && (
-								<button type="button" data-pattern={renderer.pattern} value={id}>
-									{renderer.title}
-								</button>
-							),
-					)}
-				</div>
-				<a href={prefix + "/docs/patterns/"}>{t("Compare starters", "Сравнить примеры")}</a>
-				<label>
-					{t("Rendering", "Рендеринг")}
-					<select name="render">
-						{Object.entries(renderers).map(([id, renderer]) => (
-							<option value={id}>{renderer.label}</option>
-						))}
-					</select>
-				</label>
-				<label>
-					{t("Data source", "Источник данных")}
-					<select name="backend">
-						{Object.entries(sources).map(([id, label]) => (
-							<option value={id}>{label}</option>
-						))}
-					</select>
-				</label>
-				<label class="check">
-					<input type="checkbox" name="brief" />
-					<span>
-						{t("Include brief.md in the first commit", "Добавить brief.md в первый коммит")}
-						<small>
-							{t(
-								"Put the file in the folder where you run the command.",
-								"Положите файл в каталог, из которого запускаете команду.",
-							)}
-						</small>
-					</span>
-				</label>
-			</fieldset>
-		</div>
-		<p id="adopt" hidden>
+		<p data-mode="app">
 			{t("Keep your build and package manager.", "Оставьте свою сборку и менеджер пакетов.")}{" "}
 			<a href={prefix + "/docs/adopt/"}>
 				{t("How to install individual skills", "Как установить отдельные навыки")}
 			</a>
+		</p>
+		<p data-mode="empty" hidden>
+			{t(
+				"Put a description of the app in specs/brief.md if you have one.",
+				"Если есть описание приложения, положите его в specs/brief.md.",
+			)}{" "}
+			<a href={prefix + "/docs/stack/"}>{t("How to choose a stack", "Как выбрать стек")}</a>
 		</p>
 		<fieldset>
 			<legend>{additions}</legend>
@@ -254,21 +193,16 @@ const additions = t("Optional additions", "Дополнения");
 		</div>
 		<div
 			class="outputs"
-			data-install={install}
-			data-create={create}
-			data-merge={merge}
-			data-prepare={prepare}
-			data-sync={sync}
 			data-start={start}
-			data-new={newRequest}
-			data-existing={existingRequest}
+			data-app={existingRequest}
+			data-empty={emptyRequest}
 			data-rules={rules}
 			data-finish={finish}
 		>
 			{["commands", "prompt"].map((id) => (
 				<section class={id}>
 					<div>
-						<h2 id={id + "-title"}>{id === "commands" ? create : ask}</h2>
+						<h2>{id === "commands" ? merge : ask}</h2>
 						<button
 							type="button"
 							data-copy={id}
@@ -281,93 +215,29 @@ const additions = t("Optional additions", "Дополнения");
 							{t("Copy", "Копировать")}
 						</button>
 					</div>
-					<pre id={id}></pre>
+					<pre id={id}>{id === "commands" && install}</pre>
 					<p role="status"></p>
-					{id === "commands" && <p id="instruction"></p>}
+					{id === "commands" && <p>{sync}</p>}
 				</section>
 			))}
-			<section class="folder" id="folder">
-				<h2>{t("What lands in your folder", "Что появится в проекте")}</h2>
-				<p>
-					{t(
-						"Open a slice to see its files. Several slices can contribute to one file.",
-						"Раскройте слой, чтобы увидеть его файлы. Один файл может содержать части из разных слоёв.",
-					)}
-				</p>
-				<div class="tray">
-					{parts.map(({ name, purpose, files }) => (
-						<details data-part={name}>
-							<summary>
-								<b>{name}</b>
-								<span>{purpose}</span>
-							</summary>
-							<ul>
-								{files.map((file) => (
-									<li>
-										<code>{file}</code>
-									</li>
-								))}
-							</ul>
-						</details>
-					))}
-				</div>
-				<p id="brief-file" hidden>
-					<code>brief.md</code> {t("becomes", "сохранится как")} <code>specs/brief.md</code>.
-				</p>
-			</section>
 		</div>
 	</form>
 </div>
 <script>
 	const builder = document.querySelector<HTMLFormElement>("#builder")!;
 	const recipes = document.querySelector<HTMLElement>("#recipes")!;
-	const options = Array.from(recipes.querySelectorAll<HTMLDetailsElement>("[data-render]"));
-	const stack = builder.querySelector<HTMLFieldSetElement>("#stack")!;
-	const render = stack.querySelector<HTMLSelectElement>("[name=render]")!;
-	const backend = stack.querySelector<HTMLSelectElement>("[name=backend]")!;
-	const patterns = stack.querySelectorAll<HTMLButtonElement>("[data-pattern]");
-	const tray = builder.querySelector<HTMLElement>(".tray")!;
-	const parts = new Map(
-		Array.from(tray.querySelectorAll("details"), (part) => [part.dataset.part, part]),
-	);
 	const output = builder.querySelector<HTMLElement>(".outputs")!.dataset;
+	const notes = builder.querySelectorAll<HTMLElement>("[data-mode]");
 	const statuses = builder.querySelectorAll<HTMLElement>("[role=status]");
 	const t = (en: string, ru: string) => (document.documentElement.lang === "ru" ? ru : en);
 
 	function update() {
-		const existing = builder.querySelector<HTMLInputElement>("[name=mode]:checked")!.value === "existing";
-		// FormData leaves out disabled fields, so this comes first.
-		stack.disabled = existing;
 		const data = new FormData(builder);
-		document.getElementById("folder")!.hidden = existing;
-		document.getElementById("new-project")!.hidden = existing;
-		document.getElementById("adopt")!.hidden = !existing;
-		const choices = options.filter((option) => option.dataset.render === render.value);
-		backend.disabled = !choices[0].dataset.backend;
-		backend.parentElement!.hidden = backend.disabled;
-		const recipe = choices.find((option) => option.dataset.backend === backend.value) ?? choices[0];
-		for (const button of patterns) {
-			button.setAttribute(
-				"aria-pressed",
-				String(render.value === button.value && (backend.disabled || backend.value === "none")),
-			);
-		}
-		if (tray.dataset.active !== recipe.dataset.parts) {
-			tray.dataset.active = recipe.dataset.parts;
-			tray.replaceChildren(...recipe.dataset.parts!.split(" ").map((name) => parts.get(name)!));
-		}
-		document.getElementById("brief-file")!.hidden = !data.has("brief");
-		const command = recipe.dataset.command!;
-		document.getElementById("commands-title")!.textContent = existing
-			? output.merge!
-			: output.create!;
-		document.getElementById("commands")!.textContent = existing
-			? output.install!
-			: command + (data.has("brief") ? " --brief brief.md" : "") + "\ncd my-app";
-		document.getElementById("instruction")!.textContent = existing ? output.sync! : output.prepare!;
+		const mode = String(data.get("mode"));
+		for (const note of notes) note.hidden = note.dataset.mode !== mode;
 		document.getElementById("prompt")!.textContent = [
 			output.start,
-			existing ? output.existing : output.new,
+			output[mode],
 			output.rules,
 			String(data.get("rules") ?? "").trim(),
 			...data.getAll("extra"),
@@ -378,18 +248,6 @@ const additions = t("Optional additions", "Дополнения");
 		for (const status of statuses) status.textContent = "";
 	}
 
-	function choose(button: HTMLButtonElement) {
-		render.value = button.value;
-		backend.value = "none";
-	}
-	const preset = new URLSearchParams(location.search).get("pattern");
-	for (const button of patterns) {
-		if (preset === button.dataset.pattern) choose(button);
-		button.addEventListener("click", () => {
-			choose(button);
-			update();
-		});
-	}
 	for (const button of builder.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
 		button.addEventListener("click", async () => {
 			const block = document.getElementById(button.dataset.copy!)!;
@@ -454,7 +312,6 @@ const additions = t("Optional additions", "Дополнения");
 		font-size: 0.94rem;
 	}
 	.setup input,
-	.setup select,
 	.setup button,
 	.setup textarea {
 		font: inherit;
@@ -469,7 +326,6 @@ const additions = t("Optional additions", "Дополнения");
 		flex: none;
 	}
 	.setup button,
-	select,
 	textarea {
 		border: 1.5px solid var(--ink);
 		border-radius: 0.75rem;
@@ -479,14 +335,11 @@ const additions = t("Optional additions", "Дополнения");
 	}
 	.setup button,
 	input,
-	summary,
-	select,
 	.check,
 	.modes label {
 		cursor: pointer;
 	}
-	.setup button:hover,
-	.setup button[aria-pressed="true"] {
+	.setup button:hover {
 		background: var(--ink);
 		color: var(--white);
 	}
@@ -520,62 +373,25 @@ const additions = t("Optional additions", "Дополнения");
 		font-size: 1.1rem;
 		font-weight: 550;
 	}
-	#new-project:not([hidden]),
 	.extras {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: 1.6rem;
 		align-items: start;
 	}
-	.patterns {
-		display: flex;
-		flex-wrap: wrap;
-		gap: .4rem clamp(.8rem, 2cqw, 1.65rem);
-		margin-bottom: .65rem;
-		font-size: 0.93rem;
-	}
-	#stack > label:not(.check, [hidden]) {
-		display: block;
-		margin-top: 1.15rem;
-		font-weight: 550;
-	}
-	.setup .patterns button {
-		background:transparent;
-		border:0;
-		border-radius:0;
-		font-weight:550;
-		padding:.3rem 0;
-		position:relative;
-		color:var(--ink);
-	}
-	.setup .patterns button::after {
-		content:"";
-		position:absolute;
-		left:0; right:0; bottom:0;
-		height:.44rem;
-		background:url("/figure/stick-pink.webp") center / 100% 100% no-repeat;
-		opacity:0;
-	}
-	.setup .patterns button[aria-pressed=true]::after,
-	.setup .patterns button:hover::after {opacity:1}
-	.setup select,
 	.setup textarea {
 		width: 100%;
 		display: block;
 		margin-top: 0.4rem;
 		font-weight: 400;
 		font-size: 1rem;
-	}
-	.setup textarea {
 		resize: vertical;
 	}
-	.setup .check,
-	#stack .check {
+	.setup .check {
 		display: flex;
 		gap: 0.75rem;
 		align-items: flex-start;
 	}
-	#stack .check { margin-top:1.3rem; font-weight:550; }
 	.setup .check input {
 		margin-top: 0.15rem;
 	}
@@ -594,81 +410,6 @@ const additions = t("Optional additions", "Дополнения");
 		display: block;
 		margin-bottom: 0;
 	}
-	.folder p {
-		font-size: 0.95rem;
-	}
-	.tray {
-		padding: 0.7rem;
-		display: grid;
-		gap: 0.38rem;
-		border-radius: 1.35rem;
-		background: var(--pale);
-		box-shadow:
-			inset 0 3px 6px #2a12302b,
-			inset 0 0 0 2px #2a123017;
-	}
-	.tray details {
-		min-width: 0;
-		margin: 0;
-		padding: 0;
-		border: 0;
-	}
-	.tray summary {
-
-		display: grid;
-		grid-template-columns: 6rem 1fr auto;
-		align-items: center;
-		gap: 0.55rem;
-		position: relative;
-		isolation: isolate;
-		min-height: 3rem;
-		padding: .7rem 1.5rem;
-		color: var(--ink);
-		font-size: 0.88rem;
-		font-weight: 450;
-		line-height: 1.25;
-	}
-	.tray summary::before {
-		content:"";
-		position:absolute;
-		inset:0;
-		z-index:-1;
-		background:url("/figure/stick-pink.webp") center / 100% 100% no-repeat;
-		filter:brightness(1.17);
-		opacity:.52;
-	}
-	.tray details:nth-child(even) summary::before {
-		background-image:url("/figure/stick-yellow.webp");
-		opacity:.56;
-	}
-	.tray details:nth-child(3n) summary::before {transform:scaleX(-1)}
-	.tray summary::-webkit-details-marker {
-		display: none;
-	}
-	.tray summary::after {
-		content: "+";
-		font-size: 1.45rem;
-		line-height: 1;
-	}
-	.tray details[open] summary::after {
-		content: "−";
-	}
-	.tray b {
-		font-size: 1rem;
-		font-weight: 700;
-	}
-	.tray ul {
-		padding: 0 0.6rem;
-		list-style: none;
-		max-height: 16rem;
-		overflow: auto;
-		margin: 1rem 0;
-		font-size: 0.85rem;
-	}
-	.tray li {
-		margin: 0.25rem 0;
-		overflow-wrap: anywhere;
-	}
 	.setup code,
 	.setup pre {
 		font-family: var(--mono);
@@ -684,10 +425,6 @@ const additions = t("Optional additions", "Дополнения");
 		margin: 0.85rem 0;
 		line-height: 1.55;
 	}
-	#recipes summary {
-		padding: 0.65rem 0;
-		font-weight: 600;
-	}
 	.outputs {
 		display:grid;
 		gap:1.75rem;
@@ -700,8 +437,7 @@ const additions = t("Optional additions", "Дополнения");
 		color: var(--white);
 		border-radius: 1.25rem;
 	}
-	.prompt {order:1}
-	.outputs section > div:not(.tray) {
+	.outputs section > div {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
@@ -749,25 +485,6 @@ const additions = t("Optional additions", "Дополнения");
 			position:sticky;
 			z-index:1;
 			top:1rem;
-		}
-		.outputs:has(.tray details[open]) {position:static}
-	}
-	@container (max-width: 28rem) {
-		.tray summary {
-			grid-template-columns: 1fr auto;
-			padding: 0.75rem 1rem;
-			border-radius: 1.15rem;
-		}
-		.tray summary span {
-			grid-row: 2;
-			grid-column: 1/-1;
-		}
-		.tray summary::after {
-			grid-area: 1/2;
-		}
-		.setup .patterns button {
-			padding: .4rem 0;
-			font-size: 0.86rem;
 		}
 	}
 </style>

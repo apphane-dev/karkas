@@ -7,9 +7,9 @@ summary: Add only the steps your team will use. Ask the onboarding skill to inte
 
 ## Worktree actions
 
-Generated projects include `t3.json`. To use its actions, import them in T3 Code. For a custom project, map **Prepare**, **App**, **Test** and **Validate** to the existing tasks. Set `defaultThreadEnvMode` to `worktree`. Keep Prepare manual so you can review each checkout first.
+T3 Code reads actions from `t3.json`. Map **Prepare**, **App**, **Test** and **Validate** to your tasks and import the actions. Set `defaultThreadEnvMode` to `worktree`. Keep Prepare manual so you can review each checkout first.
 
-Use the URL that the server prints. Automatic ports let two worktrees run at once. An explicit busy port stops startup. Use separate browser profiles when tests need independent accounts.
+Give each worktree its own starting port, so that two servers can run at once. Use the URL that the server prints. Use separate browser profiles when tests need independent accounts.
 
 ## Local verification skill
 
