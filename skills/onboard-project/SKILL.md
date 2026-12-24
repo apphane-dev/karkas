@@ -16,10 +16,12 @@ For an existing app, keep its stack and build scripts unless the user requests c
 Install only the requested skills. Use the project's installer and check the resulting
 files against the pinned source. Keep custom settings in the project.
 
-For a new project, use an empty directory. Choose Astro for static pages, a Reatom SPA
-for browser state or SSR for request-specific HTML. SPA supports React and native JSX.
-SSR uses React. Choose local data, REST with MSW or Convex for SPA or SSR.
-Record the choice and the reason in the project README. Keep development credentials out of Git.
+For an empty repository, recommend a stack from the brief or the request and wait for the
+user's choice. [Our options](https://github.com/apphane-dev/karkas/blob/main/docs/stack.md) are Astro
+for static pages, a Reatom app for browser state, and server rendering for request-specific HTML.
+Then create the smallest app that runs: one page and one browser test of what a person sees there.
+Define the tasks `prepare`, `dev`, `test:run`, `validate` and `ci` for it. Record the choice and
+the reason in the project README. Keep development credentials out of Git.
 
 For a Reatom project, point agents to [Reatom Reusables](https://reatom.github.io/reusables/)
 before they write a helper. Check how the project manages editable source, with jsrepo
@@ -53,6 +55,33 @@ choices. Omit optional additions until requested.
 - For a custom stack, identify the real commands for each step. Point verification at
   the existing checks. Confirm the reader understands the project's task format.
 
+## Add the project files
+
+`references/project/` in this skill holds starting points. Copy the ones that the project lacks to
+the same path. A copy belongs to the project, and a skill upgrade does not change it.
+
+| Files | Add them when |
+| --- | --- |
+| `KARKAS.md` | The project has none |
+| `AGENTS.md`, and `CLAUDE.md` that imports it | The project has no agent instructions |
+| `specs/backlog/README.md`, `.config/scripts/backlog.ts`, task `backlog` | The project has no task format |
+| `specs/README.md` | The project has no place for product rules |
+| `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has both files above from `specs/` and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
+| `.config/scripts/verify.mjs`, task `verify` | The project has Node and a task `ci` |
+| `t3.json` | The user works in T3 Code |
+| `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
+| Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors |
+
+- Never replace a file that the project has. Add to an existing `AGENTS.md` a link to `KARKAS.md` and
+  the rules that the user agreed to.
+- Merge tasks and settings into the project's mise configuration. Do not copy `mise.toml` over it.
+- Installed files are read-only, and so is a plain copy. Make each copy writable.
+- The copied documents name commands, files and skills. Change or remove each mention of one that the
+  project does not have. Every task they name must appear in `mise tasks`.
+- `backlog` brings its own Node, so it works in a project without one.
+- Add `.agents/skills` and `.claude/skills` to `.gitignore`, and `.var/` with `verify`. If the
+  project keeps its own skills in those directories, ignore only the links that mise made.
+
 ## Optional additions
 
 Apply only the choices in the request. Explain any missing prerequisite.
@@ -77,7 +106,8 @@ Apply only the choices in the request. Explain any missing prerequisite.
 
 Run the trusted project's install, preparation and CI commands. If the project
 defines them, use `mise run prepare` and `mise run verify`. Install Chromium if its browser tests
-need it. Check the backlog output and links to the owning documents.
+need it. Check the backlog output and links to the owning documents. A new backlog prints
+"The backlog is empty."
 Compare the original and resulting task lists for an existing app. Report the stack,
 commands run, evidence, changes to lockfiles and any unverified integrations.
 

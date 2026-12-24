@@ -72,12 +72,13 @@ mise installs the skills from the `[skills]` entries in `mise.toml` and links th
 
 ## Interface
 
-Before changing HTML, CSS or browser APIs, use `modern-web-guidance` to check native support
-and fallbacks. Follow the project's browser targets, component contracts and code rules.
+Before changing HTML, CSS or browser APIs, check native support and fallbacks, with
+`modern-web-guidance` if it is installed. Follow the project's browser targets, component
+contracts and code rules.
 
-For design and review, choose the UX skills that match the interaction. For example, use
-`form-design` for field hints, `notifications-and-recovery` for retry, and `wcag-accessibility`
-for focus and keyboard access. Check the result in the running app. A checklist item needs
+For design and review, choose the installed UX skills that match the interaction. For example,
+`form-design` covers field hints, `notifications-and-recovery` covers retry, and `wcag-accessibility`
+covers focus and keyboard access. Check the result in the running app. A checklist item needs
 a consequence for someone using this app before it becomes a review finding.
 
 - Every action works from the keyboard and on a phone.

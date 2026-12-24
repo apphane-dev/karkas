@@ -66,7 +66,7 @@ test('a nested project waits for a prerequisite to land on main', async () => {
 test('reports a failure to verify prerequisites on main', async () => {
 	await writeTask('share', 'worth: yes\nnext: ready\nafter: notes')
 	commit('tasks')
-	const result = spawnSync('nub', [script], {
+	const result = spawnSync(process.execPath, [script], {
 		cwd: root,
 		env: { ...process.env, GIT_DIR: join(root, 'missing') },
 		encoding: 'utf8',
@@ -95,7 +95,7 @@ function includes(text, part) {
 	assert.ok(text.includes(part), text)
 }
 
-const list = (cwd = root) => spawnSync('nub', [script], { cwd, encoding: 'utf8' })
+const list = (cwd = root) => spawnSync(process.execPath, [script], { cwd, encoding: 'utf8' })
 
 function commit(message) {
 	git('add', '--all')
