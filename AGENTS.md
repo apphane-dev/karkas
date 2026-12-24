@@ -33,7 +33,11 @@ once. A merge to `main` publishes it to every project that upgrades.
 
 **Who decides.** The user decides questions whose answers lead to different results. Ask early, all
 at once, with a recommendation. Decide details yourself and list delegated choices in the result.
-Push, open a pull request, merge or delete data only when the user asks for it.
+
+**How a change lands.** A change reaches `main` through a pull request with a formal APPROVE and green
+CI. After the [review](KARKAS.md#review), the agent that made the change pushes its branch, opens the
+pull request and waits for CI. It does not merge. Only the user, or an orchestrator that the user
+authorised, merges, publishes or deletes data.
 
 **Delegation.** You may delegate the review that [KARKAS.md](KARKAS.md#review) requires. Start other
 agents only when the user asks for them.
