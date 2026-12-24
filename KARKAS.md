@@ -20,7 +20,7 @@ changed code. Run it for every change, with the tests of the parts you touched:
 | Change | Also run |
 | --- | --- |
 | `skills/` | `mise run //site:test`. When behaviour changes, compare revisions with the [evals](evals/README.md). |
-| `skills/onboard-project/references/project/`, `checks/` or `evals/` | `mise run test` |
+| `skills/onboard-project/references/project/`, `skills/deliver-task/scripts/`, `checks/` or `evals/` | `mise run test` |
 | `site/` | `mise run //site:test`. Look at both languages at phone and laptop widths. |
 
 `mise run ci` is the full pipeline. `mise run verify` runs it and saves local evidence. The
@@ -28,6 +28,9 @@ product spec has no numbered scenarios, so for `accept-app` agree on the part to
 steps with the user.
 
 Evidence: PR artifacts on `apphane-dev/karkas`.
+
+- Original prompt: publish. Mark the names that [Public text](AGENTS.md#decisions) forbids as removed.
+- Transcript: do not publish.
 
 ## Review
 
