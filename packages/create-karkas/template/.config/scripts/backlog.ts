@@ -3,7 +3,7 @@
 // Lists the tasks in specs/backlog, grouped by who can act on them.
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 
 const directory = 'specs/backlog'
 const nextSteps = ['ready', 'decision', 'probe', 'signal']
@@ -57,7 +57,17 @@ function git(command: string, ...args: string[]): string[] {
 	return stdout.split('\n').filter(Boolean)
 }
 
-const main = existsSync('.git')
+function inRepository(): boolean {
+	let dir = process.cwd()
+	while (!existsSync(join(dir, '.git'))) {
+		const parent = dirname(dir)
+		if (parent === dir) return false
+		dir = parent
+	}
+	return true
+}
+
+const main = inRepository()
 	? ['origin/main', 'main'].find((ref) => git('for-each-ref', `refs/*/${ref}`).length > 0)
 	: undefined
 

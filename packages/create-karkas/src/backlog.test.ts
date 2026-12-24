@@ -43,6 +43,20 @@ test('a task is ready only when nothing blocks it and no branch has taken it', a
 	expect(stdout).not.toContain('sharing')
 })
 
+test('a project in a monorepo sees claims in the parent repository', async () => {
+	const app = join(root, 'apps/planner')
+	await mkdir(app, { recursive: true })
+	await writeTask('notes', 'worth: yes\nnext: ready')
+	git('add', 'specs')
+	git('mv', 'specs', 'apps/planner/specs')
+	commit('nested project')
+	git('switch', '--quiet', '-c', 'take-notes')
+	await rm(join(app, 'specs/backlog/notes.md'))
+	commit('take notes')
+	git('switch', '--quiet', 'main')
+	expect(list(app).stdout).toContain('notes  on take-notes\n')
+})
+
 test('shows every branch that claimed the same task', async () => {
 	await writeTask('notes', 'worth: yes\nnext: ready')
 	commit('tasks')
@@ -83,7 +97,7 @@ const writeTask = (slug: string, fields: string) =>
 		`---\n${fields}\nadded: 2026-01-31\n---\n\n# Title of ${slug}\n`,
 	)
 
-const list = () => spawnSync('nub', [script], { cwd: root, encoding: 'utf8' })
+const list = (cwd = root) => spawnSync('nub', [script], { cwd, encoding: 'utf8' })
 
 function commit(message: string) {
 	git('add', '--all')
