@@ -176,6 +176,12 @@ description = "Search or read the installed web platform guides"
 env = { DISABLE_TELEMETRY = "1" }
 run = "modern-web-guidance"
 
+[tasks.journal]
+description = "Record work or export the journal snapshot or prompt"
+tools = { node = "lts" }
+raw = true
+file = ".agents/skills/deliver-task/scripts/pr-journal.mjs"
+
 [tasks.backlog]
 description = "List ready tasks, dependencies and pending decisions"
 run = "node .config/scripts/backlog.mts"

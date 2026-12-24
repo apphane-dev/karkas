@@ -1,5 +1,7 @@
 # Set up a project
 
+Karkas requires mise 2026.12.9 or newer.
+
 ## Choose a starting point
 
 **A repository with an app.** Keep its package manager, stack, checks and spec layout.
@@ -89,6 +91,8 @@ The skill `onboard-project` [copies files into the project](../skills/onboard-pr
 that it lacks, and never replaces one. The copies belong to the project. To take a later fix from us, ask an agent to
 compare them with the installed skill.
 
+- `mise run journal --help` shows how to record work and export a snapshot or prompt. The task
+  runs the script from the installed `deliver-task` skill and supplies Node.
 - `mise run backlog` lists the deferred work. It needs no Node in the project, because the task brings its own.
 - `mise run check:specs` checks the [spec format](../skills/onboard-project/references/project/specs/README.md)
   and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md). It needs the

@@ -42,6 +42,12 @@ run = [
 description = "Check that every third-party skill is locked"
 run = "mise lock --check >/dev/null"
 
+[tasks.journal]
+description = "Record work or export the journal snapshot or prompt"
+tools = { node = "lts" }
+raw = true
+file = "skills/deliver-task/scripts/pr-journal.mjs"
+
 [tasks.backlog]
 description = "List ready tasks, dependencies and pending decisions"
 run = "node {{ vars.project }}/.config/scripts/backlog.mts"

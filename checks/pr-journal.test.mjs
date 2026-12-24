@@ -42,6 +42,22 @@ const path = (cwd) => join(cwd, '.var/deliver-task/journal.jsonl')
 const journal = (cwd) => readFileSync(path(cwd), 'utf8')
 const prepare = (cwd, sha = head) => JSON.parse(run(cwd, 'prepare ' + sha + ' none'))
 
+test('mise shows the journal commands and passes text and JSON intact when run by path', () => {
+	const help = execFileSync('mise', ['run', 'journal', '--help'], { encoding: 'utf8' })
+	for (const command of ['start', 'change', 'decision', 'prepare', 'prompt'])
+		assert.ok(help.includes('mise run journal ' + command))
+	const cwd = repo()
+	const task = (args, input = '') =>
+		execFileSync('mise', ['run', script, ...args], { cwd, input, encoding: 'utf8' })
+	task(['start', 'agent-on-request', 'quote'], 'первая строка\nsecond line')
+	assert.equal(JSON.parse(journal(cwd)).text, 'первая строка\nsecond line')
+	assert.deepEqual(JSON.parse(task(['prepare', head, 'none'])), {
+		startedBy: 'agent-on-request',
+		mergeDecision: 'pending',
+		standingMergePermission: 'none',
+	})
+})
+
 test('a retry keeps each original line and its UTC timestamp, including after a later change', () => {
 	const cwd = repo()
 	const request = 'private\r\n```\r\nend'

@@ -1,21 +1,25 @@
 # Work journal
 
-The journal is `.var/deliver-task/journal.jsonl` in the worktree, one JSON object per line. The script
-`scripts/pr-journal.mjs` of `deliver-task` adds the lines and never changes one. It needs Node 18.12 or
-newer and a `.var/` that Git ignores. When to record is under "Work journal" in `deliver-task`.
+The journal is `.var/deliver-task/journal.jsonl` in the worktree, one JSON object per line. The task
+`mise run journal` appends lines and never changes one. It supplies Node and needs Git to ignore
+`.var/`. When to record is under "Work journal" in `deliver-task`.
 
 ## Commands
 
-Run them in the worktree. SKILL is the folder of `deliver-task`. Texts come from standard input.
+Run `mise run journal --help` in the worktree for examples. Pass text on standard input.
 
 ```sh
-node SKILL/scripts/pr-journal.mjs start ORIGIN SOURCE < request.txt
-node SKILL/scripts/pr-journal.mjs change ID SOURCE < change.txt
-node SKILL/scripts/pr-journal.mjs decision ID merge HEAD_SHA 2026-12-24
-node SKILL/scripts/pr-journal.mjs decision ID unknown
-node SKILL/scripts/pr-journal.mjs prepare HEAD_SHA PERMISSION > .var/deliver-task/current.json
-node SKILL/scripts/pr-journal.mjs prompt > .var/deliver-task/original-prompt.md
+mise run journal start ORIGIN SOURCE < request.txt
+mise run journal change ID SOURCE < change.txt
+mise run journal decision ID merge HEAD_SHA 2026-12-24
+mise run journal decision ID unknown
+mise run journal prepare HEAD_SHA PERMISSION > .var/deliver-task/current.json
+mise run journal prompt > .var/deliver-task/original-prompt.md
 ```
+
+If the project has no journal task or uses that name for something else, run the installed file
+with mise. Replace `mise run journal` with `mise run ./SKILL/scripts/pr-journal.mjs`, where
+`SKILL` is the path to `deliver-task` from the project root, usually `.agents/skills/deliver-task`.
 
 ID is a name that you choose once for each event. A retry with the same ID and content adds nothing and
 keeps the first line. If another command holds the journal lock, retry when it finishes. If a
@@ -67,6 +71,6 @@ changes it.
 - **You hear a decision, but another agent has the journal.** Pass it the person's words, the full SHA and
   the day. Do not pass your thread.
 - **`.var/` was deleted.** Record the events again from your own messages.
-- **No journal, no Node or no ignored `.var/`.** Do not invent events or overwrite a valid
+- **No journal or no ignored `.var/`.** Do not invent events or overwrite a valid
   snapshot. If the project enabled publication of the snapshot, write the summary by hand. Say what
   is missing and whether a published decision still applies.

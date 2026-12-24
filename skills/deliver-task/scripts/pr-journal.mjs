@@ -1,3 +1,19 @@
+#!/usr/bin/env node
+//MISE description="Record work or export the journal snapshot or prompt"
+//MISE tools={node="lts"}
+//MISE raw=true
+//USAGE arg "<command>" help="Journal operation" {
+//USAGE   choices "start" "change" "decision" "prepare" "prompt"
+//USAGE }
+//USAGE arg "[args]" var=#true help="See examples below. Use stdin for start and change."
+//USAGE example "mise run journal start agent-on-request quote < request.txt"
+//USAGE example "mise run journal change ID person < change.txt"
+//USAGE example "mise run journal decision ID merge HEAD_SHA YYYY-MM-DD"
+//USAGE example "mise run journal decision ID hold HEAD_SHA unknown"
+//USAGE example "mise run journal decision ID decline HEAD_SHA YYYY-MM-DD"
+//USAGE example "mise run journal decision ID unknown"
+//USAGE example "mise run journal prepare HEAD_SHA none"
+//USAGE example "mise run journal prompt"
 // Keeps the private work journal of a worktree. Commands, events and values: ../references/work-journal.md
 import { spawnSync } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmdirSync } from 'node:fs'

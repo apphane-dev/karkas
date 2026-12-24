@@ -77,7 +77,7 @@ The description has one Evidence section. It gives the result and links the repo
 
 ### Origin and merge decision
 
-Each worktree has a small journal in `.var/deliver-task/`. The agent adds a line when the work starts, when a message changes the task and when you decide about the merge. A script writes the lines and adds the time. The journal stays on your machine.
+Each worktree has a small journal in `.var/deliver-task/`. The agent adds a line when the work starts, when a message changes the task and when you decide about the merge. The task `mise run journal` writes the lines and adds the time. Run `mise run journal --help` for examples. The journal stays on your machine.
 
 Before every push the script prints a snapshot from the journal. To publish it, set `Journal snapshot: publish` under **Verification** in `KARKAS.md`. The agent then publishes `origin-and-merge-decision` in the Artifacts tab and adds a summary and link under Evidence. In this example you decided to merge.
 
