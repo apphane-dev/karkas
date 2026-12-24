@@ -79,7 +79,7 @@ The description has one Evidence section. It gives the result and links the repo
 
 Each worktree has a small journal in `.var/deliver-task/`. The agent adds a line when the work starts, when a message changes the task and when you decide about the merge. A script writes the lines and adds the time. The journal stays on your machine.
 
-Before every push the script prints a snapshot from the journal. The agent publishes it in the Artifacts tab as `origin-and-merge-decision` and puts one sentence with a link in the Evidence section. In this example you decided to merge.
+Before every push the script prints a snapshot from the journal. To publish it, set `Journal snapshot: publish` under **Verification** in `KARKAS.md`. The agent then publishes `origin-and-merge-decision` in the Artifacts tab and adds a summary and link under Evidence. In this example you decided to merge.
 
 ```json
 {
@@ -101,7 +101,7 @@ Before every push the script prints a snapshot from the journal. The agent publi
 
 Only your own words about this pull request count as a decision. A reviewer's approval, green CI and a general permission do not. After a push, `merge` goes back to `pending`, unless you said that it covers the new version. The snapshot gives nobody permission to merge, and it does not say whether the merge happened.
 
-The snapshot has no names, links or quotes, so it does not depend on your answers about the [prompt and the transcript](/docs/setup/#ask-for-the-setup). The prompt comes from the same journal, but only if you said yes to it. [The reference](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/work-journal.md) lists the events and the commands.
+Without that setting, the snapshot stays local and the agent omits the summary and link. This choice is independent of the [prompt and the transcript](/docs/setup/#ask-for-the-setup). The prompt comes from the same journal, but only if you said yes to it. [The reference](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/work-journal.md) lists the events and the commands.
 
 ### Commands for GitHub
 

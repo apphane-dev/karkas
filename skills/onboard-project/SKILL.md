@@ -58,7 +58,7 @@ choices. Omit optional additions until requested.
   media as attachments" or "Evidence: local files until the project has a remote". For PR
   artifacts, check that `gh pr-artifact --help` works and that the account can write to the
   repository. Report what is missing. Install the extension only with the user's consent.
-- Ask two separate questions about what else agents publish with a pull request. Say who can read the
+- Ask three separate questions about what else agents publish with a pull request. Say who can read the
   repository, and that older versions can stay visible after an update.
   - **Original prompt.** Recommend yes. A reviewer can compare the result with the person's own words
     and not with an agent's summary. Say that it includes each later message that changes the task.
@@ -66,11 +66,14 @@ choices. Omit optional additions until requested.
     recommend "messages only", which leaves out tool calls and reasoning. The other mode is "in full".
     Say that both can contain the prompt too, but do not replace it. If an agent wrote the brief, the
     person's words can be in another thread.
+  - **Journal snapshot.** Recommend no unless the project wants to share the origin, the human merge
+    decision and standing merge permission. A yes includes a summary in the description. Record
+    "Journal snapshot: publish" or "Journal snapshot: do not publish".
 
-  For each yes, ask whether a person must approve the text before upload. Recommend it for a public
-  repository. Record each answer as its own line in **Verification**, such as "Original prompt:
+  For each text the project wants to publish, ask whether a person must approve it before upload.
+  Recommend approval for a public repository. Record each answer as its own line in **Verification**, such as "Original prompt:
   publish", "Transcript: publish messages only, after approval" and "Transcript: do not publish".
-  Without a yes, agents do not publish that text.
+  Each item needs its own yes.
 - For comments, prose and domain terms, link the project's style guide and glossary from
   **Review** and **Specs**. If it has none, propose short rules and a glossary. Keep the format of
   an existing glossary.

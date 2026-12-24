@@ -67,6 +67,6 @@ changes it.
 - **You hear a decision, but another agent has the journal.** Pass it the person's words, the full SHA and
   the day. Do not pass your thread.
 - **`.var/` was deleted.** Record the events again from your own messages.
-- **No journal, no Node or no ignored `.var/`.** Write the sentence for the pull request by hand and say
-  what is missing. Do not invent events, and leave a valid published snapshot as it is. If it names a
-  decision that no longer applies, say so in that sentence.
+- **No journal, no Node or no ignored `.var/`.** Do not invent events or overwrite a valid
+  snapshot. If the project enabled publication of the snapshot, write the summary by hand. Say what
+  is missing and whether a published decision still applies.

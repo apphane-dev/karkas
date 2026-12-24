@@ -26,8 +26,9 @@ requests get their evidence. Until then, follow "Where to publish" in `deliver-t
 
 - Original prompt: do not publish.
 - Transcript: do not publish.
+- Journal snapshot: do not publish.
 
-`onboard-project` asks about each of the two and records the answers here.
+`onboard-project` asks about each choice and records the answers here.
 
 ## Review
 

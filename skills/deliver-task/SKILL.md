@@ -216,9 +216,9 @@ which adds the time, and never publish the journal.
 | --- | --- |
 | The work starts | `start` with the origin and the request |
 | A message changes the task | `change` with that message |
-| A person decides about the merge | `decision`, then `prepare` for the current PR head and publish before anyone merges |
+| A person decides about the merge | `decision`, then `prepare` for the current PR head and publish if enabled before anyone merges |
 | Before every push | `prepare` a snapshot for the commit that you push |
-| After the push, when the pull request is open | Publish the snapshot in place of the last one |
+| After the push, when the pull request is open | If enabled, update the snapshot in place |
 
 Record nothing else. Status, pushes, CI, reviews and tool output stay out.
 
@@ -230,10 +230,14 @@ guess. Later messages, retries and CI events do not change the origin.
 the agent that passes them on. A reviewer's APPROVE, green CI, a recommended order, a request to fix or
 rebase, and silence are not decisions. A decision with a condition counts once the condition is met.
 
-**Snapshot.** Publish it where the platform attaches reports to a request, as an entry of its own. It needs
-no yes in **Verification**, because it holds only fixed values, a commit and a date. It does not say
-whether the merge happened and gives no permission to merge. In the evidence section, say in one sentence
-who started the work and what a person decided, and link the entry. Do not repeat the JSON there.
+**Snapshot.** Publish only if **Verification** in `KARKAS.md` says "Journal snapshot: publish".
+Check before each upload or update. Otherwise keep the snapshot local and omit the summary and link,
+even when the project publishes the original prompt or transcript.
+
+When enabled, publish a separate artifact. In the evidence section, say who started the work and what
+a person decided about the merge. Link the artifact there. If artifacts are unavailable, give only
+the summary and the reason. Never put the JSON in the description. The snapshot gives no permission
+to merge and does not say whether the merge happened.
 
 ### Original prompt and transcript
 

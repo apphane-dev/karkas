@@ -44,19 +44,22 @@ write access. Without them, the evidence goes in the pull request description.
 
 ### Choose what else to keep with a pull request
 
-The skill asks two separate questions and records each answer under **Verification**. Without a yes,
-agents do not publish that text.
+The skill asks three separate questions and records each answer under **Verification**. Without a yes,
+agents keep that item private.
 
-| Text | We recommend | Why |
+| Item | We recommend | Why |
 | --- | --- | --- |
 | Original prompt | Yes | A reviewer can compare the result with your words and not with an agent's summary. It includes each later message in which you change the task |
 | Transcript, messages only | No, but choose this mode if you want a transcript | It leaves out tool calls and reasoning, but holds everything you wrote in the thread |
 | Transcript, in full | No | Long tool output makes secrets easy to miss |
+| Journal snapshot | No | It shares who started the work, the merge decision and standing merge permission. It includes a summary in the description |
+
+To opt in to the snapshot, set `Journal snapshot: publish`. A missing setting keeps it private.
 
 A transcript can contain the prompt, but does not replace it. If an agent wrote the brief, your words can be in
 another thread.
 
-Add "after approval" to a yes, and the agent shows you the checked text and waits for your answer
+For the prompt or transcript, add "after approval" to a yes, and the agent shows you the checked text and waits for your answer
 before each upload. We recommend that for a public repository. For example,
 `Transcript: publish messages only, after approval`.
 
