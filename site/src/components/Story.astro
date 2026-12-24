@@ -54,8 +54,8 @@ const steps = [
 	{
 		title: t("You merge it", "Сливаете вы"),
 		text: t(
-			"The agent stops at a reviewed branch or a pull request. The report names the tested commit, shows a visible change before and after, and says what nobody checked. The rest is your decision.",
-			"Агент останавливается на проверенной ветке или PR. В отчёте есть проверенный коммит, снимки до и после, если изменение видно, и список того, что не проверили. Дальше решаете вы.",
+			"If you let agents push, this one opens a pull request and waits for CI. Otherwise it leaves you a reviewed branch. The report names the tested commit, shows a visible change before and after, and says what nobody checked. The rest is your decision.",
+			"Если вы разрешили отправлять ветки, агент откроет PR и дождётся CI. Если нет, оставит ветку после ревью. В отчёте есть проверенный коммит, снимки до и после, если изменение видно, и список того, что не проверили. Дальше решаете вы.",
 		),
 		href: prefix + "/docs/workflow/",
 		name: t("A day of work, in full", "Весь рабочий день целиком"),

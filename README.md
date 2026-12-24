@@ -94,7 +94,7 @@ mise run backlog
 | You write | What the skills tell the agent to do |
 | --- | --- |
 | "Shape the product from the brief." | Ask what the brief leaves open, write short specs and put later parts in the backlog |
-| "People should be able to share a note." | Design the change, ask you about the choices that are yours, build it and get it reviewed |
+| "People should be able to share a note." | Design the change, ask you about the choices that are yours, build it, get it reviewed and, if you allow it, open a pull request and wait for CI |
 | "Let me try two ways to share a note." | Build separate previews and wait for your choice |
 | "What should I work on?" | Read the backlog and recommend an entry |
 | "Test the app against the spec." | Perform every scenario in a real browser and report what fails |

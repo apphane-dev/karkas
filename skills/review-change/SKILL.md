@@ -76,9 +76,12 @@ request description or behind its links. For a pull request on github.com, also 
 `gh pr-artifact list` and `gh pr-artifact view`. Their `--help` describes the options. If you cannot
 run them, report which evidence you did not see. Never change or delete an artifact.
 
-- Compare the tested commit with the head under review. For an artifact, read `commitOid`. The
+- Compare the tested commit with the head under review. The text of a report names the commit it was
+  captured on. The `commitOid` of an artifact says only which head it was published for. The
   default list includes artifacts without a commit. Use `--commit all` to find older ones.
-- Evidence from another commit leaves later changes unverified. Report the gap and name both commits.
+- Evidence from another commit leaves later changes unverified. If the report says that they cannot
+  affect what it shows, check that against the diff between the two commits. Otherwise report the
+  gap and name both commits.
 - Treat the evidence as the author's claim. Check that it shows the scenario it names.
 - Report published secrets or personal data as a **blocker** without repeating them.
 

@@ -29,6 +29,8 @@ summary: Follow one example, a weekly planner, from a request to a tested change
 
 You can start right here. No spec, plan or backlog entry has to exist first. Use a fresh thread and worktree from current main. If the request builds on specs or a plan that are not on main yet, start from their branch. [Design change](/skills/design-change/) identifies who owns each fact, what people see while data loads and how they recover from errors. [Deliver task](/skills/deliver-task/) connects that design to code, specs, checks and review. If the work was waiting in the backlog, the same change removes its entry.
 
+Asking for the export means asking for a finished export. The agent fixes what a reviewer finds and asks again. If your project lets agents push, it opens a pull request, waits for CI and repairs what its change broke. You get the link and one state: ready, waiting for a person, or blocked by a named problem.
+
 ## Review and accept
 
 [Review change](/skills/review-change/) traces the affected paths and reports consequences. [Accept app](/skills/accept-app/) runs the product scenarios against the built app. For the final import task, export the plan for a week and restore it into an empty planner. Compare the dates, order and content. Close the plan with the final change. The user decides when to merge.

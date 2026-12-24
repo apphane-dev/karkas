@@ -125,7 +125,7 @@ Evidence: the merge request description, with media as attachments.
 ## Review
 
 Follow [the review rules](AGENTS.md#review) for severity, specialists and replies.
-Keep blockers on all reachable paths. Start a review loop only on request.
+Keep blockers on all reachable paths.
 Track findings and the comment pass in one list per reviewed commit.
 ```
 
@@ -199,7 +199,9 @@ are safe to delete. [The rule](../skills/onboard-project/references/project/AGEN
 round on something a linter can say.
 
 **Another model reviews.** A model tends to accept the mistakes it makes. A finding needs a consequence, and
-a follow-up stays on the open findings, or reviews never end.
+a follow-up stays on the open findings, or reviews never end. The loop ends at an approval. After three
+rounds in a row without one, you get both positions and decide. Say in **Review** of `KARKAS.md` if your
+project wants another limit or a loop only on request.
 
 **Simplify the rule, not the code around it.** Agents answer a rare case with a mechanism, and the mechanism has
 rare cases of its own. When a rule costs more than a person gains from it, the rule changes.
@@ -208,7 +210,15 @@ rare cases of its own. When a rule costs more than a person gains from it, the r
 behaviour it also advances the browser clock. Scenarios can all pass while the page left open since Friday fails
 on Monday.
 
-**You merge.** Agents stop at a pull request.
+**A request to build is a request to finish.** The agent goes on through checks, review, the pull request and CI,
+because a branch that nobody followed to a green check leaves that work to you. It asks about open
+questions and continues work that does not depend on the answers. It stops earlier for a missing permission, or for a
+review or check that it cannot settle, and names the reason.
+
+**Pushing needs your permission.** The setup asks once and records the answer in `AGENTS.md`. Without an answer, the
+agent stops at a reviewed local branch and asks.
+
+**You merge.** Agents stop at a pull request, unless you directly tell one to merge.
 
 ## Not opinions
 
@@ -235,7 +245,8 @@ Sharing a copy and editing together have different costs. The agent asks which r
    dependencies, active branches and shared files. It recommends work and waits. Ask it to
    start work in parallel when you want more agents.
 4. **"Deliver the export."** [Deliver task](../skills/deliver-task/SKILL.md) starts on main
-   in a worktree, gets the affected areas reviewed and reports the result. After you merge,
+   in a worktree and gets the affected areas reviewed. If agents may push, it opens a pull request
+   and stays with it until CI finishes. Then it reports the result. After you merge,
    ask for an updated plan. The final delivery checks the round trip and removes the plan.
 
 ### Maintain a project
