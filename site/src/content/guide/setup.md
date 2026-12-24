@@ -31,12 +31,13 @@ The request starts the [onboarding skill](/skills/onboard-project/). Include any
 
 The agent adds only what your repository lacks. The files are copies that you own and edit.
 
-| It adds                                             | Unless you already have                          |
-| --------------------------------------------------- | ------------------------------------------------ |
-| `KARKAS.md` with links to your rules and checks     | That file                                        |
-| `AGENTS.md` with rules for agents                   | Agent instructions. Then it adds a link to yours |
-| `specs/backlog/` and the command `mise run backlog` | A task format                                    |
-| `specs/README.md`, which says what goes where       | A place for product rules                        |
+| It adds                                                 | Unless you already have                                                   |
+| ------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `KARKAS.md` with links to your rules and checks         | That file                                                                 |
+| `AGENTS.md` with rules for agents                       | Agent instructions. Then it adds a link to yours                          |
+| `specs/backlog/` and the command `mise run backlog`     | A task format                                                             |
+| `specs/README.md`, which says what goes where           | A place for product rules                                                 |
+| `.var/` in `.gitignore`, for builds, reports and caches | Other folders for them. Then it proposes a move and waits for your answer |
 
 To check the result, go to the worktree where the agent worked. Run the command of your own task list, or `mise run backlog` if the agent added ours. A new backlog prints "The backlog is empty."
 

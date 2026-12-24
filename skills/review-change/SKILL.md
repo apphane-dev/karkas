@@ -35,7 +35,8 @@ For a specialist brief, apply only the requested checks and say which area you c
    A catalog match alone is no reason to replace working code. Apply the same standard to your proposed fixes.
 5. **Tests.** Check coverage of the scenarios and read each changed assertion as described below.
 6. **Checks.** Did the change disable a rule, lower a threshold, skip a test or add an ignore entry without
-   a reason that holds?
+   a reason that holds? If the project keeps generated files in
+   `.var/`, does a new tool, task or script write elsewhere without one?
 7. **Interface.** Can people use the app with a keyboard and a screen reader? Does late content move a
    control under the pointer? Flag duplicate copy and instructions meant for developers.
 8. **Writing.** Read each changed comment, document and UI string against the project's writing rules

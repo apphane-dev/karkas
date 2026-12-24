@@ -167,6 +167,10 @@ run = "mise skills sync"
 [shell_alias]
 mr = "mise run"
 
+[tasks.clean]
+description = "Delete everything that tools and agents generated in .var/"
+run = "rm -rf .var"
+
 [tasks.web-guidance]
 description = "Search or read the installed web platform guides"
 env = { DISABLE_TELEMETRY = "1" }

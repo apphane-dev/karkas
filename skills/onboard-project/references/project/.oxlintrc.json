@@ -34,8 +34,6 @@
 	},
 	"ignorePatterns": [
 		".astro/**",
-		"dist/**",
-		"dist-server/**",
 		".var/**",
 		".agents/**",
 		".claude/**"

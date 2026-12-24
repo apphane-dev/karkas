@@ -24,6 +24,7 @@ verification skill for saving and reopening a document.”
 | AGENTS.md | Code boundaries, languages, writing rules, accessibility, compatibility decisions, delegation and release authority |
 | KARKAS.md | Task reader and format, owning documents, verification commands, place for evidence, review severity and specialists |
 | mise.toml | Pinned tools, skills, tasks and project dependencies |
+| .gitignore | `.var/` for [generated files](../skills/onboard-project/references/project/AGENTS.md#generated-files), and the links to skills |
 | t3.json | Worktree mode and actions for setup, development, tests and checks |
 
 Use `mise.local.toml` for machine-specific overrides. Check ignore rules before adding

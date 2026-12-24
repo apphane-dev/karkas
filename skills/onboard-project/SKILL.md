@@ -20,6 +20,8 @@ For an empty repository, recommend a stack from the brief or the request and wai
 user's choice. [Our options](https://github.com/apphane-dev/karkas/blob/main/docs/stack.md) are Astro
 for static pages, a Reatom app for browser state, and server rendering for request-specific HTML.
 Then create the smallest app that runs: one page and one browser test of what a person sees there.
+Ignore `.var/` in the first commit, and point the build, test results, reports and caches there as
+"Generated files" in our `AGENTS.md` says.
 Define the tasks `prepare`, `dev`, `test:run`, `validate` and `ci` for it. Use the package manager
 that the user names, or Nub as in our `mise.toml`. Record the choices and their reasons in the
 project README. Keep development credentials out of Git.
@@ -54,6 +56,9 @@ choices. Omit optional additions until requested.
 - For comments, prose and domain terms, link the project's style guide and glossary from
   **Review** and **Specs**. If it has none, propose short rules and a glossary. Keep the format of
   an existing glossary.
+- For an existing project, propose "Generated files" from our `AGENTS.md`. List what its tools write
+  elsewhere and what a move would affect, such as CI or deployment. Move present outputs only when
+  the user agrees. Without agreement, leave that section out of the files you add.
 - For a custom stack, identify the real commands for each step. Point verification at
   the existing checks. Confirm the reader understands the project's task format.
 
@@ -71,6 +76,7 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `specs/README.md` | The project has no place for product rules |
 | `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has `specs/README.md`, our backlog format and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
 | `.config/scripts/verify.mjs`, task `verify` | The project has Node and a task `ci` |
+| Task `clean` | The project follows "Generated files", has no task `clean` and keeps nothing in `.var/` that a command cannot make again |
 | `t3.json` | The user asks for worktree actions in T3 Code |
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
 | Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors. `modern-web-guidance` also needs its tool, the task `web-guidance` and `.config/mise/modern-web-guidance.patch` |
@@ -87,7 +93,9 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 - `backlog` brings its own Node, so it works in a project without one.
 - Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. They hold links to paths on one machine,
   and Git shows them after a first sync in a linked worktree. If the project keeps its own skills
-  there, ignore only the links and `.mise-skills.json`. Add `.var/` with `verify`.
+  there, ignore only the links and `.mise-skills.json`.
+- Add `.var/` to `.gitignore` in every new app. In an existing project, add it with `verify` or when the
+  user agrees to "Generated files".
 
 ## Optional additions
 
