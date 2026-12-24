@@ -31,8 +31,8 @@ decision (1)
 
 You need Git, an agent tool and [mise](https://mise.jdx.dev/getting-started.html) 2026.12.9 or newer.
 
-**1. Add the settings.** Merge them into `mise.toml` in the root of your repository. For a new app, run `git init` in
-an empty folder and create the file.
+**1. Add the settings.** Merge them into `mise.toml` in the root of your repository. For a new app, run
+`git init -b main` in an empty folder and create the file.
 
 ```toml
 [settings]
@@ -58,11 +58,14 @@ mise skills sync
 
 If the install fails, see [the 24-hour wait and the `403` error](docs/workflow.md#add-the-skills-to-a-repository).
 
-**3. Commit the settings and the lockfile.** For a new app, you can also put a
+**3. Commit the settings and the lockfile.** The skill directories hold links to paths on your machine, so keep them out
+of Git. If you keep your own skills there, ignore only the links. For a new app, you can also put a
 [brief](docs/onboarding.md#choose-a-starting-point) in `specs/brief.md` and commit it.
 
 ```bash
-git add mise.toml mise.lock
+printf '\n.agents/skills/\n.claude/skills/\n' >> .gitignore
+git add .gitignore mise.toml mise.lock
+git add specs/brief.md # only if you have one
 git commit -m "Add the Karkas skills"
 ```
 
@@ -73,9 +76,10 @@ git commit -m "Add the Karkas skills"
 - An empty repository: "Use onboard-project to set up this repository. Recommend a stack and wait for my choice.
   Stop before product work."
 
-The agent adds only what the repository lacks and never replaces a file.
+The skill tells the agent to add only what the repository lacks and never to replace a file.
 
-**5. Check the result.** If you have your own task list, run its command. A new backlog prints "The backlog is empty."
+**5. Check the result** in the checkout where the agent worked. If you have your own task list, run its command. A new
+backlog prints "The backlog is empty."
 
 ```bash
 mise run backlog

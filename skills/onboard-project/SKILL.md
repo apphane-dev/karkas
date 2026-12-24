@@ -69,7 +69,7 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `CLAUDE.md`, which imports `AGENTS.md` | The project has none, and the user's harness reads that name |
 | `specs/backlog/README.md`, `.config/scripts/backlog.mts`, task `backlog` | The project has no task format |
 | `specs/README.md` | The project has no place for product rules |
-| `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has both files above from `specs/` and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
+| `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has `specs/README.md`, our backlog format and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
 | `.config/scripts/verify.mjs`, task `verify` | The project has Node and a task `ci` |
 | `t3.json` | The user asks for worktree actions in T3 Code |
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
@@ -85,7 +85,9 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 - The copied documents name commands, files and skills. Change or remove each mention of one that the
   project does not have. Every task they name must appear in `mise tasks`.
 - `backlog` brings its own Node, so it works in a project without one.
-- mise keeps the skill links out of Git itself. Add `.var/` to `.gitignore` with `verify`.
+- Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. They hold links to paths on one machine,
+  and Git shows them after a first sync in a linked worktree. If the project keeps its own skills
+  there, ignore only the links. Add `.var/` with `verify`.
 
 ## Optional additions
 

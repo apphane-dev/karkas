@@ -65,7 +65,7 @@ compare them with the installed skill.
 - `mise run backlog` lists the deferred work. It needs no Node in the project, because the task brings its own.
 - `mise run check:specs` checks the [spec format](../skills/onboard-project/references/project/specs/README.md)
   and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md). It needs the
-  packages `marked` and `github-slugger`.
+  packages `marked` and `github-slugger`, so the skill adds it only to a project with a `package.json`.
 - `mise run verify` runs `mise run ci` and returns its exit status. It prints a directory under
   `.var/verification/`. Each run records the command, timestamps, revision and dirty state before and after the
   checks, the log and a list of files.
