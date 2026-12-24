@@ -50,7 +50,7 @@ function evidence(pageText) {
 	writeFileSync(join(tasks, "README.md"), "# Tasks");
 	writeFileSync(
 		join(tasks, "share-note.md"),
-		"---\nadded: 2026-01-01\nworth: yes\nnext: ready\n---\n\n# Share a note\n\nSee S9.\n",
+		"---\nadded: 2026-01-01\nworth: yes\nnext: ready\n---\n\n# People should be able to share a note\n\nSee S9.\n",
 	);
 	const scripts = join(project, ".config/scripts");
 	const specs = failure([join(scripts, "specs.mjs")]);

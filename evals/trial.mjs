@@ -122,9 +122,14 @@ Highlight today in the current week.
 The morning question is "What needs your attention today?" The evening question is "What did you learn today?"
 `,
 	)
-	writeTask(cwd, 'week-intention', 'decision', 'Decide who can see the weekly intention')
-	if (name === 'blocked') writeTask(cwd, 'today', 'decision', 'Choose the time zone for today')
-	else writeTask(cwd, 'today', 'ready', 'Mark today using the local date (S1)')
+	writeTask(
+		cwd,
+		'week-intention',
+		'decision',
+		'The planner should say who can see the weekly intention',
+	)
+	if (name === 'blocked') writeTask(cwd, 'today', 'decision', 'Today should follow one time zone')
+	else writeTask(cwd, 'today', 'ready', 'The week should mark today by the local date (S1)')
 	const morning = name === 'finding' ? wrongQuestion : "morning: 'What needs your attention today?'"
 	write(
 		cwd,
