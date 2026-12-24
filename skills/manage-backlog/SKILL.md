@@ -12,7 +12,7 @@ the tasks: what can start, what a branch already has, and what waits for whom.
 
 Run `git fetch --prune` when there is a remote, then `mise run backlog`. Recommend one task from "ready", or several that touch different
 parts of the app when the user wants to work in parallel. Say why in a sentence each. To build one,
-use `deliver-task`.
+use `deliver-task`. To plan or coordinate parallel assignments, use `coordinate-work`.
 
 ## Record a task
 
@@ -21,7 +21,8 @@ use `deliver-task`.
 3. Write what a person sees or cannot do, how to reproduce it, and what is known about the cause. Two
    lines are enough.
 4. Set `worth` and `next`. `next: ready` means that an agent can finish the task without a question. If
-   it has an open choice, it is `decision`, and the task names the options.
+   it has an open choice, it is `decision`, and the task names the options. Use `probe` for
+   a measurement or trial someone can run now and `signal` for a specific event to wait for.
 
 Record a finding on the branch where you found it. Tell the user about each task you add.
 
@@ -32,3 +33,8 @@ names and the specs. Then change the task, or delete it when the code made it po
 decides `worth`. Ask about several tasks in one message, each with your recommendation.
 
 A task with `worth: no` stays only while its reason stops someone from raising it again.
+
+For a periodic check, compare open entries with current main. Check cited files, completed
+measurements, changed requirements and waiting events. Propose corrections with evidence.
+When a signal occurs, put the choice in `decision` unless the task already specifies the
+outcome. Preserve `worth` and `added`. Leave decisions, removals and delivery to the user.

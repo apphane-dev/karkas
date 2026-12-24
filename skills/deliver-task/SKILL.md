@@ -5,7 +5,8 @@ description: Use when asked to build, fix or finish something in the app through
 
 # Deliver a task
 
-One task, one branch, one pull request.
+One task, one branch, one pull request. For a request that needs several PRs, use `plan-delivery`
+first. A request to try alternatives belongs to `experiment`.
 
 ## 1. Take it
 
@@ -13,12 +14,14 @@ One task, one branch, one pull request.
 - For a backlog task, run `git fetch --prune` when there is a remote, then `mise run backlog`. Take the named
   task, or the best one from "ready". When the named task is not in "ready", say why and settle that with the
   user first. Delete its file in the first commit: that marks the task as taken for everyone who can see the
-  branch. Keep its text at hand.
+  branch. Keep its text at hand. Read the plan it names in `specs/changes/` and check the
+  result of each prerequisite on main. Report a missing prerequisite before claiming the task.
 - A request that is not in the backlog needs no task file.
 
 ## 2. Design it
 
-Use `design-change`. An open question goes to the user now, not after the code.
+Use `design-change`. Resolve open questions before writing dependent code. If the user
+chooses an experiment, leave the delivery branch parked and tell the coordinator who holds it.
 
 ## 3. Build it
 
@@ -30,7 +33,8 @@ Use `design-change`. An open question goes to the user now, not after the code.
 3. Open the running app and perform the scenarios at a laptop and a phone width. Look at it: overlap,
    cut-off text, weak contrast. When the change stores data, reload and check again.
 4. Remove what the change makes unused.
-5. Run `mise run validate` and fix what it reports. Never disable a rule, lower a threshold or skip a
+5. If this is the last task of a plan, follow "Finish the change" in `plan-delivery`.
+6. Run `mise run validate` and fix what it reports. Never disable a rule, lower a threshold or skip a
    test to pass. When a check is wrong for this project, fix the check and say why in the pull request.
 
 ## 4. Get it reviewed

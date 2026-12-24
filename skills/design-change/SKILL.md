@@ -46,8 +46,9 @@ choose it and move on.
 
 - **The user decides open questions.** Ask before you write code that depends on the answer. The
   message must make sense without the rest of the conversation: the goal, what you found, each approach
-  with its result and cost, your recommendation. Offer a throwaway prototype when the approaches cannot
-  be compared without trying them.
+  with its result and cost, your recommendation. Offer an experiment when the approaches cannot
+  be compared without trying them. Start `experiment` only if the user accepts. Pause delivery
+  until the user asks to build the chosen approach.
 - **The user told you to decide.** Choose, and list the choice in the pull request.
 - **Another agent gave you the task.** Return the question to it.
 

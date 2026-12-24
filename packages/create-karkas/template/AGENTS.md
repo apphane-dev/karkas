@@ -8,7 +8,10 @@
 | ------------------------------------------------ | ---------------- |
 | there is a brief or an idea, and no product spec | `shape-product`  |
 | a change to what the app shows or does           | `design-change`  |
-| any work that ends in a branch or a pull request | `deliver-task`   |
+| trying alternatives before choosing one         | `experiment`     |
+| dividing a change into several pull requests     | `plan-delivery`  |
+| organizing work or checking several branches    | `coordinate-work` |
+| building a single task for delivery              | `deliver-task`   |
 | choosing, recording or sorting work              | `manage-backlog` |
 | judging someone's change                         | `review-change`  |
 | testing the whole app against the spec           | `accept-app`     |
@@ -131,5 +134,6 @@ that repeats the next line.
 
 ## Documents
 
-Documents describe the app without history or comparison with earlier code. Plans are backlog tasks.
+Documents describe the app without history or comparison with earlier code. Multi-PR plans go in
+`specs/changes/`. Each task has one backlog file.
 When code changes, correct the documents that describe it in the same change.
