@@ -14,7 +14,7 @@ summary: Karkas gives agents defaults for design, delivery and review. Your repo
 - **Decide compatibility explicitly.** For saved data, shared links and APIs, follow the project rule or the user's decision. If the choice affects the code and remains open, ask before implementing that part.
 - **Keep experiments disposable.** Compare alternatives with the same sample data. Agree on the result before changing the product contract.
 
-- **Finish what was asked.** A request for a change covers checks, review and, when permitted, the pull request and CI. The agent stops earlier only for an open question, a missing permission, or a review or check that it cannot settle.
+- **Finish what was asked.** A request for a change covers checks, review and, when permitted, the pull request and CI. The agent asks about open questions and continues work that does not depend on the answers. It stops earlier for a missing permission, or for a review or check that it cannot settle.
 
 ## What ships together
 

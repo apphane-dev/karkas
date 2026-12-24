@@ -136,12 +136,14 @@ each review comment against the current commit.
 
 - For a defect that this change caused, fix it, repeat the affected checks and the review above,
   then push and update the evidence.
-- For a failure with another cause, show what the same check does on the base or in a second run.
-  Name it in the report. Do not fix it here or add a commit for it.
+- For a failure with another cause, show the evidence, such as the same failure on the base. A second
+  run that passes proves nothing about the cause. Name the failure in the report. Do not fix it here or
+  add a commit for it. Report a failure that you cannot explain as unresolved.
 - After three follow-up pushes that still need another fix, stop and explain why.
 
 Then read the live pull request. It is ready when it is open, up to date with its base and mergeable,
-its required checks pass and nobody's required review is missing. Do not wait for a person's review.
+its required checks pass, an independent reviewer approved it and no review that the host requires is
+missing. Do not wait for a person's review.
 
 Stop there. Report the link, the head commit, any changes since the last reviewed commit and one
 state: ready, waiting for a named person, or blocked by a named problem. Say so if the project has
@@ -168,10 +170,11 @@ records one commit, so it can compare the result with the base.
 - **Privacy.** Before any upload, read the text and open each file. Look for secrets, personal
   data, internal addresses and home directory paths. Repeat the capture with sample data if you
   find any. Older versions can stay visible after an update.
-- **New commits.** After each new commit in the pull request, publish every report again for the new
-  head, or a reader of that head may not see it. Update the published report and do not add a second
-  one. If the commit can affect what a report shows, repeat the checks or captures. If it cannot, keep
-  the content. Its first line then names the commit it was captured on and what changed since.
+- **New commits.** When the head moves past the tested commit, during the review too, ask whether the
+  new commits can affect what a report shows. If they can, repeat the checks or captures. If they
+  cannot, keep the content. Its first line then names the commit it was captured on and what changed
+  since. After each push to the pull request, publish every report again for the new head, or a reader
+  of that head may not see it. Update the published report and do not add a second one.
 
 ### Where to publish
 

@@ -211,8 +211,9 @@ behaviour it also advances the browser clock. Scenarios can all pass while the p
 on Monday.
 
 **A request to build is a request to finish.** The agent goes on through checks, review, the pull request and CI,
-because a branch that nobody followed to a green check leaves that work to you. It stops earlier for an open
-question, a missing permission, or a review or check that it cannot settle, and names the reason.
+because a branch that nobody followed to a green check leaves that work to you. It asks about open
+questions and continues work that does not depend on the answers. It stops earlier for a missing permission, or for a
+review or check that it cannot settle, and names the reason.
 
 **Pushing needs your permission.** The setup asks once and records the answer in `AGENTS.md`. Without an answer, the
 agent stops at a reviewed local branch and asks.
