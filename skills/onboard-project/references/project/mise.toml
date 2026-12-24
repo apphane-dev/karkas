@@ -95,7 +95,7 @@ frontmatter.description = "Use when building or reviewing a family of controls o
 [skills.scroll-areas]
 source = "github:dembrandt/dembrandt-skills"
 ref = "main"
-frontmatter.description = "Use when tables, panels or lists overflow or scroll independently of the page."
+frontmatter.description = "Use when tables, panels or lists overflow or scroll independently of the page, or an action can scroll the viewport."
 
 [skills.form-design]
 source = "github:dembrandt/dembrandt-skills"
@@ -145,7 +145,7 @@ frontmatter.description = "Use when choosing or reviewing colors and visual cues
 [skills.micro-interactions]
 source = "github:dembrandt/dembrandt-skills"
 ref = "main"
-frontmatter.description = "Use when adding or reviewing motion that signals a control change, progress or completion."
+frontmatter.description = "Use when adding or reviewing motion that signals a control change, progress or completion, or when controls shift on hover, focus or activation."
 
 [skills.nielsen-usability-heuristics]
 source = "github:dembrandt/dembrandt-skills"
