@@ -52,8 +52,9 @@ choice this project defends. Keep, restyle or replace them as the design needs.
 There is no server. An app that needs none stores its data in the browser, and then neither MSW
 nor sign-in has a reason to stay.
 
-Reatom drops a stored value about 25 days after its last change unless the `time` option of its storage extension
-says otherwise. Set `time` for everything a person would miss.
+For user data, set `withLocalStorage({ key, time })` with the intended lifetime in milliseconds.
+Reatom 1001.3.0 defaults to 2,147,483,647 ms. After about 25 days without a write, a fresh
+read returns the initial value even if the record is still in the browser.
 
 ## Commands
 
