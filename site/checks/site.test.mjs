@@ -135,6 +135,7 @@ test("built site", { concurrency: 4 }, async (t) => {
 			const name = prefix ? "Проект в разработке" : "Under construction";
 			const notice = page.getByRole("note", { name });
 			for (const viewport of [
+				{ width: 320, height: 320 },
 				{ width: 320, height: 480 },
 				{ width: 1280, height: 720 },
 			]) {
@@ -142,6 +143,7 @@ test("built site", { concurrency: 4 }, async (t) => {
 				await page.evaluate(() => document.fonts.ready);
 				const box = await notice.boundingBox();
 				assert.ok(box && box.y >= 0 && box.y + box.height <= viewport.height);
+				assert.ok(box.x >= 0 && box.x + box.width <= viewport.width);
 			}
 		});
 		run(lang + " commands, requests and downloads", (page) => setup(page, origin, prefix));

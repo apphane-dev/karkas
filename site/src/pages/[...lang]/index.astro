@@ -27,13 +27,6 @@ const [latest] = await updates(lang);
 >
 	<div class="hero">
 		<div class="wrap">
-			<p class="notice" role="note" aria-labelledby="development">
-				<strong id="development">{t("Under construction", "Проект в разработке")}</strong>
-				{t(
-					"Karkas is still in early development. Expect frequent changes to the skills and project setup.",
-					"Мы только начали работу над Karkas. Навыки и настройка проектов будут часто меняться.",
-				)}
-			</p>
 			<h1>{t("Something has to hold it up", "На чём всё держится")}</h1>
 			<div class="intro">
 				<p>
@@ -50,6 +43,15 @@ const [latest] = await updates(lang);
 					)}
 				</p>
 			</div>
+			<p class="notice" role="note" aria-labelledby="development">
+				<span>
+					<strong id="development">{t("Under construction", "Проект в разработке")}</strong>
+					{t(
+						"Karkas is in early development. Expect frequent changes to skills and project setup.",
+						"Мы только начали работу над Karkas. Навыки и настройка проектов будут часто меняться.",
+					)}
+				</span>
+			</p>
 			<Letters />
 		</div>
 	</div>
@@ -108,14 +110,50 @@ const [latest] = await updates(lang);
 		padding-bottom: clamp(2rem, 4vw, 3.5rem);
 	}
 	.notice {
-		border-inline-start: 0.25rem solid;
-		padding-inline-start: 0.75rem;
-		margin-bottom: 1.25rem;
+		position: relative;
+		z-index: 1;
+		width: min(28rem, 45%);
+		margin: 2rem auto -7%;
+		transform: rotate(-4deg);
+		border: 3px solid;
+		border-radius: 0.6rem;
+		background: repeating-linear-gradient(-55deg, var(--ink) 0 0.75rem, var(--yellow) 0.75rem 1.5rem);
+		box-shadow: 0 3px var(--ink), 0 8px 8px #2a12304d;
+		padding-block: 0.65rem;
+		text-align: center;
 		font-size: 1rem;
-		line-height: 1.4;
+		line-height: 1.3;
+	}
+	.notice span {
+		display: block;
+		border-block: 2px solid;
+		text-wrap: balance;
+		background: #fff9e7;
+		padding: 0.6rem 1.4rem;
 	}
 	.notice strong {
 		display: block;
+		font-size: clamp(1rem, 2.2vw, 1.5rem);
+		font-weight: 850;
+		text-transform: uppercase;
+	}
+	.notice::before,
+	.notice::after {
+		content: "";
+		position: absolute;
+		top: calc(50% - 0.275rem);
+		width: 0.55rem;
+		aspect-ratio: 1;
+		border: 2px solid;
+		border-radius: 50%;
+		background: #ccc2ca;
+		box-shadow: inset 1px 1px white, 0 1px var(--ink);
+	}
+	.notice::before {
+		left: 0.5rem;
+	}
+	.notice::after {
+		right: 0.5rem;
 	}
 	h1 {
 		font-size: clamp(2.55rem, 7.05vw, 6.4rem);
@@ -160,12 +198,54 @@ const [latest] = await updates(lang);
 	.yours p + p {
 		margin-top: 1rem;
 	}
+	/* Leave room for the raised wires directly below the sign. */
+	@media (width > 720px) {
+		.notice:has(+ :global(.letters button:is(:nth-child(3), :nth-child(4))[aria-pressed="true"])) {
+			margin-bottom: 1.25rem;
+		}
+	}
 	@media (max-width: 860px) {
 		.yours {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
+	@media (max-width: 720px), (max-width: 960px) and (max-height: 640px), (max-height: 520px) {
+		.hero .wrap {
+			display: flex;
+			flex-direction: column;
+			reading-flow: flex-visual;
+		}
+		.intro {
+			order: 1;
+		}
+		.notice {
+			margin-top: 1.25rem;
+			font-size: 0.9375rem;
+			transform: rotate(-3deg);
+		}
+	}
+	@media (max-height: 390px) {
+		h1 {
+			margin-top: 0;
+			font-size: 1.75rem;
+		}
+		.notice {
+			margin-top: 0.875rem;
+			padding-block: 0.4rem;
+			line-height: 1.2;
+		}
+		.notice span {
+			padding-block: 0.3rem;
+		}
+	}
 	@media (max-width: 720px) {
+		.notice {
+			width: min(28rem, 96%);
+			margin-bottom: -12%;
+		}
+		.notice:has(+ :global(.letters button:nth-child(-n + 3)[aria-pressed="true"])) {
+			margin-bottom: 1rem;
+		}
 		.intro {
 			grid-template-columns: minmax(0, 1fr);
 		}
