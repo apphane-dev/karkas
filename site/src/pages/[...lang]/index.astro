@@ -27,6 +27,13 @@ const [latest] = await updates(lang);
 >
 	<div class="hero">
 		<div class="wrap">
+			<p class="notice" role="note" aria-labelledby="development">
+				<strong id="development">{t("Under construction", "Проект в разработке")}</strong>
+				{t(
+					"Karkas is still in early development. Expect frequent changes to the skills and project setup.",
+					"Мы только начали работу над Karkas. Навыки и настройка проектов будут часто меняться.",
+				)}
+			</p>
 			<h1>{t("Something has to hold it up", "На чём всё держится")}</h1>
 			<div class="intro">
 				<p>
@@ -99,6 +106,16 @@ const [latest] = await updates(lang);
 		overflow-x: clip;
 		background: var(--yellow);
 		padding-bottom: clamp(2rem, 4vw, 3.5rem);
+	}
+	.notice {
+		border-inline-start: 0.25rem solid;
+		padding-inline-start: 0.75rem;
+		margin-bottom: 1.25rem;
+		font-size: 1rem;
+		line-height: 1.4;
+	}
+	.notice strong {
+		display: block;
 	}
 	h1 {
 		font-size: clamp(2.55rem, 7.05vw, 6.4rem);
