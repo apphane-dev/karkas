@@ -35,4 +35,4 @@ Verify a requested deletion once. A permanent assertion that a removed export or
 
 For a public summary, supply a record with a private note and assert the exact public result. For deletion with undo, first locate the item by role and name. Delete it, check what remains, then undo and check the original order.
 
-Follow the project’s severity rules. Recheck open findings on the current revision. Report any missing review or service check. See the [review instructions](/skills/review-change/) for verdicts and follow-ups.
+Follow the project’s severity rules. Recheck open findings on the current revision. Report any missing review or service check. Review repeats until the reviewer approves. After three rounds in a row without approval, the agent stops before it pushes and gives you both positions. A small fix after an approval needs no new round unless your rules ask for one. See the [review instructions](/skills/review-change/) for verdicts and follow-ups.

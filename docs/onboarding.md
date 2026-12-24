@@ -21,7 +21,7 @@ verification skill for saving and reopening a document.”
 | Project file | Decision |
 | --- | --- |
 | README | Prerequisites, install, code generation, sample data, environment variable names, local servers and CI |
-| AGENTS.md | Code boundaries, languages, writing rules, accessibility, compatibility decisions, delegation and release authority |
+| AGENTS.md | Code boundaries, languages, writing rules, accessibility, compatibility decisions, delegation, whether agents may push and open pull requests, release authority |
 | KARKAS.md | Task reader and format, owning documents, verification commands, place for evidence, review severity and specialists |
 | mise.toml | Pinned tools, skills, tasks and project dependencies |
 | .gitignore | `.var/` for [generated files](../skills/onboard-project/references/project/AGENTS.md#generated-files), and the links to skills |
@@ -48,8 +48,10 @@ write access. Without them, the evidence goes in the pull request description.
   to your forge and review process. Check existing templates first.
 - Add a local verification skill for real services, authentication or persistent data.
   Register it with mise and link it from the workflow. Use sample accounts and isolated storage.
-- Choose specialist reviews for the parts of the app that need them. Decide when to run
-  a review loop. A review request alone grants no permission to publish or merge.
+- Choose specialist reviews for the parts of the app that need them. A review request alone grants
+  no permission to publish or merge.
+- By default, review repeats until approval, up to three rounds in a row. Each round is at least one
+  model run. For another limit, or a loop only on request, say so under **Review** in `KARKAS.md`.
 - Import the actions in T3 Code and check that new threads use Worktree mode. Review
   the checkout before running Prepare. In another harness, run the same project tasks.
 

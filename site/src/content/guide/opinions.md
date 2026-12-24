@@ -14,6 +14,8 @@ summary: Karkas gives agents defaults for design, delivery and review. Your repo
 - **Decide compatibility explicitly.** For saved data, shared links and APIs, follow the project rule or the user's decision. If the choice affects the code and remains open, ask before implementing that part.
 - **Keep experiments disposable.** Compare alternatives with the same sample data. Agree on the result before changing the product contract.
 
+- **Finish what was asked.** A request for a change covers checks, review and, when permitted, the pull request and CI. The agent stops earlier only for an open question, a missing permission, or a review or check that it cannot settle.
+
 ## What ships together
 
 - **Deliver one usable outcome per pull request.** For several PRs, record dependencies and a combined acceptance scenario. For backup and restore, check that the restored notes have the same dates, order and text.
