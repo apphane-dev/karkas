@@ -41,6 +41,9 @@ The app follows a Feature-Sliced Design (FSD) layout under `src/`:
 
 ## Setup
 
+Review the revision before running project commands. In T3 Code, run **Prepare** manually
+in each trusted worktree. It installs dependencies and runs project code.
+
 ```bash
 mise trust && mise install
 mise run prepare

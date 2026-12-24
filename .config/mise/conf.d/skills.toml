@@ -1,5 +1,4 @@
-# Agent skills for working on this repository. `mise install` fetches them, locks their commits in
-# mise.lock and links them into the directories below, which are gitignored.
+# Agent skills for this repository. The skills dependency links them at the monorepo root.
 # The skills that Karkas gives to generated projects are in skills/.
 
 [settings]

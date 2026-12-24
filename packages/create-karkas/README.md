@@ -12,6 +12,7 @@ mise trust && mise install
 Then open it in T3 Code or another agent harness and write "Shape the product from specs/brief.md."
 [What happens next](https://github.com/apphane-dev/karkas#readme).
 
+Use a brief suitable for the repository history. The initial Git commit includes `specs/brief.md`.
 Without `--brief` you get the same project without `specs/brief.md`.
 
 ## Options

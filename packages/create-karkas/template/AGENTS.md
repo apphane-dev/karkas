@@ -35,8 +35,9 @@ When only your own model is available, say so in the result. Never report a revi
 **Parallel work.** One task has one worktree and one agent. Start more threads or subagents only when the
 user asks for parallel work. Tasks that touch the same files go one after another.
 
-**Worktrees.** When `.agents/skills` is missing in a worktree, nothing has prepared it yet. Run
-`mise trust && mise install && mise run prepare`, then read the skill you need from there.
+**Worktrees.** Run project commands only on revisions the user trusts. In a trusted worktree
+without `.agents/skills`, run `mise install && mise run prepare` and read the skill there.
+If mise requires explicit trust, leave that decision to the user.
 
 ## Stack
 

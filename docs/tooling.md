@@ -120,10 +120,11 @@ Two sets of skills live here:
 - `skills/` holds the Karkas process skills. Generated projects install them from this repository's `main`
   branch, so a merge publishes them. See [Workflow](workflow.md).
 - `.config/mise/conf.d/skills.toml` declares the skills for working on this repository. `mise install`
-  fetches them, locks their commits in `mise.lock`, and links them into `.agents/skills/` and
-  `.claude/skills/`. Both directories are gitignored.
+  fetches them and locks their commits in `mise.lock`. Run `mise skills sync` at the root
+  to link them into `.agents/skills/` and `.claude/skills/`. The first `mise run` also
+  triggers this step through `deps.skills`. Both directories are gitignored.
 
-`mise run skills:update` moves the declared skills to the newest commits of their refs. The kahraman skill
+`mise run skills:update` updates the locked commits and refreshes the links. The kahraman skill
 follows a release tag instead: change its `ref` here and in the template's `mise.toml` together with the npm
 package. `mise run lint:skills` fails when they differ or when the lockfile is stale. It runs in `hk check`,
 before a push and in CI.

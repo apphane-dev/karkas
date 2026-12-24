@@ -3,35 +3,30 @@
 	"defaultThreadEnvMode": "worktree",
 	"scripts": [
 		{
-			"id": "prepare",
 			"name": "Prepare",
-			"command": "mise trust --quiet && mise install && mise run prepare",
+			"command": "mise install && mise run prepare",
 			"icon": "configure",
-			"runOnWorktreeCreate": true,
+			"runOnWorktreeCreate": false,
 			"async": false
 		},
 		{
-			"id": "dev",
 			"name": "App",
 			"command": "mise run dev",
 			"icon": "play",
 			"async": true
 		},
 		{
-			"id": "storybook",
 			"name": "Storybook",
 			"command": "mise run storybook",
 			"icon": "play",
 			"async": true
 		},
 		{
-			"id": "validate",
 			"name": "Validate",
 			"command": "mise run validate",
 			"icon": "test"
 		},
 		{
-			"id": "backlog",
 			"name": "Backlog",
 			"command": "mise run backlog",
 			"icon": "lint"

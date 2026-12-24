@@ -80,8 +80,10 @@ get the same project and can start from a conversation.
 
 `mise install` writes `mise.lock`. Commit it: it pins the tools and the skills.
 
-In T3 Code, import the actions of `t3.json` once under Settings → Projects → Actions. T3 Code then prepares each
-new worktree and has buttons for the app, Storybook, the checks and the backlog. By hand:
+In T3 Code, import the actions of `t3.json` once under Settings → Projects → Actions.
+Review the revision before running **Prepare** in a new worktree. It installs dependencies
+and runs project code. The other actions start the app, Storybook, the checks and the backlog.
+You can also run them by hand:
 
 ```bash
 mise run dev         # the app on http://localhost:5173
@@ -138,6 +140,7 @@ cd karkas
 mise settings experimental=true
 mise trust
 mise install
+mise skills sync
 nub install
 nub exec --cwd apps/demo playwright install chromium
 ```
