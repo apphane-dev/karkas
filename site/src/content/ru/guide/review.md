@@ -17,6 +17,7 @@ summary: Проверьте, что пользователь может сдел
 | Какое действие заметнее других?                                | `visual-emphasis-and-hierarchy`, `button-states`                |
 | Можно ли ввести и исправить данные?                            | `form-design`, `notifications-and-recovery`                     |
 | Удобно ли работать с экраном во время загрузки?                | `loading-states-and-perceived-performance`, `scroll-areas`      |
+| Смещаются ли кнопки или страница при нажатии?                  | `micro-interactions`, `scroll-areas`                            |
 | Можно ли пройти сценарий с клавиатуры?                         | `wcag-accessibility`, `modal-and-overlay-patterns`              |
 
 ## Проверьте связанные сценарии

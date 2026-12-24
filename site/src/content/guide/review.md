@@ -17,6 +17,7 @@ The [mise settings for a project](https://github.com/apphane-dev/karkas/blob/mai
 | Which action stands out?                                          | `visual-emphasis-and-hierarchy`, `button-states`                |
 | Can they enter and correct data?                                  | `form-design`, `notifications-and-recovery`                     |
 | Does the screen stay usable while data arrives?                   | `loading-states-and-perceived-performance`, `scroll-areas`      |
+| Do controls or the page move when someone clicks?                 | `micro-interactions`, `scroll-areas`                            |
 | Can they complete the flow with the keyboard?                     | `wcag-accessibility`, `modal-and-overlay-patterns`              |
 
 ## Review a reachable path

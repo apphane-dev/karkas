@@ -118,6 +118,49 @@ async function letters(page, prefix) {
 	}
 }
 
+async function stableLetters(page, prefix) {
+	await page.goto(origin + prefix + "/");
+	const group = page.getByRole("group", { name: prefix ? "Вынуть проволоку" : "Pull out a wire" });
+	const specs = group.getByRole("button", { name: prefix ? /Спеки/ : /Specs/ });
+	const rules = group.getByRole("button", { name: prefix ? /Правила/ : /Rules/ });
+	const story = page.getByRole("heading", {
+		name: prefix ? "Как из одной фразы вырастает жираф" : "How one sentence becomes a giraffe",
+	});
+	await page.evaluate(() => document.fonts.ready);
+	await specs.evaluate((button) => window.scrollBy(0, button.getBoundingClientRect().top - 60));
+
+	const positions = await page.evaluateHandle(
+		([button, heading]) => {
+			const samples = [];
+			function sample() {
+				const box = button.getBoundingClientRect();
+				samples.push([scrollY, box.top, box.bottom, heading.getBoundingClientRect().top + scrollY]);
+				frame = requestAnimationFrame(sample);
+			}
+			let frame;
+			sample();
+			return async () => {
+				await new Promise(requestAnimationFrame);
+				await new Promise(requestAnimationFrame);
+				cancelAnimationFrame(frame);
+				return samples;
+			};
+		},
+		[await specs.elementHandle(), await story.elementHandle()],
+	);
+
+	await specs.click();
+	assert.equal(await specs.getAttribute("aria-pressed"), "true");
+	await rules.click();
+	assert.equal(await rules.getAttribute("aria-pressed"), "true");
+	await rules.click();
+	assert.equal(await rules.getAttribute("aria-pressed"), "false");
+	await specs.press("Space");
+	await specs.press("Enter");
+	const samples = await positions.evaluate((finish) => finish());
+	for (const position of samples) assert.deepEqual(position, samples[0]);
+}
+
 test("Russian translations track the installed skills", translations);
 
 test("built site", { concurrency: 4 }, async (t) => {
@@ -130,6 +173,16 @@ test("built site", { concurrency: 4 }, async (t) => {
 	}
 	for (const prefix of ["", "/ru"]) {
 		const lang = prefix ? "ru" : "en";
+		for (const viewport of [
+			{ width: 390, height: 844 },
+			{ width: 1280, height: 720 },
+		]) {
+			run(
+				lang + " letter choices keep scroll, controls and story in place at " + viewport.width,
+				(page) => stableLetters(page, prefix),
+				{ viewport },
+			);
+		}
 		run(lang + " development notice fits above the fold", async (page) => {
 			await page.goto(origin + prefix + "/");
 			const name = prefix ? "Проект в разработке" : "Under construction";
@@ -192,17 +245,8 @@ test("built site", { concurrency: 4 }, async (t) => {
 		const gl = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 		ctx.after(() => gl.close());
 		const page = await visit(ctx, gl, { reducedMotion: "reduce" });
-		await page.addInitScript(() => {
-			const scroll = Element.prototype.scrollIntoView;
-			window.behaviors = [];
-			Element.prototype.scrollIntoView = function (options) {
-				window.behaviors.push(options?.behavior);
-				scroll.call(this, options);
-			};
-		});
+		await stableLetters(page, "");
 		await letters(page, "");
-		const behaviors = await page.evaluate(() => window.behaviors);
-		assert.ok(behaviors.length && behaviors.every((value) => value === "auto"));
 		assert.ok(await page.locator(".story li img").first().isVisible());
 	});
 });

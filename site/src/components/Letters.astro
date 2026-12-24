@@ -14,10 +14,9 @@ function place(shape: typeof wide, index: number, name: string) {
 	const { x, y, width } = shape.slots[index]!;
 	return {
 		[`--${name}-left`]: percent(x - margin * 1.25, shape.width),
-		[`--${name}-top`]: percent(y - 1.13, shape.height),
+		[`--${name}-top`]: percent(y - 1.13 - shape.rise, shape.height),
 		[`--${name}-width`]: percent(width + margin * 2.5, shape.width),
-		[`--${name}-height`]: percent(1.41, shape.height),
-		[`--${name}-rise`]: percent(shape.rise, shape.height),
+		[`--${name}-height`]: percent(1.41 + shape.rise, shape.height),
 	};
 }
 ---
@@ -187,10 +186,6 @@ function place(shape: typeof wide, index: number, name: string) {
 	function toggle(index: number, pulled = !out(index)) {
 		handles[index]!.setAttribute("aria-pressed", String(pulled));
 		show(index);
-		cards[index]!.querySelector(".words")!.scrollIntoView({
-			block: "nearest",
-			behavior: still.matches ? "auto" : "smooth",
-		});
 		status.textContent = (pulled ? status.dataset.out : status.dataset.in) ?? "";
 		wake();
 	}
@@ -293,11 +288,6 @@ function place(shape: typeof wide, index: number, name: string) {
 		-webkit-tap-highlight-color: transparent;
 		touch-action: manipulation;
 	}
-	/* The raised ring is a handle too. */
-	button[aria-pressed="true"] {
-		top: calc(var(--wide-top) - var(--wide-rise));
-		height: calc(var(--wide-height) + var(--wide-rise));
-	}
 	button:disabled {
 		color: inherit;
 		cursor: default;
@@ -333,15 +323,16 @@ function place(shape: typeof wide, index: number, name: string) {
 		border-radius: 1.6rem;
 		padding: clamp(1.3rem, 2.6vw, 2.2rem);
 	}
+	/* The tallest explanation sets the row height at each width. */
+	.letters[data-live] article {
+		grid-area: 1 / 1;
+	}
 	.letters[data-live] article:not([data-open]) {
-		display: none;
+		visibility: hidden;
 	}
 	h2 {
 		font-size: clamp(1.7rem, 2.6vw, 2.4rem);
 		margin-bottom: 0.6rem;
-	}
-	.words {
-		scroll-margin-block: 1.5rem;
 	}
 	.words p + p {
 		margin-top: 0.7rem;
@@ -373,10 +364,6 @@ function place(shape: typeof wide, index: number, name: string) {
 			top: var(--phone-top);
 			width: var(--phone-width);
 			height: var(--phone-height);
-		}
-		button[aria-pressed="true"] {
-			top: calc(var(--phone-top) - var(--phone-rise));
-			height: calc(var(--phone-height) + var(--phone-rise));
 		}
 		article {
 			grid-template-columns: minmax(0, 1fr);

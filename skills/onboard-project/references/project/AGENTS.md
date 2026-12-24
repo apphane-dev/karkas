@@ -110,6 +110,8 @@ a consequence for someone using this app before it becomes a review finding.
 
 - Every action works from the keyboard and on a phone.
 - All text comes from the catalogs, in every locale. It follows [Writing](#writing).
+- Keep the scroll position and nearby controls stable unless the action calls for movement.
+  Check `micro-interactions` for control bounds and `scroll-areas` for viewport movement.
 - Content that arrives late does not move what a person may be about to press.
 - An action that loses data can be undone, or asks first.
 

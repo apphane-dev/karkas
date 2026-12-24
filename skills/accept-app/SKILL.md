@@ -19,6 +19,10 @@ affected scenarios unverified.
 2. Perform every product scenario (default `specs/product.md` and `specs/product/`) through
    the interface. Start with empty browser storage. Use a width of 1280, and repeat the main
    ones at 390. After each change to stored data, reload and check again.
+   On a partly scrolled page, switch choices and reset with the pointer and keyboard.
+   Compare scroll offsets and the positions of nearby controls and content before the action,
+   during the update and after it settles. Report unintended movement. Cumulative Layout Shift
+   (CLS) can exclude shifts within 500 ms of a click or keypress.
 3. Check how a person arrives and returns. Read static content with scripts disabled.
    For server rendering, compare the initial HTML with the interactive page and try the first
    action after hydration. When time matters, leave the page open, advance the browser clock

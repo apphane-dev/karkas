@@ -38,7 +38,9 @@ For a specialist brief, apply only the requested checks and say which area you c
    a reason that holds? If the project keeps generated files in
    `.var/`, does a new tool, task or script write elsewhere without one?
 7. **Interface.** Can people use the app with a keyboard and a screen reader? Does late content move a
-   control under the pointer? Flag duplicate copy and instructions meant for developers.
+   control under the pointer? For in-place changes, check browser evidence that scroll offsets and
+   nearby content stay put throughout repeated clicks and keyboard actions. Load-time CLS alone
+   cannot show this. Flag duplicate copy and instructions meant for developers.
 8. **Writing.** Read each changed comment, document and UI string against the project's writing rules
    (default "Writing" in `AGENTS.md`), in every locale. Without such rules, flag comments that repeat
    the code or contradict it, false claims and inconsistent terms.
