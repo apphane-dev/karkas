@@ -39,6 +39,6 @@ ends here.
 
 Each delivery updates the permanent specs it affects. When all other rows have landed on main,
 the remaining delivery runs the combined scenario, accounts for every row, moves outstanding
-work to the backlog and removes the plan. If parallel branches finish together, have the last
-owner do this after updating from main, before handoff. Retain the reason for an expensive
-decision in `specs/decisions/`.
+work to the backlog and removes the plan. If the last tasks can ship in parallel, assign one
+owner in the plan to finish this check after the others land. If all rows have landed, that
+owner finishes in a separate PR. Retain the reason for an expensive decision in `specs/decisions/`.
