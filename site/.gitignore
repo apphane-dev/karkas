@@ -1,8 +1,2 @@
-# build output
-dist/
-# generated types
+# Astro always writes the generated types here, and TypeScript reads them
 .astro/
-# dependencies
-node_modules/
-# logs
-npm-debug.log*

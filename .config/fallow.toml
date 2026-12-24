@@ -7,5 +7,8 @@ ignoreBinaries = ["mise"]
 
 ignorePatterns = ["skills/onboard-project/references/project/**", "site/**"]
 
+[cache]
+dir = ".var/fallow"
+
 [duplicates]
 ignoreImports = true

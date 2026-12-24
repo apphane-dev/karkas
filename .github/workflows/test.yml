@@ -58,3 +58,12 @@ jobs:
         run: mise run ci
         env:
           CI: true
+
+      # Astro fixes `.astro`, the harnesses fix the skill directories, and the Fallow action above
+      # restores its cache to `.fallow`.
+      - name: Check that tools write only to .var
+        run: |
+          stray=$(git status --porcelain --ignored)
+          stray=$(grep -vxE '!! (\.var|\.agents|\.claude|\.fallow|(site/)?node_modules|site/\.astro)/' <<< "$stray" || true)
+          echo "$stray"
+          test -z "$stray"

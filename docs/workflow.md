@@ -192,6 +192,9 @@ Prose states checked facts for a named reader. The product spec holds a [glossar
 with one meaning per term, its preferred translations and the synonyms to avoid. `mise run check:specs` fails on an
 incomplete or contradictory entry. A reviewer judges comments, claims, tone and how the terms are used.
 
+**Generated files live in `.var/`.** Scattered outputs need an ignore line each, and an agent does not know which
+are safe to delete. [The rule](../skills/onboard-project/references/project/AGENTS.md#generated-files) names the exceptions.
+
 **Commands first, opinions second.** `mise run validate` passes before the review, so a reviewer never spends a
 round on something a linter can say.
 

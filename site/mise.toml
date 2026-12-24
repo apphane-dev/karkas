@@ -23,7 +23,7 @@ outputs = [".astro/**/*"]
 [tasks.build]
 description = "Build landing site"
 depends = ["prepare"]
-run = "nub exec astro build --config astro.config.mjs --outDir {{ vars.site_out_dir }}"
+run = "nub exec astro build --config astro.config.mjs"
 sources = [
 	"../skills/*/SKILL.md",
 	"../skills/*/references/*.md",

@@ -3,5 +3,5 @@ description = "Start landing-site development server"
 run = "mise run //site:dev"
 
 [tasks.clean]
-description = "Clean monorepo build artifacts and caches"
-run = "rm -rf .var site/node_modules/.vite"
+description = "Delete everything that tools and agents generated in .var/"
+run = "rm -rf .var"

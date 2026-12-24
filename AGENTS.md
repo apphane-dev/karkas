@@ -13,7 +13,7 @@ the documents they link.
 The files in [`skills/onboard-project/references/project/`](skills/onboard-project/references/project) are product source.
 Their `AGENTS.md`, `CLAUDE.md`, `KARKAS.md` and `specs/` instruct agents in other
 projects. Your harness may load them when you open a file there. Here they are text to edit.
-Only the sections linked under [Writing and tests](#writing-and-tests) also bind you.
+Only the sections linked under [Shared rules](#shared-rules) also bind you.
 
 `skills/` is both. mise links the skills from this checkout, so an edit changes your own process at
 once. A merge to `main` publishes it to every project that upgrades.
@@ -74,9 +74,10 @@ When an agent runs `mise run dev:site`, Astro detaches the server. Stop yours wi
 
 The site tests need Chromium once per machine: `nub exec --cwd site playwright install chromium`.
 
-## Writing and tests
+## Shared rules
 
-Follow the [Writing](skills/onboard-project/references/project/AGENTS.md#writing) and
-[Tests](skills/onboard-project/references/project/AGENTS.md#tests) sections that we ship. The glossary they
+Follow the [Writing](skills/onboard-project/references/project/AGENTS.md#writing),
+[Tests](skills/onboard-project/references/project/AGENTS.md#tests) and
+[Generated files](skills/onboard-project/references/project/AGENTS.md#generated-files) sections that we ship. The glossary they
 mention is [ours](specs/product.md#glossary). The structure of `docs/` has
 [its own rules](docs/README.md). Write documents, comments and commits in English.

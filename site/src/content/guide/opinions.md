@@ -18,6 +18,7 @@ summary: Karkas gives agents defaults for design, delivery and review. Your repo
 
 - **Deliver one usable outcome per pull request.** For several PRs, record dependencies and a combined acceptance scenario. For backup and restore, check that the restored notes have the same dates, order and text.
 - **Keep specs and code in the same change.** If the work was waiting in the backlog, remove its entry too. Close a plan after its final acceptance check. Git preserves the history.
+- **Keep generated files in `.var/`.** Builds, reports, screenshots and caches go to one folder that Git ignores and anyone may delete. Whoever adds a tool points its output there in the same change. [The rule](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/AGENTS.md#generated-files) names the exceptions, such as `node_modules`.
 - **Design failure and recovery before coding.** Specify the empty, loading and failed states. Keep controls steady as data arrives. Give people an undo action or ask before an action loses data.
 - **Make every action work on a phone and with a keyboard.** Use native controls where possible. Check browser support and fallbacks. Choose the component library for the interaction.
 

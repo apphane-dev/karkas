@@ -53,6 +53,7 @@ mise run backlog            # deferred work on Karkas
 mise run check:specs        # links, glossary and backlog format in specs/
 mise run validate           # full local pipeline with fixes
 mise run ci                 # full non-mutating CI pipeline
+mise run clean              # delete .var/ with builds, reports and caches
 ```
 
 ## Responsibility split
@@ -71,6 +72,9 @@ running the workspace lifecycle.
 ## CI and deployment
 
 `.github/workflows/test.yml` runs a Fallow audit and `mise run ci` on pushes and pull requests to `main`.
+Then it fails if anything outside `.var/` changed, except the paths listed in the step. A cache inside `node_modules`
+escapes this check. It runs only in CI, because a local checkout also holds personal files.
+
 Publishing starts by hand. `.github/workflows/deploy.yml` builds the site and publishes it.
 
 ## Vite engine

@@ -56,6 +56,28 @@ mise installs the skills from the `[skills]` entries in `mise.toml` and links th
 `skills/<name>/SKILL.md`, add `[skills.<name>]` with `source = "path:skills/<name>"`, and run
 `mise install`.
 
+## Generated files
+
+What tools and agents produce and Git does not track goes to `.var/` in the project root: builds,
+coverage, reports, screenshots, logs, evidence, caches and scratch files. That leaves one line to
+ignore, one folder to delete and one place to look for results. Anyone may delete `.var/` at any
+time, so nothing may exist only there.
+
+Whoever adds a tool, a task or a script points its output, reports and cache to `.var/<tool>/` in
+the same change. Builds go to `.var/dist/`. If a tool cannot be configured, ignore its path in
+`.gitignore` with a comment that says why.
+
+These stay outside:
+
+- `node_modules`, because packages resolve each other there. A cache that a tool puts inside it moves.
+- Lockfiles, because Git tracks them.
+- Generated source that the app imports or the type checker reads, because its path is part of the code.
+- Paths that a tool or a host fixes, such as `.astro/` or `.agents/skills/`.
+- Local settings and data that no command can make again, such as `.env`.
+
+Temporary files that belong to no project, such as a clone of another repository, go to a new
+directory from `mktemp -d`. Inside the project they would pick up its Git and tool settings.
+
 ## Tests
 
 - For each assertion, name the current behaviour a person or caller needs and the regression

@@ -37,4 +37,4 @@ with the `sol-loop` skill if your harness has it. [AGENTS.md](AGENTS.md#decision
 If Astra is unavailable, say so and leave the change unapproved. Do not substitute a model.
 
 Use `review-change` for severity and verdicts. Check text against
-[Writing and tests](AGENTS.md#writing-and-tests).
+[Shared rules](AGENTS.md#shared-rules).
