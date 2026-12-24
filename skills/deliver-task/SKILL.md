@@ -208,9 +208,9 @@ Read the published result back before you say that the evidence is attached.
 ### Work journal
 
 Each worktree has one append-only journal in `.var/deliver-task/`. It holds the request, the messages that
-changed the task, who started the thread and what a person decided about the merge. Use `mise run journal --help`
-for examples. Write only with this task, which adds the time. See `references/work-journal.md` for the
-values and how to run the task by path if its name is unavailable. Never publish the journal.
+changed the task, who started the thread and what a person decided about the merge. Write only with the journal task,
+which adds the time. If `journal` names this task, run `mise run journal --help` for examples.
+Otherwise run it by path as described in `references/work-journal.md`. Never publish the journal.
 
 | When | What to do |
 | --- | --- |

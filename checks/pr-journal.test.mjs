@@ -87,6 +87,37 @@ test('a retry keeps each original line and its UTC timestamp, including after a 
 	)
 })
 
+test(
+	'a partial write leaves the journal readable and the event can be retried',
+	{
+		skip: process.platform === 'win32',
+	},
+	() => {
+		const cwd = repo()
+		run(cwd, start, 'first')
+		const before = journal(cwd)
+		const input = 'x'.repeat(4096)
+		const command = 'change m1 person'
+		const result = spawnSync(
+			'sh',
+			[
+				'-c',
+				'trap "" XFSZ && ulimit -f 1 && exec "$@"',
+				'sh',
+				process.execPath,
+				script,
+				...command.split(' '),
+			],
+			{ cwd, input, encoding: 'utf8' },
+		)
+		assert.equal(result.status, 1)
+		assert.match(result.stderr, /EFBIG/)
+		assert.equal(journal(cwd), before)
+		run(cwd, command, input)
+		assert.equal(JSON.parse(journal(cwd).slice(before.length)).text, input)
+	},
+)
+
 test('a concurrent writer must retry after the journal lock is released', () => {
 	const cwd = repo()
 	run(cwd, start, 'private')

@@ -16,7 +16,8 @@ gh repo view OWNER/REPO --json viewerPermission
 Uploading media needs write access to the repository that hosts the pull request. GitHub Enterprise
 Server does not support it. If the extension is missing, give the user the command
 `gh extension install github/gh-pr-artifact` and install it only with their consent. While
-anything is missing, publish in the description and say why. Never put a transcript there.
+anything is missing, publish in the description and say why. Never put a transcript or
+snapshot JSON there. If the project enabled the snapshot, give only the summary and the reason.
 
 ## Choose names
 
@@ -81,18 +82,21 @@ The snapshot of the work journal, the original prompt and the transcript are not
 Pass an empty commit, so that the artifact stays in the list
 after new commits. The JSON goes in a code block, because an artifact is Markdown or HTML.
 
+After each push and each decision, prepare the enabled snapshot for the current PR head. Use the
+[journal command](work-journal.md#commands) for the project. This example uses `jq` to check the
+fresh output. Stop on any error. Never publish a saved snapshot after a failed export.
+
 ```sh
-{
-  echo 'Who started the work, and what a person decided about the merge.'
-  printf '\n```json\n'; cat .var/deliver-task/current.json; printf '```\n'
-} > RUN/origin-and-merge-decision.md
-gh pr-artifact publish 123 --repo OWNER/REPO --commit '' \
-  --name origin-and-merge-decision --body-file RUN/origin-and-merge-decision.md
+snapshot=$(mise run journal prepare HEAD_SHA PERMISSION) &&
+  printf '%s\n' "$snapshot" | jq -es '
+    length == 1 and (.[0] | has("startedBy") and has("mergeDecision") and has("standingMergePermission"))
+  ' >/dev/null &&
+  printf '```json\n%s\n```\n' "$snapshot" > RUN/origin-and-merge-decision.md &&
+  gh pr-artifact publish 123 --repo OWNER/REPO --commit '' \
+    --name origin-and-merge-decision --body-file RUN/origin-and-merge-decision.md
 ```
 
-If the project enabled the snapshot, run `prepare` for the current PR head after each push and each
-decision. Publish under the same name. If the project enabled the prompt, update it when a message
-changes the task.
+If the project enabled the prompt, update it when a message changes the task.
 
 The whole text is the body, because only images and videos can be attached. GitHub documents no
 maximum size for a body. If a long transcript fails, treat it as one that the platform cannot take.

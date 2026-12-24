@@ -6,25 +6,41 @@ The journal is `.var/deliver-task/journal.jsonl` in the worktree, one JSON objec
 
 ## Commands
 
-Run `mise run journal --help` in the worktree for examples. Pass text on standard input.
+Run these commands from the worktree root. If `journal` is missing or names another task, replace
+`mise run journal` everywhere, including in the publication examples, with
+`mise run ./.agents/skills/deliver-task/scripts/pr-journal.mjs`. Use the actual skill directory.
 
 ```sh
+mise run journal --help
 mise run journal start ORIGIN SOURCE < request.txt
 mise run journal change ID SOURCE < change.txt
 mise run journal decision ID merge HEAD_SHA 2026-12-24
 mise run journal decision ID unknown
-mise run journal prepare HEAD_SHA PERMISSION > .var/deliver-task/current.json
-mise run journal prompt > .var/deliver-task/original-prompt.md
 ```
 
-If the project has no journal task or uses that name for something else, run the installed file
-with mise. Replace `mise run journal` with `mise run ./SKILL/scripts/pr-journal.mjs`, where
-`SKILL` is the path to `deliver-task` from the project root, usually `.agents/skills/deliver-task`.
+Save each export only after its command succeeds. On failure, stop before publishing. A saved file
+can belong to another head or omit a later decision.
+
+```sh
+dir=.var/deliver-task
+tmp=$(mktemp "$dir/current.XXXXXX") &&
+  mise run journal prepare HEAD_SHA PERMISSION > "$tmp" &&
+  test -s "$tmp" &&
+  mv "$tmp" "$dir/current.json"
+```
+
+```sh
+dir=.var/deliver-task
+tmp=$(mktemp "$dir/prompt.XXXXXX") &&
+  mise run journal prompt > "$tmp" &&
+  test -s "$tmp" &&
+  mv "$tmp" "$dir/original-prompt.md"
+```
 
 ID is a name that you choose once for each event. A retry with the same ID and content adds nothing and
 keeps the first line. If another command holds the journal lock, retry when it finishes. If a
-command stopped early, check that no command is running before you remove the empty directory
-`journal.jsonl.lock` beside the journal. The same ID with other content is an error.
+command stopped early, check that no command is running before you remove the lock directory
+`journal.jsonl.lock` beside the journal. Discard any unfinished `next` file inside it first. The same ID with other content is an error.
 
 ## Events
 

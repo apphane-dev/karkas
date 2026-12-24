@@ -16,11 +16,22 @@
 //USAGE example "mise run journal prompt"
 // Keeps the private work journal of a worktree. Commands, events and values: ../references/work-journal.md
 import { spawnSync } from 'node:child_process'
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmdirSync } from 'node:fs'
+import {
+	appendFileSync,
+	copyFileSync,
+	existsSync,
+	mkdirSync,
+	readFileSync,
+	renameSync,
+	rmSync,
+	rmdirSync,
+} from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 
 const dir = '.var/deliver-task'
 const file = dir + '/journal.jsonl'
+const lock = file + '.lock'
+const staged = lock + '/next'
 const labels = new Map([
 	['person', ''],
 	['quote', "quoted in an agent's brief"],
@@ -94,7 +105,14 @@ function append(events, item) {
 	}
 	const entry = { ...item, recordedAt: new Date().toISOString() }
 	validate(entry, events.size === 0)
-	appendFileSync(file, JSON.stringify(entry) + '\n')
+	// A short write must not leave a partial line in the journal.
+	try {
+		if (events.size) copyFileSync(file, staged)
+		appendFileSync(staged, JSON.stringify(entry) + '\n', { mode: 0o600 })
+		renameSync(staged, file)
+	} finally {
+		rmSync(staged, { force: true })
+	}
 }
 
 const isStale = ({ value, head: decided }, head) => value === 'merge' && decided !== head
@@ -171,7 +189,6 @@ function checkWorktree() {
 }
 
 function withJournal(run) {
-	const lock = file + '.lock'
 	mkdirSync(dir, { recursive: true })
 	mkdirSync(lock)
 	try {
