@@ -1,7 +1,6 @@
 ---
 worth: yes
-next: signal
-after: skills-arrive-without-a-backlog-reader
+next: decision
 added: 2026-12-24
 ---
 
@@ -10,5 +9,5 @@ added: 2026-12-24
 A visitor opens an app that people built with Karkas and reads its repository: the brief, the specs, the backlog
 and the changes. Building them is also our test of the setup and the skills on real projects.
 
-Wait until an agent can set up an empty repository with `onboard-project`, because the apps start that way. Then
-agree with the user which apps to build. Record what gets in the way here.
+The apps start with `onboard-project` in an empty repository. Decide which apps to build. The brief of the
+[weekly planner](../../docs/briefs/weekly-planner.md) is one candidate. Record what gets in the way here.

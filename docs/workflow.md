@@ -41,7 +41,8 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 ## Add the skills to a repository
 
 Use mise 2026.12.9 or newer. Add the skills to your mise configuration and commit
-`KARKAS.md` in the project root. The steps are the same in an empty repository.
+`KARKAS.md` in the project root. The steps are the same in an empty repository. Then ask an agent to use
+[`onboard-project`](onboarding.md), which adds the backlog, the rules and the scripts that the project lacks.
 
 Merge the following entries into your configuration. Keep any existing skill directories
 and sync settings that your installer needs.
@@ -71,9 +72,22 @@ path = "skills/manage-backlog"
 ref = "main"
 ```
 
-Run `mise install` and `mise skills sync` in every clone and worktree. Keep the links that mise
-creates out of Git, because they point at paths on your machine. Commit the lockfile. To update the skills,
+Run `mise install` and `mise skills sync` in every clone and worktree. mise lists its links in
+`.git/info/exclude`, so they stay out of Git. Commit the lockfile. To update the skills,
 run `mise skills upgrade` and `mise skills sync`, then review the lockfile diff.
+
+mise takes only commits that are at least 24 hours old, so a bad change can be found before a project gets it.
+A project that wants our changes at once overrides that:
+
+```toml
+[settings]
+minimum_release_age_excludes = ["github:apphane-dev/karkas"]
+```
+
+mise asks the GitHub API for the newest commit, and GitHub allows 60 anonymous requests an hour from one address.
+A first install of our twelve skills made one request. With the UX skills from
+[our `mise.toml`](../skills/onboard-project/references/project/mise.toml) it made 26. An install from a committed
+lockfile made none. If an install fails with `403` from `api.github.com`, set `GITHUB_TOKEN` or wait an hour.
 
 ### Choose the project rules
 

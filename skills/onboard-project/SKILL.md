@@ -20,11 +20,13 @@ For an empty repository, recommend a stack from the brief or the request and wai
 user's choice. [Our options](https://github.com/apphane-dev/karkas/blob/main/docs/stack.md) are Astro
 for static pages, a Reatom app for browser state, and server rendering for request-specific HTML.
 Then create the smallest app that runs: one page and one browser test of what a person sees there.
-Define the tasks `prepare`, `dev`, `test:run`, `validate` and `ci` for it. Record the choice and
-the reason in the project README. Keep development credentials out of Git.
+Define the tasks `prepare`, `dev`, `test:run`, `validate` and `ci` for it. Use the package manager
+that the user names, or Nub as in our `mise.toml`. Record the choices and their reasons in the
+project README. Keep development credentials out of Git.
 
-For a Reatom project, point agents to [Reatom Reusables](https://reatom.github.io/reusables/)
-before they write a helper. Check how the project manages editable source, with jsrepo
+For a Reatom project, offer the skills `reatom`, `reatom-async` and `reatom-review` from
+`github:reatom/reatom`, at the ref of the installed major version. Point agents to
+[Reatom Reusables](https://reatom.github.io/reusables/) before they write a helper. Check how the project manages editable source, with jsrepo
 or by copying from a pinned revision. Leave installation to the task that needs the code.
 
 ## Agree on rules
@@ -63,7 +65,8 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | Files | Add them when |
 | --- | --- |
 | `KARKAS.md` | The project has none |
-| `AGENTS.md`, and `CLAUDE.md` that imports it | The project has no agent instructions |
+| `AGENTS.md` | The project has no agent instructions |
+| `CLAUDE.md`, which imports `AGENTS.md` | The project has none, and the user's harness reads that name |
 | `specs/backlog/README.md`, `.config/scripts/backlog.ts`, task `backlog` | The project has no task format |
 | `specs/README.md` | The project has no place for product rules |
 | `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has both files above from `specs/` and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
@@ -74,13 +77,14 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 
 - Never replace a file that the project has. Add to an existing `AGENTS.md` a link to `KARKAS.md` and
   the rules that the user agreed to.
+- `KARKAS.md` links to the sections "Process" and "Writing" of our `AGENTS.md`. In a project with its
+  own `AGENTS.md`, link to the project's rules there, or add those sections if the user agrees.
 - Merge tasks and settings into the project's mise configuration. Do not copy `mise.toml` over it.
 - Installed files are read-only, and so is a plain copy. Make each copy writable.
 - The copied documents name commands, files and skills. Change or remove each mention of one that the
   project does not have. Every task they name must appear in `mise tasks`.
 - `backlog` brings its own Node, so it works in a project without one.
-- Add `.agents/skills` and `.claude/skills` to `.gitignore`, and `.var/` with `verify`. If the
-  project keeps its own skills in those directories, ignore only the links that mise made.
+- mise keeps the skill links out of Git itself. Add `.var/` to `.gitignore` with `verify`.
 
 ## Optional additions
 

@@ -93,5 +93,7 @@ Add persistence only when the product needs it. Specify the lifetime. Test a rel
 - **Two worktrees run the app at once.** Derive the starting port from the path of the worktree. The browser
   then finds the same local data after a restart. Take the next free port if it is busy. A port that a person asked for is
   exact, so a busy one stops the start. Stop only the server you started.
+- **Nub refuses to add `@reatom/react`.** The name resembles another package. Compare it with the Reatom
+  documentation, then pass `--allow-similar-name`.
 - **The server keeps Node alive after it closes.** Reatom's default cross-tab adapter opens a
   `BroadcastChannel`. With Vite, define `globalThis.BroadcastChannel` as `undefined` for the SSR environment.

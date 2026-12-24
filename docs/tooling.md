@@ -20,12 +20,32 @@ mise discovers `site` as a namespaced config root. Use names such as `//site:tes
 directly. Root tasks such as `build`, `format`, `lint`, `test`, `validate` and `ci` also cover the scripts
 outside the site: the shared project scripts, `checks/` and `evals/`.
 
+## Set up a clone
+
+The root mise config uses `[deps]`, so it needs the experimental setting:
+
+```bash
+git clone https://github.com/apphane-dev/karkas.git
+cd karkas
+mise settings experimental=true
+mise trust
+mise install
+mise skills sync
+nub install
+nub exec --cwd site playwright install chromium
+```
+
+`nub install` also synchronizes Astro types and installs hk hooks.
+
 ## Common commands
 
 ```bash
 nub install                 # install the workspace and run prepare
 nub ci                      # frozen CI-equivalent install
 mise run dev:site           # Astro site
+mise run build              # build the site
+mise run test               # every test
+mise run //site:test        # site navigation and setup form
 hk check                    # changed-file quality check
 hk check --all              # repository-wide fast quality check
 hk fix                      # format/lint fixes
@@ -47,6 +67,11 @@ mise run ci                 # full non-mutating CI pipeline
 The root `prepare` task calls child preparation with `mise run --no-deps`. This prevents a
 nested mise invocation from starting another automatic Nub install while Nub is already
 running the workspace lifecycle.
+
+## CI and deployment
+
+`.github/workflows/test.yml` runs a Fallow audit and `mise run ci` on pushes and pull requests to `main`.
+Publishing starts by hand. `.github/workflows/deploy.yml` builds the site and publishes it.
 
 ## Vite engine
 
