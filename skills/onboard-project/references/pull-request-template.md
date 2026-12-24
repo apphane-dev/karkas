@@ -11,7 +11,9 @@ and gaps.
 ## Evidence
 
 Which commit did you test? Link the report with its screenshots and recordings, or put it here.
-Check every file for secrets and personal data first. After a new run, replace this section.
+Check every file for secrets and personal data first. After a new run, replace this section. Say in
+one sentence who started the work and what a person decided about the merge, as "Work journal" in
+`deliver-task` describes.
 
 ## Compatibility
 

@@ -58,6 +58,19 @@ choices. Omit optional additions until requested.
   media as attachments" or "Evidence: local files until the project has a remote". For PR
   artifacts, check that `gh pr-artifact --help` works and that the account can write to the
   repository. Report what is missing. Install the extension only with the user's consent.
+- Ask two separate questions about what else agents publish with a pull request. Say who can read the
+  repository, and that older versions can stay visible after an update.
+  - **Original prompt.** Recommend yes. A reviewer can compare the result with the person's own words
+    and not with an agent's summary. Say that it includes each later message that changes the task.
+  - **Transcript.** Recommend no. Long tool output makes secrets easy to miss. If the user wants one,
+    recommend "messages only", which leaves out tool calls and reasoning. The other mode is "in full".
+    Say that both can contain the prompt too, but do not replace it. If an agent wrote the brief, the
+    person's words can be in another thread.
+
+  For each yes, ask whether a person must approve the text before upload. Recommend it for a public
+  repository. Record each answer as its own line in **Verification**, such as "Original prompt:
+  publish", "Transcript: publish messages only, after approval" and "Transcript: do not publish".
+  Without a yes, agents do not publish that text.
 - For comments, prose and domain terms, link the project's style guide and glossary from
   **Review** and **Specs**. If it has none, propose short rules and a glossary. Keep the format of
   an existing glossary.
@@ -99,8 +112,8 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 - Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. They hold links to paths on one machine,
   and Git shows them after a first sync in a linked worktree. If the project keeps its own skills
   there, ignore only the links and `.mise-skills.json`.
-- Add `.var/` to `.gitignore` in every new app. In an existing project, add it with `verify` or when the
-  user agrees to "Generated files".
+- Add `.var/` to `.gitignore` in every new app. In an existing project, propose it, because `verify` and
+  the work journal of `deliver-task` write there.
 
 ## Optional additions
 

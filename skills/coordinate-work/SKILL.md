@@ -27,8 +27,9 @@ the next action for each blocker. Link the work. For a status or recommendation 
 - Work that the user asks for now starts from the request. It needs no backlog entry.
 - Check dependencies and flag likely conflicts in shared types, catalogs or tests.
 - Give each worker a worktree at the agreed base, the user's request, any plan, acceptance
-  steps and where to stop. Label your suggestions separately. Ask it to follow `deliver-task`
-  and return open decisions to you.
+  steps and where to stop. Label your suggestions separately. Quote the request word for word, and
+  say whether the user asked for the thread and what is already decided, so that the worker does not need
+  to read yours. Ask it to follow `deliver-task` and return open decisions to you.
 - Use the user's agent tools. In T3 Code use separate worktrees for delegates. Open new
   top-level threads only on request. Without delegation, give the user the briefs.
 
@@ -42,4 +43,6 @@ plan closure rules (default "Finish the change" in `plan-delivery`). Report the 
 
 Refresh the live state after a merge, closure or change of direction. Tell waiting workers
 what changed. Ask the user about decisions with the options, costs and your recommendation.
-Coordinating gives no authority to merge, publish, close PRs or discard branches.
+When the user decides about a merge, pass their words, the head and the day to the agent that has the
+work journal, as `deliver-task` says. Coordinating gives no authority to merge, publish, close PRs or
+discard branches.

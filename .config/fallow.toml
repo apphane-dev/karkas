@@ -1,4 +1,5 @@
-entry = ["checks/*.mjs", "evals/*.mjs"]
+# Agents start the skill scripts as commands, so nothing imports them.
+entry = ["checks/*.mjs", "evals/*.mjs", "skills/deliver-task/scripts/*.mjs"]
 # `github-slugger` and `marked`: imported by the spec scripts in the ignored project files.
 ignoreDependencies = ["github-slugger", "marked"]
 

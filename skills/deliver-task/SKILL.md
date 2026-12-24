@@ -25,6 +25,8 @@ about open questions as `design-change` describes. Continue work that does not d
 - For "take the next task", follow "Choose work" in `manage-backlog`. For a backlog entry, read it
   and check that its prerequisites are on main. If a decision or prerequisite blocks the work,
   explain what it needs.
+- Record the request in the [work journal](#work-journal). Work from the brief you got. Do not read the
+  thread that started you to look for more context. If a fact is missing, ask that agent for it.
 
 ## 2. Design it
 
@@ -75,6 +77,8 @@ Commit the work. Follow **Review** for when to start a review, who reviews each 
 comment checks, replies and when to stop. Unless it says otherwise, review, fix and ask again
 until the reviewer approves. Respect delegation limits. Give reviewers the project rules,
 repository path, base and head commits, intent, scope, check results and the path to the evidence.
+If the project keeps the [original prompt](#original-prompt-and-transcript), give them the checked
+copy too.
 
 ### Default review process
 
@@ -116,6 +120,8 @@ Otherwise hand over the branch as unapproved.
 Update the branch from main. If that changed code, repeat the affected checks and apply the
 review policy before handoff.
 
+Before every push, prepare the snapshot of the [work journal](#work-journal).
+
 Push and open a pull request when the project has a remote and the user's request or `AGENTS.md` allows it.
 That covers later pushes to the same pull request. Otherwise hand over the local branch and say so.
 If there is a remote and no recorded answer, ask in the handoff whether agents may push their own
@@ -149,7 +155,8 @@ Stop there. Report the link, the head commit, any changes since the last reviewe
 state: ready, waiting for a named person, or blocked by a named problem. Say so if the project has
 no CI or you could not wait for it.
 
-Merge only when the user directly tells you to. Never turn on automatic merging.
+Merge only when the user directly tells you to. Never turn on automatic merging. When the user
+decides about the merge, [record it](#work-journal) first.
 
 ## Evidence
 
@@ -197,3 +204,68 @@ heading to the next `##` heading.
 If the usual place fails, use the description and say why. If media cannot be uploaded, list the
 local files by their path in the project. Never commit them to the repository as a substitute.
 Read the published result back before you say that the evidence is attached.
+
+### Work journal
+
+Each worktree has one append-only journal in `.var/deliver-task/`. It holds the request, the messages that
+changed the task, who started the thread and what a person decided about the merge. Follow
+`references/work-journal.md` in this skill for the commands and the values. Write only with its script,
+which adds the time, and never publish the journal.
+
+| When | What to do |
+| --- | --- |
+| The work starts | `start` with the origin and the request |
+| A message changes the task | `change` with that message |
+| A person decides about the merge | `decision`, then publish the new snapshot before anyone merges |
+| Before every push | `prepare` a snapshot for the commit that you push |
+| After the push, when the pull request is open | Publish the snapshot in place of the last one |
+
+Record nothing else. Status, pushes, CI, reviews and tool output stay out.
+
+**Origin.** Decide from the launch record of your harness and the brief. A task in a person's words does
+not show that they asked for a thread. A missing request does not show the agent's own initiative. Never
+guess. Later messages, retries and CI events do not change the origin.
+
+**Decision.** Count only a person's clear words about this pull request, in their own message or quoted by
+the agent that passes them on. A reviewer's APPROVE, green CI, a recommended order, a request to fix or
+rebase, and silence are not decisions. A decision with a condition counts once the condition is met.
+
+**Snapshot.** Publish it where the platform attaches reports to a request, as an entry of its own. It needs
+no yes in **Verification**, because it holds only fixed values, a commit and a date. It does not say
+whether the merge happened and gives no permission to merge. In the evidence section, say in one sentence
+who started the work and what a person decided, and link the entry. Do not repeat the JSON there.
+
+### Original prompt and transcript
+
+A project can keep two more texts with its pull requests. Each is a separate choice. Publish one
+only if **Verification** records a yes for it. They go to the same place as the evidence, need the
+same permission and get a link in the same section.
+
+- **Original prompt.** The person's own words that started the work, verbatim and in their language,
+  then each later message that changed the task. The command `prompt` of the [work journal](#work-journal)
+  prints it, with a label where an agent quoted the words or wrote the brief. Without the journal, put it
+  together from your messages with the same labels.
+- **Transcript.** The record of the thread that did the work, as the harness gives it. "Messages only"
+  keeps what the person and the agents wrote to each other and leaves out tool calls, their output
+  and reasoning. "In full" keeps those too. If the yes names neither, use messages only. Start with
+  the mode and the time of the last message. If the harness gives no record, say so. Never write one
+  from memory.
+- **Form.** Put the text in a fenced code block, so that nothing in it renders or mentions anyone. Make
+  the fence longer than any run of backticks in the text.
+- **Privacy.** Make the check above. Look also for names of customers and other projects, and for the
+  person's private instructions. Replace each find with a marker such as `[removed: customer name]`
+  and change nothing else. Do it before you record a text in the journal, because entries stay as they
+  are. Read a transcript to the end, tool output included. A search for secrets
+  finds only the formats it knows. If you cannot read all of it or make it safe, do not publish it
+  and say so.
+- **After approval.** If the recorded yes says "after approval", show the person the checked file and
+  what you removed. Upload it only after they approve that version. Another agent cannot approve it.
+  Ask again for each new version. A transcript can contain the prompt, so a prompt that needs approval
+  makes the transcript need it too. Finish the other work meanwhile. Say in the handoff whether the
+  person approved the text, refused it or has not answered.
+- **Updates.** Keep one of each. They describe no commit, so a new commit alone changes neither. Add a
+  message that changes the task to the prompt and publish it again. Publish the transcript when you hand
+  over. Update it only from the same thread. An agent in another thread leaves it alone.
+- **No place for it.** Without another place, put the prompt at the end of the evidence section in the
+  description, and keep it there on a rerun. A transcript never goes there. If the platform cannot take
+  the whole transcript, do not cut or split it. Say why it is missing and give the path of the local file.

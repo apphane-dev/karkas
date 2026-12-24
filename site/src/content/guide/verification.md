@@ -75,6 +75,36 @@ The [evidence rules](/skills/deliver-task/#evidence) are the same on every platf
 
 The description has one Evidence section. It gives the result and links the report, or contains the whole report if there is nothing to link. After each push, the agent publishes every report again for the new head and replaces that section. It repeats a check or a capture that the new commits can affect. For the others, the first line names the commit they come from and what changed since. A reviewer compares the tested commit with the current one.
 
+### Origin and merge decision
+
+Each worktree has a small journal in `.var/deliver-task/`. The agent adds a line when the work starts, when a message changes the task and when you decide about the merge. A script writes the lines and adds the time. The journal stays on your machine.
+
+Before every push the script prints a snapshot from the journal. The agent publishes it in the Artifacts tab as `origin-and-merge-decision` and puts one sentence with a link in the Evidence section. In this example you decided to merge.
+
+```json
+{
+	"startedBy": "agent-on-request",
+	"mergeDecision": "merge",
+	"decidedHead": "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+	"decidedOn": "2026-12-24",
+	"standingMergePermission": "none"
+}
+```
+
+| Key                       | Values                                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `startedBy`               | `person`, `agent-on-request`, `agent-own-initiative`, `agent-unknown-reason`, `automation` or `unknown` |
+| `mergeDecision`           | `merge`, `hold`, `decline`, `pending` if you have not decided, `unknown` if your words are unclear      |
+| `decidedHead`             | The full SHA of the commit that you decided on. Only with `merge`, `hold` or `decline`                  |
+| `decidedOn`               | The day of your decision, or `unknown`. Only with `merge`, `hold` or `decline`                          |
+| `standingMergePermission` | `granted` if you allowed merges in general, `none` if not, `unknown` if the agent cannot tell           |
+
+Only your own words about this pull request count as a decision. A reviewer's approval, green CI and a general permission do not. After a push, `merge` goes back to `pending`, unless you said that it covers the new version. The snapshot gives nobody permission to merge, and it does not say whether the merge happened.
+
+The snapshot has no names, links or quotes, so it does not depend on your answers about the [prompt and the transcript](/docs/setup/#ask-for-the-setup). The prompt comes from the same journal, but only if you said yes to it. [The reference](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/work-journal.md) lists the events and the commands.
+
+### Commands for GitHub
+
 On GitHub, the agent uses the `gh pr-artifact` extension, which is in preview. These documents are separate from GitHub Actions artifacts. Uploading media needs write access. If the extension or the access is missing, the agent uses the description and says why. See the [commands for GitHub](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/github-pr-artifacts.md).
 
 ## Test the product

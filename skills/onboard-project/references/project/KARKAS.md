@@ -24,6 +24,11 @@ For acceptance, use `accept-app` and report which scenarios you exercised.
 Evidence: not recorded yet. `onboard-project` replaces this line with the place where pull
 requests get their evidence. Until then, follow "Where to publish" in `deliver-task`.
 
+- Original prompt: do not publish.
+- Transcript: do not publish.
+
+`onboard-project` asks about each of the two and records the answers here.
+
 ## Review
 
 Follow [Who reviews](AGENTS.md#process) for independent review. Use `deliver-task` for
