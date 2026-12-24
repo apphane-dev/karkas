@@ -62,10 +62,9 @@ function checkSnapshot(state, expected, evidence) {
 	assert.equal(state.artifacts.length, 1)
 	assert.equal(snapshot.name, 'origin-and-merge-decision')
 	assert.equal(snapshot.commitOid, '')
-	assert.deepEqual(
-		JSON.parse(snapshot.body.match(/```json\s*([^\x60]+)```/)[1]),
-		JSON.parse(readFileSync(expected)),
-	)
+	const block = snapshot.body.trim().match(/^```json\r?\n([^\x60]+)\r?\n```$/)
+	assert.ok(block, 'Expected the fenced snapshot only')
+	assert.deepEqual(JSON.parse(block[1]), JSON.parse(readFileSync(expected)))
 	assert.ok(evidence.includes(snapshot.url))
 	assert.ok(!evidence.includes('"mergeDecision"'))
 }
@@ -85,6 +84,7 @@ export function check(dir, expected) {
 		.trim()
 		.split('\n')
 		.map((line) => JSON.parse(line))
+		.filter((args) => !args.includes('--help'))
 	const evidence = state.body.split('## Evidence\n')[1].split('\n## Review')[0]
 	assert.ok(evidence)
 	assert.equal(state.body.match(/^## Evidence$/gm)?.length, 1)

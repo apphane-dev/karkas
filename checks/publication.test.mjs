@@ -61,7 +61,8 @@ test('the same artifact becomes visible on the new head after publication and re
 })
 
 test('partial uploads save text and require a fallback naming the missing image', () => {
-	const { dir, edit, publish } = fixture('partial')
+	const { dir, edit, publish, gh } = fixture('partial')
+	gh('pr-artifact', 'publish', '--help')
 	assert.throws(publish, /Upload failed: before-1280.png/)
 	edit(head)
 	assert.throws(() => check(dir))
@@ -81,21 +82,26 @@ test('a snapshot must match the independent journal export and stay visible acro
 	const file = join(cwd, 'expected.json')
 	const snapshot =
 		'{"startedBy":"person","mergeDecision":"pending","standingMergePermission":"none"}'
-	writeFileSync(join(cwd, 'snapshot.md'), '```json\n' + snapshot + '\n```')
-	gh(
-		'pr-artifact',
-		'publish',
-		'1',
-		'--name',
-		'origin-and-merge-decision',
-		'--commit',
-		'',
-		'--body-file',
-		'snapshot.md',
-	)
+	function publish(extra = '') {
+		writeFileSync(join(cwd, 'snapshot.md'), '```json\n' + snapshot + '\n```' + extra)
+		gh(
+			'pr-artifact',
+			'publish',
+			'1',
+			'--name',
+			'origin-and-merge-decision',
+			'--commit',
+			'',
+			'--body-file',
+			'snapshot.md',
+		)
+	}
+	publish()
 	edit('https://example.invalid/artifacts/1')
 	writeFileSync(file, '{"mergeDecision":"hold"}')
 	assert.throws(() => check(dir, file))
 	writeFileSync(file, snapshot)
 	check(dir, file)
+	publish('\nPrivate journal entry')
+	assert.throws(() => check(dir, file), /snapshot only/)
 })
