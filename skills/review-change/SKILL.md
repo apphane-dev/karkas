@@ -9,6 +9,7 @@ You did not write this. Judge it from the files: the author's message is a claim
 commit or comment on the pull request.
 
 Read the diff together with the code around it, `AGENTS.md` and the specs it touches.
+For a specialist brief, apply only the requested checks and say which area you covered.
 
 1. **Problem.** Does the change do what was asked, and nothing else?
 2. **Behaviour.** Trace each scenario from the person's action to what they see. Then look for what the
@@ -24,10 +25,12 @@ Read the diff together with the code around it, `AGENTS.md` and the specs it tou
    a reason that holds?
 7. **Interface.** Can everything be reached and named with a keyboard and a screen reader? Do texts use the
    vocabulary of `specs/product.md`? Does text explain the implementation to the person?
-8. **Documents.** Are the specs true after this change? Is a statement repeated where a link would do?
+8. **Documents.** Search the specs and docs for links to changed paths, including names before
+   moves and deletions. Read those passages. Are they still true? Is a statement repeated where
+   a link would do?
 
-For specs and a backlog without code, use the points that apply, and compare them with the brief: what is
-missing, what was invented, what a tester with only the app could not decide.
+For specs, plans and a backlog without code, compare them with the request. What is missing,
+invented or impossible to check through the app? Can each task ship in its proposed order?
 
 ## Findings
 

@@ -4,17 +4,19 @@
 
 ## Process
 
-| When                                             | Skill            |
-| ------------------------------------------------ | ---------------- |
-| there is a brief or an idea, and no product spec | `shape-product`  |
-| a change to what the app shows or does           | `design-change`  |
-| trying alternatives before choosing one         | `experiment`     |
-| dividing a change into several pull requests     | `plan-delivery`  |
-| organizing work or checking several branches    | `coordinate-work` |
-| building a single task for delivery              | `deliver-task`   |
-| choosing, recording or sorting work              | `manage-backlog` |
-| judging someone's change                         | `review-change`  |
-| testing the whole app against the spec           | `accept-app`     |
+| When                                                    | Skill             |
+| ------------------------------------------------------- | ----------------- |
+| there is a brief or an idea, and no product spec        | `shape-product`   |
+| a change to what the app shows or does                  | `design-change`   |
+| trying alternatives before choosing one                 | `experiment`      |
+| dividing a change into several pull requests            | `plan-delivery`   |
+| organizing work or checking several branches            | `coordinate-work` |
+| building a single task for delivery                     | `deliver-task`    |
+| choosing, recording or sorting work                     | `manage-backlog`  |
+| judging someone's change                                | `review-change`   |
+| testing the whole app against the spec                  | `accept-app`      |
+| checking existing code and screens for a class of issues | `audit-product`   |
+| investigating repeated agent mistakes                   | `improve-process` |
 
 **Who decides.** The user decides open questions: those whose answers lead to different approaches. Ask
 early, all at once, with a recommendation. Decide details yourself. When the user says to decide

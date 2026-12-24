@@ -39,22 +39,35 @@ chooses an experiment, leave the delivery branch parked and tell the coordinator
 
 ## 4. Get it reviewed
 
-Commit, then ask for a review as `AGENTS.md` describes. Tell the reviewer to use `review-change`, and
-give it the repository path, the base commit, the intent, and the results of the checks. Do not argue
-your case in the brief.
+Commit, then ask for a review as `AGENTS.md` describes. Give each reviewer the repository path,
+base and head commits, intent, scope and check results. Do not argue your case in the brief.
 
-Verify each finding before you act on it.
+Use one general `review-change` reviewer. On the first pass add a focused review for each
+affected area below, within the project's delegation rules and budget:
+
+- Changes to reactive state, persistence or actions: use `reatom-review` when installed.
+- Visible changes, interaction or text: use the interface rules and the relevant scenarios.
+- Other areas: use specialists the project names for the affected code.
+
+Run reviews sequentially unless parallel work is authorized. If a specialist is unavailable,
+give the general reviewer those checks and report the gap. A specialist checks only its area.
+
+Keep one list across reviewers. Record the reviewed head, reviewer, severity, location and
+outcome of each finding. Verify each finding and check for the same defect across the diff.
 
 - It is real: make the smallest fix. Prefer deleting to adding.
 - It is wrong: answer with a file and line, a test or a command output.
 - It is real but does not belong here: record it with `manage-backlog`.
 
-Ask again only when a blocker or a `should` was open or behaviour changed. The follow-up covers the open
-findings and the new changes. After three rounds without approval, stop and give the user both sides.
+Ask again only when a blocker or a `should` was open or behaviour changed. Include the general
+review and only the specialists with open findings or changed code in their area. Give them the
+open findings and the new changes. After three rounds without approval, stop and give the user
+both sides.
 
 ## 5. Hand it over
 
-Update the branch from the main branch and run the checks again if that changed code. When another branch is
+Update the branch from the main branch. If that changed code, repeat checks and review the
+affected changes before handoff. When another branch is
 in progress, check it with `git merge-tree --write-tree --name-only HEAD <branch>`, which changes nothing. Name the
 files that conflict and the merge order you recommend.
 
@@ -62,7 +75,8 @@ Push and open a pull request when the project has a remote and the user's reques
 Otherwise leave the branch and say so.
 
 The description says what a person can do now, the choices you made yourself, what you checked and
-where, what you could not check, and the backlog tasks you added. Attach screenshots of a visible change
+where, what you could not check, and the backlog tasks you added. Include or link the review
+list with fixes, deferrals and reasons for declining findings. Attach screenshots of a visible change
 at both widths.
 
 The user merges, unless they told you to.
