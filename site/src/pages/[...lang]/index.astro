@@ -1,0 +1,156 @@
+---
+import Base from "../../layouts/Base.astro";
+import Letters from "../../components/Letters.astro";
+import Limits from "../../components/Limits.astro";
+import SkillWall from "../../components/SkillWall.astro";
+import Starters from "../../components/Starters.astro";
+import Story from "../../components/Story.astro";
+import { indexPaths, locale } from "../../lib/i18n";
+import { updates } from "../../lib/catalog";
+
+export const getStaticPaths = indexPaths;
+const { lang } = Astro.params;
+const { t, prefix } = locale(lang);
+const [latest] = await updates(lang);
+---
+
+<Base
+	ground="yellow"
+	title={t(
+		"Karkas: a frame for projects that agents build",
+		"Karkas: каркас для проектов, которые пишут агенты",
+	)}
+	description={t(
+		"Karkas sets up a web project that coding agents can keep building: specs, a backlog, rules, twelve skills, checks and review.",
+		"Karkas создаёт веб-проект, который агенты могут развивать дальше: спецификации, бэклог, правила, двенадцать навыков, проверки и ревью.",
+	)}
+>
+	<div class="hero">
+		<div class="wrap">
+			<h1>{t("Something has to hold it up", "На чём всё держится")}</h1>
+			<div class="intro">
+				<p>
+					{t(
+						"Karkas generates a web project with tests, specs, a backlog and twelve skills for your coding agent. That is the frame. Without one, code that agents pile on fast starts to sag.",
+						"Karkas создаёт веб-проект с тестами, спецификациями, бэклогом и двенадцатью навыками для вашего агента. Это и есть каркас. Без него код, который агенты быстро наращивают, оседает.",
+					)}
+					{" "}<a href={prefix + "/docs/setup/"}>{t("Set up a project", "Создать проект")}</a>
+				</p>
+				<p>
+					{t(
+						"Karkas is Russian for a frame, like the wire a sculptor bends before adding clay. Pull one out.",
+						"Любой, кто лепил из пластилина жирафа, знает: сначала гнут проволоку. Попробуйте её вынуть.",
+					)}
+				</p>
+			</div>
+			<Letters />
+		</div>
+	</div>
+	<Story />
+	<Starters />
+	<Limits />
+	<section class="skills">
+		<div class="wrap">
+			<h2>
+				{t("Twelve skills for your agent", "Двенадцать навыков для агента")}
+			</h2>
+			<p>
+				{t(
+					"You ask in your own words. The agent opens the instructions that fit.",
+					"Вы просите своими словами. Агент сам открывает подходящую инструкцию.",
+				)}
+			</p>
+			<SkillWall />
+		</div>
+	</section>
+	<section class="wrap yours">
+		<h2>{t("What stays with you", "Что остаётся за вами")}</h2>
+		<div>
+			<p>
+				{t(
+					"Karkas does not run agents and does not sell a model. Use the tool you like. We design for T3 Code, because there you can watch many threads and ask another vendor’s model for a review.",
+					"Karkas не запускает агентов и не продаёт модель. Работайте в той среде, которая вам нравится. Мы ориентируемся на T3 Code: там видно много диалогов сразу, а ревью можно поручить модели другого разработчика.",
+				)}
+			</p>
+			<p>
+				{
+					t(
+						"The rules and specs in your repository are yours to edit. For newer skills, run",
+						"Правила и спецификации в репозитории ваши, меняйте их как угодно. Чтобы обновить навыки, выполните",
+					)
+				}{" "}<code>mise skills upgrade</code>{
+					t(
+						" and read what changed in mise.lock before you commit it.",
+						" и до коммита посмотрите, что изменилось в mise.lock.",
+					)
+				}
+			</p>
+			{latest && (
+				<p>
+					{t("Latest update: ", "Последняя новость: ")}
+					<a href={`${prefix}/updates/${latest.id}/`}>{latest.data.title}</a>
+				</p>
+			)}
+		</div>
+	</section>
+</Base>
+<style>
+	.hero {
+		overflow-x: clip;
+		background: var(--yellow);
+		padding-bottom: clamp(2rem, 4vw, 3.5rem);
+	}
+	h1 {
+		font-size: clamp(2.55rem, 7.05vw, 6.4rem);
+		letter-spacing: -0.05em;
+		line-height: 0.98;
+		margin-top: clamp(0.6rem, 0.8vw, 0.8rem);
+	}
+	.intro a {
+		font-weight: 620;
+	}
+	.intro {
+		display: grid;
+		grid-template-columns: minmax(0, 44rem) minmax(0, 26rem);
+		gap: 0.8rem clamp(1.5rem, 5vw, 5rem);
+		margin-block: clamp(0.9rem, 1.3vw, 1.3rem) 0.4rem;
+		font-size: 1.125rem;
+	}
+	h2 {
+		font-size: clamp(2.2rem, 5.4vw, 5rem);
+		max-width: 12em;
+	}
+	.skills {
+		background: var(--yellow);
+		padding-block: clamp(3rem, 7vw, 6.5rem);
+	}
+	.skills p {
+		font-size: 1.2rem;
+		margin-top: 1.1rem;
+	}
+	.yours {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 1.5rem var(--side);
+		padding-block: clamp(3rem, 7vw, 6.5rem);
+	}
+	.yours h2 {
+		font-size: clamp(2rem, 4vw, 3.6rem);
+	}
+	.yours p {
+		max-width: 40rem;
+	}
+	.yours p + p {
+		margin-top: 1rem;
+	}
+	@media (max-width: 860px) {
+		.yours {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 720px) {
+		.intro {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

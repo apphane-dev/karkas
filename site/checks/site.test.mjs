@@ -1,0 +1,193 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { test } from "node:test";
+import { chromium } from "playwright";
+import { inspectPages, translations } from "./pages.mjs";
+import { setup, presets, clipboard, withoutScripts } from "./setup.mjs";
+
+const origin = "https://karkas.test";
+const output = resolve("../.var/dist/site");
+const paths = readdirSync(output, { recursive: true })
+	.filter((file) => file.endsWith("index.html"))
+	.map((file) => "/" + file.slice(0, -"index.html".length));
+const slices = resolve("../packages/create-karkas/slices");
+
+async function visit(t, browser, options = {}) {
+	const page = await browser.newPage({ viewport: { width: 320, height: 700 }, ...options });
+	const errors = [];
+	page.setDefaultTimeout(7500);
+	page.on("pageerror", (error) => errors.push(error.message));
+	await page.route("**/*", (route) => {
+		const url = new URL(route.request().url());
+		const file = join(output, url.pathname, url.pathname.endsWith("/") ? "index.html" : "");
+		if (url.origin === origin && existsSync(file)) return route.fulfill({ path: file });
+		errors.push(url.href);
+		return route.abort();
+	});
+	t.after(async () => {
+		await page.close();
+		assert.deepEqual(errors, []);
+	});
+	return page;
+}
+
+function evidence(pageText) {
+	const cwd = mkdtempSync(join(tmpdir(), "karkas-proof-"));
+	function failure(args) {
+		const result = spawnSync(process.execPath, args, { cwd, encoding: "utf8" });
+		if (result.error) throw result.error;
+		assert.equal(result.status, 1, result.stdout + result.stderr);
+		return result.stdout + result.stderr;
+	}
+	const tasks = join(cwd, "specs/backlog");
+	mkdirSync(tasks, { recursive: true });
+	writeFileSync(join(cwd, "specs/README.md"), "# Specs");
+	writeFileSync(join(tasks, "README.md"), "# Tasks");
+	writeFileSync(
+		join(tasks, "share-note.md"),
+		"---\nadded: 2026-01-01\nworth: yes\nnext: ready\n---\n\n# Share a note\n\nSee S9.\n",
+	);
+	const scripts = join(slices, "core/.config/scripts");
+	const specs = failure([join(scripts, "specs.mjs")]);
+	assert.ok(specs.includes(pageText["mise run check:specs"]), specs);
+	writeFileSync(join(cwd, "example.ts"), 'import {useState} from "react";\nexport {useState};\n');
+	const require = createRequire(import.meta.url);
+	const oxlint = join(dirname(require.resolve("oxlint/package.json")), "bin/oxlint");
+	const report = failure([
+		oxlint,
+		"--format",
+		"json",
+		"--config",
+		join(slices, "web/.oxlintrc.json"),
+		"example.ts",
+	]);
+	const diagnostics = JSON.parse(report).diagnostics;
+	assert.ok(
+		diagnostics.some((d) => [d.message, d.help].join(" ") === pageText["mise run lint"]),
+		report,
+	);
+}
+
+async function backlogEntries(page, prefix, listing) {
+	await page.goto(origin + prefix + "/docs/specs/");
+	const entries = await page.evaluate(() =>
+		[...document.querySelectorAll(".text pre")]
+			.filter((block) => block.textContent.startsWith("---"))
+			.map((block) => [
+				block.previousElementSibling.querySelector("code").textContent,
+				block.textContent,
+			]),
+	);
+	assert.equal(entries.length, 2);
+	const cwd = mkdtempSync(join(tmpdir(), "karkas-backlog-"));
+	mkdirSync(join(cwd, "specs/backlog"), { recursive: true });
+	writeFileSync(join(cwd, "specs/README.md"), "# Specs");
+	writeFileSync(join(cwd, "specs/backlog/README.md"), "# Backlog");
+	for (const [file, text] of entries) writeFileSync(join(cwd, file), text);
+	const run = (script) =>
+		spawnSync(process.execPath, [join(slices, "core/.config/scripts", script)], {
+			cwd,
+			encoding: "utf8",
+		});
+	const specs = run("specs.mjs");
+	assert.equal(specs.status, 0, specs.stderr);
+	const backlog = run("backlog.ts");
+	assert.equal(backlog.status, 0, backlog.stderr);
+	assert.ok(backlog.stdout.startsWith(listing), backlog.stdout);
+}
+
+async function letters(page, prefix) {
+	await page.goto(origin + prefix + "/");
+	const handles = page.locator(".handles button");
+	const panels = page.locator(".parts article");
+	assert.equal(await handles.count(), 6);
+	assert.equal(await panels.count(), 6);
+	for (const [i, button] of (await handles.all()).entries()) {
+		const initial = await button.getAttribute("aria-pressed");
+		assert.match(initial, /^(true|false)$/);
+		await button.press("Space");
+		assert.equal(await button.getAttribute("aria-pressed"), String(initial === "false"));
+		assert.equal(await page.locator(".parts article:visible").count(), 1);
+		assert.ok(await panels.nth(i).isVisible());
+		await button.press("Enter");
+		assert.equal(await button.getAttribute("aria-pressed"), initial);
+	}
+}
+
+test("Russian translations track the installed skills", translations);
+
+test("built site", { concurrency: 4 }, async (t) => {
+	assert.ok(paths.includes("/") && paths.includes("/ru/"));
+	const browser = await chromium.launch({ args: ["--disable-webgl"] });
+	t.after(() => browser.close());
+	const jobs = [];
+	function run(name, fn, options) {
+		jobs.push(t.test(name, async (ctx) => fn(await visit(ctx, browser, options))));
+	}
+	for (const prefix of ["", "/ru"]) {
+		const lang = prefix ? "ru" : "en";
+		run(lang + " commands, requests and downloads", (page) => setup(page, origin, prefix));
+		run(lang + " setup links and language switch", (page) => presets(page, origin, prefix));
+		run(
+			lang + " navigation and recipes without JavaScript",
+			(page) => withoutScripts(page, origin, prefix),
+			{ javaScriptEnabled: false },
+		);
+		run(lang + " keyboard controls and still picture without WebGL", async (page) => {
+			await letters(page, prefix);
+			const stage = page.locator(".stage");
+			assert.ok(
+				await stage
+					.locator("img")
+					.evaluate(
+						(img) => img.complete && img.naturalWidth > 0 && getComputedStyle(img).opacity === "1",
+					),
+			);
+			assert.equal(await stage.locator("canvas").isVisible(), false);
+		});
+	}
+	run("all pages, links, language pairs and skill bodies at 320px", (page) =>
+		inspectPages(page, origin, paths),
+	);
+	run("homepage and backlog examples match the project tools", async (page) => {
+		await page.goto(origin + "/");
+		const messages = await page
+			.locator(".parts figure")
+			.evaluateAll((figures) =>
+				Object.fromEntries(
+					figures.map((figure) => [
+						figure.querySelector("figcaption").textContent.trim(),
+						figure.querySelector("blockquote").textContent.trim(),
+					]),
+				),
+			);
+		evidence(messages);
+		for (const prefix of ["", "/ru"])
+			await backlogEntries(page, prefix, messages["mise run backlog"]);
+	});
+	await Promise.all(jobs);
+	await t.test("copy both outputs and recover from clipboard denial", async (ctx) =>
+		clipboard(await visit(ctx, browser), origin),
+	);
+	await t.test("reduced motion switches letters without scrolling animation", async (ctx) => {
+		const gl = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+		ctx.after(() => gl.close());
+		const page = await visit(ctx, gl, { reducedMotion: "reduce" });
+		await page.addInitScript(() => {
+			const scroll = Element.prototype.scrollIntoView;
+			window.behaviors = [];
+			Element.prototype.scrollIntoView = function (options) {
+				window.behaviors.push(options?.behavior);
+				scroll.call(this, options);
+			};
+		});
+		await letters(page, "");
+		const behaviors = await page.evaluate(() => window.behaviors);
+		assert.ok(behaviors.length && behaviors.every((value) => value === "auto"));
+		assert.ok(await page.locator(".story li img").first().isVisible());
+	});
+});

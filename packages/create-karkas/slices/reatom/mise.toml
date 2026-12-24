@@ -1,0 +1,11 @@
+[skills.reatom]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-async]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-review]
+source = "github:reatom/reatom"
+ref = "v1001"

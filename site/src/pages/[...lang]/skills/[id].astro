@@ -1,0 +1,69 @@
+---
+import { render } from "astro:content";
+import Reading from "../../../layouts/Reading.astro";
+import WireObject from "../../../components/WireObject.astro";
+import { entryPaths, skills } from "../../../lib/catalog";
+import { locale } from "../../../lib/i18n";
+import { request } from "../../../lib/requests";
+
+export const getStaticPaths = () => entryPaths(skills);
+const { entry, before, after } = Astro.props;
+const { t, prefix } = locale(Astro.params.lang);
+const { headings } = await render(entry);
+const [first] = headings;
+if (first?.depth !== 1) throw new Error(`${entry.id}: the skill must start with its title`);
+// The page heading is the skill's own title, so the body starts after it.
+const { ask, result } = request(entry.id, Astro.params.lang);
+const body = entry.rendered!.html.replace(/<h1[\s\S]*?<\/h1>/, "");
+const page = (item?: typeof entry) =>
+	item && { title: item.id, href: `${prefix}/skills/${item.id}/` };
+---
+
+<Reading
+	ground="pink"
+	title={first.text}
+	name={entry.id}
+	summary={result}
+	headings={headings}
+	before={page(before)}
+	after={page(after)}
+>
+	<WireObject slot="picture" name={entry.id} />
+	<p slot="ask" class="ask">{t(`“${ask}”`, `«${ask}»`)}</p>
+	<p slot="lead" class="source">
+		<code>{entry.id}</code>
+		<a href={`https://github.com/apphane-dev/karkas/blob/main/skills/${entry.id}/SKILL.md`}>
+			{t("Source", "Оригинал на английском")}
+		</a>
+		{entry.id === "onboard-project" && (
+			<a href={prefix + "/docs/addons/#pr-template"}>{t("PR template", "Шаблон PR")}</a>
+		)}
+	</p>
+	<p>
+		<strong>{t("When the agent opens it.", "Когда агент открывает навык.")}</strong>{" "}
+		{entry.data.description}
+	</p>
+	<Fragment set:html={body} />
+</Reading>
+<style>
+	.ask {
+		font-size: clamp(1.3rem, 2.3vw, 1.9rem);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+		margin-top: 1.2rem;
+	}
+	.source {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5rem 1.4rem;
+		margin-top: 1.2rem;
+	}
+	code {
+		background: var(--ink);
+		color: var(--white);
+		border-radius: 2rem;
+		padding: 0.3rem 0.9rem 0.4rem;
+	}
+</style>

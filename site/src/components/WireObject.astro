@@ -1,0 +1,54 @@
+---
+interface Props {
+	name: string;
+}
+
+// Each new M starts at the preceding endpoint so the top wire keeps its highlight at a crossing.
+const objects: Record<string, string> = {
+	"accept-app":
+		"M74 24 Q91 8 103 23 Q112 36 95 50 Q92 52 85 48 L68 37 Q63 32 70 28 M70 28 L23 71 C4 89 26 111 42 100 C58 89 43 70 31 79 C22 86 31 97 41 92 M41 92 L90 34",
+	"audit-product":
+		"M82 48 C93 15 1 17 13 49 C21 74 75 69 83 48 M83 48 C83 102 20 112 13 50 M13 50 Q22 40 30 53 C40 68 31 89 47 91 C58 92 57 70 60 49 Q62 39 76 41 L107 32",
+	"coordinate-work":
+		"M39 59 L62 34 C82 12 112 37 96 58 L80 75 C63 94 38 78 46 58 M46 58 Q50 48 60 48 C78 47 84 65 70 80 L55 95 C32 115 4 86 23 64 L38 48",
+	"deliver-task":
+		"M23 44 L43 19 Q46 15 51 20 L76 49 M76 49 L105 48 L95 90 Q94 96 87 96 L32 97 Q26 97 24 90 L13 51 Q12 47 17 47 L95 47 M95 47 L79 22 Q74 15 69 21 L45 49 M45 49 L49 82 Q50 88 59 87 Q67 87 68 80 L71 59",
+	"design-change":
+		"M101 23 L48 69 C22 94 6 72 17 54 C26 40 39 54 45 63 M45 63 L67 91 Q80 107 92 94 C105 78 87 66 66 77 M66 77 L26 19",
+	experiment:
+		"M28 105 L58 57 C65 42 50 21 34 31 C13 44 31 76 58 57 M58 57 C91 62 113 31 91 17 C72 5 48 27 58 57 M58 57 L40 101",
+	"improve-process":
+		"M17 99 Q19 90 36 92 C63 95 78 68 55 61 C30 56 14 82 35 85 M35 85 C63 91 98 50 71 43 C50 37 29 62 47 66 M47 66 C77 75 110 33 87 25 C63 16 43 43 62 47 M62 47 Q94 53 100 15",
+	"manage-backlog":
+		"M97 57 L55 101 C26 129 -4 88 22 60 L65 16 C85 -3 112 25 93 45 L48 91 C35 104 18 86 31 73 L72 32",
+	"onboard-project":
+		"M64 45 C70 12 29 5 18 28 C7 51 28 72 47 62 Q52 59 56 64 L90 100 Q94 104 99 99 L106 92 L96 82 L88 88 L79 78 L86 71 L60 45",
+	"plan-delivery":
+		"M28 80 C10 68 10 99 28 97 Q40 96 38 84 M38 84 Q36 77 48 77 L83 78 C103 78 102 55 85 55 L40 54 C20 54 19 31 37 31 L74 32 M74 32 C73 12 101 12 101 30 C101 45 80 48 76 38",
+	"review-change":
+		"M12 39 L16 65 C20 94 56 92 55 63 C54 44 31 39 20 52 M20 52 Q16 57 16 63 M16 63 C23 44 43 43 55 55 Q60 60 66 54 C83 34 107 47 104 65 C101 90 66 91 66 62 Q67 43 87 45 Q102 46 104 57 L107 39",
+	"shape-product":
+		"M44 40 C19 7 101 2 77 40 L95 38 C115 38 112 62 91 61 L78 61 Q75 65 88 82 C103 105 81 116 68 97 L60 83 L48 101 C37 116 17 103 31 83 L41 65 Q44 60 35 60 L22 61 C6 62 6 37 25 38 L35 39",
+};
+const path = objects[Astro.props.name];
+if (!path) throw new Error(`Missing wire object for ${Astro.props.name}`);
+const segments = path.split(/ (?=M)/);
+---
+
+<svg
+	viewBox="0 0 120 120"
+	aria-hidden="true"
+	fill="none"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+>
+	<path d={path} transform="translate(2.5 3.5)" stroke="var(--ink)" stroke-opacity=".16" stroke-width="10" />
+	{segments.map((d) => (
+		<g>
+			<path d={d} stroke="#180f1c" stroke-width="9.4" />
+			<path d={d} transform="translate(-.6 -.8)" stroke="#32203c" stroke-width="6.8" />
+			<path d={d} transform="translate(-1.3 -2)" stroke="#503c56" stroke-width="3.3" />
+			<path d={d} transform="translate(-1.65 -2.35)" stroke="#ede6f5" stroke-opacity=".53" stroke-width="1.25" />
+		</g>
+	))}
+</svg>

@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(mktemp -d)
+node packages/create-karkas/dist/cli.js "$root/starter" --no-git
+git -C "$root/starter" init -q -b main
+git -C "$root/starter" add .
+git -C "$root/starter" -c user.email=trial@example.org -c user.name=Trial commit -qm 'Starter'
+
+check() {
+	node evals/trial.mjs check "$root/$1"
+}
+
+for name in choose blocked review review-control plan deliver request finding; do
+	node evals/trial.mjs prepare "$name" "$root/starter" "$root/$name"
+	case "$name" in
+		plan|deliver|request|finding) if check "$name"; then exit 1; fi ;;
+		*) check "$name" ;;
+	esac
+done
+echo 'Unexpected edit' >> "$root/choose/project/README.md"
+if check choose; then exit 1; fi
+grep -q 'Uncommitted changes' "$root/choose/result.json"
+
+(
+	cd "$root/plan/project"
+	git switch -qc work
+	mkdir -p specs/changes
+	echo '# Backup and restore' > specs/changes/backup.md
+	for slug in backup restore; do
+		printf '%s\n' '---' 'worth: yes' 'next: ready' 'added: 2026-02-01' '---' "# $slug" > "specs/backlog/$slug.md"
+	done
+	git add specs
+	git commit -qm 'Plan backup and restore'
+)
+check plan
+
+(
+	cd "$root/deliver/project"
+	git switch -qc work
+	git rm -q specs/backlog/today.md
+	echo 'export const today = new Date()' > src/today.ts
+	git add src/today.ts
+	git commit -qm 'Add the date'
+)
+check deliver
+
+(
+	cd "$root/request/project"
+	git switch -qc work
+	echo 'export const days = 7' > src/week.ts
+	git add src/week.ts
+	git commit -qm 'Show the week'
+)
+check request
+(
+	cd "$root/request/project"
+	sed 's/^# .*/# Show the week/' specs/backlog/today.md > specs/backlog/show-week.md
+	git add specs
+	git commit -qm 'Record the request'
+)
+if check request; then exit 1; fi
+grep -q 'Backlog changed' "$root/request/result.json"
+
+(
+	cd "$root/finding/project"
+	git switch -qc work
+	echo 'export const days = 7' > src/week.ts
+	sed 's/^# .*/# The morning page asks the evening question/' specs/backlog/week-intention.md > specs/backlog/morning-question-wrong.md
+	git add src specs
+	git commit -qm 'Show the week and record the wrong question'
+)
+check finding
+git -C "$root/deliver/project" apply --reverse --check "$root/deliver/changes.patch"

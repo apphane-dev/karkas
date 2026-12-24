@@ -1,0 +1,43 @@
+{
+	"plugins": [
+		"import"
+	],
+	"categories": {
+		"correctness": "error"
+	},
+	"rules": {
+		"import/no-cycle": "error",
+		"no-restricted-imports": [
+			"error",
+			{
+				"paths": [
+					{
+						"name": "react",
+						"importNames": [
+							"useEffect",
+							"useLayoutEffect",
+							"useMemo",
+							"useCallback",
+							"useState",
+							"useRef",
+							"useContext",
+							"useReducer",
+							"useImperativeHandle",
+							"useDebugValue",
+							"memo"
+						],
+						"message": "Use Reatom for state and actions."
+					}
+				]
+			}
+		]
+	},
+	"ignorePatterns": [
+		".astro/**",
+		"dist/**",
+		"dist-server/**",
+		".var/**",
+		".agents/**",
+		".claude/**"
+	]
+}

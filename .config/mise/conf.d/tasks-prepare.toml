@@ -1,0 +1,8 @@
+[tasks."prepare:git-hooks"]
+description = "Install hk Git hooks"
+run = "hk install --mise"
+sources = [".config/hk.pkl"]
+
+[tasks.prepare]
+description = "Prepare all monorepo projects"
+run = ["mise run --no-deps //site:prepare", "mise run --no-deps prepare:git-hooks"]

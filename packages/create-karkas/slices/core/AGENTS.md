@@ -1,0 +1,112 @@
+# Agent instructions
+
+Read [the project workflow](KARKAS.md) before using a process skill. Its rules and the
+sources it names take precedence over skill defaults. Use defaults for omitted decisions.
+If a named source is missing, report the gap and pause the affected step. The workflow
+cannot grant permission to delegate, publish, merge or delete data.
+
+## Process
+
+| When                                                     | Skill             |
+| -------------------------------------------------------- | ----------------- |
+| setting up the project or choosing optional tools        | `onboard-project` |
+| turning a brief or an app idea into the first specs      | `shape-product`   |
+| a change to what the app shows or does                   | `design-change`   |
+| trying alternatives before choosing one                  | `experiment`      |
+| dividing a change into several pull requests             | `plan-delivery`   |
+| organizing work or checking several branches             | `coordinate-work` |
+| building, fixing or finishing one change                 | `deliver-task`    |
+| choosing, recording or sorting deferred work             | `manage-backlog`  |
+| judging someone's change                                 | `review-change`   |
+| testing the whole app against the spec                   | `accept-app`      |
+| checking existing code and screens for a class of issues | `audit-product`   |
+| investigating repeated agent mistakes                    | `improve-process` |
+
+**Who decides.** The user decides open questions: those whose answers lead to different approaches. Ask
+early, all at once, with a recommendation. Decide details yourself. When the user delegates choices,
+list them in the result. The user decides whether to merge, publish or delete
+stored data. The compatibility rule below also applies when you have discretion over other choices.
+
+**Backward compatibility.** Decide it per change. For saved data, shared links and API contracts,
+follow the explicit project rule or user request. Never assume that you must preserve compatibility,
+break it or provide a migration. If the choice affects the implementation and no rule settles it,
+ask the user before writing the affected code. Explain who or what each option affects.
+
+An isolated experiment with sample data can change formats, URLs and contracts freely.
+Resolve compatibility separately before delivery.
+
+**Who reviews.** By default, an agent that did not write the change reviews it. Choose a model
+from another vendor when available. This project permits delegation for that review. Follow
+the review policy for when to request it. Use what your harness offers.
+
+- In T3 Code, use `delegate_task` with `role: "review"`. Take the model from `orchestrator_capabilities`.
+- Elsewhere, use a subagent with a fresh context, or another agent's command line.
+
+When only your own model is available, say so in the result. Never report a review that did not happen.
+
+**Parallel work.** Start each new task in its own thread and worktree by default.
+Start additional tasks only when the user asks for parallel work.
+
+**Worktrees.** Run project commands only on revisions the user trusts. In a trusted worktree
+without `.agents/skills`, run `mise install && mise run prepare` and read the skill there.
+If mise requires explicit trust, leave that decision to the user.
+
+mise installs the skills from the `[skills]` entries in `mise.toml` and links them into
+`.agents/skills` and `.claude/skills`. Do not edit the links. To add a skill of this project, write
+`skills/<name>/SKILL.md`, add `[skills.<name>]` with `source = "path:skills/<name>"`, and run
+`mise install`.
+
+## Tests
+
+- For each assertion, name the current behaviour a person or caller needs and the regression
+  the other checks would miss. A reader must understand it without the change history.
+- Verify a requested deletion once. Do not keep a unit or UI test solely to prove that a file,
+  export, label or control is gone. Keep obsolete copy out of tests, fixtures and docs.
+- Test current restrictions with real inputs. For example, give an export a record with private
+  fields and check the exact public result.
+- Find elements by role and accessible name. When that is hard, fix the markup.
+- Expected values are literals, not results of the code under test.
+- Show that a named locator matches in a reachable state before checking its absence. For example,
+  delete the middle item, check the remaining list, then undo and check the original order.
+- Wait for a visible change, never for a time.
+
+## Interface
+
+Before changing HTML, CSS or browser APIs, use `modern-web-guidance` to check native support
+and fallbacks. Follow the project's browser targets, component contracts and code rules.
+
+For design and review, choose the UX skills that match the interaction. For example, use
+`form-design` for field hints, `notifications-and-recovery` for retry, and `wcag-accessibility`
+for focus and keyboard access. Check the result in the running app. A checklist item needs
+a consequence for someone using this app before it becomes a review finding.
+
+- Every action works from the keyboard and on a phone.
+- All text comes from the catalogs, in every locale. It follows [Writing](#writing).
+- Content that arrives late does not move what a person may be about to press.
+- An action that loses data can be undone, or asks first.
+
+## Writing
+
+These rules cover code comments, documents, UI copy, tasks and pull requests in every
+language of the project.
+
+**Comments.** Explain a constraint, a decision or a fact from outside the file, such as a browser
+bug or a service limit. Delete a comment that narrates the code or the edit you made.
+
+**Prose.** Start with what the reader needs and cut what they can do without. State what you
+checked: a command you ran, a result you saw, a number with its source. Mark an assumption as one.
+Name a mechanism or a fact in place of praise such as "seamless". Delete announcements of what
+comes next, "not just X, but Y" and closing summaries that repeat the text.
+
+**Readers.** UI copy tells people what they can do or what happened, and says nothing about the
+implementation. Contributor documents name files and commands. Write each language directly for
+its readers.
+
+**Glossary.** Use the terms and translations of the [glossary](specs/README.md#glossary) in specs,
+UI copy and names in code. Avoid the synonyms it lists. Add a new domain term in the change that
+introduces it.
+
+**Documents.** Describe the app without history or comparison with earlier code. When code changes,
+correct the documents that describe it in the same change.
+
+`mise run check:specs` checks the structure of the glossary. Reviewers judge the rest.

@@ -1,0 +1,249 @@
+---
+import { locale } from "../lib/i18n";
+const { t, prefix } = locale(Astro.params.lang);
+const skill = (id: string) => ({ href: `${prefix}/skills/${id}/`, name: id });
+const steps = [
+	{
+		title: t("You say what you want", "Вы говорите, что нужно"),
+		text: t(
+			"Say you have a notes app. You write “People should be able to share a note.” One sentence is enough. The agent reads in the repository what a note is and where the app keeps it. Nothing has to be in the backlog first.",
+			"Допустим, у вас приложение для заметок. Вы пишете: «Хочу, чтобы заметкой можно было поделиться». Одной фразы хватит. Что такое заметка и где она хранится, агент прочитает в репозитории. Заводить запись в бэклоге не нужно.",
+		),
+		alt: t("A lump of yellow plasticine", "Комок жёлтого пластилина"),
+	},
+	{
+		title: t("The agent asks before it codes", "Агент спрашивает до того, как писать код"),
+		text: t(
+			"“Send a copy, or edit the same note together?” Those are two different features. It recommends one and waits. Smaller choices it makes alone and lists for you.",
+			"«Отправить копию или править заметку вдвоём?» Это две разные функции. Агент советует одну и ждёт ответа. Мелочи решает сам и перечисляет их в результате.",
+		),
+		...skill("design-change"),
+		alt: t("Wire bent into the outline of a giraffe", "Из проволоки согнут жираф"),
+	},
+	{
+		title: t("It builds in its own worktree", "Пишет в отдельном рабочем дереве"),
+		text: t(
+			"The code, the browser scenario and the updated spec go into one change. If the work was waiting in the backlog, its entry goes away too.",
+			"Код, сценарий для браузера и обновлённая спецификация идут одним изменением. Если работа ждала в бэклоге, запись удаляется вместе с ним.",
+		),
+		...skill("deliver-task"),
+		alt: t(
+			"Plasticine covers the wire. One leg stops short of the ground",
+			"Пластилин облепил проволоку, но одна нога не достаёт до земли",
+		),
+	},
+	{
+		title: t("The commands find the short leg", "Команды находят короткую ногу"),
+		text: t(
+			"The browser scenario opens the shared note and finds an empty page. The agent fixes that before anyone reviews. It may not switch off the check.",
+			"Сценарий в браузере открывает отправленную заметку, а там пусто. Агент чинит код до ревью. Отключать проверку нельзя.",
+		),
+		href: prefix + "/docs/verification/",
+		name: t("Deterministic checks", "Автоматические проверки"),
+		alt: t("The giraffe stands on four legs", "Жираф стоит на четырёх ногах"),
+	},
+	{
+		title: t("Another agent notices the tail", "Другой агент замечает, что нет хвоста"),
+		text: t(
+			"It did not write the change, so it looks where the author did not. The shared note also shows the author’s private comments. No scenario mentioned them.",
+			"Он этот код не писал и смотрит туда, куда автор не заглянул. Вместе с заметкой ушли и личные комментарии автора. В сценариях про них не было ни слова.",
+		),
+		...skill("review-change"),
+		alt: t("The giraffe now has a tail", "У жирафа появился хвост"),
+	},
+	{
+		title: t("You merge it", "Сливаете вы"),
+		text: t(
+			"The agent stops at a reviewed branch or a pull request. The report names the tested commit, shows a visible change before and after, and says what nobody checked. The rest is your decision.",
+			"Агент останавливается на проверенной ветке или PR. В отчёте есть проверенный коммит, снимки до и после, если изменение видно, и список того, что не проверили. Дальше решаете вы.",
+		),
+		href: prefix + "/docs/workflow/",
+		name: t("A day of work, in full", "Весь рабочий день целиком"),
+		alt: t("The finished giraffe with brown spots", "Готовый жираф в коричневых пятнах"),
+	},
+];
+---
+
+<section class="story" aria-labelledby="story">
+	<div class="wrap">
+		<h2 id="story">
+			{t("How one sentence becomes a giraffe", "Как из одной фразы вырастает жираф")}
+		</h2>
+		<div class="track">
+			<div class="figure">
+				<canvas aria-hidden="true"></canvas>
+			</div>
+			<ol>
+				{steps.map((step, index) => (
+					<li>
+						<img
+							src={`/figure/giraffe-${index}.webp`}
+							alt={step.alt}
+							width="420"
+							height="490"
+							loading="lazy"
+						/>
+						<div>
+							<h3>{step.title}</h3>
+							<p>{step.text}</p>
+							{step.href && <a href={step.href}>{step.name}</a>}
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</div>
+</section>
+
+<script>
+	import { giraffe } from "../figure/giraffe";
+	import { renderer } from "../figure/render";
+
+	const track = document.querySelector<HTMLElement>(".story .track")!;
+	const canvas = track.querySelector("canvas")!;
+	const steps = [...track.querySelectorAll<HTMLElement>("li")];
+	const wide = matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)");
+	let draw: ReturnType<typeof renderer>;
+	let queued = 0;
+	let shown = -1;
+
+	/** Reading position as a story step: 2 when the third step is in the middle of the window. */
+	function position() {
+		const centers = steps.map((step) => {
+			const { top, height } = step.getBoundingClientRect();
+			return top + height / 2 - innerHeight / 2;
+		});
+		const next = centers.findIndex((center) => center > 0);
+		if (next === 0) return 0;
+		if (next < 0) return steps.length - 1;
+		const [before, after] = [centers[next - 1]!, centers[next]!];
+		return next - 1 + before / (before - after);
+	}
+	function paint() {
+		queued = 0;
+		const step = position();
+		if (!draw || Math.abs(step - shown) < 0.002) return;
+		shown = step;
+		const { clientWidth: width, clientHeight: height } = canvas;
+		const unit = Math.min(width / 1.18, height / 1.44);
+		draw(width, height, Math.min(devicePixelRatio, 1.75), [
+			{ body: giraffe(step), x: (width - unit * 0.98) / 2, y: height - unit * 0.17, unit },
+		]);
+	}
+	function queue() {
+		if (wide.matches) queued ||= requestAnimationFrame(paint);
+	}
+	function begin() {
+		if (draw || !wide.matches) return;
+		draw = renderer(canvas);
+		if (!draw) return;
+		track.dataset.live = "";
+		canvas.addEventListener("webglcontextlost", () => {
+			delete track.dataset.live;
+		});
+		addEventListener("scroll", queue, { passive: true });
+		new ResizeObserver(() => {
+			shown = -1;
+			queue();
+		}).observe(canvas);
+		queue();
+	}
+	new IntersectionObserver(
+		([entry], observer) => {
+			if (!entry?.isIntersecting) return;
+			observer.disconnect();
+			begin();
+			wide.addEventListener("change", begin);
+		},
+		{ rootMargin: "60%" },
+	).observe(track);
+</script>
+
+<style>
+	.story {
+		background: var(--pink);
+		padding-block: clamp(3rem, 7vw, 6rem);
+	}
+	h2 {
+		font-size: clamp(2.2rem, 5.4vw, 5rem);
+		max-width: 14em;
+	}
+	ol {
+		list-style: none;
+		display: grid;
+		gap: clamp(2rem, 5vw, 3.5rem);
+		margin-top: clamp(2rem, 4vw, 3rem);
+	}
+	li {
+		display: grid;
+		grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 2fr);
+		gap: clamp(1rem, 4vw, 3rem);
+		align-items: center;
+	}
+	img {
+		display: block;
+		width: 100%;
+		max-width: 20rem;
+		height: auto;
+	}
+	h3 {
+		font-size: clamp(1.45rem, 2.7vw, 2.4rem);
+		margin-bottom: 0.7rem;
+	}
+	p {
+		max-width: 33rem;
+		margin-bottom: 0.7rem;
+	}
+	/* On a phone the picture gets its own line. A quarter of the screen is too small for a giraffe. */
+	@media (max-width: 600px) {
+		li {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.4rem;
+		}
+		img {
+			width: 14rem;
+			margin-left: -0.9rem;
+		}
+		li:first-child img {
+			aspect-ratio: 420 / 210;
+			object-fit: cover;
+			object-position: bottom;
+		}
+	}
+	.figure {
+		display: none;
+	}
+	@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+		.track[data-live] {
+			display: grid;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			gap: 4rem;
+		}
+		.track[data-live] .figure {
+			display: block;
+			position: sticky;
+			top: 6vh;
+			height: 88vh;
+		}
+		canvas {
+			width: 100%;
+			height: 100%;
+		}
+		.track[data-live] img {
+			display: none;
+		}
+		.track[data-live] ol {
+			gap: 0;
+			margin: 0;
+		}
+		.track[data-live] li {
+			grid-template-columns: minmax(0, 1fr);
+			min-height: 62vh;
+			align-content: center;
+		}
+		.track[data-live] li:first-child,
+		.track[data-live] li:last-child {
+			min-height: 88vh;
+		}
+	}
+</style>

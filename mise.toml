@@ -1,0 +1,6 @@
+min_version = "2026.12.9"
+monorepo_root = true
+
+[monorepo]
+lockfile = true
+config_roots = ["packages/create-karkas", "site"]

@@ -1,0 +1,6 @@
+[tasks.backend]
+description = "Start the Convex development backend and generate client types"
+run = "nub exec convex dev"
+
+[tasks."test:run".env]
+VITE_CONVEX_URL = ""

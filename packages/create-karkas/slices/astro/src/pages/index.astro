@@ -1,0 +1,59 @@
+---
+import { content } from '../data/content'
+const page = content.en
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={page.description} />
+		<title>{page.heading}</title>
+	</head>
+	<body>
+		<main>
+			<h1>{page.heading}</h1>
+			<p>{page.description}</p>
+			<details>
+				<summary>{page.action}</summary>
+				<p>{page.details}</p>
+			</details>
+		</main>
+	</body>
+</html>
+
+<style>
+	:root {
+		color-scheme: light dark;
+		--paper: light-dark(#faf7ef, #152a25);
+		--ink: light-dark(#193c33, #faf7ef);
+	}
+	body {
+		background: var(--paper);
+		color: var(--ink);
+		font:
+			1.15rem/1.6 system-ui,
+			sans-serif;
+	}
+	main {
+		max-width: 34rem;
+		margin: 15% auto;
+		padding: 1rem;
+	}
+	h1 {
+		font:
+			500 clamp(3rem, 9vw, 5rem)/1 Georgia,
+			serif;
+		overflow-wrap: anywhere;
+	}
+	details {
+		border-top: 1px solid;
+		margin-top: 2rem;
+		padding: 1rem 0;
+	}
+	summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+</style>

@@ -1,0 +1,148 @@
+@font-face {
+	font-family: "Geologica";
+	src: url("/fonts/geologica-latin-wght-normal.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Geologica";
+	src: url("/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+	font-family: "Martian Mono";
+	src: url("/fonts/martian-mono-latin-wdth-normal.woff2") format("woff2");
+	font-weight: 100 800;
+	font-stretch: 75% 112.5%;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Martian Mono";
+	src: url("/fonts/martian-mono-cyrillic-wdth-normal.woff2") format("woff2");
+	font-weight: 100 800;
+	font-stretch: 75% 112.5%;
+	font-display: swap;
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+	--yellow: #f3c62f;
+	--pink: #f07fb2;
+	--red: #e0402f;
+	--ink: #2a1230;
+	--pale: #f6f1f7;
+	--white: #fff;
+	--soft: #6a5570;
+	--mono: "Martian Mono", ui-monospace, monospace;
+	--side: clamp(1.25rem, 3.4vw, 3rem);
+	--wide: 84rem;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	background: var(--white);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-padding-top: 1.5rem;
+}
+body {
+	margin: 0;
+	background: var(--white);
+	color: var(--ink);
+	font:
+		400 1.0625rem / 1.55 "Geologica",
+		sans-serif;
+	overflow-wrap: break-word;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+pre,
+blockquote {
+	margin: 0;
+	padding: 0;
+}
+h1,
+h2,
+h3 {
+	font-weight: 640;
+	letter-spacing: -0.035em;
+	line-height: 1.04;
+	text-wrap: balance;
+}
+a {
+	color: inherit;
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 0.08em;
+}
+a:hover {
+	text-decoration-thickness: 0.16em;
+}
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+code,
+pre,
+kbd {
+	font-family: var(--mono);
+	font-stretch: 80%;
+	font-size: 0.84em;
+	font-variant-ligatures: none;
+}
+img,
+svg {
+	max-width: 100%;
+}
+:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+::selection {
+	background: var(--ink);
+	color: var(--yellow);
+}
+.wrap {
+	max-width: calc(var(--wide) + 2 * var(--side));
+	margin-inline: auto;
+	padding-inline: var(--side);
+}
+.button {
+	display: inline-block;
+	background: var(--ink);
+	color: var(--white);
+	font-weight: 560;
+	line-height: 1.2;
+	padding: 0.85rem 1.4rem 0.9rem;
+	border: 0;
+	border-radius: 2rem;
+	text-decoration: none;
+	cursor: pointer;
+}
+.button:hover {
+	background: #46204f;
+}
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

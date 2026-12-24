@@ -1,0 +1,112 @@
+# mise owns project workflows; hk orchestrates the fast local check/fix loop.
+
+[tasks.check]
+description = "Run hk quality checks"
+run = "hk check"
+
+[tasks.fix]
+description = "Run hk auto-fixes and validation"
+run = "hk fix"
+
+[tasks.format]
+description = "Format all monorepo projects"
+alias = "fmt"
+run = [
+	"mise run //packages/create-karkas:format",
+	"mise run //site:format",
+]
+
+[tasks."format:check"]
+description = "Check formatting in all monorepo projects"
+alias = "fmt:check"
+run = [
+	"mise run //packages/create-karkas:format:check",
+	"mise run //site:format:check",
+]
+
+[tasks.lint]
+description = "Lint all monorepo projects"
+run = [
+	"mise run //packages/create-karkas:lint",
+	"mise run //site:lint",
+]
+
+[tasks."lint:fix"]
+description = "Lint and fix all monorepo projects"
+run = [
+	"mise run //packages/create-karkas:lint:fix",
+	"mise run //site:lint:fix",
+]
+
+[tasks.typecheck]
+description = "Type check all TypeScript projects"
+alias = "tc"
+run = "mise run //packages/create-karkas:typecheck"
+
+[tasks."lint:skills"]
+description = "Check that every third-party skill is locked"
+run = "mise lock --check >/dev/null"
+
+# Karkas runs the scripts that it ships, so this repository and generated projects cannot drift.
+[tasks.backlog]
+description = "List ready tasks, dependencies and pending decisions"
+run = "nub packages/create-karkas/slices/core/.config/scripts/backlog.ts"
+
+[tasks."check:specs"]
+description = "Check document links, scenario IDs, the glossary and task dependencies"
+run = ["node packages/create-karkas/slices/core/.config/scripts/specs.mjs", { task = "backlog" }]
+
+[tasks.verify]
+description = "Run CI and save local evidence for this revision"
+run = "node packages/create-karkas/slices/core/.config/scripts/verify.mjs"
+
+[tasks."lint:fallow"]
+description = "Check dead code, duplication, and complexity"
+run = [{ tasks = ["lint:fallow:dead-code", "lint:fallow:dupes", "lint:fallow:health"] }]
+
+[tasks."lint:fallow:audit"]
+description = "Audit changes against the target/default branch"
+run = "bash .config/scripts/fallow-audit.sh"
+
+[tasks."lint:fallow:dead-code"]
+description = "Check dead-code findings against the Fallow baseline"
+run = "nub exec fallow dead-code --config .config/fallow.toml --fail-on-issues"
+
+[tasks."lint:fallow:dupes"]
+description = "Check duplicate-code findings against the Fallow baseline"
+run = "nub exec fallow dupes --config .config/fallow.toml --fail-on-issues"
+
+[tasks."lint:fallow:health"]
+description = "Check complexity findings"
+run = "nub exec fallow health --config .config/fallow.toml --complexity --fail-on-issues"
+
+[tasks."lint:fallow:fix:preview"]
+description = "Preview Fallow unused-export and dependency fixes"
+run = "nub exec fallow fix --config .config/fallow.toml --dry-run"
+
+[tasks."lint:fallow:fix"]
+description = "Apply Fallow unused-export and dependency fixes"
+run = "nub exec fallow fix --config .config/fallow.toml --yes"
+
+[tasks.validate]
+description = "Run the full local quality pipeline with auto-fixes"
+run = [
+	{ task = "prepare" },
+	{ task = "format" },
+	{ task = "lint:fix" },
+	{ task = "test" },
+	{ tasks = ["typecheck", "lint:fallow"] },
+]
+
+[tasks.ci]
+description = "Run all CI checks without auto-fixes"
+run = [
+	{ task = "prepare" },
+	{ task = "format:check" },
+	{ task = "lint:skills" },
+	{ task = "check:specs" },
+	{ task = "lint" },
+	{ task = "test" },
+	{ tasks = ["typecheck", "lint:fallow"] },
+	{ task = "build" },
+]

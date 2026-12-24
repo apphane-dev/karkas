@@ -1,0 +1,773 @@
+---
+import english from "../../../skills/onboard-project/references/pull-request-template.md?raw";
+import russian from "../content/ru/pull-request-template.md?raw";
+import { locale } from "../lib/i18n";
+import { projectOptions } from "../lib/project";
+
+const { t, prefix } = locale(Astro.params.lang);
+const { renderers, sources, recipes, parts } = projectOptions(Astro.params.lang);
+const template = "data:text/markdown;charset=utf-8," + encodeURIComponent(t(english, russian));
+const extras = [
+	{
+		name: t("PR template", "Шаблон PR"),
+		description: t(
+			"Ask authors what changed, how they tested it and what could break.",
+			"Автор укажет, что изменил, как это проверил и где возможны проблемы с совместимостью.",
+		),
+		prompt: t(
+			"Adapt the PR template to the contribution guide.",
+			"Адаптируй шаблон PR под правила проекта.",
+		),
+		download: template,
+	},
+	{
+		name: t("Verification skill", "Навык проверки"),
+		description: t(
+			"Give the agent steps to test a key task, such as saving and reopening a document.",
+			"Агент сможет по шагам проверить важный сценарий. Например, сохранить документ и открыть его снова.",
+		),
+		prompt: t(
+			"Create and register a local verify-app skill for a key user task.",
+			"Создай и зарегистрируй локальный навык verify-app для проверки ключевого сценария.",
+		),
+	},
+	{
+		name: t("Worktree actions", "Действия в рабочем дереве"),
+		description: t(
+			"Connect the buttons in T3 Code to the commands that prepare, run and test each checkout.",
+			"Кнопки в T3 Code запустят подготовку проекта, приложение и тесты в выбранном рабочем дереве.",
+		),
+		prompt: t(
+			"Map T3 Code worktree actions to project commands. Keep preparation manual.",
+			"Свяжи действия в T3 Code с командами проекта. Оставь запуск подготовки ручным.",
+		),
+	},
+	{
+		name: t("Specialist reviews", "Ревью специалистов"),
+		description: t(
+			"Decide when to involve a specialist and which findings block approval.",
+			"Укажите, когда звать специалиста и какие ошибки нужно исправить до слияния.",
+		),
+		prompt: t(
+			"Document when to request specialist reviews and which findings block approval.",
+			"Опиши, когда нужен специалист и какие замечания блокируют слияние.",
+		),
+	},
+];
+const install = `[settings]
+experimental = true
+lockfile = true
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+
+[skills.karkas]
+source = "github:apphane-dev/karkas"
+path = "skills/*"
+ref = "main"`;
+const start = t(
+	"Use onboard-project to set up this repository.",
+	"Настрой репозиторий с помощью навыка onboard-project.",
+);
+const newRequest = t("Document the stack and setup steps.", "Опиши стек и порядок настройки.");
+const existingRequest = t(
+	"Keep the stack, commands, specs and task format. Compare the backlog before and after setup.",
+	"Сохрани стек, команды, спецификации и формат задач. Сравни список задач до и после настройки.",
+);
+const rules = t(
+	"Check AGENTS.md and KARKAS.md against the project rules. Ask me about any open decisions that affect setup.",
+	"Сверь AGENTS.md и KARKAS.md с правилами проекта. Спроси меня, если для настройки нужно принять решение.",
+);
+const finish = t(
+	"Run the project checks. Report the results and any gaps. Stop before product work.",
+	"Запусти проверки проекта. Покажи результаты и укажи, что осталось без проверки. К разработке пока не приступай.",
+);
+const create = t("Create my-app", "Создайте my-app");
+const merge = t("Merge into mise.toml", "Добавьте в mise.toml");
+const prepare = t(
+	"Use an empty folder. Review the files in the new Git repository before you run the preparation steps below.",
+	"Выберите пустой каталог. Проверьте файлы в новом репозитории Git перед подготовкой проекта.",
+);
+const sync = t(
+	"Keep your current settings. Review the checkout, then run mise install and mise skills sync.",
+	"Сохраните свои настройки. Проверьте файлы проекта. Выполните mise install и mise skills sync.",
+);
+const ask = t("Ask your agent", "Запрос для агента");
+const download = t("Download the PR template", "Скачать шаблон PR");
+const existing = t("Existing repository", "Свой репозиторий");
+const additions = t("Optional additions", "Дополнения");
+---
+
+<div class="setup">
+	<section id="recipes">
+		<h2>{create}</h2>
+		<p>{prepare}</p>
+		<p>
+			{t(
+				"To include a brief, put brief.md in the current folder and add",
+				"Чтобы добавить описание проекта, положите brief.md в текущий каталог. В конце первой команды укажите",
+			)}{" "}
+			<code>--brief brief.md</code>.
+		</p>
+		{recipes.map(({ label, command, names, id, backend }) => (
+			<details
+				data-command={command}
+				data-render={id}
+				data-backend={backend}
+				data-parts={names.join(" ")}
+			>
+				<summary>{label}</summary>
+				<pre>{command + "\ncd my-app"}</pre>
+				<p>{names.join(", ")}</p>
+			</details>
+		))}
+		<h3>{ask}</h3>
+		<p>{[start, newRequest, rules, finish].join(" ")}</p>
+		<h2>{existing}</h2>
+		<h3>{merge}</h3>
+		<pre>{install}</pre>
+		<p>{sync}</p>
+		<h3>{ask}</h3>
+		<p>{[start, existingRequest, rules, finish].join(" ")}</p>
+		<h3>{additions}</h3>
+		<p>
+			{t(
+				"Add your project rules and any of these sentences to the request.",
+				"Допишите в запрос правила проекта и выберите нужные фразы.",
+			)}
+		</p>
+		{extras.map((extra) => (
+			<p>
+				{extra.prompt}{" "}
+				{extra.download && (
+					<a href={extra.download} download="pull_request_template.md">
+						{download}
+					</a>
+				)}
+			</p>
+		))}
+	</section>
+	<form id="builder" hidden>
+		<div class="choices">
+		<fieldset class="modes">
+			<legend>{t("Starting point", "С чего начать")}</legend>
+			<label>
+				<input name="mode" type="radio" value="new" checked />
+				{t("New project", "Новый проект")}
+			</label>
+			<label>
+				<input name="mode" type="radio" value="existing" />
+				{existing}
+			</label>
+		</fieldset>
+		<div id="new-project">
+			<fieldset id="stack">
+				<legend>{t("Choose a stack", "Выберите стек")}</legend>
+				<div class="patterns">
+					{Object.entries(renderers).map(
+						([id, renderer]) =>
+							"pattern" in renderer && (
+								<button type="button" data-pattern={renderer.pattern} value={id}>
+									{renderer.title}
+								</button>
+							),
+					)}
+				</div>
+				<a href={prefix + "/docs/patterns/"}>{t("Compare starters", "Сравнить примеры")}</a>
+				<label>
+					{t("Rendering", "Рендеринг")}
+					<select name="render">
+						{Object.entries(renderers).map(([id, renderer]) => (
+							<option value={id}>{renderer.label}</option>
+						))}
+					</select>
+				</label>
+				<label>
+					{t("Data source", "Источник данных")}
+					<select name="backend">
+						{Object.entries(sources).map(([id, label]) => (
+							<option value={id}>{label}</option>
+						))}
+					</select>
+				</label>
+				<label class="check">
+					<input type="checkbox" name="brief" />
+					<span>
+						{t("Include brief.md in the first commit", "Добавить brief.md в первый коммит")}
+						<small>
+							{t(
+								"Put the file in the folder where you run the command.",
+								"Положите файл в каталог, из которого запускаете команду.",
+							)}
+						</small>
+					</span>
+				</label>
+			</fieldset>
+		</div>
+		<p id="adopt" hidden>
+			{t("Keep your build and package manager.", "Оставьте свою сборку и менеджер пакетов.")}{" "}
+			<a href={prefix + "/docs/adopt/"}>
+				{t("How to install individual skills", "Как установить отдельные навыки")}
+			</a>
+		</p>
+		<fieldset>
+			<legend>{additions}</legend>
+			<div class="extras">
+				{extras.map(({ name, description, prompt, download: url }, i) => (
+					<div>
+						<label class="check">
+							<input
+								type="checkbox"
+								name="extra"
+								value={prompt}
+								aria-labelledby={"option-" + i}
+								aria-describedby={"help-" + i}
+							/>
+							<span>
+								<strong id={"option-" + i}>{name}</strong>
+								<small id={"help-" + i}>{description}</small>
+							</span>
+						</label>
+						{url && (
+							<a href={url} download="pull_request_template.md">
+								{download}
+							</a>
+						)}
+					</div>
+				))}
+			</div>
+		</fieldset>
+		<label class="rules">
+			{t("Project instructions (optional)", "Инструкции для агента (необязательно)")}
+			<textarea
+				rows="2"
+				name="rules"
+				placeholder={t("Run tests with sample data.", "Запускай тесты на учебных данных.")}
+			/>
+			<small>
+				{t(
+					"Include local commands or constraints. Leave out secrets.",
+					"Укажите команды и ограничения проекта. Не вводите секретные данные.",
+				)}
+			</small>
+		</label>
+		</div>
+		<div
+			class="outputs"
+			data-install={install}
+			data-create={create}
+			data-merge={merge}
+			data-prepare={prepare}
+			data-sync={sync}
+			data-start={start}
+			data-new={newRequest}
+			data-existing={existingRequest}
+			data-rules={rules}
+			data-finish={finish}
+		>
+			{["commands", "prompt"].map((id) => (
+				<section class={id}>
+					<div>
+						<h2 id={id + "-title"}>{id === "commands" ? create : ask}</h2>
+						<button
+							type="button"
+							data-copy={id}
+							aria-label={
+								id === "commands"
+									? t("Copy setup", "Копировать настройки")
+									: t("Copy agent request", "Копировать запрос для агента")
+							}
+						>
+							{t("Copy", "Копировать")}
+						</button>
+					</div>
+					<pre id={id}></pre>
+					<p role="status"></p>
+					{id === "commands" && <p id="instruction"></p>}
+				</section>
+			))}
+			<section class="folder" id="folder">
+				<h2>{t("What lands in your folder", "Что появится в проекте")}</h2>
+				<p>
+					{t(
+						"Open a slice to see its files. Several slices can contribute to one file.",
+						"Раскройте слой, чтобы увидеть его файлы. Один файл может содержать части из разных слоёв.",
+					)}
+				</p>
+				<div class="tray">
+					{parts.map(({ name, purpose, files }) => (
+						<details data-part={name}>
+							<summary>
+								<b>{name}</b>
+								<span>{purpose}</span>
+							</summary>
+							<ul>
+								{files.map((file) => (
+									<li>
+										<code>{file}</code>
+									</li>
+								))}
+							</ul>
+						</details>
+					))}
+				</div>
+				<p id="brief-file" hidden>
+					<code>brief.md</code> {t("becomes", "сохранится как")} <code>specs/brief.md</code>.
+				</p>
+			</section>
+		</div>
+	</form>
+</div>
+<script>
+	const builder = document.querySelector<HTMLFormElement>("#builder")!;
+	const recipes = document.querySelector<HTMLElement>("#recipes")!;
+	const options = Array.from(recipes.querySelectorAll<HTMLDetailsElement>("[data-render]"));
+	const stack = builder.querySelector<HTMLFieldSetElement>("#stack")!;
+	const render = stack.querySelector<HTMLSelectElement>("[name=render]")!;
+	const backend = stack.querySelector<HTMLSelectElement>("[name=backend]")!;
+	const patterns = stack.querySelectorAll<HTMLButtonElement>("[data-pattern]");
+	const tray = builder.querySelector<HTMLElement>(".tray")!;
+	const parts = new Map(
+		Array.from(tray.querySelectorAll("details"), (part) => [part.dataset.part, part]),
+	);
+	const output = builder.querySelector<HTMLElement>(".outputs")!.dataset;
+	const statuses = builder.querySelectorAll<HTMLElement>("[role=status]");
+	const t = (en: string, ru: string) => (document.documentElement.lang === "ru" ? ru : en);
+
+	function update() {
+		const existing = builder.querySelector<HTMLInputElement>("[name=mode]:checked")!.value === "existing";
+		// FormData leaves out disabled fields, so this comes first.
+		stack.disabled = existing;
+		const data = new FormData(builder);
+		document.getElementById("folder")!.hidden = existing;
+		document.getElementById("new-project")!.hidden = existing;
+		document.getElementById("adopt")!.hidden = !existing;
+		const choices = options.filter((option) => option.dataset.render === render.value);
+		backend.disabled = !choices[0].dataset.backend;
+		backend.parentElement!.hidden = backend.disabled;
+		const recipe = choices.find((option) => option.dataset.backend === backend.value) ?? choices[0];
+		for (const button of patterns) {
+			button.setAttribute(
+				"aria-pressed",
+				String(render.value === button.value && (backend.disabled || backend.value === "none")),
+			);
+		}
+		if (tray.dataset.active !== recipe.dataset.parts) {
+			tray.dataset.active = recipe.dataset.parts;
+			tray.replaceChildren(...recipe.dataset.parts!.split(" ").map((name) => parts.get(name)!));
+		}
+		document.getElementById("brief-file")!.hidden = !data.has("brief");
+		const command = recipe.dataset.command!;
+		document.getElementById("commands-title")!.textContent = existing
+			? output.merge!
+			: output.create!;
+		document.getElementById("commands")!.textContent = existing
+			? output.install!
+			: command + (data.has("brief") ? " --brief brief.md" : "") + "\ncd my-app";
+		document.getElementById("instruction")!.textContent = existing ? output.sync! : output.prepare!;
+		document.getElementById("prompt")!.textContent = [
+			output.start,
+			existing ? output.existing : output.new,
+			output.rules,
+			String(data.get("rules") ?? "").trim(),
+			...data.getAll("extra"),
+			output.finish,
+		]
+			.filter(Boolean)
+			.join(" ");
+		for (const status of statuses) status.textContent = "";
+	}
+
+	function choose(button: HTMLButtonElement) {
+		render.value = button.value;
+		backend.value = "none";
+	}
+	const preset = new URLSearchParams(location.search).get("pattern");
+	for (const button of patterns) {
+		if (preset === button.dataset.pattern) choose(button);
+		button.addEventListener("click", () => {
+			choose(button);
+			update();
+		});
+	}
+	for (const button of builder.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+		button.addEventListener("click", async () => {
+			const block = document.getElementById(button.dataset.copy!)!;
+			const status = button.closest("section")!.querySelector<HTMLElement>("[role=status]")!;
+			try {
+				await navigator.clipboard.writeText(block.textContent!);
+				status.textContent =
+					button.dataset.copy === "prompt"
+						? t("Agent request copied.", "Запрос для агента скопирован.")
+						: t("Setup copied.", "Настройки скопированы.");
+			} catch {
+				window.getSelection()?.selectAllChildren(block);
+				status.textContent = t(
+					"Text selected. Use your device’s Copy command.",
+					"Текст выделен. Выберите «Копировать» на устройстве.",
+				);
+			}
+		});
+	}
+	builder.addEventListener("input", update);
+	builder.addEventListener("submit", (event) => event.preventDefault());
+	update();
+	recipes.hidden = true;
+	builder.hidden = false;
+</script>
+<style>
+	.setup {
+		container-type: inline-size;
+		line-height: 1.45;
+		color: var(--ink);
+		margin-block: 2rem;
+	}
+	.setup [hidden] {
+		display: none;
+	}
+	form, .choices {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.25rem;
+	}
+	.setup h2,
+	legend,
+	.rules {
+		font: inherit;
+		font-weight: 650;
+		font-size: 1.35rem;
+		letter-spacing: -0.03em;
+		margin: 0 0 0.85rem;
+		padding: 0;
+	}
+	.setup h3 {
+		margin: 1.2rem 0 0.5rem;
+	}
+	.setup p {
+		margin: 0.5rem 0 1rem;
+		font-size: 1rem;
+	}
+	.setup a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+		font-size: 0.94rem;
+	}
+	.setup input,
+	.setup select,
+	.setup button,
+	.setup textarea {
+		font: inherit;
+		letter-spacing: normal;
+		color: inherit;
+		margin: 0;
+		accent-color: var(--ink);
+	}
+	.setup input {
+		width: 1.2rem;
+		height: 1.2rem;
+		flex: none;
+	}
+	.setup button,
+	select,
+	textarea {
+		border: 1.5px solid var(--ink);
+		border-radius: 0.75rem;
+		background: var(--white);
+		min-height: 44px;
+		padding: 0.55rem 0.85rem;
+	}
+	.setup button,
+	input,
+	summary,
+	select,
+	.check,
+	.modes label {
+		cursor: pointer;
+	}
+	.setup button:hover,
+	.setup button[aria-pressed="true"] {
+		background: var(--ink);
+		color: var(--white);
+	}
+	.setup :focus-visible {
+		outline: 3px solid var(--ink);
+		outline-offset: 3px;
+	}
+	fieldset {
+		min-width: 0;
+		border: 0;
+		margin: 0;
+		padding: 0;
+	}
+	.modes {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 2rem;
+	}
+	.modes legend {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.modes label {
+		display: flex;
+		gap: 0.65rem;
+		align-items: center;
+		min-height: 44px;
+		font-size: 1.1rem;
+		font-weight: 550;
+	}
+	#new-project:not([hidden]),
+	.extras {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.6rem;
+		align-items: start;
+	}
+	.patterns {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .4rem clamp(.8rem, 2cqw, 1.65rem);
+		margin-bottom: .65rem;
+		font-size: 0.93rem;
+	}
+	#stack > label:not(.check, [hidden]) {
+		display: block;
+		margin-top: 1.15rem;
+		font-weight: 550;
+	}
+	.setup .patterns button {
+		background:transparent;
+		border:0;
+		border-radius:0;
+		font-weight:550;
+		padding:.3rem 0;
+		position:relative;
+		color:var(--ink);
+	}
+	.setup .patterns button::after {
+		content:"";
+		position:absolute;
+		left:0; right:0; bottom:0;
+		height:.44rem;
+		background:url("/figure/stick-pink.webp") center / 100% 100% no-repeat;
+		opacity:0;
+	}
+	.setup .patterns button[aria-pressed=true]::after,
+	.setup .patterns button:hover::after {opacity:1}
+	.setup select,
+	.setup textarea {
+		width: 100%;
+		display: block;
+		margin-top: 0.4rem;
+		font-weight: 400;
+		font-size: 1rem;
+	}
+	.setup textarea {
+		resize: vertical;
+	}
+	.setup .check,
+	#stack .check {
+		display: flex;
+		gap: 0.75rem;
+		align-items: flex-start;
+	}
+	#stack .check { margin-top:1.3rem; font-weight:550; }
+	.setup .check input {
+		margin-top: 0.15rem;
+	}
+	.extras a {
+		display: inline-block;
+		margin: 0.4rem 0 0 1.95rem;
+	}
+	.setup small {
+		display: block;
+		font-size: 0.94rem;
+		font-weight: 400;
+		margin-top: 0.35rem;
+		letter-spacing: normal;
+	}
+	.rules {
+		display: block;
+		margin-bottom: 0;
+	}
+	.folder p {
+		font-size: 0.95rem;
+	}
+	.tray {
+		padding: 0.7rem;
+		display: grid;
+		gap: 0.38rem;
+		border-radius: 1.35rem;
+		background: var(--pale);
+		box-shadow:
+			inset 0 3px 6px #2a12302b,
+			inset 0 0 0 2px #2a123017;
+	}
+	.tray details {
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	.tray summary {
+
+		display: grid;
+		grid-template-columns: 6rem 1fr auto;
+		align-items: center;
+		gap: 0.55rem;
+		position: relative;
+		isolation: isolate;
+		min-height: 3rem;
+		padding: .7rem 1.5rem;
+		color: var(--ink);
+		font-size: 0.88rem;
+		font-weight: 450;
+		line-height: 1.25;
+	}
+	.tray summary::before {
+		content:"";
+		position:absolute;
+		inset:0;
+		z-index:-1;
+		background:url("/figure/stick-pink.webp") center / 100% 100% no-repeat;
+		filter:brightness(1.17);
+		opacity:.52;
+	}
+	.tray details:nth-child(even) summary::before {
+		background-image:url("/figure/stick-yellow.webp");
+		opacity:.56;
+	}
+	.tray details:nth-child(3n) summary::before {transform:scaleX(-1)}
+	.tray summary::-webkit-details-marker {
+		display: none;
+	}
+	.tray summary::after {
+		content: "+";
+		font-size: 1.45rem;
+		line-height: 1;
+	}
+	.tray details[open] summary::after {
+		content: "−";
+	}
+	.tray b {
+		font-size: 1rem;
+		font-weight: 700;
+	}
+	.tray ul {
+		padding: 0 0.6rem;
+		list-style: none;
+		max-height: 16rem;
+		overflow: auto;
+		margin: 1rem 0;
+		font-size: 0.85rem;
+	}
+	.tray li {
+		margin: 0.25rem 0;
+		overflow-wrap: anywhere;
+	}
+	.setup code,
+	.setup pre {
+		font-family: var(--mono);
+		color: inherit;
+		background: none;
+		padding: 0;
+		border: 0;
+		font-size: 0.86rem;
+	}
+	.setup pre {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		margin: 0.85rem 0;
+		line-height: 1.55;
+	}
+	#recipes summary {
+		padding: 0.65rem 0;
+		font-weight: 600;
+	}
+	.outputs {
+		display:grid;
+		gap:1.75rem;
+		align-content:start;
+		grid-template-columns:minmax(0,1fr);
+	}
+	.commands {
+		padding:1.25rem 1.4rem;
+		background: var(--ink);
+		color: var(--white);
+		border-radius: 1.25rem;
+	}
+	.prompt {order:1}
+	.outputs section > div:not(.tray) {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.outputs h2 {
+		margin: 0;
+		color: inherit;
+	}
+	.outputs button {
+		background: var(--yellow);
+		color: var(--ink);
+		font-size: 0.92rem;
+		font-weight: 550;
+	}
+	.outputs button:hover {
+		background: var(--pink);
+		color: var(--ink);
+	}
+	.commands button:focus-visible {
+		outline-color: var(--white);
+	}
+	.outputs #prompt {
+		font: inherit;
+		white-space: pre-wrap;
+	}
+	.outputs p {
+		color: inherit;
+		margin-bottom: 0;
+		font-size: 0.95rem;
+	}
+	.outputs [role="status"] {
+		font-weight:550;
+	}
+	.outputs [role=status]:empty {display:none}
+	@container (min-width: 52rem) {
+		form {
+			grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);
+			gap:clamp(2rem,6cqw,6rem);
+		}
+		.choices {align-content:start}
+		.outputs {
+			align-self:start;
+			position:sticky;
+			z-index:1;
+			top:1rem;
+		}
+		.outputs:has(.tray details[open]) {position:static}
+	}
+	@container (max-width: 28rem) {
+		.tray summary {
+			grid-template-columns: 1fr auto;
+			padding: 0.75rem 1rem;
+			border-radius: 1.15rem;
+		}
+		.tray summary span {
+			grid-row: 2;
+			grid-column: 1/-1;
+		}
+		.tray summary::after {
+			grid-area: 1/2;
+		}
+		.setup .patterns button {
+			padding: .4rem 0;
+			font-size: 0.86rem;
+		}
+	}
+</style>

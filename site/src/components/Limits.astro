@@ -1,0 +1,169 @@
+---
+import { locale } from "../lib/i18n";
+const { t, prefix } = locale(Astro.params.lang);
+const fails = [
+	{
+		stack: t("Every generated project", "Любой созданный проект"),
+		items: [
+			t("A link in the specs that leads nowhere", "Ссылка в спецификации, которая никуда не ведёт"),
+			t("Two tasks that wait for each other", "Две задачи, которые ждут друг друга"),
+			t("A type error or a circular import", "Ошибка типов или циклический импорт"),
+			t("A glossary that defines a term twice", "Глоссарий, где у термина два определения"),
+		],
+	},
+	{
+		stack: "React",
+		items: [
+			t("A useState import. State belongs to Reatom", "Импорт useState. Состоянием управляет Reatom"),
+		],
+	},
+	{
+		stack: "SSR",
+		items: [
+			t("Two requests that get each other’s page", "Два запроса, которые получили чужие страницы"),
+		],
+	},
+	{
+		stack: "Astro",
+		items: [
+			t("A note that opens only with JavaScript", "Заметка, которая открывается только с JavaScript"),
+		],
+	},
+];
+const stops = [
+	{
+		title: t("A test that protects nothing", "Тест, который ничего не защищает"),
+		text: t(
+			"It checks that a deleted button is still gone. Which current requirement would it catch?",
+			"Он проверяет, что удалённой кнопки до сих пор нет. Какое действующее требование он бережёт?",
+		),
+	},
+	{
+		title: t("A new format nobody agreed to", "Новый формат, о котором не договорились"),
+		text: t(
+			"Old links and saved data may stop working. You decide that, and before the code.",
+			"Старые ссылки и сохранённые данные могут перестать работать. Решать это вам, причём до кода.",
+		),
+	},
+	{
+		title: t("An action you can only do with a mouse", "Действие, доступное только мышью"),
+		text: t(
+			"If dragging works, the keyboard path has to work too, including undo.",
+			"Если список можно перетаскивать, порядок должен меняться и с клавиатуры. И отменяться тоже.",
+		),
+	},
+	{
+		title: t(
+			"A helper that Reatom Reusables already has",
+			"Функция, которая уже есть в Reatom Reusables",
+		),
+		text: t(
+			"In a Reatom project, look in the catalog first. Read the source, the tests and the cleanup.",
+			"В проекте на Reatom сначала загляните в каталог: исходник, тесты, освобождение ресурсов.",
+		),
+	},
+	{
+		title: t("A comment that retells the code", "Комментарий, который пересказывает код"),
+		text: t(
+			"It goes out of date first. Keep the ones that explain a limit or a decision.",
+			"Он устареет первым. Оставьте те, что объясняют ограничение или решение.",
+		),
+	},
+];
+---
+
+<section>
+	<div class="wrap">
+		<h2>
+			{t(
+				"Some things just fail. Others need an argument.",
+				"Что-то просто падает. О чём-то надо спорить.",
+			)}
+		</h2>
+		<div class="sides">
+			<div>
+				<h3>{t("A command stops this", "Это остановит команда")}</h3>
+				<dl>
+					{fails.map(({ stack, items }) => (
+						<div>
+							<dt>{stack}</dt>
+							<dd>
+								<ul>
+									{items.map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
+							</dd>
+						</div>
+					))}
+				</dl>
+				<a href={prefix + "/docs/verification/"}>
+					{t("All checks, by stack", "Все проверки по стекам")}
+				</a>
+			</div>
+			<div>
+				<h3>{t("A reviewer stops this", "Это остановит ревьюер")}</h3>
+				<ul class="stops">
+					{stops.map(({ title, text }) => (
+						<li>
+							<strong>{title}</strong> <span>{text}</span>
+						</li>
+					))}
+				</ul>
+				<a href={prefix + "/docs/opinions/"}>{t("All our opinions", "Все наши принципы")}</a>
+			</div>
+		</div>
+	</div>
+</section>
+<style>
+	section {
+		background: var(--pale);
+		padding-block: clamp(3rem, 7vw, 6.5rem);
+	}
+	h2 {
+		font-size: clamp(2.2rem, 5.4vw, 5rem);
+		max-width: 13em;
+	}
+	.sides {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(2.5rem, 6vw, 6rem);
+		margin-top: clamp(2rem, 4.5vw, 4rem);
+	}
+	h3 {
+		font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+		margin-bottom: 1.5rem;
+	}
+	dl > div {
+		display: grid;
+		grid-template-columns: 8.5rem minmax(0, 1fr);
+		gap: 0.3rem 1.2rem;
+		margin-bottom: 1.5rem;
+	}
+	dt,
+	strong {
+		font-weight: 640;
+	}
+	ul {
+		list-style: none;
+		display: grid;
+		gap: 0.45rem;
+	}
+	.stops {
+		gap: 1.15rem;
+		margin-bottom: 1.5rem;
+	}
+	.stops strong {
+		display: block;
+	}
+	@media (max-width: 860px) {
+		.sides {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 480px) {
+		dl > div {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

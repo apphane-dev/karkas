@@ -1,0 +1,34 @@
+---
+import { render } from "astro:content";
+import Reading from "../../../layouts/Reading.astro";
+import { entryPaths, updates } from "../../../lib/catalog";
+import { locale } from "../../../lib/i18n";
+
+export const getStaticPaths = () => entryPaths(updates);
+const { entry, before, after } = Astro.props;
+const { t, prefix } = locale(Astro.params.lang);
+const { Content, headings } = await render(entry);
+const { title, summary, date, link, linkLabel } = entry.data;
+const page = (item?: typeof entry) =>
+	item && { title: item.data.title, href: `${prefix}/updates/${item.id}/` };
+---
+
+<Reading
+	title={title}
+	summary={summary}
+	headings={headings}
+	before={page(before)}
+	after={page(after)}
+>
+	<p>
+		<time datetime={date.toISOString()}>
+			{date.toLocaleDateString(t("en-GB", "ru-RU"), { dateStyle: "long", timeZone: "UTC" })}
+		</time>
+	</p>
+	<Content />
+	{link && (
+		<p>
+			<a href={link}>{linkLabel ?? t("See the source", "Смотреть исходник")}</a>
+		</p>
+	)}
+</Reading>

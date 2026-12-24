@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import Reading from "../../../layouts/Reading.astro";
+import Setup from "../../../components/Setup.astro";
+import { chapters, entryPaths } from "../../../lib/catalog";
+import { locale } from "../../../lib/i18n";
+import english from "../../../../../skills/onboard-project/references/pull-request-template.md?raw";
+import russian from "../../../content/ru/pull-request-template.md?raw";
+
+export const getStaticPaths = () => entryPaths(chapters);
+const { entry, before, after } = Astro.props;
+const { t, prefix } = locale(Astro.params.lang);
+const { Content, headings } = await render(entry);
+const template = t(english, russian);
+const page = (item?: typeof entry) =>
+	item && { title: item.data.title, href: `${prefix}/docs/${item.id}/` };
+---
+
+<Reading
+	title={entry.data.title}
+	summary={entry.data.summary}
+	headings={
+		entry.id === "addons"
+			? [
+					...headings,
+					{ depth: 2, slug: "pr-template", text: t("Pull request template", "Шаблон PR") },
+				]
+			: headings
+	}
+	before={page(before)}
+	after={page(after)}
+>
+	{entry.id === "setup" && <Setup slot="wide" />}
+	<Content />
+	{entry.id === "addons" && (
+		<>
+			<h2 id="pr-template">{t("Pull request template", "Шаблон PR")}</h2>
+			<p>
+				{t(
+					"Change it to fit your contribution guide. ",
+					"Подгоните его под правила вашего проекта. ",
+				)}
+				<a
+					href={"data:text/markdown;charset=utf-8," + encodeURIComponent(template)}
+					download="pull_request_template.md"
+				>
+					{t("Download Markdown", "Скачать Markdown")}
+				</a>
+			</p>
+			<pre tabindex="0"><code>{template}</code></pre>
+		</>
+	)}
+</Reading>

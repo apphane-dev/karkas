@@ -1,0 +1,2 @@
+[tasks."test:run".env]
+VITE_API_ORIGIN = ""

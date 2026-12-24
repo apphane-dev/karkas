@@ -1,0 +1,2 @@
+[tasks.build]
+run = "nub exec vite build"

@@ -1,0 +1,35 @@
+{
+	"$schema": "https://t3.codes/schema/t3.json",
+	"defaultThreadEnvMode": "worktree",
+	"scripts": [
+		{
+			"name": "Prepare",
+			"command": "mise install && mise run prepare",
+			"icon": "configure",
+			"runOnWorktreeCreate": false,
+			"async": false
+		},
+		{
+			"name": "App",
+			"command": "mise run dev",
+			"icon": "play",
+			"async": true
+		},
+		{
+			"name": "Test",
+			"command": "mise run test:run",
+			"icon": "play",
+			"async": true
+		},
+		{
+			"name": "Validate",
+			"command": "mise run validate",
+			"icon": "test"
+		},
+		{
+			"name": "Backlog",
+			"command": "mise run backlog",
+			"icon": "lint"
+		}
+	]
+}

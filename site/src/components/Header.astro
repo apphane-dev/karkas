@@ -1,0 +1,97 @@
+---
+import { locale } from "../lib/i18n";
+const { prefix, t, ru } = locale(Astro.params.lang);
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const links = [
+	{ href: prefix + "/docs/setup/", name: t("Set up", "Начать") },
+	{ href: prefix + "/docs/", name: t("Guide", "Руководство") },
+	{ href: prefix + "/skills/", name: t("Skills", "Навыки") },
+	{ href: prefix + "/updates/", name: t("Updates", "Новости") },
+];
+const inside = links
+	.filter(({ href }) => path.startsWith(href))
+	.sort((a, b) => b.href.length - a.href.length)[0];
+const other = ru ? path.slice(3) : "/ru" + path;
+---
+
+<header class="wrap">
+	<a class="home" href={prefix + "/"} aria-label={t("Karkas, home", "Karkas, на главную")}>
+		<svg viewBox="0 0 30 34" width="26" height="30" aria-hidden="true">
+			<path d="M7 11V31M7 21 24 11M12 18 25 31" />
+			<circle cx="7" cy="6" r="4" />
+		</svg>
+		Karkas
+	</a>
+	<nav aria-label={t("Main", "Основная навигация")}>
+		{links.map((link) => (
+			<a
+				href={link.href}
+				aria-current={link === inside ? (path === link.href ? "page" : "true") : undefined}
+			>
+				{link.name}
+			</a>
+		))}
+	</nav>
+	<a class="language" href={other} hreflang={t("ru", "en")} lang={t("ru", "en")} data-language>
+		{t("Русский", "English")}
+	</a>
+</header>
+<script>
+	// Setup choices live in the query, so the other language opens the same setup.
+	for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-language]"))
+		link.search = location.search;
+</script>
+<style>
+	header {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.4rem clamp(1rem, 2.4vw, 2rem);
+		padding-block: 1.1rem 0.9rem;
+		font-weight: 520;
+	}
+	a {
+		text-decoration: none;
+		padding-block: 0.35rem;
+	}
+	nav a:hover,
+	.language:hover {
+		text-decoration: underline;
+	}
+	.home {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-weight: 700;
+		font-size: 1.3rem;
+		letter-spacing: -0.03em;
+		margin-right: auto;
+	}
+	svg {
+		fill: none;
+		stroke: var(--ink);
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	nav {
+		display: flex;
+		gap: clamp(1rem, 2.4vw, 2rem);
+	}
+	nav a[aria-current] {
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
+		text-underline-offset: 0.35em;
+	}
+	@media (max-width: 720px) {
+		header {
+			padding-block: 0.8rem 0.6rem;
+		}
+		nav {
+			order: 1;
+			width: 100%;
+			gap: 0 clamp(0.5rem, 2.9vw, 1.4rem);
+			font-size: clamp(0.87rem, 4.1vw, 1rem);
+		}
+	}
+</style>

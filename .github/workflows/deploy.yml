@@ -1,0 +1,52 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Nub
+        uses: nubjs/setup-nub@87aa020050aa77053a070a6b66aad61234298d2a # v0.7.0
+        with:
+          cache-dependency-path: '**/pnpm-lock.yaml'
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install: true
+          # Child configs use `vars.repo_root`, which `mise install --monorepo` cannot resolve.
+          monorepo: false
+          cache: true
+
+      - name: Config mise
+        run: mise settings experimental=true
+
+      - name: Install dependencies
+        run: nub ci
+
+      - name: Build the site
+        run: mise run build:site
+
+      - name: Deploy to Cloudflare Pages
+        # Call wrangler directly rather than via cloudflare/wrangler-action.
+        # The action runs `npm i wrangler` inside the repo, which triggers npm's
+        # full-tree resolution and fails on the project's nub-only peer deps.
+        # `npx --yes` fetches wrangler into an isolated cache and runs it, never
+        # touching the project tree. wrangler reads the token/account from env.
+        run: npx --yes wrangler@4 pages deploy .var/dist/site --project-name=karkas --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

@@ -1,0 +1,390 @@
+---
+import { locale } from "../lib/i18n";
+import { parts } from "../lib/parts";
+import { layout, margin } from "../figure/letters";
+import { bleed, pulledAtStart } from "../figure/timing";
+
+const { t, ru } = locale(Astro.params.lang);
+const items = parts(Astro.params.lang);
+const wide = layout(ru, false);
+const phone = layout(ru, true);
+const lang = t("en", "ru");
+const percent = (part: number, whole: number) => `${((100 * part) / whole).toFixed(3)}%`;
+function place(shape: typeof wide, index: number, name: string) {
+	const { x, y, width } = shape.slots[index]!;
+	return {
+		[`--${name}-left`]: percent(x - margin * 1.25, shape.width),
+		[`--${name}-top`]: percent(y - 1.13, shape.height),
+		[`--${name}-width`]: percent(width + margin * 2.5, shape.width),
+		[`--${name}-height`]: percent(1.41, shape.height),
+		[`--${name}-rise`]: percent(shape.rise, shape.height),
+	};
+}
+---
+
+<section
+	class="letters"
+	aria-label={t("The six parts of a Karkas project", "Шесть частей проекта Karkas")}
+>
+	<div
+		class="stage"
+		data-ru={ru ? "" : undefined}
+		style={{
+			"--bleed": `${100 * bleed}cqw`,
+			"--wide": `${wide.width} / ${wide.height}`,
+			"--phone": `${phone.width} / ${phone.height}`,
+		}}
+	>
+		<picture>
+			<source media="(max-width: 720px)" srcset={`/figure/letters-${lang}-phone.webp`} />
+			<img
+				src={`/figure/letters-${lang}-wide.webp`}
+				alt={t(
+					"KARKAS in pink plasticine. The wire is out of the second A, and the letter has slumped.",
+					"Слово КАРКАС из розового пластилина. Из второй буквы А вынули проволоку, и буква осела.",
+				)}
+				fetchpriority="high"
+			/>
+		</picture>
+		<canvas aria-hidden="true"></canvas>
+		<div class="handles" role="group" aria-label={t("Pull out a wire", "Вынуть проволоку")}>
+			{items.map((part, index) => (
+				<button
+					type="button"
+						disabled
+					aria-pressed={index === pulledAtStart ? "true" : "false"}
+							data-explained={index === pulledAtStart ? "" : undefined}
+					style={{ ...place(wide, index, "wide"), ...place(phone, index, "phone") }}
+				>
+					<span class="visually-hidden">{t("Pull the wire out: ", "Вынуть проволоку: ")}</span>
+					<span>{part.short}</span>
+				</button>
+			))}
+		</div>
+	</div>
+	<div class="parts">
+		{items.map((part, index) => (
+			<article data-open={index === pulledAtStart ? "" : undefined}>
+				<div class="words">
+					<h2>{part.name}</h2>
+					<p>{part.what}</p>
+					<p class="without">
+						<strong>{t("Without the wire.", "Без проволоки.")}</strong> {part.without}
+					</p>
+				</div>
+				<figure>
+					<figcaption>
+						<code>{part.from}</code>
+					</figcaption>
+					<blockquote lang="en">
+						<code>{part.proof}</code>
+					</blockquote>
+					<p>
+						{part.note} <a href={part.href}>{part.link}</a>
+					</p>
+				</figure>
+			</article>
+		))}
+	</div>
+	<p
+		class="visually-hidden"
+		role="status"
+		data-out={t("The wire is out. The letter slumps.", "Проволока вынута. Буква осела.")}
+		data-in={t("The wire is back. The letter stands.", "Проволока на месте. Буква стоит.")}
+	></p>
+</section>
+
+<script>
+	import { layout, letter, word } from "../figure/letters";
+	import { renderer } from "../figure/render";
+	import { settle, type Spring } from "../figure/spring";
+	import { bleed, riseSpring, slumpSpring, sway, wireSpring } from "../figure/timing";
+
+	const root = document.querySelector<HTMLElement>(".letters")!;
+	const stage = root.querySelector<HTMLElement>(".stage")!;
+	const canvas = root.querySelector("canvas")!;
+	const handles = [...root.querySelectorAll<HTMLButtonElement>(".handles button")];
+	const cards = [...root.querySelectorAll<HTMLElement>(".parts article")];
+	const status = root.querySelector<HTMLElement>("[role=status]")!;
+	const small = matchMedia("(max-width: 720px)");
+	const still = matchMedia("(prefers-reduced-motion: reduce)");
+	const ru = "ru" in stage.dataset;
+	const glyphs = word(ru);
+
+	const out = (index: number) => handles[index]!.getAttribute("aria-pressed") === "true";
+	const springs = handles.map((_, i) => {
+		const value = out(i) ? 1 : 0;
+		return {
+			wire: { value, speed: 0 } as Spring,
+			clay: { value, speed: 0 } as Spring,
+			held: undefined as number | undefined,
+		};
+	});
+	let draw: ReturnType<typeof renderer>;
+	let frame = 0;
+	let last = 0;
+	let swayFrom = 0;
+
+	function paint(now: number) {
+		const shape = layout(ru, small.matches);
+		const { clientWidth, clientHeight } = stage;
+		const unit = clientWidth / shape.width;
+		const elapsed = swayFrom ? (now - swayFrom) / 1000 / sway.seconds : 1;
+		const swing =
+			elapsed < 1
+				? Math.sin(elapsed * Math.PI * 2 * sway.turns) * sway.angle * (1 - elapsed) ** 2
+				: 0;
+		const edge = clientWidth * bleed;
+		draw?.(
+			clientWidth + 2 * edge,
+			clientHeight + 2 * edge,
+			Math.min(devicePixelRatio, small.matches ? 2 : 1.75),
+			glyphs.map((glyph, i) => ({
+				body: letter(
+					glyph,
+					i,
+					springs[i]!.clay.value,
+					springs[i]!.wire.value,
+					shape.rise,
+					swing * springs[i]!.wire.value,
+				),
+				x: shape.slots[i]!.x * unit + edge,
+				y: shape.slots[i]!.y * unit + edge,
+				unit,
+			})),
+		);
+		return elapsed < 1;
+	}
+
+	function tick(now: number) {
+		const seconds = Math.min(0.05, (now - last) / 1000);
+		last = now;
+		let moving = false;
+		springs.forEach(({ wire, clay, held }, i) => {
+			const goal = held ?? (out(i) ? 1 : 0);
+			if (still.matches) {
+				wire.value = clay.value = goal;
+				wire.speed = clay.speed = 0;
+				return;
+			}
+			const wireDone = settle(wire, goal, wireSpring, seconds);
+			const clayDone = settle(clay, goal, goal > clay.value ? slumpSpring : riseSpring, seconds);
+			moving ||= !wireDone || !clayDone;
+		});
+		const swinging = paint(now);
+		frame = moving || swinging ? requestAnimationFrame(tick) : 0;
+	}
+	function wake() {
+		if (frame || !draw) return;
+		last = performance.now();
+		frame = requestAnimationFrame(tick);
+	}
+
+	function show(index: number) {
+		cards.forEach((card, i) => card.toggleAttribute("data-open", i === index));
+		handles.forEach((handle, i) => handle.toggleAttribute("data-explained", i === index));
+	}
+	function toggle(index: number, pulled = !out(index)) {
+		handles[index]!.setAttribute("aria-pressed", String(pulled));
+		show(index);
+		cards[index]!.querySelector(".words")!.scrollIntoView({
+			block: "nearest",
+			behavior: still.matches ? "auto" : "smooth",
+		});
+		status.textContent = (pulled ? status.dataset.out : status.dataset.in) ?? "";
+		wake();
+	}
+
+	handles.forEach((handle, index) => {
+		let dragged = false;
+		handle.addEventListener("click", () => {
+			if (dragged) dragged = false;
+			else toggle(index);
+		});
+		// A mouse can pull the wire by hand. A finger taps, so that swiping still scrolls the page.
+		handle.addEventListener("pointerdown", (down) => {
+			dragged = false;
+			if (down.pointerType === "touch" || down.button) return;
+			const start = out(index) ? 1 : 0;
+			const reach = stage.clientHeight * 0.28;
+			handle.setPointerCapture(down.pointerId);
+			const move = (event: PointerEvent) => {
+				const distance = down.clientY - event.clientY;
+				if (!dragged && Math.abs(distance) < 5) return;
+				dragged = true;
+				springs[index]!.held = Math.min(1.08, Math.max(0, start + distance / reach));
+				wake();
+			};
+			const drop = () => {
+				handle.removeEventListener("pointermove", move);
+				const { held } = springs[index]!;
+				springs[index]!.held = undefined;
+				if (dragged && held !== undefined) toggle(index, held > 0.45);
+			};
+			handle.addEventListener("pointermove", move);
+			handle.addEventListener("lostpointercapture", drop, { once: true });
+		});
+	});
+	for (const handle of handles) handle.disabled = false;
+	root.dataset.live = "";
+
+	function begin() {
+		draw = renderer(canvas);
+		if (!draw) return;
+		paint(performance.now());
+		stage.dataset.drawn = "";
+		new ResizeObserver(() => frame || paint(performance.now())).observe(stage);
+		if (!still.matches) {
+			swayFrom = performance.now();
+			wake();
+		}
+	}
+	canvas.addEventListener("webglcontextlost", () => {
+		draw = undefined;
+		delete stage.dataset.drawn;
+	});
+	// The still picture is already on the page. Compile the shader when the browser has time.
+	if ("requestIdleCallback" in window) requestIdleCallback(begin, { timeout: 1200 });
+	else setTimeout(begin, 200);
+</script>
+
+<style>
+	.stage {
+		container-type: inline-size;
+		position: relative;
+		aspect-ratio: var(--wide);
+	}
+	.stage img,
+	.stage canvas {
+		position: absolute;
+		inset: calc(-1 * var(--bleed));
+		width: calc(100% + 2 * var(--bleed));
+		height: calc(100% + 2 * var(--bleed));
+		max-width: none;
+		pointer-events: none;
+	}
+	.stage canvas {
+		visibility: hidden;
+	}
+	.stage[data-drawn] canvas {
+		visibility: visible;
+	}
+	.stage[data-drawn] img {
+		visibility: hidden;
+	}
+	button {
+		position: absolute;
+		left: var(--wide-left);
+		top: var(--wide-top);
+		width: var(--wide-width);
+		height: var(--wide-height);
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		padding: 0;
+		background: none;
+		border: 0;
+		border-radius: 1rem;
+		font-weight: 600;
+		font-size: clamp(0.94rem, 1.5vw, 1.35rem);
+		letter-spacing: -0.015em;
+		line-height: 1.25;
+		cursor: grab;
+		-webkit-tap-highlight-color: transparent;
+		touch-action: manipulation;
+	}
+	/* The raised ring is a handle too. */
+	button[aria-pressed="true"] {
+		top: calc(var(--wide-top) - var(--wide-rise));
+		height: calc(var(--wide-height) + var(--wide-rise));
+	}
+	button:disabled {
+		color: inherit;
+		cursor: default;
+	}
+	button:active {
+		cursor: grabbing;
+	}
+	button span:last-child {
+		padding-inline: 0.55em;
+		border-radius: 1em;
+	}
+	button[data-explained] span:last-child {
+		background: var(--ink);
+		color: var(--white);
+	}
+	button:hover span:last-child {
+		box-shadow: 0 0 0 2px var(--ink);
+	}
+	.letters:not([data-live]) button span:last-child {
+		background: none;
+		color: inherit;
+	}
+	.parts {
+		margin-top: clamp(1rem, 2vw, 1.75rem);
+		display: grid;
+		gap: 1rem;
+	}
+	article {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+		background: var(--white);
+		border-radius: 1.6rem;
+		padding: clamp(1.3rem, 2.6vw, 2.2rem);
+	}
+	.letters[data-live] article:not([data-open]) {
+		display: none;
+	}
+	h2 {
+		font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+		margin-bottom: 0.6rem;
+	}
+	.words {
+		scroll-margin-block: 1.5rem;
+	}
+	.words p + p {
+		margin-top: 0.7rem;
+	}
+	figure {
+		align-self: center;
+	}
+	figcaption {
+		color: var(--soft);
+	}
+	blockquote code {
+		white-space: pre-wrap;
+	}
+	blockquote {
+		margin-block: 0.4rem 0.8rem;
+		background: var(--ink);
+		color: var(--white);
+		border-radius: 0.8rem;
+		padding: 0.95rem 1.15rem 1.05rem;
+		line-height: 1.5;
+	}
+	@media (max-width: 720px) {
+		.stage {
+			aspect-ratio: var(--phone);
+			margin-inline: calc(-0.6 * var(--side));
+		}
+		button {
+			left: var(--phone-left);
+			top: var(--phone-top);
+			width: var(--phone-width);
+			height: var(--phone-height);
+		}
+		button[aria-pressed="true"] {
+			top: calc(var(--phone-top) - var(--phone-rise));
+			height: calc(var(--phone-height) + var(--phone-rise));
+		}
+		article {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media print {
+		.stage canvas {
+			display: none;
+		}
+	}
+</style>

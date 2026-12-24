@@ -1,0 +1,44 @@
+{
+	"name": "karkas-monorepo",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"build": "mise run build",
+		"check": "mise run check",
+		"dev": "mise run dev:site",
+		"fix": "mise run fix",
+		"format": "mise run format",
+		"lint": "mise run lint",
+		"prepare": "mise run --no-deps prepare",
+		"release": "changeset publish",
+		"test": "mise run test",
+		"typecheck": "mise run typecheck",
+		"validate": "mise run validate"
+	},
+	"workspaces": [
+		"packages/*",
+		"site"
+	],
+	"devDependencies": {
+		"@changesets/cli": "^3.2.0",
+		"fallow": "^3.59.1",
+		"github-slugger": "2.0.0",
+		"marked": "18.4.4"
+	},
+	"overrides": {
+		"vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4001"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "nub",
+			"version": "^0.11.5",
+			"onFail": "warn"
+		}
+	},
+	"packageManager": "nub@0.11.5",
+	"allowScripts": {
+		"sharp": false,
+		"esbuild": true
+	}
+}

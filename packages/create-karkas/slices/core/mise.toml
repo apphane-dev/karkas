@@ -1,0 +1,181 @@
+min_version = "2026.12.9"
+
+[settings]
+experimental = true # for [deps] and [skills]
+lockfile = true
+# mise waits 24 hours before it uses a new commit. The Karkas skills are trusted as they are.
+minimum_release_age_excludes = ["github:apphane-dev/karkas"]
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+auto_sync = true
+prune = true
+
+[task_config]
+dir = "{{ config_root }}"
+
+[deps.nub]
+auto = true
+sources = ["nub.lock", "package.json"]
+outputs = ["node_modules/.modules.yaml"]
+run = "nub install"
+
+# Agent skills. `mise install` fetches them, locks their commits in mise.lock and links them into
+# the directories above. `mise skills upgrade` moves them to the newest commits.
+[skills.karkas]
+source = "github:apphane-dev/karkas"
+path = "skills/*"
+ref = "main"
+
+# Keep the skill tag and the CLI version together. The patch uses the local CLI.
+[skills.modern-web-guidance]
+source = "github:GoogleChrome/modern-web-guidance"
+ref = "v1.0.5"
+patches = [".config/mise/modern-web-guidance.patch"]
+frontmatter.description = "Use before implementing HTML, CSS or browser APIs, checking browser support and fallbacks, or scanning for legacy web patterns."
+
+[skills.typescript-best-practices]
+source = "github:cursor/plugins"
+path = "pstack/skills/typescript-best-practices"
+ref = "main"
+frontmatter_remove = ["disable-model-invocation"]
+
+# Choose skills by the interaction under review. Keep the selection explicit so
+# a new upstream skill enters the project only when we add it here.
+
+[skills.information-architecture]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when grouping screens, naming sections or deciding how people navigate between related tasks."
+
+[skills.app-shell]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when designing or reviewing a header, sidebar, app switcher or other navigation shared across screens."
+
+[skills.ui-context-and-scope]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when users need to know where they are, which account is active or what an action affects."
+
+[skills.global-toolbar-controls]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when placing app-wide preferences such as language, currency, region or units."
+
+[skills.gestalt-ui-organisation]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when deciding which fields, controls or labels should appear together in a layout."
+
+[skills.visual-emphasis-and-hierarchy]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when designing or reviewing the primary action, competing calls to action or reading order on a screen."
+
+[skills.surface-separation]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when cards, panels, toolbars or list rows need visible boundaries."
+
+[skills.repeated-component-alignment]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when repeated cards, rows or cells need to stay aligned as content lengths vary."
+
+[skills.component-family-consistency]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when building or reviewing a family of controls or variants in a design system."
+
+[skills.scroll-areas]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when tables, panels or lists overflow or scroll independently of the page."
+
+[skills.form-design]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when designing or reviewing data entry, field labels, hints, validation or form submission."
+
+[skills.button-states]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when changing or reviewing hover, focus, pressed, disabled or pending states of interactive controls."
+
+[skills.modal-and-overlay-patterns]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when choosing or reviewing dialogs, drawers, popovers or bottom sheets."
+
+[skills.data-display-and-selection]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when presenting, filtering, sorting or selecting items in tables, lists or grids."
+
+[skills.coordinated-data-views]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when a list, map, chart or timeline shares selection with another view of the same data."
+
+[skills.domain-expert-configuration]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when designing complex settings, parameters or constraints for domain specialists."
+
+[skills.loading-states-and-perceived-performance]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when designing or reviewing waits, skeletons, refreshes or content that arrives after first paint."
+
+[skills.notifications-and-recovery]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when an action needs feedback, an error needs a recovery path or users need to retry or undo."
+
+[skills.status-colors-and-errors]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when choosing or reviewing colors and visual cues for errors, warnings or other statuses."
+
+[skills.micro-interactions]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when adding or reviewing motion that signals a control change, progress or completion."
+
+[skills.nielsen-usability-heuristics]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when evaluating the usability of a task flow or auditing an interface against Nielsen's heuristics."
+
+[skills.wcag-accessibility]
+source = "github:dembrandt/dembrandt-skills"
+ref = "main"
+frontmatter.description = "Use when designing, implementing or checking keyboard access, screen reader behavior, contrast or other WCAG requirements."
+
+# Links the skills on the first `mise run` in a new worktree.
+[deps.skills]
+auto = true
+sources = ["mise.toml", "mise.lock", ".config/mise/modern-web-guidance.patch"]
+outputs = [".agents/skills", ".claude/skills"]
+run = "mise skills sync"
+
+[shell_alias]
+mr = "mise run"
+
+[tasks.web-guidance]
+description = "Search or read the installed web platform guides"
+env = { DISABLE_TELEMETRY = "1" }
+run = "modern-web-guidance"
+
+[tasks.backlog]
+description = "List ready tasks, dependencies and pending decisions"
+run = "nub .config/scripts/backlog.ts"
+
+[tasks."check:specs"]
+description = "Check document links, scenario IDs, the glossary and task dependencies"
+run = ["node .config/scripts/specs.mjs", "nub .config/scripts/backlog.ts"]
+
+[tasks.verify]
+description = "Run CI and save local evidence for this revision"
+run = "node .config/scripts/verify.mjs"

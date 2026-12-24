@@ -1,0 +1,61 @@
+# Specs
+
+What the app must do and why. Agents and people read this before they change the app, and change it in
+the same pull request as the code.
+
+This is not spec-driven development. A request drives the work, and the specs record what was agreed.
+Nothing is generated from them. A spec that says something else, or does not exist yet, does not block
+a change.
+
+| Document                        | Owns                                                                       |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| `brief.md`                      | what the user asked for at the start, in their words; nobody edits it      |
+| `product.md`                    | purpose, glossary, rules, scenarios, assumptions                           |
+| `design.md`                     | the look, the screens, the stored data                                     |
+| `changes/<slug>.md`             | the outcome, order and combined acceptance scenario of a multi-PR change   |
+| `decisions/<slug>.md`           | a choice that is expensive to reverse and looks strange without its reason |
+| [`backlog/`](backlog/README.md) | deferred work, including future plans                                      |
+
+A document exists once there is something to say in it. The skill `shape-product` writes the first
+`product.md` and `design.md` from a brief. Without them, a change starts the document it needs.
+
+- Each fact has one owner. Other documents link to it.
+- A plan in `changes/` lasts until its final part ships. The parts that nobody builds yet are in the
+  backlog, with their dependencies.
+- `product.md` and `design.md` describe the app, including agreed parts that are still in the backlog. They
+  hold no history and no progress. Git shows both.
+- When `product.md` grows too long to read before a change, move one area to `product/<area>.md`.
+
+## Glossary
+
+The glossary owns the domain terms. Keep it in `product.md`. When it gets in the way of the
+rules, move it to `glossary.md`. Put this marker right above the table:
+
+```markdown
+<!-- glossary -->
+
+| Term | Meaning                             | ru      | Avoid        |
+| ---- | ----------------------------------- | ------- | ------------ |
+| Week | Seven days that start on a Monday   | Неделя  | sprint, plan |
+| Note | Text that a person adds to one week | Заметка | memo         |
+```
+
+- Write headings and terms in the language of the specs. The order gives the columns their meaning:
+  the term, its meaning, one column per translation, and last the words to avoid.
+- Name a translation column with its language code, such as `ru` or `pt-BR`. Leave these columns out
+  of a project with one language.
+- Give each term one row and one meaning. Within a language, a translation belongs to one term.
+- In the last column, list synonyms that are ambiguous or mean something else here, separated by
+  commas. A word to avoid for one term can be the name of another.
+
+## Checking specs
+
+Give each Markdown document one top-level title. Define each scenario once, in a heading
+such as `## S1 Save a week` in `product.md` or `product/<area>.md`. Refer to it by ID
+in prose. Use inline code for literal examples. Link related files with relative Markdown
+links. Use the heading slug for a section link.
+
+Run `mise run check:specs` to check titles, scenario IDs, references, local links, the marked
+glossary and the backlog. It fails on an empty, repeated or contradictory glossary entry. It
+reports the number of glossary terms. If it is 0, check that the marker is there. The checker skips the original brief and external URLs. It also checks local links
+in the project workflow file.

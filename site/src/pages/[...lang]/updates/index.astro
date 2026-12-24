@@ -1,0 +1,86 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { updates } from "../../../lib/catalog";
+import { indexPaths, locale } from "../../../lib/i18n";
+
+export const getStaticPaths = indexPaths;
+const { lang } = Astro.params;
+const { t, prefix } = locale(lang);
+const entries = await updates(lang);
+const title = t("Updates", "Новости");
+const summary = t(
+	"What changed in the way Karkas works, and why.",
+	"Что изменилось в Karkas и почему.",
+);
+---
+
+<Base title={title + " · Karkas"} description={summary}>
+	<div class="wrap">
+		<h1>{title}</h1>
+		<p class="summary">
+			{summary} {t("For versions, see the ", "Изменения по версиям смотрите в ")}
+			<a href="https://github.com/apphane-dev/karkas/releases">
+				{t("release notes", "описаниях выпусков")}
+			</a>
+			.
+		</p>
+		<ul>
+			{entries.map(({ id, data, rendered }) => (
+				<li>
+					<time datetime={data.date.toISOString()}>
+						{data.date.toLocaleDateString(t("en-GB", "ru-RU"), {
+							dateStyle: "long",
+							timeZone: "UTC",
+						})}
+					</time>
+					<div>
+						<h2>
+							<a href={`${prefix}/updates/${id}/`}>{data.title}</a>
+						</h2>
+						<p>{data.summary}</p>
+						<p set:html={/<p>([\s\S]*?)<\/p>/.exec(rendered!.html)?.[1]} />
+					</div>
+				</li>
+			))}
+		</ul>
+		{!entries.length && <p>{t("Nothing published yet.", "Пока ничего не опубликовано.")}</p>}
+	</div>
+</Base>
+<style>
+	h1 {
+		font-size: clamp(2.8rem, 8vw, 7rem);
+		letter-spacing: -0.05em;
+		margin-top: clamp(1.2rem, 3vw, 2.6rem);
+	}
+	.summary {
+		font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+		max-width: 38rem;
+		margin-top: 1rem;
+	}
+	ul {
+		list-style: none;
+		padding-block: clamp(2.5rem, 5vw, 4.5rem);
+		display: grid;
+		gap: 2.8rem;
+	}
+	li {
+		display: grid;
+		grid-template-columns: 17rem minmax(0, 46rem);
+		gap: 0.4rem clamp(2rem, 6vw, 6rem);
+	}
+	h2 {
+		font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+		margin-bottom: 0.5rem;
+	}
+	li p + p {
+		margin-top: 0.8rem;
+	}
+	time {
+		padding-top: 0.35rem;
+	}
+	@media (max-width: 860px) {
+		li {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

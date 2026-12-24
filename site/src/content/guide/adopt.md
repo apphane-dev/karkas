@@ -1,0 +1,49 @@
+---
+title: Use an existing repository
+order: 4
+part: shape
+summary: Keep your stack, package manager, specs and task format. Install the skills you need and point them at your project.
+---
+
+## Record a baseline
+
+Open a clean worktree. Run the existing task reader and project checks. Save the output. Locate the contribution guide, test accounts, development servers and CI jobs. Check whether setup needs generated code or sample data.
+
+## Install the skills
+
+Use mise 2026.12.9 or later. Merge these keys into `mise.toml`. Keep your active skill directories and sync settings. For the full set, use the [setup form](/docs/setup/) and choose **Existing repository**.
+
+```toml
+[settings]
+experimental = true
+lockfile = true
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+
+[skills.onboard-project]
+source = "github:apphane-dev/karkas"
+path = "skills/onboard-project"
+ref = "main"
+```
+
+Add an entry per [skill](/skills/) you want. For a team with its own planning process, try `manage-backlog`, `design-change`, `deliver-task` and `review-change`. Use the same name in the table and the path.
+
+```sh
+mise install
+mise skills sync
+```
+
+mise links each skill to a path on your machine. Add those links to `.gitignore`, and run both commands again in every new clone and worktree.
+
+Check the installed files against the pinned source. Commit `mise.toml` and `mise.lock`. Keep local paths and credentials out of Git.
+
+## Map your commands
+
+Write [project rules](/docs/rules/) that name the actual task reader and verification steps. Skill installation supplies instructions. Your repository supplies the commands. For example, an app that uses `work/` can keep its own reader and link to `work/README.md`.
+
+Run the reader again. Compare the output with the baseline. Ask “What can start now?” Check the recommendation and the working tree. Try a read-only review before you request delivery.
+
+## Update or replace a skill
+
+Run `mise skills upgrade`, then `mise skills sync`. Review the lockfile diff and try an affected [eval](/docs/evals/). For a local replacement, declare the skill by name with `source = "path:skills/deliver-task"` under `[skills.deliver-task]`. Edit the source file in the project. Let mise manage the installed links.

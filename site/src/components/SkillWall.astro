@@ -1,0 +1,83 @@
+---
+import WireObject from "./WireObject.astro";
+import { skills } from "../lib/catalog";
+import { locale } from "../lib/i18n";
+import { request } from "../lib/requests";
+
+interface Props {
+	/** Adds an example request and its result. */
+	detailed?: boolean;
+}
+const { detailed = false } = Astro.props;
+const { lang } = Astro.params;
+const { prefix, t } = locale(lang);
+---
+
+<ul class:list={{ detailed }}>
+	{(await skills(lang)).map(({ id }) => (
+		<li>
+			<a href={`${prefix}/skills/${id}/`}>
+				<span class="object">
+					<WireObject name={id} />
+				</span>
+				{id}
+			</a>
+			{detailed && <p>{t(`“${request(id, lang).ask}”`, `«${request(id, lang).ask}»${request(id, lang).ask.endsWith("?") ? "" : "."}`)} {request(id, lang).result}</p>}
+		</li>
+	))}
+</ul>
+<style>
+	ul {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+		gap: clamp(1.8rem, 3.5vw, 3rem) var(--side);
+		margin-top: clamp(1.8rem, 4vw, 3.2rem);
+	}
+	.detailed {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+	}
+	a {
+		font-weight: 620;
+		font-size: 1.15rem;
+		letter-spacing: -0.02em;
+		text-decoration: none;
+	}
+	.detailed a {
+		font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	.object {
+		display: block;
+		width: min(100%, 9rem);
+		margin-bottom: 0.7rem;
+		transition: rotate 0.25s;
+	}
+	a:hover .object {
+		rotate: -5deg;
+	}
+	.detailed .object {
+		width: 8.5rem;
+	}
+	p {
+		margin-top: 0.4rem;
+	}
+	@media (max-width: 480px) {
+		ul:not(.detailed) {
+			grid-template-columns: 1fr 1fr;
+		}
+		ul:not(.detailed) a {
+			font-size: 1rem;
+		}
+		.object {
+			width: 6rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.object {
+			transition: none;
+		}
+	}
+</style>

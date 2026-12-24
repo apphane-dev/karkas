@@ -1,0 +1,5 @@
+[tasks.typecheck]
+run = "nub exec astro check"
+
+[tasks.build]
+run = "nub exec astro build"

@@ -1,0 +1,123 @@
+---
+import { chapters, skills } from "../lib/catalog";
+import { locale } from "../lib/i18n";
+const { lang } = Astro.params;
+const { prefix, t } = locale(lang);
+const guide = await chapters(lang);
+const reference = await skills(lang);
+---
+
+<footer>
+	<div class="wrap">
+		<nav aria-label={t("All pages", "Все страницы")}>
+			<div class="guide">
+				<a class="head" href={prefix + "/docs/"}>
+					{t("Guide", "Руководство")}
+				</a>
+				<ul>
+					{guide.map(({ id, data }) => (
+						<li>
+							<a href={`${prefix}/docs/${id}/`}>{data.title}</a>
+						</li>
+					))}
+				</ul>
+			</div>
+			<div class="skills">
+				<a class="head" href={prefix + "/skills/"}>
+					{t("Skills", "Навыки")}
+				</a>
+				<ul>
+					{reference.map(({ id }) => (
+						<li>
+							<a href={`${prefix}/skills/${id}/`}>{id}</a>
+						</li>
+					))}
+				</ul>
+			</div>
+			<div>
+				<a class="head" href={prefix + "/updates/"}>
+					{t("Updates", "Новости")}
+				</a>
+				<ul>
+					<li>
+						<a href="https://github.com/apphane-dev/karkas">
+							{t("Source on GitHub", "Исходный код на GitHub")}
+						</a>
+					</li>
+					<li>
+						<a href="https://github.com/apphane-dev/karkas/releases">{t("Releases", "Выпуски")}</a>
+					</li>
+					<li>
+						<a href="https://github.com/apphane-dev/karkas/issues">
+							{t("Report a problem", "Сообщить о проблеме")}
+						</a>
+					</li>
+				</ul>
+			</div>
+		</nav>
+		<p>
+			{t(
+				"Karkas is free and open source under the MIT licence.",
+				"Karkas — бесплатный проект с открытым кодом под лицензией MIT.",
+			)}
+		</p>
+	</div>
+</footer>
+<style>
+	footer {
+		background: var(--ink);
+		color: var(--white);
+		padding-block: 3.5rem 2.5rem;
+	}
+	footer :focus-visible {
+		outline-color: var(--yellow);
+	}
+	nav {
+		display: grid;
+		grid-template-columns: 2fr 2fr 1fr;
+		gap: 2.5rem var(--side);
+	}
+	.head {
+		font-weight: 640;
+		font-size: 1.3rem;
+		letter-spacing: -0.02em;
+	}
+	ul {
+		list-style: none;
+		margin-top: 0.9rem;
+	}
+	.guide ul,
+	.skills ul {
+		columns: 2;
+		column-gap: 2rem;
+	}
+	li {
+		break-inside: avoid;
+	}
+	li a {
+		display: inline-block;
+		padding-block: 0.22rem;
+		text-decoration: none;
+	}
+	li a:hover {
+		text-decoration: underline;
+	}
+	p {
+		margin-top: 2.8rem;
+		color: #d9c9de;
+	}
+	@media (max-width: 900px) {
+		nav {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 420px) {
+		.guide ul,
+		.skills ul {
+			columns: 1;
+		}
+		li a {
+			padding-block: 0.35rem;
+		}
+	}
+</style>

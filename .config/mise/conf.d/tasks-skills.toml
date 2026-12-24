@@ -1,0 +1,3 @@
+[tasks."skills:update"]
+description = "Move the agent skills to the newest commits of their refs"
+run = ["mise skills upgrade", "mise skills sync"]

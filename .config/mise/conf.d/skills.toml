@@ -1,0 +1,82 @@
+# Agent skills for this repository. The skills dependency links them at the monorepo root.
+
+[settings]
+experimental = true
+lockfile = true
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+prune = true
+
+# Not `auto_sync`: it would also link the skills into each project of the monorepo.
+[deps.skills]
+auto = true
+sources = [".config/mise/conf.d/skills.toml", "mise.lock"]
+outputs = [".agents/skills", ".claude/skills"]
+run = "mise skills sync"
+
+[skills.reatom]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-async]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-jsx]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.reatom-review]
+source = "github:reatom/reatom"
+ref = "v1001"
+
+[skills.unslop]
+source = "github:cursor/plugins"
+path = "pstack/skills/unslop"
+ref = "main"
+frontmatter_remove = ["disable-model-invocation"]
+
+[skills.typescript-best-practices]
+source = "github:cursor/plugins"
+path = "pstack/skills/typescript-best-practices"
+ref = "main"
+frontmatter_remove = ["disable-model-invocation"]
+
+# The process skills that Karkas ships. The links point at skills/ in this checkout, so an edit
+# applies at once and nothing is locked.
+[skills.accept-app]
+source = "path:skills/accept-app"
+
+[skills.audit-product]
+source = "path:skills/audit-product"
+
+[skills.coordinate-work]
+source = "path:skills/coordinate-work"
+
+[skills.deliver-task]
+source = "path:skills/deliver-task"
+
+[skills.design-change]
+source = "path:skills/design-change"
+
+[skills.experiment]
+source = "path:skills/experiment"
+
+[skills.improve-process]
+source = "path:skills/improve-process"
+
+[skills.manage-backlog]
+source = "path:skills/manage-backlog"
+
+[skills.onboard-project]
+source = "path:skills/onboard-project"
+
+[skills.plan-delivery]
+source = "path:skills/plan-delivery"
+
+[skills.review-change]
+source = "path:skills/review-change"
+
+[skills.shape-product]
+source = "path:skills/shape-product"

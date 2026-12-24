@@ -1,0 +1,40 @@
+# Project workflow
+
+These rules direct the process skills in this repository. Other decisions use the skill defaults.
+
+## Backlog
+
+[The backlog](specs/backlog/README.md) holds deferred work. A request starts without an entry.
+Run `mise run backlog` to list the entries.
+
+## Specs
+
+[The spec map](specs/README.md) names the owner of each fact. Domain terms are in the
+[glossary](specs/product.md#glossary). How the repository works is in [docs](docs/README.md).
+
+## Verification
+
+`hk check --all` runs formatting, lint, types, the skill lock, the spec checks and the audit of
+changed code. Run it for every change, with the tests of the parts you touched:
+
+| Change | Also run |
+| --- | --- |
+| `skills/` | `mise run //site:test`. When behaviour changes, compare revisions with the [evals](evals/README.md). |
+| Generator or slices | `mise run //packages/create-karkas:test`. Then generate an affected project and run `mise run ci` in it. |
+| `site/` | `mise run //site:test`. Look at both languages at phone and laptop widths. |
+
+`mise run ci` is the full pipeline. `mise run verify` runs it and saves local evidence. The
+product spec has no numbered scenarios, so for `accept-app` agree on the part to test and the
+steps with the user.
+
+Evidence: PR artifacts on `apphane-dev/karkas`.
+
+## Review
+
+Every change needs a formal APPROVE before it goes to `main`, on the exact version you hand over,
+the last fix included. The reviewer did not write the change. Run a review loop with Astra 6.3,
+with the `sol-loop` skill if your harness has it. [AGENTS.md](AGENTS.md#decisions) permits that delegation.
+If Astra is unavailable, say so and leave the change unapproved. Do not substitute a model.
+
+Use `review-change` for severity and verdicts. Check text against
+[Writing and tests](AGENTS.md#writing-and-tests).

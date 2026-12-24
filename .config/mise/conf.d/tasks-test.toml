@@ -1,0 +1,4 @@
+[tasks.test]
+description = "Run all monorepo tests"
+alias = "t"
+run = ["mise run //packages/create-karkas:test", "mise run //site:test"]

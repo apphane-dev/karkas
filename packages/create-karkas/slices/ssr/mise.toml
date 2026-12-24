@@ -1,0 +1,2 @@
+[tasks.build]
+run = ["nub exec vite build", "nub exec vite build --ssr src/app/server.tsx --outDir dist-server"]

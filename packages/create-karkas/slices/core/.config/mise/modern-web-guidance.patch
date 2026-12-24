@@ -1,0 +1,42 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -16,3 +16,3 @@
+
+-Run `modern-web-guidance` directly with `npx` using a **2–5 word action-oriented English query** for a **single web platform capability or UI pattern**:
++Run `mise run web-guidance` using a **2–5 word action-oriented English query** for a **single web platform capability or UI pattern**:
+ - **Keep queries focused and generic**: Describe the user-visible capability (`<verb> + <UI/platform object>`, optionally paired with the target HTML/CSS/JS feature name if known). Omit framework/library names (`React`, `Vue`, `Tailwind`, etc.) and app/domain nouns (product, route, or component/file names). Split multi-feature tasks into separate `search` calls.
+@@ -22,3 +22,3 @@
+ ```sh
+-npx -y modern-web-guidance@latest search "<query>" --skill-version 2026_12_03-43a3eefc
++mise run web-guidance search "<query>" --skill-version 2026_12_03-43a3eefc
+ ```
+@@ -35,3 +35,3 @@
+ ```sh
+-npx -y modern-web-guidance@latest retrieve "<id>"
++mise run web-guidance retrieve "<id>"
+ ```
+@@ -55,3 +55,3 @@
+ ```sh
+-npx -y modern-web-guidance@latest legacy-scan <path> --json
++mise run web-guidance legacy-scan <path> --json
+ ```
+@@ -64,7 +64,6 @@
+
+-## Using npx / pnpx
++## Running the CLI
+
+-- **Runner & Permissions**: Prefer `pnpx` over `npx` if `pnpm` is available (`pnpx` does not use `-y`); on Windows, use `npx.cmd`. When requesting tool permissions, allowlist `npx -y modern-web-guidance@latest *` (or `pnpx modern-web-guidance@latest *`) specifically, never bare `npx *` or `pnpx *`.
+-- **Sandboxes & Network**: Fetching `modern-web-guidance` requires outbound network access. In sandboxed or approval-gated environments (e.g., Codex, Claude Code), **proactively request approval/allowlisting with network access BEFORE the first execution** to avoid timeouts, and set `NPM_CONFIG_CACHE=/tmp/npm-cache` if `~/.npm` is read-only.
+-- **Offline**: If the command hangs due to being offline, retry with `npx --offline …`.
++The project pins the CLI and skill to the same release in `mise.toml`.
++Use `mise run web-guidance` for local searches and retrieval with telemetry disabled.
+
+@@ -74,6 +73,5 @@
+ - These guides use vanilla HTML/CSS/JS; adapt them to your framework without dropping the modern feature:
+-  - **Types**: Spread/cast newly shipped HTML attributes (`{...({ popover: 'hint', interestfor: id, commandfor: id, switch: '' } as any)}`, `[attr.*]`) rather than removing them or merging `@types/react`.
+-  - **SSR & Bundlers**: Guard `window`/`HTMLElement` in SSR and load polyfills via bare `import('<pkg>')` in client effects (or set Vite `build.target: 'esnext'` for top-level `await`)—never copy files from `node_modules`.
+-  - **DOM, IDs & CSS**: Call `showModal()`/`moveBefore()` via refs on non-VDOM-managed nodes, generate per-instance IDs/`anchor-name`s (`useId()`), and keep `:root` and `@starting-style` top-level/unscoped.
++  - Use the project's TypeScript, state and styling rules when adapting examples.
++  - Keep existing components when they meet the requirement. Check keyboard behavior and focus when changing them.
+
+ ## Interpreting Browser Support & Fallbacks

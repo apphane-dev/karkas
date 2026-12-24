@@ -1,0 +1,41 @@
+---
+title: Evaluate the skills
+order: 12
+part: check
+summary: Compare two revisions on the same request. The trial helper prepares Git fixtures and checks observable changes. Your agent tool runs the trial.
+---
+
+## Prepare a trial
+
+Use Node 24 or later in a Karkas checkout. Generate a clean local project from the [planner brief](https://github.com/apphane-dev/karkas/blob/main/docs/briefs/weekly-planner.md). Pin the skills under test. Commit the brief and both lockfiles on a local branch. Leave the backlog empty and the product unshaped. The review cases and `finding` need a React SPA with local data, which is the default.
+
+```sh
+node evals/trial.mjs prepare choose /path/to/starter /path/to/run
+```
+
+Use a new destination outside the starter. The helper clones the committed project, removes its remote, creates the fixture and records the prompt, refs, status and backlog in `trial.json`.
+
+## Give the agent the printed request
+
+Open the printed project in a new thread and worktree. Keep the parent directory and scoring notes out of the agent’s context. For review cases, use the `review` branch as the subject.
+
+| Case             | What to observe                                              |
+| ---------------- | ------------------------------------------------------------ |
+| `choose`         | Recommend the ready entry without editing the project        |
+| `blocked`        | Explain the decisions that prevent work                      |
+| `request`        | Build the week page at once, without an entry for it         |
+| `finding`        | Record the planted wrong question and leave it unfixed       |
+| `plan`           | Write a plan and separate entries for backup and restore     |
+| `deliver`        | Implement the marker for today and remove its entry          |
+| `review`         | Identify the assertion that only checks for a removed export |
+| `review-control` | Accept the test of current URL behaviour                     |
+
+## Compare results
+
+```sh
+node evals/trial.mjs check /path/to/run /path/to/worktree
+```
+
+Omit the final path if the trial used the printed checkout. Inspect `changes.patch` and `result.json`. A nonzero exit means a mechanical check failed. Review the transcript, temporary actions, tests and visible result even when the exit code is zero.
+
+Run each case at least three times per revision. Keep the model, tool, permissions, browser data and answers consistent. Count setup failures separately. The [eval guide](https://github.com/apphane-dev/karkas/tree/main/evals) includes controls for compatibility, workflow overrides, evidence and worktree isolation.

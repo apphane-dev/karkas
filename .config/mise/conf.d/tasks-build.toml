@@ -1,0 +1,11 @@
+[tasks."build:site"]
+description = "Build landing site"
+run = "mise run //site:build"
+
+[tasks."build:create-karkas"]
+description = "Build the create-karkas CLI"
+run = "mise run //packages/create-karkas:build"
+
+[tasks.build]
+description = "Build all monorepo projects"
+run = [{ task = "build:site" }, { task = "build:create-karkas" }]

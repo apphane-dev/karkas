@@ -1,0 +1,24 @@
+min_version = "2026.12.9" # required for `frontmatter_remove` on a skill
+
+[tools]
+"npm:@nubjs/nub" = "0.11.5"
+node = "lts"
+vp = "latest"
+hk = "latest"
+
+[task_config]
+dir = "{{ config_root }}"
+
+[env]
+'_'.path = { path = "{{ config_root }}/node_modules/.bin" }
+HK_PKL_BACKEND = "pklr"
+HK_MISE = 1
+
+[deps.nub]
+auto = true
+sources = ["pnpm-lock.yaml", "package.json", "packages/*/package.json", "site/package.json"]
+outputs = ["node_modules/.modules.yaml"]
+run = "nub install"
+
+[shell_alias]
+mr = "mise run"

@@ -1,0 +1,31 @@
+---
+title: Choose optional tools
+order: 7
+part: shape
+summary: Add only the steps your team will use. Ask the onboarding skill to integrate them with the current contribution process.
+---
+
+## Worktree actions
+
+Generated projects include `t3.json`. To use its actions, import them in T3 Code. For a custom project, map **Prepare**, **App**, **Test** and **Validate** to the existing tasks. Set `defaultThreadEnvMode` to `worktree`. Keep Prepare manual so you can review each checkout first.
+
+Use the URL that the server prints. Automatic ports let two worktrees run at once. An explicit busy port stops startup. Use separate browser profiles when tests need independent accounts.
+
+## Local verification skill
+
+Write `skills/verify-app/SKILL.md`. Describe the test environment, sample sign-in, steps, expected observations and cleanup. For a notes app, save a note in one tab and open it in a second tab. Name the values that must match.
+
+```toml
+[skills.verify-app]
+source = "path:skills/verify-app"
+```
+
+Run `mise install` and `mise skills sync`. Inspect the installed copy. Link the skill from **Verification** in `KARKAS.md`.
+
+## Specialist reviews
+
+Choose specialists for the areas that carry risk. A change to public summaries may need a privacy review. A dialog needs keyboard and focus checks. Record the trigger, scope, severity and when to follow up in **Review**. Check delegation permissions before starting another agent.
+
+## Contribution process
+
+Inspect the active PR template first. Merge the sections your team needs. For a new template, use the location your forge reads, such as `.github/pull_request_template.md`. Keep release policy in the contribution guide. The Evidence section links the report or contains it, depending on [your platform](/docs/verification/#publish-the-evidence).

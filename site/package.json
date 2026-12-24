@@ -1,0 +1,30 @@
+{
+	"name": "@karkas/site",
+	"version": "0.0.0",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"build": "mise run build",
+		"dev": "mise run dev",
+		"format": "mise run format",
+		"lint": "mise run lint",
+		"prepare": "mise run --no-deps prepare"
+	},
+	"devDependencies": {
+		"astro": "^7.5.3",
+		"github-slugger": "2.0.0",
+		"marked": "18.4.4",
+		"oxlint": "1.98.0",
+		"playwright": "^1.66.1",
+		"vite-plus": "^1.11.1"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "nub",
+			"version": "^0.11.5",
+			"onFail": "warn"
+		}
+	},
+	"packageManager": "nub@0.11.5"
+}

@@ -1,0 +1,71 @@
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
+
+local format = new Step {
+  check = "mise run format:check"
+  fix = "mise run format"
+}
+
+local lint = new Step {
+  check = "mise run lint"
+  fix = "mise run lint:fix"
+}
+
+local typecheck = new Step {
+  check = "mise run typecheck"
+}
+
+local fallow = new Step {
+  check = "mise run lint:fallow:audit >/dev/null"
+}
+
+local hygieneSteps = new Mapping<String, Step> {
+  ["check-added-large-files"] = Builtins.check_added_large_files
+  ["check-case-conflict"] = Builtins.check_case_conflict
+  ["check-merge-conflict"] = Builtins.check_merge_conflict
+  ["check-symlinks"] = Builtins.check_symlinks
+  ["detect-private-key"] = Builtins.detect_private_key
+}
+
+local fastSteps = new Mapping<String, Step> {
+  ...hygieneSteps
+  ["format"] = format
+  ["lint"] = lint
+  ["typecheck"] = typecheck
+}
+
+local skills = new Step {
+  check = "mise run lint:skills"
+}
+
+local specs = new Step {
+  check = "mise run check:specs"
+}
+
+local checkSteps = new Mapping<String, Step> {
+  ...fastSteps
+  ["fallow"] = fallow
+  ["skills"] = skills
+  ["specs"] = specs
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps = fastSteps
+  }
+
+  ["pre-push"] {
+    steps = checkSteps
+  }
+
+  ["check"] {
+    steps = checkSteps
+  }
+
+  ["fix"] {
+    fix = true
+    steps = fastSteps
+  }
+}
