@@ -29,7 +29,7 @@ Keep secrets out of browser configuration.
 - **REST with MSW** fits a service with an HTTP contract. MSW answers during development and in tests. Use the same client for mocked and real requests, check each response and pass the abort signal to `fetch`.
 - **Convex** fits a screen that follows database changes. Test the interface with a fake client and the queries in memory. Give each parallel change to server functions its own deployment.
 
-Local tests clear the service address. Check permissions, live data and failure recovery separately against a development service.
+Clear the service address in your test task, so that a run never reaches the real service. Check permissions, live data and failure recovery separately against a development service.
 
 The repository has the full rules for [stacks](https://github.com/apphane-dev/karkas/blob/main/docs/stack.md) and [Reatom code](https://github.com/apphane-dev/karkas/blob/main/docs/reatom.md).
 

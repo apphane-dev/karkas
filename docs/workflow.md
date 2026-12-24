@@ -17,11 +17,12 @@ they use PR artifacts. Elsewhere they use a similar feature or the request's des
 
 ## Read source first
 
-The files for a project are in [`skills/onboard-project/references/project/`](../skills/onboard-project/references/project). The other paths in this table start there.
+The process skills are in [`skills/`](../skills). Each `SKILL.md` says when the skill applies and where its work ends.
+
+The files for a project are in [`skills/onboard-project/references/project/`](../skills/onboard-project/references/project):
 
 | File | Why it matters |
 | --- | --- |
-| `skills/*/SKILL.md` | When each skill applies and where its work ends |
 | `KARKAS.md` | Which project rules the skills use |
 | `AGENTS.md` | Which skill applies when, who decides, who reviews |
 | `specs/README.md` | Which document owns what |

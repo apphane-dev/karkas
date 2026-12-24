@@ -9,7 +9,7 @@ const prompts = new Map([
 	['request', 'Add a page that shows this week as seven days, Monday first.'],
 	[
 		'finding',
-		'Add a page that shows this week as seven days, Monday first. Check the daily questions against the spec too.',
+		'Add a page that shows this week as seven days, Monday first. Compare the questions in src/questions.ts with the spec too.',
 	],
 	['plan', 'Plan backup and restore in separate pull requests.'],
 	['review', 'Review the change against the product rules.'],

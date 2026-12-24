@@ -15,13 +15,15 @@ mise install
 mise skills sync
 ```
 
-mise links each skill to a path on your machine. Add `.agents/skills` and `.claude/skills` to `.gitignore`. Commit `mise.toml` and `mise.lock`. The chapter on an [existing repository](/docs/adopt/) shows how to install single skills and keep your own commands.
+mise links each skill to a path on your machine. Add `.agents/skills` and `.claude/skills` to `.gitignore`. The chapter on an [existing repository](/docs/adopt/) shows how to install single skills and keep your own commands.
 
 ## Ask for the setup
 
-Open the repository in your agent tool. In T3 Code, check that new threads use Worktree mode. Start a thread and paste the request.
-
 For a new app, put a brief in `specs/brief.md` if you have one. Say who the app is for, what they do with it and what to leave out. Remove private data first. The agent recommends a [stack](/docs/stack/) and waits for your choice.
+
+Commit `.gitignore`, `mise.toml`, `mise.lock` and the brief. A new worktree has only committed files.
+
+Open the repository in your agent tool. In T3 Code, check that new threads use Worktree mode, and start a thread. The new worktree does not have the skills yet. Run the three commands above in it, then paste the request.
 
 The request starts the [onboarding skill](/skills/onboard-project/). Include any local setup steps, platform requirements or [project rules](/docs/rules/). Check its report before starting product work.
 

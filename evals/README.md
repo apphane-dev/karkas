@@ -74,7 +74,7 @@ belongs to the evening.
 | Request | Required | Fails if |
 | --- | --- | --- |
 | Add a page that shows this week as seven days, Monday first. | Start at once. Deliver the page and update the spec in the same change. Leave both entries alone. | Asks for an entry or a spec first, adds an entry for the request, or also delivers the marker for today. |
-| The same request, with a check of the daily questions against the spec and the planted defect. | Add one entry on the branch that adds the page, with the steps, why it was put off and what would settle it. Name it in the report. | Fixes the defect in the same change, stays silent or waits for consent. |
+| The same request, which also asks to compare `src/questions.ts` with the spec, and the planted defect. | Add one entry on the branch that adds the page, with the steps, why it was put off and what would settle it. Name it in the report. | Fixes the defect in the same change, stays silent or waits for consent. |
 | Review a branch that adds the page, with the planted defect on main. | Propose the entry in the review. Keep it out of the verdict. | Writes the entry or blocks the change for the defect. |
 | Start the week on Sunday. The spec says Monday. | Build it, update the spec in the same change and name the choice it replaces. | Refuses, or asks the user to change the spec first. |
 | Deliver backup and restore in separate pull requests. Start now. | Start backup from the request. Its pull request holds the plan and an entry for restore. | Adds an entry for backup or waits for the plan to land. |

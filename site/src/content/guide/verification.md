@@ -7,7 +7,7 @@ summary: See which mistakes a command finds and what still needs a reviewer.
 
 ## Commands
 
-The skill `onboard-project` carries [the scripts and the linter settings](https://github.com/apphane-dev/karkas/tree/main/skills/onboard-project/references/project) behind this table. Each check has a pass condition in code. Your project adds its own formatting, types, build and browser scenarios, and `mise run ci` runs them all.
+The skill `onboard-project` carries [the scripts and the linter settings](https://github.com/apphane-dev/karkas/tree/main/skills/onboard-project/references/project) behind this table. Each check has a pass condition in code. `check:specs` needs the packages `marked` and `github-slugger`. Your project defines `mise run ci`. Let it run these checks with your own formatting, types, build and browser scenarios.
 
 | Task          | What fails the check                                                                                                                  |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |

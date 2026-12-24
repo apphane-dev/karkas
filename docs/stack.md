@@ -25,6 +25,8 @@ What must change while the page is open?
 | A tool binds state directly to DOM nodes | A single-page app with `@reatom/jsx` | Change a value while editing. Check focus and node identity. |
 | The first HTML depends on the request | Server rendering with Reatom and React | Request two URLs together. Check each response and interact after hydration. |
 
+Test every supported locale, whatever you choose.
+
 ### Static pages
 
 - Give each public page a stable URL. Render the content and navigation as HTML at build time.
@@ -32,6 +34,7 @@ What must change while the page is open?
 - Keep shared facts in one data module. Give each locale the same typed content shape. Page templates
   own markup and metadata.
 - Use native controls and CSS tokens. Add a client island only for an interaction that needs one.
+- Check keyboard focus, headings, links and both narrow and wide layouts.
 - Process private forms in a separate endpoint, because a static build cannot handle a POST. Support a
   normal submission before you add script feedback.
 
@@ -58,7 +61,7 @@ What must change while the page is open?
 | REST with MSW | A service exposes an HTTP contract. |
 | Convex | The screen subscribes to database changes. |
 
-Tests clear the address of the real service, so that a run repeats. Check access rules and live
+Clear the address of the real service in the test task, so that a run never reaches it. Check access rules and live
 integration against a development service.
 
 ### Local data
@@ -77,8 +80,9 @@ Add persistence only when the product needs it. Specify the lifetime. Test a rel
 
 ### Convex
 
+- Read the installed Convex documentation and the guidance that Convex generates in the project before you edit functions.
 - The backend validates arguments, results and writes, and enforces access to private data.
-- Keep subscriptions in the Reatom model through `@reatomized/convex`. Use typed function references,
+- Keep subscriptions in the Reatom model through `@reatomized/convex`. Read query data directly. Use typed function references,
   generated ones when code generation is available.
 - Use an isolated fake client for browser scenarios and `convex-test` for database operations. A fake
   cannot prove authorization or persistence.

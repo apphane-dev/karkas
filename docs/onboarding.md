@@ -56,13 +56,18 @@ After you review the checkout, run its install, preparation and CI commands. Com
 lockfiles. For an existing app, compare the backlog with the original and try a read-only review
 before you start a change. For a new app, ask the agent to shape the brief.
 
-A project that has the [scripts from `onboard-project`](../skills/onboard-project/references/project/.config/scripts) can also run:
+The skill `onboard-project` carries [scripts](../skills/onboard-project/references/project/.config/scripts) and the
+[mise tasks](../skills/onboard-project/references/project/mise.toml) that run them. A project that has both can also use the tasks below.
+`check:specs` needs the packages `marked` and `github-slugger`.
 
 - `mise run check:specs` checks the [spec format](../skills/onboard-project/references/project/specs/README.md)
   and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md).
 - `mise run verify` runs `mise run ci` and returns its exit status. It prints a directory under
   `.var/verification/`. Each run records the command, timestamps, revision and dirty state before and after the
   checks, the log and a list of files.
+
+The project supplies `prepare`, `dev`, `test:run`, `validate` and `ci` for its stack. The carried `KARKAS.md`,
+`t3.json` and `verify` call them by these names. Define the ones you use or change the names there.
 
 A missing Git revision is recorded as `null`. A dirty checkout needs a diff to explain
 what the checks covered. `KARKAS_EVIDENCE` holds the path of the directory during the run, so a browser test can save
