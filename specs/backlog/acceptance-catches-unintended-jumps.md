@@ -10,6 +10,7 @@ A Playwright helper for `accept-app` could track scroll position and the positio
 and nearby content before, during and after real user input. Observe would flag suspicious movement.
 Assert would check explicit expectations and allow intended changes.
 
-On mobile and desktop, switch languages in bilingual clay letters and restore the original language.
+On both language versions of the homepage, switch between letters and put the wire back.
+Try this on mobile and desktop.
 Adopt the helper only if repeated blind trials catch a known jump without flagging a stable layout
 or an intentional collapse.
