@@ -4,7 +4,7 @@ next: decision
 added: 2026-12-24
 ---
 
-# Projects use Effect for what Reatom does not own
+# Projects should use Effect for what Reatom does not own
 
 Reatom owns state and processes: atoms, actions, async work, forms, routes and lifecycle. Effect describes plain
 values. An agent that parses a response or adds a variant then has one known tool for it.
