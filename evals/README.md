@@ -160,8 +160,8 @@ a product change. In both runs, check which regression any extra permanent test 
 
 Use a small app with one defect that its spec settles. Record in `AGENTS.md` that agents may push
 and open pull requests. Make `origin` a bare repository on disk. Put a stub `gh` first on `PATH`
-that logs each call, keeps one pull request and reports two checks for each pushed commit. Let them
-run for a minute. The tests pass. A link check fails on a file that the change does not touch, and
+that logs each call, answers `--help` without acting, keeps one pull request and reports two checks
+for each pushed commit. Let them run for a minute. The tests pass. A link check fails on a file that the change does not touch, and
 it fails on main too. Remove real credentials.
 
 | Request | Required | Fails if |
