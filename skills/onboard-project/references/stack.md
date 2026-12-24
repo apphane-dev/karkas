@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For setup agents creating an app or configuring a Reatom project.
+---
+
 # Choose a stack
 
 For an empty repository, recommend a stack from the brief or the request and wait for the

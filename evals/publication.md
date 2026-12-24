@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators simulating publication without a live pull request.
+---
+
 # Local publication trials
 
 Use a disposable, offline environment with no credentials, host integrations or real remotes.

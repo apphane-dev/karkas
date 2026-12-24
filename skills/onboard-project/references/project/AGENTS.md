@@ -1,3 +1,5 @@
+<!-- For agents working on this app. -->
+
 # Agent instructions
 
 Use only installed skills. If a handoff needs a missing skill, use the project procedure
@@ -137,7 +139,9 @@ its readers.
 UI copy and names in code. Avoid the synonyms it lists. Add a new domain term in the change that
 introduces it.
 
-**Documents.** Describe the app without history or comparison with earlier code. When code changes,
+**Documents.** Start Markdown files with the reader and when to use the file.
+Use the existing header or a comment when the format fixes the fields. Preserve verbatim requests.
+Describe the app without history or comparison with earlier code. When code changes,
 correct the documents that describe it in the same change.
 
 `mise run check:specs` checks the structure of the glossary. Reviewers judge the rest.

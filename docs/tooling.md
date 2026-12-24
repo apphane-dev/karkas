@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For contributors installing tools or changing checks and build tasks.
+---
+
 # Tooling
 
 This repository uses Nub for dependency installation, mise for project workflows, Vite+ for

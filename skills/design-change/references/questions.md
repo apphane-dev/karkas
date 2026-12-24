@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For designers and agents checking an interaction before implementation.
+---
+
 # Design questions
 
 **Product**

@@ -47,7 +47,7 @@ const page = (item?: typeof entry) =>
 					{t("Download Markdown", "Скачать Markdown")}
 				</a>
 			</p>
-			<pre tabindex="0"><code>{template}</code></pre>
+			<pre tabindex="0"><code>{template.replace(/^<!--.*?-->\s*/, "")}</code></pre>
 		</>
 	)}
 </Reading>

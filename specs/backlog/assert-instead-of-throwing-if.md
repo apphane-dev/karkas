@@ -1,4 +1,5 @@
 ---
+# For maintainers choosing a convention for precondition checks.
 worth: yes
 next: decision
 added: 2026-12-24

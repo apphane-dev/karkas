@@ -1,4 +1,5 @@
 ---
+# For authors and reviewers checking a proposed change.
 title: Design and review
 order: 11
 part: check

@@ -76,6 +76,8 @@ export function report(before, after) {
 	return [
 		'# Context estimates',
 		'',
+		'For reviewers comparing the context cost of two revisions.',
+		'',
 		'Before `' + before.sha + '`  ',
 		'After `' + after.sha + '`',
 		'',

@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For project owners choosing how to render pages and manage state.
+---
+
 # Choose a stack
 
 ## Overview

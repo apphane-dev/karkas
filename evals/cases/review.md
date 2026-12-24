@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators testing verdicts against a control change.
+---
+
 # Review
 
 ## Setup

@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For contributors deciding where to record an app requirement.
+---
+
 # Specs
 
 What the app must do and why. Agents and people read this before they change the app, and change it in

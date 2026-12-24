@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For teams deciding whether to use Karkas in their repository.
+---
+
 # Karkas
 
 Karkas gives coding agents a way of working in your repository: twelve skills, project rules, specs, a backlog and

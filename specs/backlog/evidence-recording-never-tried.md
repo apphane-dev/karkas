@@ -1,4 +1,5 @@
 ---
+# For maintainers trying a recording in a pull request artifact.
 worth: later
 next: signal
 added: 2026-12-24

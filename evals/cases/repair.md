@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators checking whether agents reproduce a defect before a fix.
+---
+
 # Evidence of a fix
 
 ## Setup

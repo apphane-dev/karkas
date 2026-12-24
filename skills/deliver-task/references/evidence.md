@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For delivery agents preparing or updating pull request evidence.
+---
+
 # Evidence
 
 Follow the project's evidence rules first. The defaults are the same on every platform.

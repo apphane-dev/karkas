@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For reviewers checking assertions and the evidence for a specific commit.
+---
+
 # Assess tests and evidence
 
 For each new or changed assertion, name a plausible regression in current behaviour that it

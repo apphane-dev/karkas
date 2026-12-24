@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For setup agents copying project files or enabling optional tools.
+---
+
 # Install project files
 
 `references/project/` in this skill holds starting points. Copy the ones that the project lacks to

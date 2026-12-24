@@ -1,4 +1,5 @@
 ---
+# For maintainers setting permissions and workflow rules.
 title: Set project rules
 order: 5
 part: shape

@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators testing task selection and planning.
+---
+
 # Choosing and delivering work
 
 ## Setup

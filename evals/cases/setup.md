@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators checking optional evidence choices during setup.
+---
+
 # Optional evidence at setup
 
 ## Setup

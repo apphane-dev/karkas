@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For maintainers configuring project rules and checks during setup.
+---
+
 # Set up a project
 
 Karkas requires mise 2026.12.9 or newer.

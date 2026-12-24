@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators testing immediate requests and unrelated findings.
+---
+
 # Starting without an entry
 
 ## Setup

@@ -1,4 +1,5 @@
 ---
+# For maintainers planning setup instructions for monorepos.
 worth: later
 next: decision
 added: 2026-12-24

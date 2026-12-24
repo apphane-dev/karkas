@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For maintainers installing, updating or changing process skills.
+---
+
 # Workflow
 
 ## Overview

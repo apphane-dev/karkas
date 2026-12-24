@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For delivery agents publishing a report or checking an artifact upload.
+---
+
 # Publish evidence as GitHub PR artifacts
 
 PR artifacts are the documents in the Artifacts tab of a pull request. GitHub Actions workflow

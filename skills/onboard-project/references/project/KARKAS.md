@@ -1,3 +1,5 @@
+<!-- For agents applying process skills in this app. -->
+
 # Project workflow
 
 Edit these sections to direct the installed skills to this project's rules. Link to the

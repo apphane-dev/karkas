@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators comparing how agents follow two revisions of a skill.
+---
+
 # Check agent behaviour
 
 Use the harness that runs the project. Run the affected cases and their controls when a skill

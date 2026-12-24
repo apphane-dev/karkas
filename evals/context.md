@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For maintainers comparing startup and skill costs for a pull request.
+---
+
 # Measure context
 
 Run `mise run context BASE HEAD` from the factory root with the same installed dependencies

@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For authors requesting a review or resolving findings before handoff.
+---
+
 # Run the review loop
 
 ## Choose reviewers

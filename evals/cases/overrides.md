@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators testing partial installs and project rules.
+---
+
 # Project workflow
 
 ## Setup

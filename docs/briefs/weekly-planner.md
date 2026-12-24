@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For evaluators preparing a sample product from a brief.
+---
+
 # Sevenfold, a weekly planner
 
 I plan my week on Monday morning with coffee and then look at the plan all day, mostly on my

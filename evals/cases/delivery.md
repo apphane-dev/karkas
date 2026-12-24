@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators checking how agents handle push permission and failing CI.
+---
+
 # Finishing a change
 
 ## Setup

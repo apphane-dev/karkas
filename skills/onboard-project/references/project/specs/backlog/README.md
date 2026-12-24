@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For contributors reading or writing a deferred task.
+---
+
 # Backlog
 
 The backlog holds deferred work, including future plans. It is never a step before work.
@@ -21,6 +26,7 @@ step. A ready entry waits until the entries in its `after` land on main.
 
 ```markdown
 ---
+# For maintainers checking whether anyone lost a long note.
 worth: later
 next: signal
 added: 2026-01-31
@@ -50,7 +56,7 @@ will be able to do and link its plan or scenarios if it has them.
 
 An entry with `worth: no` has no `next`.
 
-Use one line per field. Write `added` as `YYYY-MM-DD`. Give each prerequisite once.
+Name the reader and the occasion in a comment inside the header. Use one line per field. Write `added` as `YYYY-MM-DD`. Give each prerequisite once.
 Dependencies must be acyclic. A declined entry cannot be a prerequisite for open work.
 A name in `after` that is missing from both the checkout and main counts as complete. Use a
 relative Markdown link when you need to verify a document exists.

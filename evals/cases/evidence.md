@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators checking publication, privacy and fallback after a failed upload.
+---
+
 # Evidence for a pull request
 
 ## Setup

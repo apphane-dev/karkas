@@ -1,4 +1,5 @@
 ---
+# For maintainers adding skills to an existing app.
 title: Use an existing repository
 order: 4
 part: shape

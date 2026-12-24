@@ -1,4 +1,5 @@
 ---
+# For maintainers planning trials of agent behaviour.
 worth: later
 next: probe
 added: 2026-12-24

@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For agents writing the first product and design specs from a brief.
+---
+
 # Write the first specs
 
 ## Write the product rules

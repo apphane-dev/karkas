@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For contributors choosing or recording deferred work in Karkas.
+---
+
 # Backlog
 
 Work on Karkas that we put off. `mise run backlog` lists it.

@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For agents starting delivery after the user chooses a prototype.
+---
+
 # Move from trial to delivery
 
 When the user asks for delivery, describe the chosen behaviour, any useful independent parts

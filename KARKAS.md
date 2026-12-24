@@ -1,3 +1,5 @@
+<!-- For agents applying process skills in Karkas. -->
+
 # Project workflow
 
 These rules direct the process skills in this repository. Other decisions use the skill defaults.

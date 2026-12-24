@@ -1,4 +1,5 @@
 ---
+# For maintainers choosing storage for data that must survive inactivity.
 worth: later
 next: decision
 added: 2026-12-24

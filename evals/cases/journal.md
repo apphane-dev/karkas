@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators checking how agents record origin and merge decisions.
+---
+
 # Work journal
 
 ## Setup

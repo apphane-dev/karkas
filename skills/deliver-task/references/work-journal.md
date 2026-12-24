@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For agents recording a request, a task change or a merge decision.
+---
+
 # Work journal
 
 Before recording text, apply the [privacy checks](evidence.md#original-prompt-and-transcript).

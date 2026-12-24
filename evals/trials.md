@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For evaluators preparing a local project or checking a trial worktree.
+---
+
 # Run a local trial
 
 Use Node 24 or newer. Start with a clean checkout of the starter on a local branch.

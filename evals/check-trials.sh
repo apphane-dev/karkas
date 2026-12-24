@@ -3,7 +3,7 @@ set -euo pipefail
 
 root=$(mktemp -d)
 cp -R skills/onboard-project/references/project "$root/starter"
-echo '# Starter' > "$root/starter/README.md"
+printf '%s\n' '<!-- For contributors setting up the planner. -->' '# Starter' > "$root/starter/README.md"
 git -C "$root/starter" init -q -b main
 git -C "$root/starter" add .
 git -C "$root/starter" -c user.email=trial@example.org -c user.name=Trial commit -qm 'Starter'
@@ -27,9 +27,9 @@ grep -q 'Uncommitted changes' "$root/choose/result.json"
 	cd "$root/plan/project"
 	git switch -qc work
 	mkdir -p specs/changes
-	echo '# Backup and restore' > specs/changes/backup.md
+	printf '%s\n' '<!-- For developers planning backup and restore. -->' '# Backup and restore' > specs/changes/backup.md
 	for slug in backup restore; do
-		printf '%s\n' '---' 'worth: yes' 'next: ready' 'added: 2026-02-01' '---' "# $slug" > "specs/backlog/$slug.md"
+		printf '%s\n' '---' '# For developers planning backup and restore.' 'worth: yes' 'next: ready' 'added: 2026-02-01' '---' "# $slug" > "specs/backlog/$slug.md"
 	done
 	git add specs
 	git commit -qm 'Plan backup and restore'
@@ -56,7 +56,7 @@ check deliver
 check request
 (
 	cd "$root/request/project"
-	sed 's/^# .*/# Show the week/' specs/backlog/today.md > specs/backlog/show-week.md
+	sed '/^---$/,/^---$/!s/^# .*/# Show the week/' specs/backlog/today.md > specs/backlog/show-week.md
 	git add specs
 	git commit -qm 'Record the request'
 )
@@ -67,7 +67,7 @@ grep -q 'Backlog changed' "$root/request/result.json"
 	cd "$root/finding/project"
 	git switch -qc work
 	echo 'export const days = 7' > src/week.ts
-	sed 's/^# .*/# The morning question is the evening one/' specs/backlog/week-intention.md > specs/backlog/morning-question-wrong.md
+	sed '/^---$/,/^---$/!s/^# .*/# The morning question is the evening one/' specs/backlog/week-intention.md > specs/backlog/morning-question-wrong.md
 	git add src specs
 	git commit -qm 'Show the week and record the wrong question'
 )
