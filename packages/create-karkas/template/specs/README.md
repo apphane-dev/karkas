@@ -8,7 +8,7 @@ the same pull request as the code.
 | `brief.md`                      | what the user asked for at the start, in their words; nobody edits it      |
 | `product.md`                    | purpose, vocabulary, rules, scenarios, assumptions                         |
 | `design.md`                     | the look, the screens, the stored data                                     |
-| `changes/<slug>.md`             | the outcome, order and combined acceptance scenario of a multi-PR change  |
+| `changes/<slug>.md`             | the outcome, order and combined acceptance scenario of a multi-PR change   |
 | `decisions/<slug>.md`           | a choice that is expensive to reverse and looks strange without its reason |
 | [`backlog/`](backlog/README.md) | work that is not done yet                                                  |
 

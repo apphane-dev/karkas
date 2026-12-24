@@ -5,7 +5,7 @@ description: Use before the first code edit of any change to what the app shows,
 
 # Design a change
 
-Answer the questions below, show the answers, then build. It takes a few sentences for a small change
+Answer the questions below and show the answers. It takes a few sentences for a small change
 and every question for a new screen.
 
 Skip it for a fix that restores specified behaviour without new states or steps, and for a technical
@@ -52,10 +52,11 @@ choose it and move on.
 - **The user told you to decide.** Choose, and list the choice in the pull request.
 - **Another agent gave you the task.** Return the question to it.
 
-With no open question, show the design and start building. Do not wait for approval.
+With no open question, show the design. For an implementation request, start building without
+waiting for approval. For a planning or design request, return to the plan or end with the design.
 
 ## Record
 
-Change `specs/product.md` when a rule or a scenario changes, and `specs/design.md` when a screen, the look
+During delivery, change `specs/product.md` when a rule or a scenario changes, and `specs/design.md` when a screen, the look
 or stored data changes. Do it in the same pull request as the code. A choice that would be expensive to
 reverse and looks strange without its reason goes to `specs/decisions/<slug>.md`.

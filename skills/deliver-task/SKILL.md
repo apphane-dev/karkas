@@ -13,9 +13,11 @@ first. A request to try alternatives belongs to `experiment`.
 - Work in your own worktree or branch, up to date with the main branch. Never on the main branch.
 - For a backlog task, run `git fetch --prune` when there is a remote, then `mise run backlog`. Take the named
   task, or the best one from "ready". When the named task is not in "ready", say why and settle that with the
-  user first. Delete its file in the first commit: that marks the task as taken for everyone who can see the
-  branch. Keep its text at hand. Read the plan it names in `specs/changes/` and check the
-  result of each prerequisite on main. Report a missing prerequisite before claiming the task.
+  user first. Read any plan it names in `specs/changes/` and check the result of each prerequisite
+  on main before claiming the task. Delete its file in the first commit. This marks the task as
+  taken for everyone who can see the branch. Keep its text at hand.
+- When resuming your own parked task, verify the claim on main and continue on the claiming
+  branch. Skip the ready check and deletion only for that claim.
 - A request that is not in the backlog needs no task file.
 
 ## 2. Design it

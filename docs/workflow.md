@@ -117,6 +117,9 @@ ref = "my-branch"
 `mise install` takes the last commit of that branch. After another commit, run `mise skills upgrade`.
 [A brief to try](briefs/weekly-planner.md).
 
+For a disposable trial, the tester plays the product owner and records the sample choices.
+Ask the project owner only about decisions that affect their project.
+
 When agents repeat a mistake, prefer a lint rule or a check to another sentence in a skill.
 
 ### Publish a change to the skills
