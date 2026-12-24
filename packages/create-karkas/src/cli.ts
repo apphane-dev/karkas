@@ -85,9 +85,14 @@ async function resolveGitMode(gitOption?: boolean): Promise<boolean> {
 async function runScaffold(context: ScaffoldOptions) {
 	const progress = p.spinner()
 	progress.start('Scaffolding project')
-	const result = await scaffoldProject(context)
-	progress.stop('Project ready')
-	return result
+	try {
+		const result = await scaffoldProject(context)
+		progress.stop('Project ready')
+		return result
+	} catch (error) {
+		progress.error('Scaffolding failed')
+		throw error
+	}
 }
 
 function displayNextSteps(

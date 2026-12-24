@@ -43,6 +43,31 @@ test('a task is ready only when nothing blocks it and no branch has taken it', a
 	expect(stdout).not.toContain('sharing')
 })
 
+test('shows every branch that claimed the same task', async () => {
+	await writeTask('notes', 'worth: yes\nnext: ready')
+	commit('tasks')
+	for (const branch of ['alice', 'bob']) {
+		git('switch', '--quiet', '-c', branch, 'main')
+		await rm(join(root, 'specs/backlog/notes.md'))
+		commit(`take notes on ${branch}`)
+	}
+	git('switch', '--quiet', 'main')
+	expect(list().stdout).toContain('notes  on alice, bob\n')
+})
+
+test('an unreadable repository cannot report ready tasks', async () => {
+	await writeTask('notes', 'worth: yes\nnext: ready')
+	commit('tasks')
+	const result = spawnSync('nub', [script], {
+		cwd: root,
+		env: { ...process.env, GIT_DIR: join(root, 'missing') },
+		encoding: 'utf8',
+	})
+	expect(result.status).toBe(1)
+	expect(result.stderr).toContain('git for-each-ref')
+	expect(result.stdout).not.toContain('ready')
+})
+
 test('names a task it cannot read and fails', async () => {
 	await writeTask('typo', 'worth: yes\nnext: redy')
 	commit('tasks')

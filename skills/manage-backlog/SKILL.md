@@ -10,9 +10,13 @@ the tasks: what can start, what a branch already has, and what waits for whom.
 
 ## Choose work
 
-Run `git fetch --prune` when there is a remote, then `mise run backlog`. Recommend one task from "ready", or several that touch different
-parts of the app when the user wants to work in parallel. Say why in a sentence each. To build one,
-use `deliver-task`. To plan or coordinate parallel assignments, use `coordinate-work`.
+Fetch with `git fetch --prune` when there is a remote. Run `mise run backlog` in a clean checkout
+at current main (`origin/main` after a fetch). The command reads task files from the checkout.
+If either command fails, resolve the error before recommending work.
+
+Recommend one task from "ready", or several that touch different parts of the app when the
+user wants parallel work. Say why in a sentence each. Use `deliver-task` to build one and
+`coordinate-work` to organize parallel assignments.
 
 ## Record a task
 

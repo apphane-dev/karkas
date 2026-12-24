@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -83,6 +83,17 @@ test('runs the built CLI without interactive prompts', async () => {
 	})
 
 	expect(await readPackageName(targetDirectory)).toBe('cli-project')
+})
+
+test('the CLI exits with a Git error when it cannot make the initial commit', async () => {
+	const root = await createTemporaryDirectory()
+	const result = spawnSync(process.execPath, [join(packageRoot, 'dist/cli.js'), root, '--git'], {
+		env: { ...process.env, GIT_AUTHOR_NAME: '', GIT_COMMITTER_NAME: '' },
+		encoding: 'utf8',
+		timeout: 5000,
+	})
+	expect(result.status).toBe(1)
+	expect(result.stdout + result.stderr).toContain('git commit failed')
 })
 
 test('puts the brief where the specs are', async () => {

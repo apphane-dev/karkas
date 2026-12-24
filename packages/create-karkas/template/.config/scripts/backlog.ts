@@ -43,19 +43,27 @@ function readTask(file: string): Task | string {
 	return task
 }
 
-/** The lines Git prints. None when it fails, as in a project without a repository. */
-function git(...args: string[]): string[] {
-	const { status, stdout } = spawnSync('git', ['-c', 'core.quotePath=false', ...args], {
-		encoding: 'utf8',
-	})
-	return status === 0 ? stdout.split('\n').filter(Boolean) : []
+function git(command: string, ...args: string[]): string[] {
+	const { status, stdout, stderr, error } = spawnSync(
+		'git',
+		['-c', 'core.quotePath=false', command, ...args],
+		{
+			encoding: 'utf8',
+		},
+	)
+	// Published pages can have no common ancestor with the app.
+	if (command === 'merge-base' && status === 1) return []
+	if (status !== 0) throw new Error(`git ${command} failed: ${error?.message ?? stderr}`)
+	return stdout.split('\n').filter(Boolean)
 }
 
-const main = ['origin/main', 'main'].find((ref) => git('for-each-ref', `refs/*/${ref}`).length > 0)
+const main = existsSync('.git')
+	? ['origin/main', 'main'].find((ref) => git('for-each-ref', `refs/*/${ref}`).length > 0)
+	: undefined
 
 /** Tasks whose file an unmerged branch deleted, with that branch. */
-function takenTasks(): Map<string, string> {
-	const taken = new Map<string, string>()
+function takenTasks(): Map<string, string[]> {
+	const taken = new Map<string, string[]>()
 	if (!main) return taken
 	const branches = git(
 		'for-each-ref',
@@ -65,14 +73,16 @@ function takenTasks(): Map<string, string> {
 		'refs/remotes',
 	)
 	for (const branch of branches) {
-		for (const path of deletedSince(main, branch)) taken.set(slugOf(path), branch)
+		for (const path of deletedSince(main, branch)) {
+			const slug = slugOf(path)
+			taken.set(slug, [...(taken.get(slug) ?? []), branch])
+		}
 	}
 	return taken
 }
 
 function deletedSince(base: string, branch: string): string[] {
 	const [fork] = git('merge-base', base, branch)
-	// Published pages, for example, share no history with the app.
 	if (!fork) return []
 	return git(
 		'diff',
@@ -104,9 +114,9 @@ const put = (group: string, task: Task, note = '') =>
 	groups.set(group, [...(groups.get(group) ?? []), `  ${task.slug}${note}\n      ${task.title}`])
 
 for (const task of tasks.filter(({ worth }) => worth !== 'no')) {
-	const branch = taken.get(task.slug)
+	const branches = taken.get(task.slug)
 	const blockers = task.after.filter((slug) => open.has(slug))
-	if (branch) put('taken', task, `  on ${branch}`)
+	if (branches) put('taken', task, `  on ${branches.join(', ')}`)
 	else if (task.next === 'ready' && blockers.length > 0)
 		put('blocked', task, `  after ${blockers.join(', ')}`)
 	else put(task.next, task, task.worth === 'later' ? '  (worth: later)' : '')

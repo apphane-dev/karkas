@@ -43,5 +43,11 @@ A task with `worth: no` has no `next`.
 
 ## Taking a task
 
-The first commit of a task's branch deletes its file. `mise run backlog` compares the branches of this clone
-with the main branch, and shows such a task as taken. Run `git fetch --prune` first to see the branches of others.
+Fetch remote branches with `git fetch --prune` when there is a remote. Select work with
+`mise run backlog` in a clean checkout at current main. On a feature branch the command
+lists that branch's files.
+
+Before design or code, commit the deletion of the task file on its own branch. The command
+lists every branch in this clone that claims it. A local branch and its remote copy can
+represent the same worker. Settle competing claims before continuing. Other clones see a
+claim only after a push and fetch.
