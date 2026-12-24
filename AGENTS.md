@@ -1,6 +1,6 @@
 # Agent instructions
 
-This repository makes Karkas: the process skills, the `create-karkas` generator and the site.
+This repository makes Karkas: the process skills, the files they carry for a project and the site.
 [The product spec](specs/product.md) says what Karkas is and which words we use.
 Read [KARKAS.md](KARKAS.md) before you use a process skill. Its rules take precedence over the
 skill defaults.
@@ -10,7 +10,8 @@ skill defaults.
 Much of this repository is instructions for other projects. Follow this file, `KARKAS.md` and
 the documents they link.
 
-The files that `packages/create-karkas/` copies into a new project are product source. Their `AGENTS.md`, `CLAUDE.md`, `KARKAS.md` and `specs/` instruct agents in generated
+The files in [`skills/onboard-project/references/project/`](skills/onboard-project/references/project) are product source.
+Their `AGENTS.md`, `CLAUDE.md`, `KARKAS.md` and `specs/` instruct agents in other
 projects. Your harness may load them when you open a file there. Here they are text to edit.
 Only the sections linked under [Writing and tests](#writing-and-tests) also bind you.
 
@@ -22,7 +23,8 @@ once. A merge to `main` publishes it to every project that upgrades.
 | Path | What it is | Read first | When you change it |
 | --- | --- | --- | --- |
 | `skills/` | Process skills | [Workflow](docs/workflow.md) | Update `site/src/content/ru/skills/<name>.md` and its `sourceSha256`. The site test prints the hash. |
-| `packages/create-karkas/` | Generator and slices | [Slices](docs/slices.md) | Check an assembled project. Add a file to `.changeset/` when users of the package see the change. |
+| `skills/onboard-project/references/project/` | Rules, formats and scripts for a project | [Workflow](docs/workflow.md) | Run `mise run test`. This repository runs the scripts too. |
+| `docs/stack.md`, `docs/reatom.md` | Our opinions on stacks and Reatom | [Docs](docs/README.md) | Update the matching guide chapters on the site. |
 | `site/` | Public site and guide | [Site tasks](site/mise.toml) | Change English and Russian together. |
 | `evals/` | Trials of agent behaviour | [Evals](evals/README.md) | They call models, so they stay outside CI. |
 | `.config/`, `mise.toml` | Shared tools and tasks | [Tooling](docs/tooling.md) | Child projects are mise config roots, such as `//site:test`. |
@@ -36,11 +38,10 @@ Push, open a pull request, merge or delete data only when the user asks for it.
 **Delegation.** You may delegate the review that [KARKAS.md](KARKAS.md#review) requires. Start other
 agents only when the user asks for them.
 
-**Publication.** The GitHub workflows that publish the site and the npm package are switched off.
-Turn one on, run one or publish by hand only when the user explicitly asks for that publication.
+**Publication.** The GitHub workflow that publishes the site is switched off.
+Turn it on, run it or publish by hand only when the user explicitly asks for that publication.
 
-**Backward compatibility.** Break `create-karkas` freely: its options, prompts and output need no
-migration or fallback. Skills also run in projects generated earlier, so follow
+**Backward compatibility.** Skills also run in projects that installed an earlier version, so follow
 [the publishing rule](docs/workflow.md#publish-a-change-to-the-skills). For anything else, ask
 before you write code that depends on the answer.
 
@@ -71,7 +72,7 @@ The site tests need Chromium once per machine: `nub exec --cwd site playwright i
 
 ## Writing and tests
 
-Follow the [Writing](packages/create-karkas/slices/core/AGENTS.md#writing) and
-[Tests](packages/create-karkas/slices/core/AGENTS.md#tests) sections that we ship. The glossary they
+Follow the [Writing](skills/onboard-project/references/project/AGENTS.md#writing) and
+[Tests](skills/onboard-project/references/project/AGENTS.md#tests) sections that we ship. The glossary they
 mention is [ours](specs/product.md#glossary). The structure of `docs/` has
 [its own rules](docs/README.md). Write documents, comments and commits in English.

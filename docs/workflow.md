@@ -7,7 +7,7 @@ code rules, and checks. It does not run the agents. You work in a harness of you
 we design for, because it shows many threads side by side and lets an agent on one vendor's model ask
 another vendor's model for a review.
 
-[Set up the project](onboarding.md) and [choose the slices](slices.md) to match the brief.
+[Set up the project](onboarding.md) and [choose a stack](stack.md) to match the brief.
 Use `onboard-project` for custom commands, rules, optional checks and PR templates.
 
 Run `mise run check:specs` for document links, scenario IDs, the glossary, task fields and dependencies.
@@ -17,16 +17,18 @@ they use PR artifacts. Elsewhere they use a similar feature or the request's des
 
 ## Read source first
 
-| File                                                        | Why it matters                                                |
-| ----------------------------------------------------------- | ------------------------------------------------------------- |
-| `skills/*/SKILL.md`                                         | When each skill applies and where its work ends               |
-| `packages/create-karkas/slices/core/KARKAS.md`                 | Which project rules the skills use                           |
-| `packages/create-karkas/slices/core/AGENTS.md`                 | Which skill applies when, who decides, who reviews, code rules |
-| `packages/create-karkas/slices/core/specs/README.md`           | Which document owns what                                      |
-| `packages/create-karkas/slices/core/.config/scripts/glossary.mjs` | Which glossary errors fail `mise run check:specs` |
-| `packages/create-karkas/slices/core/specs/backlog/README.md`   | What the backlog holds and the entry format                  |
-| `packages/create-karkas/slices/core/.config/scripts/backlog.ts` | `mise run backlog`                                           |
-| `packages/create-karkas/slices/core/t3.json`                   | How T3 Code prepares a worktree and starts the app            |
+The files for a project are in [`skills/onboard-project/references/project/`](../skills/onboard-project/references/project). The other paths in this table start there.
+
+| File | Why it matters |
+| --- | --- |
+| `skills/*/SKILL.md` | When each skill applies and where its work ends |
+| `KARKAS.md` | Which project rules the skills use |
+| `AGENTS.md` | Which skill applies when, who decides, who reviews |
+| `specs/README.md` | Which document owns what |
+| `specs/backlog/README.md` | What the backlog holds and the entry format |
+| `.config/scripts/glossary.mjs` | Which glossary errors fail `mise run check:specs` |
+| `.config/scripts/backlog.ts` | `mise run backlog` |
+| `t3.json` | How T3 Code prepares a worktree and starts the app |
 
 ## Who owns what
 
@@ -35,10 +37,10 @@ they use PR artifacts. Elsewhere they use a similar feature or the request's des
 | Process skills                          | Karkas      | `mise skills upgrade` in the project, a reviewable lock change |
 | `KARKAS.md`, `AGENTS.md`, `specs/`, checks, `t3.json` | the project | edit it                                                    |
 
-## Adopt the skills in an existing project
+## Add the skills to a repository
 
 Use mise 2026.12.9 or newer. Add the skills to your mise configuration and commit
-`KARKAS.md` in the project root. Skip the initializer.
+`KARKAS.md` in the project root. The steps are the same in an empty repository.
 
 Merge the following entries into your configuration. Keep any existing skill directories
 and sync settings that your installer needs.
@@ -75,9 +77,9 @@ run `mise skills upgrade` and `mise skills sync`, then review the lockfile diff.
 ### Choose the project rules
 
 Agents read `KARKAS.md` as instructions. Link to the rules you already maintain. Use
-the [generated workflow](../packages/create-karkas/slices/core/KARKAS.md) as a starting
+[this workflow](../skills/onboard-project/references/project/KARKAS.md) as a starting
 point or include only the decisions you want to change. For writing, link your style guide or copy
-the [Writing section](../packages/create-karkas/slices/core/AGENTS.md#writing). The skills read
+the [Writing section](../skills/onboard-project/references/project/AGENTS.md#writing). The skills read
 your existing glossary in its own format. For example, a project with
 its own task format and verification skill can use this file.
 
@@ -114,8 +116,8 @@ section or the whole file to use the corresponding defaults. A missing reference
 or verifier leaves that step unresolved. Report it and continue independent work.
 The file cannot authorize delegation, publication, merging or data deletion.
 
-Use a reader that understands your task format. The generated `mise run backlog` reads
-[this format](../packages/create-karkas/slices/core/specs/backlog/README.md).
+Use a reader that understands your task format. Our `mise run backlog` reads
+[this format](../skills/onboard-project/references/project/specs/backlog/README.md).
 Compare the task list before and after installation. Try a read-only request such as
 “What can start now?” to check the recommendations.
 
@@ -141,14 +143,14 @@ decisions. A spec that repeats the code drifts from it, so we keep only what the
 the scenarios and the reasons for costly decisions. And a spec proves nothing about the app. Browser scenarios,
 review and `accept-app` check the app itself.
 
-## Defaults for generated projects
+## Defaults
 
 **The harness runs the agents.** You see each thread, answer it and redirect it. A program that starts agents
 in the background can do none of that, and works only for a project it starts from nothing.
 
 **The backlog holds deferred work.** A request starts without an entry. Entries keep future plans, defects found
 along the way, and declined ideas whose reason still stops the question from returning.
-[The format](../packages/create-karkas/slices/core/specs/backlog/README.md) lists where entries come from. Each one
+[The format](../skills/onboard-project/references/project/specs/backlog/README.md) lists where entries come from. Each one
 is a file that any agent can read. The change that does the work deletes it.
 
 **Say what before how.** `product.md` has no screens and no code in it. You can compare it with your brief, and
@@ -168,7 +170,7 @@ expensive to add to finished code.
 **Each change gives a usable result.** It can deliver a complete article or a form that saves a record.
 
 **Writing has rules in every stack.** `AGENTS.md` owns them. A comment explains a constraint or a decision.
-Prose states checked facts for a named reader. The product spec holds a [glossary](../packages/create-karkas/slices/core/specs/README.md#glossary)
+Prose states checked facts for a named reader. The product spec holds a [glossary](../skills/onboard-project/references/project/specs/README.md#glossary)
 with one meaning per term, its preferred translations and the synonyms to avoid. `mise run check:specs` fails on an
 incomplete or contradictory entry. A reviewer judges comments, claims, tone and how the terms are used.
 
@@ -190,8 +192,8 @@ on Monday.
 ## Not opinions
 
 - The harness and the models. The skills name T3 Code tools only where they save a step.
-- The component library. Generated projects come without one.
-- A single data source. Each application picks local data, REST with MSW or Convex.
+- The component library. Choose it for the interaction.
+- A single data source. Each application [picks its own](stack.md#choose-a-data-source).
 
 ## Workflows
 
@@ -253,6 +255,6 @@ a deletion once. A reviewer can decide whether a negative assertion protects a c
 
 ### Publish a change to the skills
 
-Merge it to `main`. New projects take it when they are created, others when they run `mise skills upgrade`.
+Merge it to `main`. Projects take it when they run `mise skills upgrade`.
 Skills must work with the `AGENTS.md` and `specs/` of older projects, so keep the names of files and commands
 that they mention.

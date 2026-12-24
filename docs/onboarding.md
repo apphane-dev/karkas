@@ -2,19 +2,13 @@
 
 ## Choose a starting point
 
-For a new project, choose the [rendering and data slices](slices.md). Use Node 20.12
-or newer to launch the initializer and mise 2026.12.9 or newer to install project tools.
-Use a new directory. A brief becomes part of Git history.
+**A repository with an app.** Keep its package manager, stack, checks and spec layout.
+[Add the skills](workflow.md#add-the-skills-to-a-repository) with mise. Use the actual project
+commands in the verification section.
 
-```sh
-npm create karkas@latest planner -- --app spa --view react --backend none --brief brief.md
-cd planner
-```
-
-For an existing repository, [install selected skills](workflow.md#adopt-the-skills-in-an-existing-project)
-with mise. Keep the app's package manager, stack, checks and spec layout. For a custom
-stack, use the actual project commands in the verification section. The skills can
-work independently of the starter.
+**An empty repository.** Add the skills in the same way and ask an agent to set up the project. Put a brief in
+`specs/brief.md` if you have one. It becomes part of Git history, so remove private data first.
+[Choose a stack](stack.md) yourself or let the agent recommend one.
 
 ## Set the rules
 
@@ -37,8 +31,8 @@ local files. Keep secrets in the project's secret store.
 
 The skill finds the platform that hosts your pull requests and records one line under
 **Verification** in `KARKAS.md`. For example, `Evidence: PR artifacts on OWNER/REPO` or
-`Evidence: the merge request description, with media as attachments`. A generated project
-starts with a line that says the place is not recorded.
+`Evidence: the merge request description, with media as attachments`. The
+[starting point](../skills/onboard-project/references/project/KARKAS.md) has a line that says the place is not recorded.
 
 Agents follow the [evidence rules](../skills/deliver-task/SKILL.md#evidence) on every
 platform. To publish on GitHub, install the
@@ -56,27 +50,21 @@ write access. Without them, the evidence goes in the pull request description.
 - Import the actions in T3 Code and check that new threads use Worktree mode. Review
   the checkout before running Prepare. In another harness, run the same project tasks.
 
-## Verify a generated project
+## Verify the setup
 
-After reviewing the checkout, run these steps in its root.
+After you review the checkout, run its install, preparation and CI commands. Commit the package and mise
+lockfiles. For an existing app, compare the backlog with the original and try a read-only review
+before you start a change. For a new app, ask the agent to shape the brief.
 
-```sh
-mise trust && mise install
-mise run prepare
-nub exec playwright install chromium
-mise run backlog
-mise run verify
-```
+A project that has the [scripts from `onboard-project`](../skills/onboard-project/references/project/.config/scripts) can also run:
 
-Commit the package and mise lockfiles. Run `mise run check:specs` for the
-[spec format](../packages/create-karkas/slices/core/specs/README.md) and
-[backlog rules](../packages/create-karkas/slices/core/specs/backlog/README.md).
-`mise run verify` runs `mise run ci` and returns its exit status. Check the printed
-directory under `.var/verification/`. Each run records the command, timestamps,
-revision and dirty state before and after the checks, log and artifact list.
+- `mise run check:specs` checks the [spec format](../skills/onboard-project/references/project/specs/README.md)
+  and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md).
+- `mise run verify` runs `mise run ci` and returns its exit status. It prints a directory under
+  `.var/verification/`. Each run records the command, timestamps, revision and dirty state before and after the
+  checks, the log and a list of files.
+
 A missing Git revision is recorded as `null`. A dirty checkout needs a diff to explain
-what the checks covered. The browser tests capture the final rendered page. Agents check logs and images before they publish them as
+what the checks covered. `KARKAS_EVIDENCE` holds the path of the directory during the run, so a browser test can save
+its last page there. Agents check logs and images before they publish them as
 [evidence](../skills/deliver-task/SKILL.md#evidence).
-
-For a new app, ask the agent to shape the brief. For an existing app, compare the
-backlog with the original and try a read-only review before starting a change.
