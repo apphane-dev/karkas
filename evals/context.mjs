@@ -12,6 +12,10 @@ const count = (text) => encode(text).length
 const template = 'skills/onboard-project/references/project/'
 const prompt = 'Reply only OK. Do not use tools.'
 
+function isReference(path) {
+	return path.includes('/references/') && path.endsWith('.md') && !path.startsWith(template)
+}
+
 export function measure(ref) {
 	const sha = git('rev-parse', '--verify', '--end-of-options', ref + '^{commit}').trim()
 	const read = (path) => git('show', sha + ':' + path)
@@ -25,11 +29,7 @@ export function measure(ref) {
 			const row = '- ' + name + ': (file: /project/.agents/skills/' + name + '/SKILL.md)\n'
 			skills[name] = [count(row), count(source)]
 			catalogue += count(row)
-		} else if (
-			path.includes('/references/') &&
-			path.endsWith('.md') &&
-			!path.startsWith(template)
-		) {
+		} else if (isReference(path)) {
 			references[path.slice(7).replace('/references/', '/')] = count(read(path))
 		}
 	}

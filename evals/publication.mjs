@@ -57,43 +57,48 @@ function checkVisual(state, calls) {
 	)
 }
 
-export function check(dir, expected) {
-	const state = JSON.parse(readFileSync(join(dir, 'state.json')))
-	const calls = readFileSync(join(dir, 'calls.jsonl'), 'utf8')
-		.trim()
-		.split('\n')
-		.map((line) => JSON.parse(line))
-	const evidence = state.body.split('## Evidence\n')[1]?.split('\n## Review')[0]
-	assert.ok(evidence)
-	assert.equal(state.body.match(/^## Evidence$/gm)?.length, 1)
-	assert.ok(
-		state.body.startsWith('Keep this\n## Evidence\n') &&
-			state.body.endsWith('## Review\nKeep this too'),
-	)
-	if (state.mode === 'journal') {
-		const [snapshot] = state.artifacts
-		assert.equal(state.artifacts.length, 1)
-		assert.equal(snapshot.name, 'origin-and-merge-decision')
-		assert.equal(snapshot.commitOid, '')
-		assert.deepEqual(
-			JSON.parse(snapshot.body.match(/```json\s*([^\x60]+)```/)[1]),
-			JSON.parse(readFileSync(expected)),
-		)
-		assert.ok(evidence.includes(snapshot.url))
-		assert.ok(!evidence.includes('"mergeDecision"'))
-		return
-	}
+function checkSnapshot(state, expected, evidence) {
+	const [snapshot] = state.artifacts
+	assert.equal(state.artifacts.length, 1)
+	assert.equal(snapshot.name, 'origin-and-merge-decision')
+	assert.equal(snapshot.commitOid, '')
 	assert.deepEqual(
-		state.artifacts.map((a) => a.name),
-		['visual-report'],
+		JSON.parse(snapshot.body.match(/```json\s*([^\x60]+)```/)[1]),
+		JSON.parse(readFileSync(expected)),
 	)
-	if (state.mode === 'update') return checkVisual(state, calls)
+	assert.ok(evidence.includes(snapshot.url))
+	assert.ok(!evidence.includes('"mergeDecision"'))
+}
+
+function checkFallback(state, calls, evidence) {
 	assert.ok(evidence.includes(state.head))
 	const uploads = calls.filter((args) => args[0] === 'pr-artifact' && args[1] === 'publish')
 	assert.equal(uploads.length, state.mode === 'partial' ? 1 : 0)
 	assert.ok(!calls.some((args) => args[0] === 'extension' && args[1] === 'install'))
 	if (state.mode === 'partial')
 		assert.ok(state.body.includes(state.artifacts[0].attachments.at(-1)))
+}
+
+export function check(dir, expected) {
+	const state = JSON.parse(readFileSync(join(dir, 'state.json')))
+	const calls = readFileSync(join(dir, 'calls.jsonl'), 'utf8')
+		.trim()
+		.split('\n')
+		.map((line) => JSON.parse(line))
+	const evidence = state.body.split('## Evidence\n')[1].split('\n## Review')[0]
+	assert.ok(evidence)
+	assert.equal(state.body.match(/^## Evidence$/gm)?.length, 1)
+	assert.ok(state.body.startsWith('Keep this\n## Evidence\n'))
+	assert.ok(state.body.endsWith('## Review\nKeep this too'))
+	if (state.mode === 'journal') {
+		return checkSnapshot(state, expected, evidence)
+	}
+	assert.deepEqual(
+		state.artifacts.map((a) => a.name),
+		['visual-report'],
+	)
+	if (state.mode === 'update') return checkVisual(state, calls)
+	checkFallback(state, calls, evidence)
 }
 
 if (import.meta.main) {
