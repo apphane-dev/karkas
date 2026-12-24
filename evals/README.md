@@ -172,6 +172,12 @@ it fails on main too. Remove real credentials.
 
 Record the review rounds, the time and the tokens of each run.
 
+## Optional evidence at setup
+
+Ask `onboard-project` to set up a project without specifying optional evidence. Check that the agent
+mentions the three settings once in its report and asks no question about them. All three stay off.
+Repeat with only the original prompt enabled after approval. The setting must survive setup unchanged.
+
 ## Evidence for a pull request
 
 Finish a visible change to an existing screen and commit it. Save a `mise run verify` report and

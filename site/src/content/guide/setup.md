@@ -44,15 +44,7 @@ With `deliver-task`, the agent adds `mise run journal` if the name is free. The 
 
 In a new app, builds, reports and caches go to `.var/`, a folder that Git ignores. In an existing one the agent proposes this and moves nothing until you agree. If it adds `mise run verify`, it ignores `.var/` too, because the reports of that command go there.
 
-The agent asks three separate questions about what to keep with each pull request. Without a yes, it does not publish that item.
-
-- **Original prompt.** We recommend yes. A reviewer can compare the result with your own words. It includes each later message in which you change the task.
-- **Transcript.** We recommend no. If you want one, choose messages only. It holds what you and the agents wrote, without tool calls and reasoning. A transcript in full has those too, and long tool output makes secrets easy to miss. A transcript can contain your prompt, but it does not replace it. If an agent wrote the brief, your words can be in another thread.
-- **Journal snapshot.** We recommend no unless you want to share who started the work, your merge decision and any standing merge permission. A yes includes a summary in the description.
-
-For the prompt and transcript, choose whether you must approve the text first. The agent then shows you the checked text and waits for your answer before each upload. We recommend this for a public repository. If you require approval for the prompt, the agent also asks before uploading a transcript because it can contain the prompt.
-
-Everyone who can read the pull request can read these texts, and older versions can stay visible after an update. The agent checks them for secrets and private data first and [marks what it removes](/skills/deliver-task/#original-prompt-and-transcript). `KARKAS.md` holds your answers, so you can change them later.
+You can [publish the original prompt, transcript or journal snapshot](/docs/verification/#optional-pull-request-evidence) with pull requests. Each has its own setting under **Verification** in `KARKAS.md`. All three are off by default.
 
 To check the result, go to the worktree where the agent worked. Run the command of your own task list, or `mise run backlog` if the agent added ours. A new backlog prints "The backlog is empty."
 

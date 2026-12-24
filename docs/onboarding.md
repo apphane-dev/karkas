@@ -44,30 +44,14 @@ platform. To publish on GitHub, install the
 [PR artifacts extension](https://github.com/github/gh-pr-artifact) and use an account with
 write access. Without them, the evidence goes in the pull request description.
 
-### Choose what else to keep with a pull request
+### Optional pull request evidence
 
-The skill asks three separate questions and records each answer under **Verification**. Without a yes,
-agents keep that item private.
+The setup report mentions three options. Each is off by default. To enable one, edit its line
+under **Verification** in `KARKAS.md`. For example, `Original prompt: publish, after approval`
+lets you check your words and later task changes before each upload.
 
-| Item | We recommend | Why |
-| --- | --- | --- |
-| Original prompt | Yes | A reviewer can compare the result with your words and not with an agent's summary. It includes each later message in which you change the task |
-| Transcript, messages only | No, but choose this mode if you want a transcript | It leaves out tool calls and reasoning, but holds everything you wrote in the thread |
-| Transcript, in full | No | Long tool output makes secrets easy to miss |
-| Journal snapshot | No | It shares who started the work, the merge decision and standing merge permission. It includes a summary in the description |
-
-To opt in to the snapshot, set `Journal snapshot: publish`. A missing setting keeps it private.
-
-A transcript can contain the prompt, but does not replace it. If an agent wrote the brief, your words can be in
-another thread.
-
-For the prompt or transcript, add "after approval" to a yes, and the agent shows you the checked text and waits for your answer
-before each upload. We recommend that for a public repository. For example,
-`Transcript: publish messages only, after approval`. If you require approval for the prompt,
-the agent also asks before uploading a transcript because it can contain the prompt.
-
-Everyone who can read the pull request can read them. Agents check the text first and
-[mark what they remove](../skills/deliver-task/SKILL.md#original-prompt-and-transcript).
+See [the publication rules](../skills/deliver-task/SKILL.md#evidence) for the journal snapshot,
+transcript modes and privacy checks.
 
 ## Select optional additions
 

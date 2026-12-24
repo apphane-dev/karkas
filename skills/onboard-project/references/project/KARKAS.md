@@ -28,7 +28,7 @@ requests get their evidence. Until then, follow "Where to publish" in `deliver-t
 - Transcript: do not publish.
 - Journal snapshot: do not publish.
 
-`onboard-project` asks about each choice and records the answers here.
+To enable an item, change its line to `publish`. See "Evidence" in `deliver-task` for the options.
 
 ## Review
 
