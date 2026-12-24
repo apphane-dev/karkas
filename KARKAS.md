@@ -27,6 +27,10 @@ changed code. Run it for every change, with the tests of the parts you touched:
 product spec has no numbered scenarios, so for `accept-app` agree on the part to test and the
 steps with the user.
 
+For changes to skills, templates, agent instructions or context measurement, include the
+[context comparison](evals/context.md) in Evidence. Check both SHAs. Summarize startup and
+entry costs, link the per-skill report and distinguish estimates from observed requests.
+
 Evidence: PR artifacts on `apphane-dev/karkas`.
 
 - Original prompt: publish. Mark the names that [Public text](AGENTS.md#decisions) forbids as removed.
