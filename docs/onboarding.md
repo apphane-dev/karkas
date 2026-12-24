@@ -1,5 +1,7 @@
 # Set up a project
 
+Karkas requires mise 2026.12.9 or newer.
+
 ## Choose a starting point
 
 **A repository with an app.** Keep its package manager, stack, checks and spec layout.
@@ -42,6 +44,15 @@ platform. To publish on GitHub, install the
 [PR artifacts extension](https://github.com/github/gh-pr-artifact) and use an account with
 write access. Without them, the evidence goes in the pull request description.
 
+### Optional pull request evidence
+
+The setup report mentions three options. Each is off by default. To enable one, edit its line
+under **Verification** in `KARKAS.md`. For example, `Original prompt: publish, after approval`
+lets you check your words and later task changes before each upload.
+
+See [the publication rules](../skills/deliver-task/SKILL.md#evidence) for the journal snapshot,
+transcript modes and privacy checks.
+
 ## Select optional additions
 
 - Adapt the [PR template](../skills/onboard-project/references/pull-request-template.md)
@@ -65,6 +76,9 @@ The skill `onboard-project` [copies files into the project](../skills/onboard-pr
 that it lacks, and never replaces one. The copies belong to the project. To take a later fix from us, ask an agent to
 compare them with the installed skill.
 
+- If setup added the journal task, `mise run journal --help` shows examples. If the task is missing
+  or the name belongs to another task, [run the installed file by path](../skills/deliver-task/references/work-journal.md#commands).
+  Both forms supply Node.
 - `mise run backlog` lists the deferred work. It needs no Node in the project, because the task brings its own.
 - `mise run check:specs` checks the [spec format](../skills/onboard-project/references/project/specs/README.md)
   and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md). It needs the

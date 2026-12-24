@@ -12,7 +12,7 @@ run = "hk fix"
 description = "Format all monorepo projects"
 alias = "fmt"
 run = [
-	"nub exec vp fmt -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
+	"nub exec vp fmt -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs skills/deliver-task/scripts",
 	"mise run //site:format",
 ]
 
@@ -20,27 +20,33 @@ run = [
 description = "Check formatting in all monorepo projects"
 alias = "fmt:check"
 run = [
-	"nub exec vp fmt --check -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
+	"nub exec vp fmt --check -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs skills/deliver-task/scripts",
 	"mise run //site:format:check",
 ]
 
 [tasks.lint]
 description = "Lint all monorepo projects"
 run = [
-	"nub exec vp lint -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
+	"nub exec vp lint -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs skills/deliver-task/scripts",
 	"mise run //site:lint",
 ]
 
 [tasks."lint:fix"]
 description = "Lint and fix all monorepo projects"
 run = [
-	"nub exec vp lint --fix -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
+	"nub exec vp lint --fix -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs skills/deliver-task/scripts",
 	"mise run //site:lint:fix",
 ]
 
 [tasks."lint:skills"]
 description = "Check that every third-party skill is locked"
 run = "mise lock --check >/dev/null"
+
+[tasks.journal]
+description = "Record work or export the journal snapshot or prompt"
+tools = { node = "lts" }
+raw = true
+file = "skills/deliver-task/scripts/pr-journal.mjs"
 
 [tasks.backlog]
 description = "List ready tasks, dependencies and pending decisions"

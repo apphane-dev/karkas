@@ -40,7 +40,11 @@ The agent adds only what your repository lacks. The files are copies that you ow
 | `specs/backlog/` and the command `mise run backlog` | A task format                                    |
 | `specs/README.md`, which says what goes where       | A place for product rules                        |
 
+With `deliver-task`, the agent adds `mise run journal` if the name is free. The task supplies Node. Run `mise run journal --help` for examples.
+
 In a new app, builds, reports and caches go to `.var/`, a folder that Git ignores. In an existing one the agent proposes this and moves nothing until you agree. If it adds `mise run verify`, it ignores `.var/` too, because the reports of that command go there.
+
+You can [publish the original prompt, transcript or journal snapshot](/docs/verification/#optional-pull-request-evidence) with pull requests. Each has its own setting under **Verification** in `KARKAS.md`. All three are off by default.
 
 To check the result, go to the worktree where the agent worked. Run the command of your own task list, or `mise run backlog` if the agent added ours. A new backlog prints "The backlog is empty."
 

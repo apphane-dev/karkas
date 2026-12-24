@@ -16,11 +16,12 @@ gh repo view OWNER/REPO --json viewerPermission
 Uploading media needs write access to the repository that hosts the pull request. GitHub Enterprise
 Server does not support it. If the extension is missing, give the user the command
 `gh extension install github/gh-pr-artifact` and install it only with their consent. While
-anything is missing, publish in the description and say why.
+anything is missing, publish in the description and say why. Never put a transcript or
+snapshot JSON there. If the project enabled the snapshot, give only the summary and the reason.
 
 ## Choose names
 
-Use one Markdown artifact for each kind of evidence that you have.
+Use one Markdown artifact for each kind of content that you have.
 
 | Name                | Content                                          |
 | ------------------- | ------------------------------------------------ |
@@ -28,6 +29,9 @@ Use one Markdown artifact for each kind of evidence that you have.
 | `visual-report`     | Screenshots before and after, recordings         |
 | `acceptance-report` | The table from `accept-app`                      |
 | `review-list`       | Review findings that do not fit the description  |
+| `origin-and-merge-decision` | Journal snapshot in a JSON code block, if enabled |
+| `original-prompt`   | The original prompt, if the project keeps it     |
+| `transcript`        | The transcript, if the project keeps it          |
 
 Publishing under the same name updates your artifact. Keep the commit, date and run number out of
 the name, or each run leaves an outdated artifact beside the new one. An artifact with the same name
@@ -63,13 +67,42 @@ shows, reuse the published text. Its media are links to uploaded files, so it ne
 gh pr-artifact view 123 NUMBER --repo OWNER/REPO --json body --jq .body > RUN/visual-report.md
 ```
 
-Change its first line, for example to "Captured on `TESTED_SHA`. Since then only the CI workflow
+Change the first line of its text, for example to "Captured on `TESTED_SHA`. Since then only the CI workflow
 changed." Then publish it.
 
 ```sh
 gh pr-artifact publish 123 --repo OWNER/REPO --commit HEAD_SHA \
   --name visual-report --body-file RUN/visual-report.md
 ```
+
+## Publish a text that belongs to no commit
+
+The snapshot of the work journal, the original prompt and the transcript are not reports on a commit.
+`deliver-task` says when to publish each. Run the snapshot example only with "Journal snapshot: publish" in **Verification**.
+Pass an empty commit, so that the artifact stays in the list
+after new commits. The JSON goes in a code block, because an artifact is Markdown or HTML.
+
+After each push and each decision, prepare the enabled snapshot for the current PR head. Use the
+[journal command](work-journal.md#commands) for the project. This example uses `jq` to check the
+fresh output. Stop on any error. Never publish a saved snapshot after a failed export.
+
+```sh
+snapshot=$(mise run journal prepare HEAD_SHA PERMISSION) &&
+  printf '%s\n' "$snapshot" | jq -es '
+    length == 1 and (.[0] | has("startedBy") and has("mergeDecision") and has("standingMergePermission"))
+  ' >/dev/null &&
+  printf '```json\n%s\n```\n' "$snapshot" > RUN/origin-and-merge-decision.md &&
+  gh pr-artifact publish 123 --repo OWNER/REPO --commit '' \
+    --name origin-and-merge-decision --body-file RUN/origin-and-merge-decision.md
+```
+
+If the project enabled the prompt, update it when a message changes the task.
+
+The whole text is the body, because only images and videos can be attached. GitHub documents no
+maximum size for a body. If a long transcript fails, treat it as one that the platform cannot take.
+
+The rules on this page about commits and local paths are for reports. When you read one of these texts
+back, `commitOid` must be empty and the text must match your file.
 
 ## Check the result
 
@@ -80,8 +113,8 @@ artifact without some of its files. Read it back.
 gh pr-artifact view 123 NUMBER --repo OWNER/REPO --json body,commitOid,url
 ```
 
-`commitOid` must be the head commit. The body must name the tested commit, link every image and
-have no local paths left. After a push, `gh pr-artifact list 123 --repo OWNER/REPO` must show every
+For a report, `commitOid` must be the head commit. The body must name the tested commit, link every
+image and have no local paths left. After a push, `gh pr-artifact list 123 --repo OWNER/REPO` must show every
 report. Put each `url` in the `## Evidence` section of the description.
 
 Uploaded files stay on GitHub even when the command fails, and a retry uploads them again. Find the

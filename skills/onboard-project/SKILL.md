@@ -81,6 +81,7 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `specs/README.md` | The project has no place for product rules |
 | `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has `specs/README.md`, our backlog format and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
 | `.config/scripts/verify.mjs`, task `verify` | The project has Node and a task `ci` |
+| Task `journal` | The project has `deliver-task` and no task named `journal` |
 | Task `clean` | The project follows "Generated files", has no task `clean` and keeps nothing in `.var/` that a command cannot make again |
 | `t3.json` | The user asks for worktree actions in T3 Code |
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
@@ -95,12 +96,14 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 - Installed files are read-only, and so is a plain copy. Make each copy writable.
 - The copied documents name commands, files and skills. Change or remove each mention of one that the
   project does not have. Every task they name must appear in `mise tasks`.
-- `backlog` brings its own Node, so it works in a project without one.
+- `backlog` and `journal` supply their own Node. Point the `file` of `journal` at
+  `scripts/pr-journal.mjs` in the installed `deliver-task` directory. Check `mise run journal --help`.
+  If another task uses that name, keep it and run the journal by path as `deliver-task` describes.
 - Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. They hold links to paths on one machine,
   and Git shows them after a first sync in a linked worktree. If the project keeps its own skills
   there, ignore only the links and `.mise-skills.json`.
-- Add `.var/` to `.gitignore` in every new app. In an existing project, add it with `verify` or when the
-  user agrees to "Generated files".
+- Add `.var/` to `.gitignore` in every new app and whenever you install `verify`. Otherwise propose
+  it for the work journal of `deliver-task`.
 
 ## Optional additions
 
@@ -130,6 +133,10 @@ need it. Check the backlog output and links to the owning documents. A new backl
 "The backlog is empty."
 Compare the original and resulting task lists for an existing app. Report the stack,
 commands run, evidence, changes to lockfiles and any unverified integrations.
+
+In the setup report, mention once that the user can enable the original prompt, transcript and
+journal snapshot separately for pull requests under **Verification** in `KARKAS.md`. Do not ask for a
+decision. All three are off by default. Keep existing settings unless the user requests a change.
 
 Start product work only when requested. Use `shape-product` for a new brief and
 `deliver-task` for an implementation request.
