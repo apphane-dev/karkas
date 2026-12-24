@@ -1,9 +1,17 @@
 ---
+# For teams comparing skill revisions.
 title: Evaluate the skills
 order: 12
 part: check
 summary: Compare two revisions on the same request. The trial helper prepares Git fixtures and checks observable changes. Your agent tool runs the trial.
 ---
+
+## How much does an agent read?
+
+In the Karkas repository, run `mise run context BASE HEAD` to compare two commits without
+calling a model. Count the catalogue at startup, the selected skill when it opens and
+the references your task needs. The [measurement guide](https://github.com/apphane-dev/karkas/blob/main/evals/context.md)
+explains why this estimate differs from the first request a harness sends.
 
 ## Prepare a trial
 

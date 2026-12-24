@@ -38,9 +38,7 @@ unless the user delegated the choice. When testing the workflow with a disposabl
 play the sample user yourself and report the choice. Keep real product decisions separate.
 Revise the chosen variants against the same task. A preference alone keeps the trial open.
 
-When the user asks for delivery, describe the chosen behaviour, any useful independent parts
-and what still needs a decision. Revisit compatibility with existing data, links and clients
-before adopting the design. Update an existing delivery branch from main before resuming.
-For new work start from current main. By default, use `plan-delivery` for several PRs
-or `deliver-task` for one. Treat the prototype as a reference. Run the normal design, test and
-review steps on the delivery branch. Stop trial servers when the user finishes trying them.
+When asked to build, use the [delivery handoff](references/delivery.md).
+Reopen compatibility decisions before adopting a prototype.
+
+Stop trial servers when the user finishes trying them.

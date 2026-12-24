@@ -1,3 +1,8 @@
+---
+type: Playbook
+description: For maintainers installing, updating or changing process skills.
+---
+
 # Workflow
 
 ## Overview
@@ -12,7 +17,7 @@ Use `onboard-project` for custom commands, rules, optional checks and PR templat
 
 Run `mise run check:specs` for document links, scenario IDs, the glossary, task fields and dependencies.
 Run `mise run verify` for the project CI checks and a local report under `.var/verification/`.
-Agents publish the results by the [evidence rules](../skills/deliver-task/SKILL.md#evidence). On GitHub
+Agents publish the results by the [evidence rules](../skills/deliver-task/references/evidence.md). On GitHub
 they use PR artifacts. Elsewhere they use a similar feature or the request's description.
 
 ## Read source first
@@ -37,6 +42,30 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 | --------------------------------------- | ----------- | ---------------------------------------------------------- |
 | Process skills                          | Karkas      | `mise skills upgrade` in the project, a reviewable lock change |
 | `KARKAS.md`, `AGENTS.md`, `specs/`, checks, `t3.json` | the project | edit it                                                    |
+
+### Maintain an instruction
+
+Put triggers, required steps, stop conditions and handoffs in the owning `SKILL.md`.
+Link a detailed procedure at the step that needs it. Keep the file in that skill's
+`references/` so a single-skill install works. Name a sibling only for a handoff.
+Use the project procedure if the sibling is absent. Report an unmet prerequisite.
+
+| Decision | Owner |
+| --- | --- |
+| Permissions and routing | Project AGENTS.md |
+| Project settings and overrides | Project KARKAS.md |
+| First specs, one interaction, disposable variants | `shape-product`, `design-change`, `experiment` respectively |
+| Entry format and fields | Project backlog README and reader. `manage-backlog` handles consent and selection |
+| Plan and closure | `plan-delivery`. `coordinate-work` checks live branches and passes decisions |
+| Report content, publication and journal | [Evidence](../skills/deliver-task/references/evidence.md), [platform commands](../skills/deliver-task/references/github-pr-artifacts.md), [journal](../skills/deliver-task/references/work-journal.md) |
+| Observations and judgment | `accept-app` collects results, `review-change` assesses proof, `audit-product` checks recurring problems |
+| Setup and corrections | `onboard-project` adapts copies. `improve-process` tests a correction at its source |
+
+Update the Russian entry and its digest together. English pages render the entry.
+Explain choices and outcomes in both guides. Keep test expectations independent of
+instructions. Run `mise run test` for reference reachability, project scripts, fixtures
+and site checks. Use [context evidence](../evals/context.md) to compare the cost of
+loading each entry and the files a particular task needs.
 
 ## Add the skills to a repository
 

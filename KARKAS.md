@@ -1,3 +1,5 @@
+<!-- For agents applying process skills in Karkas. -->
+
 # Project workflow
 
 These rules direct the process skills in this repository. Other decisions use the skill defaults.
@@ -26,6 +28,10 @@ changed code. Run it for every change, with the tests of the parts you touched:
 `mise run ci` is the full pipeline. `mise run verify` runs it and saves local evidence. The
 product spec has no numbered scenarios, so for `accept-app` agree on the part to test and the
 steps with the user.
+
+For changes to skills, templates, agent instructions or context measurement, include the
+[context comparison](evals/context.md) in Evidence. Check both SHAs. Summarize startup and
+entry costs, link the per-skill report and distinguish estimates from observed requests.
 
 Evidence: PR artifacts on `apphane-dev/karkas`.
 

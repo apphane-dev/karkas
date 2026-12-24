@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For contributors checking the scope or terminology of a Karkas change.
+---
+
 # Karkas
 
 Karkas gives a project what coding agents need to build and maintain an app: process skills,

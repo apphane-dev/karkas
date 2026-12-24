@@ -1,4 +1,5 @@
 ---
+# For maintainers evaluating libraries for nonreactive code.
 worth: yes
 next: decision
 added: 2026-12-24

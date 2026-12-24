@@ -1,7 +1,12 @@
+---
+type: Playbook
+description: For delivery agents publishing a report or checking an artifact upload.
+---
+
 # Publish evidence as GitHub PR artifacts
 
 PR artifacts are the documents in the Artifacts tab of a pull request. GitHub Actions workflow
-artifacts are a different feature. The rules for the content are under "Evidence" in `deliver-task`.
+artifacts are a different feature. The rules for the content are in [Evidence](evidence.md).
 
 The `gh pr-artifact` extension is in preview. Read `gh pr-artifact publish --help` first. If it
 disagrees with this page, follow the help.

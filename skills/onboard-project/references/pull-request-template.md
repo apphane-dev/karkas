@@ -1,3 +1,5 @@
+<!-- For authors drafting a pull request description. -->
+
 ## Outcome
 
 What can a person do now? Link the backlog entry or spec if there is one. Note any choices made

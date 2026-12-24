@@ -1,4 +1,5 @@
 ---
+# For teams recording requirements or postponing work.
 title: Specs and backlog
 order: 9
 part: work

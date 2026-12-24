@@ -35,8 +35,11 @@ affected scenarios unverified.
 Report a table with one row per scenario: its number, pass, fail or unverified, what you did and
 what you saw. Then describe the return visit and list what you did not check. Say which service
 calls used fixtures and which reached a real backend. A scenario that you did not perform is not
-a pass. Name the tested commit and the paths to your screenshots and recordings. To publish the
-report on a pull request, follow "Evidence" in `deliver-task`.
+a pass. Name the tested commit and the paths to your screenshots and recordings.
+
+For a requested publication, use **Verification** and the installed
+`deliver-task/references/evidence.md` defaults. If neither supplies a procedure,
+keep the report local and report the gap.
 
 Use `manage-backlog` to check for duplicates and propose entries for the findings. Add them when the
 user agrees. Fix nothing in the same run unless the user asked for it.

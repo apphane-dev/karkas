@@ -14,7 +14,9 @@ const [first] = headings;
 if (first?.depth !== 1) throw new Error(`${entry.id}: the skill must start with its title`);
 // The page heading is the skill's own title, so the body starts after it.
 const { ask, result } = request(entry.id, Astro.params.lang);
-const body = entry.rendered!.html.replace(/<h1[\s\S]*?<\/h1>/, "");
+const body = entry.rendered!.html
+	.replace(/<h1[\s\S]*?<\/h1>/, "")
+	.replaceAll('href="references/', `href="https://github.com/apphane-dev/karkas/blob/main/skills/${entry.id}/references/`);
 const page = (item?: typeof entry) =>
 	item && { title: item.id, href: `${prefix}/skills/${item.id}/` };
 ---

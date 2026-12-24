@@ -1,3 +1,5 @@
+<!-- For agents applying process skills in this app. -->
+
 # Project workflow
 
 Edit these sections to direct the installed skills to this project's rules. Link to the
@@ -22,13 +24,13 @@ review. Use `mise run verify` for a CI run with local evidence.
 For acceptance, use `accept-app` and report which scenarios you exercised.
 
 Evidence: not recorded yet. `onboard-project` replaces this line with the place where pull
-requests get their evidence. Until then, follow "Where to publish" in `deliver-task`.
+requests get their evidence. Until then, use "Where to publish" in `deliver-task/references/evidence.md` if installed.
 
 - Original prompt: do not publish.
 - Transcript: do not publish.
 - Journal snapshot: do not publish.
 
-To enable an item, change its line to `publish`. See "Evidence" in `deliver-task` for the options.
+To enable an item, change its line to `publish`. See `deliver-task/references/evidence.md` for the options.
 
 ## Review
 

@@ -1,4 +1,5 @@
 ---
+# For maintainers planning public examples of Karkas projects.
 worth: yes
 next: decision
 added: 2026-12-24

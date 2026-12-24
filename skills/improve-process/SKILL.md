@@ -23,7 +23,7 @@ the incident. Edit project-owned files or the source of a shared skill, never in
 
 Write down the starting state, neutral request, required actions and forbidden actions before
 trying the correction. Keep the scoring notes outside the agent's context. For shared Karkas
-skills, add a repeatable case and a control in the factory's `evals/` directory.
+skills, add a repeatable case and a control in the factory's `evals/cases/` directory. Follow its `evals/README.md` for fixtures and scoring.
 
 When authorized, run the same request several times per revision in fresh contexts. Use separate
 clones to isolate the trials. Keep the inputs, harness,

@@ -1,4 +1,5 @@
 ---
+# For developers choosing a stack for a new app.
 title: Choose a stack
 order: 3
 part: start

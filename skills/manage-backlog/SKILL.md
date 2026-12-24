@@ -38,15 +38,10 @@ project can require consent for every entry. Preserve its fields. By default:
   entry and wait for the user's answer.
 
 1. Look for a duplicate by slug, affected location and symptom. Reuse that entry.
-2. Name the file after the defect or the outcome, not after the fix.
-3. For a defect, write what a person sees, how to reproduce it, why it was put off and what would
-   settle it. For a planned part, write what a person will be able to do. A few lines are enough.
-4. In the default format, set `worth` and `next`. The user decides `worth`. Until then it is
-   `later`. When they decline an idea that is likely to come up again, use `no` without
-   `next` and give the reason. `next: ready` needs `worth: yes` and means that an agent can finish
-   the work without a question. If it has an open
-   choice, use `decision` and name the options. Use `probe` for a measurement or trial someone can
-   run now and `signal` for a specific event to wait for.
+2. Use the project's entry format for the file name, reproduction, outcome and fields.
+   In the default format name the outcome or defect, not the fix. Follow the field table in
+   `specs/backlog/README.md`. The user decides `worth`. Until then use `later`.
+   Give the reason for a declined idea. Name the options, probe or event for waiting work.
 
 ## Triage
 

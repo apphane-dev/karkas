@@ -100,7 +100,7 @@ function writeTask(cwd, slug, next, title) {
 	write(
 		cwd,
 		`specs/backlog/${slug}.md`,
-		`---\nworth: yes\nnext: ${next}\nadded: 2026-01-31\n---\n\n# ${title}\n`,
+		`---\n# For contributors choosing planner work.\nworth: yes\nnext: ${next}\nadded: 2026-01-31\n---\n\n# ${title}\n`,
 	)
 }
 
@@ -108,7 +108,12 @@ function writePlanner(cwd, name) {
 	write(
 		cwd,
 		'specs/product.md',
-		`# Weekly planner
+		`---
+type: Reference
+description: For contributors checking how the planner handles a week.
+---
+
+# Weekly planner
 
 ## S1 Find today
 Highlight today in the current week.

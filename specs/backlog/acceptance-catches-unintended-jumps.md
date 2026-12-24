@@ -1,4 +1,5 @@
 ---
+# For maintainers testing scroll and layout during acceptance.
 worth: later
 next: probe
 added: 2026-12-25

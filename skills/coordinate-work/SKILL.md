@@ -45,5 +45,5 @@ Refresh the live state after a merge, closure or change of direction. Tell waiti
 what changed. Quote each message that changes the task word for word and name its source.
 Ask the user about decisions with the options, costs and your recommendation.
 When the user decides about a merge, pass their words, the head and the day to the agent that has the
-work journal, as `deliver-task` says. Coordinating gives no authority to merge, publish, close PRs or
+work journal (see `deliver-task/references/work-journal.md` when installed). Coordinating gives no authority to merge, publish, close PRs or
 discard branches.

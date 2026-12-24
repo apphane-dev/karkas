@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For developers designing or reviewing reactive state and views.
+---
+
 # Reatom
 
 ## Overview

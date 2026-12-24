@@ -1,4 +1,5 @@
 ---
+# For project owners deciding which defaults to keep.
 title: Strong opinions
 order: 6
 part: shape

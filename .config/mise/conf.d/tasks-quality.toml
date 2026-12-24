@@ -98,6 +98,10 @@ run = [
 	{ task = "lint:fallow" },
 ]
 
+[tasks.context]
+description = "Compare skill and startup tokens for two commits"
+run = "node evals/context.mjs"
+
 [tasks.ci]
 description = "Run all CI checks without auto-fixes"
 run = [
@@ -109,4 +113,5 @@ run = [
 	{ task = "test" },
 	{ task = "lint:fallow" },
 	{ task = "build" },
+	"node evals/context.mjs --verification",
 ]

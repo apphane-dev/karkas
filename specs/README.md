@@ -1,3 +1,8 @@
+---
+type: Reference
+description: For contributors locating the document that owns a product decision.
+---
+
 # Specs
 
 What Karkas is and what we agreed about it. Read this before a change to the product, and update it

@@ -1,4 +1,5 @@
 ---
+# For maintainers choosing a sample entry for the backlog guide.
 worth: later
 next: decision
 added: 2026-12-24

@@ -1,8 +1,46 @@
+---
+type: Playbook
+description: For agents recording a request, a task change or a merge decision.
+---
+
 # Work journal
 
-The journal is `.var/deliver-task/journal.jsonl` in the worktree, one JSON object per line. The task
-`mise run journal` appends lines and never changes one. It supplies Node and needs Git to ignore
-`.var/`. When to record is under "Work journal" in `deliver-task`.
+Before recording text, apply the [privacy checks](evidence.md#original-prompt-and-transcript).
+Never publish the journal.
+
+Each worktree has one append-only journal in `.var/deliver-task/`. It holds the request, the messages that
+changed the task, who started the thread and what a person decided about the merge. Write only with the journal task,
+which adds the time. If `journal` names this task, run `mise run journal --help` for examples.
+Otherwise run it by path as described under [Commands](#commands).
+
+| When | What to do |
+| --- | --- |
+| The work starts | `start` with the origin and the request |
+| A message changes the task | `change` with that message |
+| A person decides about the merge | `decision`, then `prepare` for the current PR head and publish if enabled before anyone merges |
+| Before every push | `prepare` a snapshot for the commit that you push |
+| After the push, when the pull request is open | If enabled, update the snapshot in place |
+
+Record nothing else. Status, pushes, CI, reviews and tool output stay out.
+
+**Origin.** Decide from the launch record of your harness and the brief. A task in a person's words does
+not show that they asked for a thread. A missing request does not show the agent's own initiative. Never
+guess. Later messages, retries and CI events do not change the origin.
+
+**Decision.** Count only a person's clear words about this pull request, in their own message or quoted by
+the agent that passes them on. A reviewer's APPROVE, green CI, a recommended order, a request to fix or
+rebase, and silence are not decisions. A decision with a condition counts once the condition is met.
+
+**Snapshot.** Publish only if **Verification** in `KARKAS.md` says "Journal snapshot: publish".
+Check before each upload or update. Otherwise keep the snapshot local and omit the summary and link,
+even when the project publishes the original prompt or transcript.
+
+When enabled, publish a separate artifact. In the evidence section, say who started the work and what
+a person decided about the merge. Link the artifact there. If artifacts are unavailable, give only
+the summary and the reason. Never put the JSON in the description. The snapshot gives no permission
+to merge and does not say whether the merge happened.
+
+The journal task supplies Node and needs Git to ignore `.var/`.
 
 ## Commands
 

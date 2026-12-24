@@ -1,4 +1,5 @@
 ---
+# For maintainers assessing demand for a project generator.
 worth: yes
 next: signal
 after: demo-apps-built-with-the-factory
