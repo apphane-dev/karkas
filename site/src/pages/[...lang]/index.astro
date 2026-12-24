@@ -113,7 +113,7 @@ const [latest] = await updates(lang);
 		position: relative;
 		z-index: 1;
 		width: min(28rem, 45%);
-		margin: 2rem auto -7%;
+		margin: 2rem auto 1.25rem;
 		transform: rotate(-4deg);
 		border: 3px solid;
 		border-radius: 0.6rem;
@@ -198,12 +198,6 @@ const [latest] = await updates(lang);
 	.yours p + p {
 		margin-top: 1rem;
 	}
-	/* Leave room for the raised wires directly below the sign. */
-	@media (width > 720px) {
-		.notice:has(+ :global(.letters button:is(:nth-child(3), :nth-child(4))[aria-pressed="true"])) {
-			margin-bottom: 1.25rem;
-		}
-	}
 	@media (max-width: 860px) {
 		.yours {
 			grid-template-columns: minmax(0, 1fr);
@@ -241,9 +235,6 @@ const [latest] = await updates(lang);
 	@media (max-width: 720px) {
 		.notice {
 			width: min(28rem, 96%);
-			margin-bottom: -12%;
-		}
-		.notice:has(+ :global(.letters button:nth-child(-n + 3)[aria-pressed="true"])) {
 			margin-bottom: 1rem;
 		}
 		.intro {
