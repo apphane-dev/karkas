@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { chromium } from "playwright";
+import { giraffe, storyPosition } from "../src/figure/giraffe.ts";
 import { inspectPages, translations } from "./pages.mjs";
 import { setup, clipboard, withoutScripts } from "./setup.mjs";
 
@@ -160,6 +161,26 @@ async function stableLetters(page, prefix) {
 	const samples = await positions.evaluate((finish) => finish());
 	for (const position of samples) assert.deepEqual(position, samples[0]);
 }
+
+test("the lump opens the story and the wire rises beside the first paragraph", () => {
+	const entering = giraffe(storyPosition([0.7, 1.45]));
+	assert.equal(entering.wire.length, 0);
+	const centered = giraffe(storyPosition([0.5, 1.25]));
+	assert.ok(centered.wire[0].at(-1)[0] > 0.35, "the wire spans the back");
+	const reading = giraffe(storyPosition([0.34, 1.09]));
+	assert.ok(reading.wire[0].at(-1)[1] > 0.7, "the neck extends above the lump");
+});
+
+test("the short foot descends while the checks paragraph crosses the middle", () => {
+	function footHeight(centers) {
+		const leg = giraffe(storyPosition(centers)).clay[8];
+		return leg.at(-1)[1];
+	}
+	assert.ok(footHeight([-1.29, -0.54, 0.08, 0.7, 1.32]) > 0.17, "the gap is visible");
+	const midway = footHeight([-1.49, -0.74, -0.12, 0.5, 1.12]);
+	assert.ok(midway > 0.06 && midway < 0.14, "the repair is in progress");
+	assert.equal(footHeight([-1.65, -0.9, -0.28, 0.34, 0.96]), 0.035);
+});
 
 test("Russian translations track the installed skills", translations);
 
