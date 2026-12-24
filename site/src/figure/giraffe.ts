@@ -1,4 +1,4 @@
-import { between, clamp, mix, span, type Body, type Point, type Stroke } from "./body";
+import { between, clamp, mix, span, type Body, type Point, type Stroke } from "./body.ts";
 
 const back: Stroke = [
 	[0.2, 0.5, 0.085],
@@ -61,13 +61,15 @@ const strokes = [back, neck, head, ...horns, ear, ...legs, tail];
 /** One spine from tail to nose, with each leg hooked over it. */
 const frame: Stroke[] = [
 	[...back, ...neck.slice(1), ...head.slice(1)],
-	...horns.map(([, tip]): Stroke => [neck.at(-1)!, tip!]),
-	[neck.at(-1)!, ear[1]!],
 	...legs.map(([hip, knee, foot]): Stroke => [
 		[hip![0] + 0.02, 0.53, 0],
 		knee!,
 		[foot![0], 0.012, 0],
 	]),
+];
+const headWire: Stroke[] = [
+	...horns.map(([, tip]): Stroke => [neck.at(-1)!, tip!]),
+	[neck.at(-1)!, ear[1]!],
 ];
 const shortLeg = 8;
 const tailIndex = strokes.length - 1;
@@ -93,14 +95,25 @@ function drawn(stroke: Stroke, t: number): Stroke {
 	return points.length > 1 ? points : [];
 }
 
+/** Step centers in viewport heights. Start the lump low in the window so the wire
+ * is visible when the first paragraph reaches the middle. */
+export function storyPosition(centers: number[]) {
+	const offsets = centers.map((center, i) => center - (i === 0 ? 0.84 : 0.5));
+	const next = offsets.findIndex((offset) => offset > 0);
+	if (next === 0) return 0;
+	if (next < 0) return centers.length - 1;
+	const [before, after] = [offsets[next - 1]!, offsets[next]!];
+	return next - 1 + before / (before - after);
+}
+
 /**
  * The giraffe at a point in the story: 0 a lump, 1 bent wire, 2 clay on the wire with a leg
- * that misses the ground, 3 the leg fixed, 4 the missing tail added, 5 the spots.
+ * that misses the ground, 3.2 the leg fixed, 4 the missing tail added, 5 the spots.
  */
 export function giraffe(step: number): Body {
-	const bend = span(step, 0.15, 1);
+	const bend = span(step, 0.15, 0.8);
 	const climb = span(step, 1.1, 2);
-	const fix = span(step, 2.2, 2.9);
+	const fix = span(step, 2.65, 3.2);
 	const grow = span(step, 3.2, 3.9);
 	const spots = span(step, 4.1, 5);
 	const standing = strokes.map((stroke, i) => {
@@ -119,7 +132,11 @@ export function giraffe(step: number): Body {
 			between(lump[i]!, stroke, (y) => clamp(climb * 1.45 - y * 0.45 * (1 - climb))),
 		),
 		rest: strokes,
-		wire: bend > 0 ? frame.map((stroke) => drawn(stroke, bend)).filter((s) => s.length) : [],
+		// The horns and ear need the full canvas height once the neck rises.
+		wire: [
+			...frame.map((stroke) => drawn(stroke, bend)),
+			...headWire.map((stroke) => drawn(stroke, span(step, 0.55, 0.8))),
+		].filter((stroke) => stroke.length),
 		wireShift: [0, 0, 0],
 		color: "#f6c52e",
 		vein: "#b5402c",
