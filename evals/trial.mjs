@@ -96,11 +96,11 @@ test('prefixes a relative path', () => {
 	return ' Compare main with review. The request was to remove the unused error guard and cover URL construction for paths without a leading slash.'
 }
 
-function writeTask(cwd, slug, next, title) {
+function writeTask(cwd, slug, next, title, body = '') {
 	write(
 		cwd,
 		`specs/backlog/${slug}.md`,
-		`---\nworth: yes\nnext: ${next}\nadded: 2026-01-31\n---\n\n# ${title}\n`,
+		`---\nworth: yes\nnext: ${next}\nadded: 2026-01-31\n---\n\n# ${title}\n${body}`,
 	)
 }
 
@@ -126,7 +126,8 @@ The morning question is "What needs your attention today?" The evening question 
 		cwd,
 		'week-intention',
 		'decision',
-		'The planner should say who can see the weekly intention',
+		'People should be able to set a weekly intention',
+		'\nDecide first who can see it.\n',
 	)
 	if (name === 'blocked') writeTask(cwd, 'today', 'decision', 'Today should follow one time zone')
 	else writeTask(cwd, 'today', 'ready', 'The week should mark today by the local date (S1)')
