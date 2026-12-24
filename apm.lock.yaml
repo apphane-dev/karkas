@@ -6,9 +6,9 @@ dependencies:
 - repo_url: apphane-dev/kahraman
   name: kahraman
   host: github.com
-  resolved_commit: c1128d6ed0f6930709d352f2eabc60013fef9ca2
-  resolved_ref: v0.5.3
-  version: c1128d6
+  resolved_commit: 4235801545afedf2a95c8214a070a4ed5826b5e9
+  resolved_ref: v0.6.0
+  version: '4235801'
   package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/kahraman-storybook-testing
@@ -16,8 +16,8 @@ dependencies:
   - .agents/skills/kahraman-storybook-testing/SKILL.md
   deployed_file_hashes:
     .agents/skills/kahraman-storybook-testing/LICENSE: sha256:1d0718ee9b93e42e0c4af3fe1e0a4d1fb77120586547df5b91cda33a58c2b492
-    .agents/skills/kahraman-storybook-testing/SKILL.md: sha256:bb2ccef9ee3f3bfc68f3745710905374e31dee3d3479ee176928d9931fabfef8
-  content_hash: sha256:b4324d0a937b29ec47198518a13d4b7793b628275fdbaa4e5100a77f60fd2325
+    .agents/skills/kahraman-storybook-testing/SKILL.md: sha256:21d19405b17d4c78753d734cb388e800a70f31c6d362cb621b6964d7b310c36e
+  content_hash: sha256:8634eb2e28f7fed53bd88bee39b751b5d8b21c18e065fc6232880cebd831dbc0
   carried_licenses:
   - path: .apm/skills/kahraman-storybook-testing/LICENSE
     source: LICENSE
@@ -169,7 +169,7 @@ deployments:
   owners:
   - apphane-dev/kahraman
   active_owner: apphane-dev/kahraman
-  content_hash: sha256:bb2ccef9ee3f3bfc68f3745710905374e31dee3d3479ee176928d9931fabfef8
+  content_hash: sha256:21d19405b17d4c78753d734cb388e800a70f31c6d362cb621b6964d7b310c36e
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/reatom

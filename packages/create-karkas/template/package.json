@@ -35,7 +35,7 @@
 		"@reatom/core": "^1001.3.0",
 		"@reatom/react": "^1001.0.1",
 		"idb-keyval": "^6.3.0",
-		"kahraman": "^0.5.3",
+		"kahraman": "^0.6.0",
 		"lucide-react": "^1.95.0",
 		"msw": "3.0.13",
 		"react": "^19.3.1",
