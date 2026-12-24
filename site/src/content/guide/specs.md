@@ -64,6 +64,7 @@ You rarely write an entry yourself. The agent adds one, and tells you about it, 
 
 - it finds a defect outside the change it is making;
 - a review finding is real, but fixing it now costs more than it gives;
+- it suggests work for later in a report or a status;
 - you say "later";
 - an idea first needs your choice, a measurement or an event;
 - you say no to an idea that will come up again;
