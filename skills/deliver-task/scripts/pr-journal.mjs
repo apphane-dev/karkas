@@ -1,6 +1,6 @@
 // Keeps the private work journal of a worktree. Commands, events and values: ../references/work-journal.md
 import { spawnSync } from 'node:child_process'
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmdirSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 
 const dir = '.var/deliver-task'
@@ -25,7 +25,9 @@ const timestamp = (value) => {
 	const time = new Date(text(value) ? value : '')
 	return !Number.isNaN(time.valueOf()) && time.toISOString() === value
 }
-const date = (value) => value === 'unknown' || (text(value) && timestamp(value + 'T00:00:00.000Z'))
+const date = (value) =>
+	value === 'unknown' ||
+	(text(value) && /^\d{4}-\d{2}-\d{2}$/.test(value) && timestamp(value + 'T00:00:00.000Z'))
 const origin = oneOf(
 	'person',
 	'agent-on-request',
@@ -76,7 +78,6 @@ function append(events, item) {
 	}
 	const entry = { ...item, recordedAt: new Date().toISOString() }
 	validate(entry, events.size === 0)
-	mkdirSync(dir, { recursive: true })
 	appendFileSync(file, JSON.stringify(entry) + '\n')
 }
 
@@ -124,7 +125,7 @@ const commands = {
 		usage: 'decision ID VALUE HEAD_SHA DATE, or decision ID unknown',
 		lengths: [2, 4],
 		run: (events, id, value, head, date) =>
-			append(events, { event: 'decision', id, value, ...(head && { head, date }) }),
+			append(events, { event: 'decision', id, value, ...(head !== undefined && { head, date }) }),
 	},
 	prepare: {
 		usage: 'prepare HEAD_SHA PERMISSION',
@@ -140,25 +141,39 @@ const commands = {
 	},
 }
 
-function openJournal() {
+function checkWorktree() {
 	const git = (...args) => spawnSync('git', args, { encoding: 'utf8' })
 	const root = git('rev-parse', '--show-toplevel')
 	check(root.status === 0, 'Run this in a Git worktree')
 	process.chdir(root.stdout.trimEnd())
 	check(
-		git('check-ignore', '-q', file).status === 0,
+		['.var/', file, dir + '/original-prompt.md', dir + '/current.json'].every(
+			(path) => git('check-ignore', '-q', path).status === 0,
+		),
 		'Git does not ignore .var/, so the journal could be published',
 	)
-	return readJournal()
+}
+
+function withJournal(run) {
+	const lock = file + '.lock'
+	mkdirSync(dir, { recursive: true })
+	mkdirSync(lock)
+	try {
+		run(readJournal())
+	} finally {
+		rmdirSync(lock)
+	}
 }
 
 function main(name, ...args) {
 	check(Object.hasOwn(commands, name ?? ''), 'Commands: ' + Object.keys(commands).join(', '))
 	const { usage, lengths = [2], run } = commands[name]
 	check(lengths.includes(args.length), 'Usage: ' + usage)
-	const events = openJournal()
-	check(name === 'start' || events.size > 0, 'Record the launch first')
-	run(events, ...args)
+	checkWorktree()
+	withJournal((events) => {
+		check(name === 'start' || events.size > 0, 'Record the launch first')
+		run(events, ...args)
+	})
 }
 
 try {

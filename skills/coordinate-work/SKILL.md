@@ -42,7 +42,8 @@ from main and repeat affected checks and review. For the last branch check the p
 plan closure rules (default "Finish the change" in `plan-delivery`). Report the tested head and any unverified work.
 
 Refresh the live state after a merge, closure or change of direction. Tell waiting workers
-what changed. Ask the user about decisions with the options, costs and your recommendation.
+what changed. Quote each message that changes the task word for word and name its source.
+Ask the user about decisions with the options, costs and your recommendation.
 When the user decides about a merge, pass their words, the head and the day to the agent that has the
 work journal, as `deliver-task` says. Coordinating gives no authority to merge, publish, close PRs or
 discard branches.

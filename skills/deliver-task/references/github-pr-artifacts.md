@@ -89,7 +89,7 @@ gh pr-artifact publish 123 --repo OWNER/REPO --commit '' \
   --name origin-and-merge-decision --body-file RUN/origin-and-merge-decision.md
 ```
 
-Publish the snapshot after every push and after every decision, under the same name. Publish the prompt
+After each push and each decision, run `prepare` for the current PR head before you publish under the same name. Publish the prompt
 again when a message changed the task.
 
 The whole text is the body, because only images and videos can be attached. GitHub documents no

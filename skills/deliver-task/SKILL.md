@@ -216,7 +216,7 @@ which adds the time, and never publish the journal.
 | --- | --- |
 | The work starts | `start` with the origin and the request |
 | A message changes the task | `change` with that message |
-| A person decides about the merge | `decision`, then publish the new snapshot before anyone merges |
+| A person decides about the merge | `decision`, then `prepare` for the current PR head and publish before anyone merges |
 | Before every push | `prepare` a snapshot for the commit that you push |
 | After the push, when the pull request is open | Publish the snapshot in place of the last one |
 

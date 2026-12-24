@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { appendFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+	appendFileSync,
+	mkdirSync,
+	mkdtempSync,
+	rmdirSync,
+	readFileSync,
+	writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
@@ -64,6 +71,18 @@ test('a retry keeps each original line and its UTC timestamp, including after a 
 	)
 })
 
+test('a concurrent writer must retry after the journal lock is released', () => {
+	const cwd = repo()
+	run(cwd, start, 'private')
+	const lock = path(cwd) + '.lock'
+	mkdirSync(lock)
+	const change = 'change m1 person'
+	run(cwd, change, 'private', false)
+	rmdirSync(lock)
+	run(cwd, change, 'private')
+	assert.equal(journal(cwd).trimEnd().split('\n').length, 2)
+})
+
 test('only public fields reach the snapshot and only a merge for this head counts', () => {
 	const cwd = repo()
 	run(cwd, start, 'private')
@@ -112,12 +131,16 @@ test('linked worktrees keep separate requests and launch reasons', () => {
 
 test('invalid inputs never extend the journal or expose a partial snapshot', () => {
 	const cwd = repo()
+	writeFileSync(join(cwd, '.gitignore'), '*.jsonl\n')
+	run(cwd, start, 'private', false)
 	writeFileSync(join(cwd, '.gitignore'), '!.var/\n')
 	run(cwd, start, 'private', false)
 	writeFileSync(join(cwd, '.gitignore'), '.var/\n')
 	run(cwd, start, 'private')
 	const first = journal(cwd)
 	for (const bad of [
+		'decision x unknown  2026-12-23',
+		'decision x merge ' + head + ' +012345-12-24',
 		'decision x pending',
 		'decision x merge abc unknown',
 		'decision x decline ' + head + ' 2025-02-29',

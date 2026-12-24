@@ -112,8 +112,8 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 - Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. They hold links to paths on one machine,
   and Git shows them after a first sync in a linked worktree. If the project keeps its own skills
   there, ignore only the links and `.mise-skills.json`.
-- Add `.var/` to `.gitignore` in every new app. In an existing project, propose it, because `verify` and
-  the work journal of `deliver-task` write there.
+- Add `.var/` to `.gitignore` in every new app and whenever you install `verify`. Otherwise propose
+  it for the work journal of `deliver-task`.
 
 ## Optional additions
 

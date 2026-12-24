@@ -18,7 +18,9 @@ node SKILL/scripts/pr-journal.mjs prompt > .var/deliver-task/original-prompt.md
 ```
 
 ID is a name that you choose once for each event. A retry with the same ID and content adds nothing and
-keeps the first line. The same ID with other content is an error.
+keeps the first line. If another command holds the journal lock, retry when it finishes. If a
+command stopped early, check that no command is running before you remove the empty directory
+`journal.jsonl.lock` beside the journal. The same ID with other content is an error.
 
 ## Events
 
