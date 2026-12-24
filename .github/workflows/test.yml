@@ -58,3 +58,11 @@ jobs:
         run: mise run ci
         env:
           CI: true
+
+      # `.astro` is fixed by Astro, the skill directories by the harnesses.
+      - name: Check that tools write only to .var
+        run: |
+          stray=$(git status --porcelain --ignored)
+          stray=$(grep -vxE '!! (\.var|\.agents|\.claude|(site/)?node_modules|site/\.astro)/' <<< "$stray" || true)
+          echo "$stray"
+          test -z "$stray"

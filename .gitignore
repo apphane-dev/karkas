@@ -1,18 +1,8 @@
 # dependencies
 node_modules
 
-# output
-out
-dist
-*.tgz
-
-# code coverage
-*.lcov
-
-# logs
-logs
-_.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+# builds, reports, caches and scratch files
+.var
 
 # dotenv environment variable files
 .env
@@ -21,12 +11,6 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .env.production.local
 .env.local
 mise.local.toml
-
-# caches
-.eslintcache
-.cache
-.var
-*.tsbuildinfo
 
 # IntelliJ based IDEs
 .idea
