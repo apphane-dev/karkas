@@ -87,7 +87,7 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 - `backlog` brings its own Node, so it works in a project without one.
 - Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. They hold links to paths on one machine,
   and Git shows them after a first sync in a linked worktree. If the project keeps its own skills
-  there, ignore only the links. Add `.var/` with `verify`.
+  there, ignore only the links and `.mise-skills.json`. Add `.var/` with `verify`.
 
 ## Optional additions
 

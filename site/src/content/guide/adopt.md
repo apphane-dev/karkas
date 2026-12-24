@@ -34,9 +34,9 @@ mise install
 mise skills sync
 ```
 
-mise links each skill to a path on your machine. Add `.agents/skills/` and `.claude/skills/` to `.gitignore`, or only the links if you keep your own skills there. Run both commands again in every new clone and worktree. The setup page explains [the 24-hour wait and a `403` error](/docs/setup/#install-the-skills).
+mise links each skill to a path on your machine. Add `.agents/skills/` and `.claude/skills/` to `.gitignore`, or only the links and `.mise-skills.json` if you keep your own skills there. Run both commands again in every new clone and worktree. The setup page explains [the 24-hour wait and a `403` error](/docs/setup/#install-the-skills).
 
-Check the installed files against the pinned source. Commit `mise.toml` and `mise.lock`. Keep local paths and credentials out of Git.
+Check the installed files against the pinned source. Commit `.gitignore`, `mise.toml` and `mise.lock`. Keep local paths and credentials out of Git.
 
 ## Map your commands
 

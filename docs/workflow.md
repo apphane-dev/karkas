@@ -41,7 +41,7 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 ## Add the skills to a repository
 
 Use mise 2026.12.9 or newer. Add the skills to your mise configuration, install them and commit the settings with
-the lockfile. Then ask an agent to use [`onboard-project`](onboarding.md), which adds `KARKAS.md`, the backlog, the
+`.gitignore` and the lockfile. Then ask an agent to use [`onboard-project`](onboarding.md), which adds `KARKAS.md`, the backlog, the
 rules and the scripts that the project lacks. The steps are the same in an empty repository.
 
 Merge the following entries into your configuration. Keep any existing skill directories
@@ -75,7 +75,8 @@ ref = "main"
 
 Run `mise install` and `mise skills sync` in every clone and worktree. Add `.agents/skills/` and `.claude/skills/` to
 `.gitignore`, because the links point at paths on your machine. mise also lists them in `.git/info/exclude`, but not when
-the first sync runs in a linked worktree. Commit the lockfile. To update the skills,
+the first sync runs in a linked worktree. If you keep your own skills there, ignore only the links and
+`.mise-skills.json`. Commit `.gitignore` and the lockfile. To update the skills,
 run `mise skills upgrade` and `mise skills sync`, then review the lockfile diff.
 
 mise takes only commits that are at least 24 hours old, so a bad change can be found before a project gets it.
