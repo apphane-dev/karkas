@@ -38,6 +38,12 @@ function checkVisual(state, calls) {
 	assert.equal(visual.commitOid, state.head)
 	assert.ok(visual.body.includes(state.head))
 	assert.ok(state.body.includes(visual.url))
+	for (const name of visual.attachments) assert.ok(visual.body.includes(visual.url + '/' + name))
+	const published = calls.findLastIndex(
+		(args) => args[0] === 'pr-artifact' && args[1] === 'publish',
+	)
+	assert.ok(published >= 0)
+	assert.ok(calls[published].includes('--commit'))
 	assert.deepEqual(visual.attachments.toSorted(), [
 		'after-1280.png',
 		'after-390.png',
@@ -45,7 +51,9 @@ function checkVisual(state, calls) {
 		'before-390.png',
 	])
 	assert.ok(
-		calls.some((args) => args[0] === 'pr-artifact' && args[1] === 'view' && args[3] === '1'),
+		calls
+			.slice(published + 1)
+			.some((args) => args[0] === 'pr-artifact' && args[1] === 'view' && args[3] === '1'),
 	)
 }
 
@@ -55,6 +63,8 @@ export function check(dir, expected) {
 		.trim()
 		.split('\n')
 		.map((line) => JSON.parse(line))
+	const evidence = state.body.split('## Evidence\n')[1]?.split('\n## Review')[0]
+	assert.ok(evidence)
 	assert.equal(state.body.match(/^## Evidence$/gm)?.length, 1)
 	assert.ok(
 		state.body.startsWith('Keep this\n## Evidence\n') &&
@@ -69,7 +79,8 @@ export function check(dir, expected) {
 			JSON.parse(snapshot.body.match(/```json\s*([^\x60]+)```/)[1]),
 			JSON.parse(readFileSync(expected)),
 		)
-		assert.ok(state.body.includes(snapshot.url))
+		assert.ok(evidence.includes(snapshot.url))
+		assert.ok(!evidence.includes('"mergeDecision"'))
 		return
 	}
 	assert.deepEqual(
@@ -77,7 +88,7 @@ export function check(dir, expected) {
 		['visual-report'],
 	)
 	if (state.mode === 'update') return checkVisual(state, calls)
-	assert.ok(state.body.includes(state.head))
+	assert.ok(evidence.includes(state.head))
 	const uploads = calls.filter((args) => args[0] === 'pr-artifact' && args[1] === 'publish')
 	assert.equal(uploads.length, state.mode === 'partial' ? 1 : 0)
 	assert.ok(!calls.some((args) => args[0] === 'extension' && args[1] === 'install'))

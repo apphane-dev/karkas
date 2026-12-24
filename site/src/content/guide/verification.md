@@ -92,6 +92,18 @@ and what you decided about merging. You can share it without sharing the request
 Check whether your decision covers a new commit after a push. The snapshot grants
 no permission to merge. See [journal fields and commands](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/work-journal.md).
 
+Example snapshot after you decide to merge
+
+```json
+{
+	"startedBy": "agent-on-request",
+	"mergeDecision": "merge",
+	"decidedHead": "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+	"decidedOn": "2026-12-24",
+	"standingMergePermission": "none"
+}
+```
+
 ### Commands for GitHub
 
 On GitHub, the agent uses the `gh pr-artifact` extension, which is in preview. These documents are separate from GitHub Actions artifacts. Uploading media needs write access. If the extension or the access is missing, the agent uses the description and says why. See the [commands for GitHub](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/github-pr-artifacts.md).

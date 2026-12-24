@@ -113,5 +113,5 @@ run = [
 	{ task = "test" },
 	{ task = "lint:fallow" },
 	{ task = "build" },
- "node evals/context.mjs --verification",
+	"node evals/context.mjs --verification",
 ]

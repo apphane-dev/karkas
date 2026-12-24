@@ -93,6 +93,18 @@ specs/product.md:14: en "Week" already translates "Неделя" on line 12. Giv
 распространяется ли оно на новую версию. Сам снимок не разрешает слияние.
 [Поля и команды журнала](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/work-journal.md).
 
+Пример снимка после вашего решения о слиянии
+
+```json
+{
+	"startedBy": "agent-on-request",
+	"mergeDecision": "merge",
+	"decidedHead": "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+	"decidedOn": "2026-12-24",
+	"standingMergePermission": "none"
+}
+```
+
 ### Команды для GitHub
 
 На GitHub агент использует расширение `gh pr-artifact`. Это предварительная версия. Такие документы не связаны с артефактами GitHub Actions. Для загрузки медиафайлов нужно право на запись. Если нет расширения или прав, агент использует описание и объясняет причину. Есть [команды для GitHub на английском](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/github-pr-artifacts.md).
