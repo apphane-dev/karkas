@@ -41,8 +41,8 @@ must make now and work that starts at once. Where the entry goes:
 - Without a task branch, for example when you coordinate, commit it on a new branch in a separate
   worktree from current main. Use one branch for all such entries until it lands. Push it and open
   a pull request if `AGENTS.md` allows that. Otherwise name the local branch.
-- On someone else's branch, or in a read-only request such as a review or an audit, propose the
-  entry and wait for the user's answer.
+- On someone else's branch, in a read-only request such as a review or an audit, or when the skill
+  you follow limits backlog writes, propose the entry and wait for the user's answer.
 
 1. Look for a duplicate by slug, affected location and symptom. Reuse that entry.
 2. Use the project's entry format for the file name, reproduction, outcome and fields.
