@@ -2,34 +2,6 @@
 
 lockfile_version = 6
 
-[[skills.reatom]]
-source = "github:reatom/reatom"
-path = "skills/reatom"
-ref = "v1001"
-commit = "78cfb26552f9072a426cf3d66e69b7e23f026934"
-checksum = "blake3:158177d2a2488a75ec0586a552939d75c359463fb3182ef263913f3ccc3000c9"
-
-[[skills.reatom-async]]
-source = "github:reatom/reatom"
-path = "skills/reatom-async"
-ref = "v1001"
-commit = "78cfb26552f9072a426cf3d66e69b7e23f026934"
-checksum = "blake3:e0eebfb7dcc0b02a55e049d5b6fed597cd98d4d3a219c5c185052b4dfaea4820"
-
-[[skills.reatom-jsx]]
-source = "github:reatom/reatom"
-path = "skills/reatom-jsx"
-ref = "v1001"
-commit = "78cfb26552f9072a426cf3d66e69b7e23f026934"
-checksum = "blake3:b93671c7f92ec021047a6cb6abdfafecaad065c9880d9969b29d701671052fb4"
-
-[[skills.reatom-review]]
-source = "github:reatom/reatom"
-path = "skills/reatom-review"
-ref = "v1001"
-commit = "78cfb26552f9072a426cf3d66e69b7e23f026934"
-checksum = "blake3:aa191445be61e3ba700ca1ab01cdbf21f905c28687792b0a3173a41417d5263c"
-
 [[skills.typescript-best-practices]]
 source = "github:cursor/plugins"
 path = "pstack/skills/typescript-best-practices"

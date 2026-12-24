@@ -9,7 +9,7 @@ first. The rest covers the choice of an extension and the traps around views and
 
 | Source | Why read it |
 | --- | --- |
-| Skills `reatom`, `reatom-async`, `reatom-jsx` and `reatom-review` | The API. [`skills.toml`](../.config/mise/conf.d/skills.toml) pins them to the version of Reatom |
+| Skills `reatom`, `reatom-async`, `reatom-jsx` and `reatom-review` from [`reatom/reatom`](https://github.com/reatom/reatom/tree/v1001/skills) | The API. Use the ref of the installed major version, such as `v1001` |
 | [`withConnectHook`](https://github.com/reatom/reatom/blob/v1001/packages/core/src/extensions/withConnectHook.ts) and [`withChangeHook`](https://github.com/reatom/reatom/blob/v1001/packages/core/src/extensions/withChangeHook.ts) | When hooks run. The npm package ships only compiled code |
 | [`.oxlintrc.json`](../skills/onboard-project/references/project/.oxlintrc.json) | The rule that rejects React state hooks |
 
