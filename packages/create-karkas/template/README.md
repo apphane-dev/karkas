@@ -22,6 +22,10 @@ A production-ready React application built on the [Karkas](https://github.com/ap
 [`AGENTS.md`](AGENTS.md) has the process and the code rules, [`specs/`](specs/README.md) what the app must do,
 and `mise run backlog` what is left. `mise install` gives agents their skills. `mise skills upgrade` updates them.
 
+Ask for an experiment to try different approaches. Once you choose one, ask for a delivery plan.
+For a change that spans several pull requests, the agent puts the plan in `specs/changes/`.
+Ask "What can start in parallel?" to check the plan against current branches.
+
 ## Architecture
 
 The app follows a Feature-Sliced Design (FSD) layout under `src/`:

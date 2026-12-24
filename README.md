@@ -18,6 +18,9 @@ Open the project in your harness and talk to it:
 | "Shape the product from specs/brief.md." | The agent asks what the brief leaves open, then writes the specs and a backlog of tasks  |
 | "Take the next task."                    | It designs the change, asks if a choice is yours, builds it, and gets it reviewed. The result is a reviewed branch or pull request |
 | "People should be able to share a week." | The same, for something that was never in the backlog                                    |
+| "Let me try two ways to share a week."   | It builds separate previews for the same task and waits for your choice                  |
+| "Plan delivery of the file option."       | It splits the change into usable parts, with dependencies and acceptance checks         |
+| "Check progress and suggest what's next." | It checks main, active branches and open PRs for work that can start together           |
 | "What should I work on?"                 | It reads the backlog and recommends                                                      |
 | "Test the app against the spec."         | It performs every scenario in a real browser and records what fails                      |
 
@@ -25,7 +28,7 @@ Start several threads to build independent tasks at the same time. Each has its 
 `mise run backlog` shows what a branch has already taken. Say "decide yourself" when you do not want
 questions: the agent then lists its choices with the result. Merging stays with you.
 
-The process is six [skills](skills) that mise installs and locks in your project. When our opinions change,
+mise installs and locks the [process skills](skills) in your project. When our opinions change,
 `mise skills upgrade` brings the change as a diff in `mise.lock`. The code rules
 ([`AGENTS.md`](packages/create-karkas/template/AGENTS.md)) and the specs are yours to edit.
 [How it works](docs/workflow.md) gives the reason for each opinion.

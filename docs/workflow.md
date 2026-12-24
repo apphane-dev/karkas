@@ -11,7 +11,7 @@ another vendor's model for a review.
 
 | File                                                        | Why it matters                                                |
 | ----------------------------------------------------------- | ------------------------------------------------------------- |
-| `skills/*/SKILL.md`                                         | The process: shape, design, deliver, review, accept, backlog  |
+| `skills/*/SKILL.md`                                         | When each skill applies and where its work ends               |
 | `packages/create-karkas/template/AGENTS.md`                 | Which skill applies when, who decides, who reviews, code rules |
 | `packages/create-karkas/template/specs/README.md`           | Which document owns what                                      |
 | `packages/create-karkas/template/specs/backlog/README.md`   | The task format                                               |
@@ -70,6 +70,35 @@ on Monday.
 - A backend. The template keeps data in the browser and has no rules for a server.
 
 ## Workflows
+
+### Develop a feature in an existing app
+
+Suppose someone asks to share a week from a planner. The planner stores data in the browser.
+Sharing a copy and editing together have different costs. The agent asks which result matters.
+
+1. **"A copy. Let me try text and a file."** [Experiment](../skills/experiment/SKILL.md)
+   gives you the same sample week in two previews. Try each on your phone. You can ask for
+   another version without committing to delivery.
+2. **"Plan the file option."** [Plan delivery](../skills/plan-delivery/SKILL.md) checks main.
+   Exporting a readable file works on its own. Importing it into another planner needs the file
+   format. The import task names the export task in `after`. The plan describes how to verify
+   the round trip. A single PR needs no plan file.
+3. **"What can start now?"** [Coordinate work](../skills/coordinate-work/SKILL.md) checks
+   dependencies, active branches and shared files. It recommends work and waits. Ask it to
+   assign work in parallel when you want more agents.
+4. **"Deliver the export."** [Deliver task](../skills/deliver-task/SKILL.md) starts on main
+   in a worktree, gets the affected areas reviewed and reports the result. After you merge,
+   ask for an updated plan. The last owner checks the round trip and removes the plan.
+
+### Maintain a project
+
+- Ask for a periodic [backlog check](../skills/manage-backlog/SKILL.md) to find waiting events
+  that have occurred. You can schedule that request in your agent tool.
+- Ask for an [audit](../skills/audit-product/SKILL.md) to find similar defects across the app.
+  For example, check whether controls move when late data arrives. Verify the affected screens
+  before assigning fixes.
+- Ask [why a review missed a defect](../skills/improve-process/SKILL.md) to test the rule
+  against the task that exposed the gap and a different task.
 
 ### Try a change to the skills
 

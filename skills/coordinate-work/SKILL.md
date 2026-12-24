@@ -35,7 +35,8 @@ the next action for each blocker. Link the work. For a status or recommendation 
 Use `git merge-tree --write-tree --name-only <branch-a> <branch-b>` to check a pair without
 touching either worktree. Also check behaviour where both branches change a shared assumption.
 Recommend an order. Have the affected owner update from main after the first change lands,
-then repeat affected checks and review. Report the tested head and any unverified work.
+then repeat affected checks and review. For the last branch check "Finish the change" in
+`plan-delivery`. Report the tested head and any unverified work.
 
 Refresh the live state after a merge, closure or change of direction. Tell waiting workers
 what changed. Ask the user about decisions with the options, costs and your recommendation.

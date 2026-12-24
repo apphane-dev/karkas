@@ -129,7 +129,12 @@ jobs:
         run: |
           mise trust
           mise install
-          test -f .claude/skills/deliver-task/SKILL.md
+          for skill in "$GITHUB_WORKSPACE"/skills/*/SKILL.md; do
+            name=$(basename "$(dirname "$skill")")
+            for dir in .agents .claude; do
+              cmp "$skill" "$dir/skills/$name/SKILL.md"
+            done
+          done
           nub ci
           nub exec playwright install --with-deps chromium
           mise run ci
