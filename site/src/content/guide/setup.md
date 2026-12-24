@@ -29,6 +29,8 @@ Open the repository in your agent tool. In T3 Code, check that new threads use W
 
 The request starts the [onboarding skill](/skills/onboard-project/). Include any local setup steps, platform requirements or [project rules](/docs/rules/). Check its report before starting product work.
 
+The agent asks once whether agents may push their branches and open pull requests, and writes your answer in `AGENTS.md`. If you say no, finished work waits for you in a local branch.
+
 The agent adds only what your repository lacks. The files are copies that you own and edit.
 
 | It adds                                             | Unless you already have                          |

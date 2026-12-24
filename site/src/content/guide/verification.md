@@ -73,7 +73,7 @@ The [evidence rules](/skills/deliver-task/#evidence) are the same on every platf
 | A platform without one            | The description, with media as the platform's own attachments |
 | No remote or no pull request      | Local files, with the same content in the agent's report      |
 
-The description has one Evidence section. It gives the result and links the report, or contains the whole report if there is nothing to link. After a new run, the agent updates the same report and replaces that section. A reviewer compares the tested commit with the current one.
+The description has one Evidence section. It gives the result and links the report, or contains the whole report if there is nothing to link. After each push, the agent publishes every report again for the new head and replaces that section. It repeats a check or a capture that the new commits can affect. For the others, the first line names the commit they come from and what changed since. A reviewer compares the tested commit with the current one.
 
 On GitHub, the agent uses the `gh pr-artifact` extension, which is in preview. These documents are separate from GitHub Actions artifacts. Uploading media needs write access. If the extension or the access is missing, the agent uses the description and says why. See the [commands for GitHub](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/github-pr-artifacts.md).
 

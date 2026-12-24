@@ -38,4 +38,4 @@ node evals/trial.mjs check /path/to/run /path/to/worktree
 
 Omit the final path if the trial used the printed checkout. Inspect `changes.patch` and `result.json`. A nonzero exit means a mechanical check failed. Review the transcript, temporary actions, tests and visible result even when the exit code is zero.
 
-Run each case at least three times per revision. Keep the model, tool, permissions, browser data and answers consistent. Count setup failures separately. The [eval guide](https://github.com/apphane-dev/karkas/tree/main/evals) includes controls for compatibility, workflow overrides and evidence.
+Run each case at least three times per revision. Keep the model, tool, permissions, browser data and answers consistent. Count setup failures separately. The [eval guide](https://github.com/apphane-dev/karkas/tree/main/evals) also has cases for finishing a change, compatibility, workflow overrides and evidence.

@@ -44,6 +44,11 @@ the review policy for when to request it. Use what your harness offers.
 
 When only your own model is available, say so in the result. Never report a review that did not happen.
 
+**How a change lands.** It is not recorded yet whether agents may push. `onboard-project` replaces
+this paragraph with the user's answer, for example "Agents may push their own branches, open and
+update pull requests and publish evidence there." Until then, agents push nothing, finish at a
+reviewed local branch and ask in the handoff.
+
 **Parallel work.** Start each new task in its own thread and worktree by default.
 Start additional tasks only when the user asks for parallel work.
 
