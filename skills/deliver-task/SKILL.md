@@ -72,9 +72,10 @@ finding, look for the same defect across the whole change.
 Before you build it, say who meets the defect, what must happen for that and what they lose. A test that
 forces the defect shows that it is possible, not that anyone gets there.
 
-- Build the fix when people plausibly get there, or when a rare case loses real data, opens access or
-  cannot be undone.
-- Otherwise decline it. Record the reason and what would reopen the question in the backlog.
+- Build the fix when you can name what a person plausibly does that causes the defect.
+- Build it for a rare case too when that is a real risk: loss of real data, security, accessibility, a
+  result that cannot be undone, or something rare for one person but expected across many.
+- Otherwise defer it. Record the reason and what would reopen the question in the backlog.
 
 ## 5. Hand it over
 
@@ -93,7 +94,8 @@ Add the [evidence](#evidence).
 ### Stay with the pull request
 
 Wait until CI finishes, with the watcher of your harness. Check each failure and
-each review comment against the current commit.
+each review comment against the current commit. [Weigh a fix that adds a
+mechanism](#weigh-a-fix-that-adds-a-mechanism) here too.
 
 - For a defect that this change caused, fix it, repeat the affected checks and the review above,
   then push and update the evidence.
