@@ -40,6 +40,8 @@ at once, with a recommendation. Decide details yourself and list delegated choic
 CI. After the [review](KARKAS.md#review), the agent that made the change pushes its branch, opens the
 pull request and waits for CI. It does not merge. Only the user, or an orchestrator that the user
 authorised, merges, publishes or deletes data.
+Ignore the automated review bot when it is unavailable or out of quota: do not wait for it, retry it or
+report it. When it does leave findings, check them like any other review comment.
 
 **Delegation.** You may delegate the review that [KARKAS.md](KARKAS.md#review) requires. Start other
 agents only when the user asks for them.
