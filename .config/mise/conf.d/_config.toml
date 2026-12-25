@@ -35,7 +35,7 @@ depends = ["nub"]
 dir = "site"
 sources = ["astro.config.mjs", "src/content.config.ts"]
 outputs = [".astro/content.d.ts", ".astro/types.d.ts"]
-run = "nub exec astro sync --config astro.config.mjs >&2" # Its stdout would end up in `mise run journal prepare … > file`.
+run = "nub exec astro sync --config astro.config.mjs >&2"
 
 [shell_alias]
 mr = "mise run"
