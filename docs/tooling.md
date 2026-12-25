@@ -81,7 +81,8 @@ running the workspace lifecycle.
 Then it fails if anything outside `.var/` changed, except the paths listed in the step. A cache inside `node_modules`
 escapes this check. It runs only in CI, because a local checkout also holds personal files.
 
-Publishing starts by hand. `.github/workflows/deploy.yml` builds the site and publishes it.
+When that run passes on the newest commit of `main`, `.github/workflows/deploy.yml` builds the site and
+publishes it. The workflow can also be started by hand.
 
 ## Vite engine
 
