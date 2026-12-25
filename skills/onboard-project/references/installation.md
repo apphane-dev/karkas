@@ -54,6 +54,21 @@ Apply only the choices in the request. Explain any missing prerequisite.
   Include the environments, sign-in with sample data, storage and service checks, and
   expected observations. Register it with mise using `source = "path:skills/verify-app"`
   under `[skills.verify-app]`. Link it from **Verification**. Check the installed copy.
+- **Skills in installed packages.** Look for `skills/*/SKILL.md` in the installed packages that the
+  project lists as dependencies. In the setup report, offer the skills that fit the project's work.
+  Say that each description loads in every thread, and link only what the user chooses:
+  - Under `[skills.<name>]` set `source = "node_modules:<package>"`. Add `path` if the skill is
+    outside `skills/<name>` in the package.
+  - The source needs mise 2026.12.17. An older mise stops at every command in the project. Everybody
+    on the project and its CI must upgrade first. Raise the project's `min_version` to 2026.12.17 or
+    newer in the same change.
+  - Run `mise skills sync` after the package install, and put it in that order in the setup
+    instructions. mise does not notice an install by the package manager. If the project has
+    `[deps.skills]`, add `depends` with the name of the provider that installs the packages, such as
+    `depends = ["nub"]`. Otherwise the sync can run first and leave the skill out.
+  - A missing package only gives a warning. Check in a new clone that the link exists after the setup
+    commands.
+  - Yarn Plug'n'Play has no `node_modules`, so the source finds nothing there.
 - **Worktree actions.** In T3 Code, use Worktree mode and the project's `t3.json`
   actions. For a custom app, map Prepare, App, Test and Validate to existing commands.
   Keep setup manual. Review the checkout before trusting and running it.
