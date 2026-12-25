@@ -39,6 +39,8 @@ choices. Omit optional additions until requested.
 - In `KARKAS.md`, link the backlog format and reader, spec map, verification procedure
   and review rules. Keep the project's severity, specialist and review loop triggers.
   Use the shared defaults only for omitted decisions.
+- If the project has its own backlog guide, check that it says when an agent adds an entry and when it
+  only proposes one. If it does not, propose "Adding an entry" from our `specs/backlog/README.md`.
 - In **Verification**, record where pull requests get their evidence. Read `git remote -v`
   and find the platform that hosts the pull requests. If the remotes point to several, ask. Apply
   "Where to publish" in `deliver-task/references/evidence.md` when installed. Otherwise
