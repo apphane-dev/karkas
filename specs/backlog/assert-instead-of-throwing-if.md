@@ -4,7 +4,7 @@ next: decision
 added: 2026-12-24
 ---
 
-# A failed precondition reads as one assert, not an if that only throws
+# A failed precondition should read as one assert, not an if that only throws
 
 Projects get a helper, `assert(value, failure, ErrorConstructor = Error): asserts value`. `failure` is a
 string, or a function that runs only when the check fails. The function returns the message or a ready error, so

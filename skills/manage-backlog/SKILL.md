@@ -46,8 +46,8 @@ must make now and work that starts at once. Where the entry goes:
 
 1. Look for a duplicate by slug, affected location and symptom. Reuse that entry.
 2. Use the project's entry format for the file name, reproduction, outcome and fields.
-   In the default format name the outcome or defect, not the fix. Follow the field table in
-   `specs/backlog/README.md`. The user decides `worth`. Until then use `later`.
+   In the default format name the outcome or defect, not the fix. Follow the rules for headings
+   and fields in `specs/backlog/README.md`. The user decides `worth`. Until then use `later`.
    Give the reason for a declined idea. Name the options, probe or event for waiting work.
 
 ## Triage

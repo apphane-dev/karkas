@@ -37,9 +37,16 @@ Write a note of 500 characters and share the week. The copy ends in the middle o
 Nobody has reported it, and most notes are one line. Fix it when someone loses text.
 ```
 
-The file name says the outcome or the defect. For a defect, write what a person sees, how to
-reproduce it, why it was put off and what would settle it. For a planned part, write what a person
-will be able to do and link its plan or scenarios if it has them.
+The file name and the heading say the outcome or the defect, not the fix. The heading also shows
+which kind of entry it is:
+
+- A defect or a gap states what happens now, in the present tense: "A shared week cuts off long notes".
+- A plan or a wish says "should": "A shared week should open in another planner".
+- A declined idea says "We will not": "We will not let two people edit one week together".
+
+For a defect, write what a person sees, how to reproduce it, why it was put off and what would
+settle it. For a planned part, write what a person will be able to do and link its plan or
+scenarios if it has them.
 
 | Field   | Values                                        | Meaning                                                                            |
 | ------- | --------------------------------------------- | ---------------------------------------------------------------------------------- |

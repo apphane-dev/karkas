@@ -5,7 +5,7 @@ after: demo-apps-built-with-the-factory
 added: 2026-12-24
 ---
 
-# The first release puts the site out with a setup that works
+# A person who follows the published guide should get the project that it describes
 
 A person follows the published guide, pastes the settings from the setup page and gets the project that the guide
 describes. The site and the [news item](../../site/src/content/updates/starter-to-factory.md) already present the

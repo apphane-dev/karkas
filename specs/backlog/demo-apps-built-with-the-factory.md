@@ -4,7 +4,7 @@ next: decision
 added: 2026-12-24
 ---
 
-# Demo apps in their own repositories, built with the factory
+# Visitors should be able to try demo apps built with Karkas and read their source
 
 A visitor opens an app that people built with Karkas and reads its repository: the brief, the specs, the backlog
 and the changes. Building them is also our test of the setup and the skills on real projects.

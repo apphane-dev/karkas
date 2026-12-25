@@ -4,7 +4,7 @@ next: decision
 added: 2026-12-24
 ---
 
-# A defect in a dependency gets fixed at its source
+# A defect in a dependency should get fixed at its source
 
 When work finds a defect or a gap in a dependency, the agent prefers a fix there to a permanent workaround here:
 
