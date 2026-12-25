@@ -28,7 +28,7 @@ path = "pstack/skills/typescript-best-practices"
 ref = "main"
 frontmatter_remove = ["disable-model-invocation"]
 
-# From the installed npm package, so it matches the version in pnpm-lock.yaml and nothing is locked here.
+# pnpm-lock.yaml pins the package, so mise.lock has no entry for this skill.
 # The package also ships `fallow-setup`, which is for projects without Fallow.
 [skills.fallow]
 source = "node_modules:fallow" # needs mise 2026.12.17
