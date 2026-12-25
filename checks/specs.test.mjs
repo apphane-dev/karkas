@@ -27,7 +27,7 @@ test('resolves cross-file links and scenario IDs in prose', () => {
 		'specs/brief.md': 'Free text from the user mentioning S9',
 		'specs/design.md':
 			'# Editor\nS1 uses [the rule][save].\n\n[save]: product.md#s1-save\n\n```\nS9 [sample](missing)\n```',
-		'KARKAS.md': '## Specs\n[Rules](specs/product.md)',
+		'AGENTS.md': '## Specs\n[Rules](specs/product.md)',
 	})
 	assert.equal(result.status, 0, result.stderr)
 	assert.match(result.stdout, /Scenarios: 1/)
@@ -37,7 +37,7 @@ test('reports broken links, duplicate IDs and stale references together', () => 
 	const result = check({
 		'specs/product/editor.md': '# Edits\n\n## S1 Undo',
 		'specs/design.md': 'S8 [missing anchor](product.md#other)',
-		'KARKAS.md': '[owner](missing.md)',
+		'AGENTS.md': '[owner](missing.md)',
 	})
 	assert.equal(result.status, 1)
 	assert.match(result.stderr, /duplicate S1/)

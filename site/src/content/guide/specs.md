@@ -116,4 +116,4 @@ Name the file after what is wrong, not after the fix. [The format](https://githu
 
 Ask "What should I work on?" or run `mise run backlog` on current main. It groups the open entries by `next` and leaves out the declined ones. An entry that names others in `after` waits until they land. If one of those files is on neither the checkout nor main, it counts as done, so check the spelling.
 
-Run `mise run check:specs` for titles, scenario IDs, references, local links, heading fragments, the marked glossary and backlog validation. It checks local links in `KARKAS.md` too. It skips external URLs and the original brief.
+Run `mise run check:specs` for titles, scenario IDs, references, local links, heading fragments, the marked glossary and backlog validation. It checks local links in `AGENTS.md` too. It skips external URLs and the original brief.

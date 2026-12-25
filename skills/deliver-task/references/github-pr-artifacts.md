@@ -8,8 +8,8 @@ description: For delivery agents publishing a report or checking an artifact upl
 PR artifacts are the documents in the Artifacts tab of a pull request. GitHub Actions workflow
 artifacts are a different feature. The rules for the content are in [Evidence](evidence.md).
 
-The `gh pr-artifact` extension is in preview. Read `gh pr-artifact publish --help` first. If it
-disagrees with this page, follow the help.
+The `gh pr-artifact` extension is in preview. Read `gh pr-artifact publish --help` first and follow it
+where it differs from this page.
 
 ## Check access
 
@@ -19,9 +19,8 @@ gh repo view OWNER/REPO --json viewerPermission
 ```
 
 Uploading media needs write access to the repository that hosts the pull request. GitHub Enterprise
-Server does not support it. If the extension is missing, give the user the command
-`gh extension install github/gh-pr-artifact` and install it only with their consent. While
-anything is missing, publish in the description and say why. Never put a transcript there.
+Server does not support it. Install the extension only with the user's consent:
+`gh extension install github/gh-pr-artifact`.
 
 ## Choose names
 
@@ -32,7 +31,6 @@ Use one Markdown artifact for each kind of content that you have.
 | `verification`      | Check results, scenarios and gaps                |
 | `visual-report`     | Screenshots before and after, recordings         |
 | `review-list`       | Review findings that do not fit the description  |
-| `transcript`        | The transcript, if the project keeps it          |
 
 Publishing under the same name updates your artifact. Keep the commit, date and run number out of
 the name, or each run leaves an outdated artifact beside the new one. An artifact with the same name
@@ -61,8 +59,8 @@ gh pr-artifact publish 123 --repo OWNER/REPO --commit HEAD_SHA \
 The Artifacts tab and `list` without `--commit all` show the artifacts of the head commit. After
 each push, publish every report under its name with the new head.
 
-If you captured a report again, publish it as above. If the commit cannot affect what the report
-shows, reuse the published text. Its media are links to uploaded files, so it needs no `--attach`.
+To keep a report that the commit cannot affect, reuse the published text. Its media are links to
+uploaded files, so it needs no `--attach`.
 
 ```sh
 gh pr-artifact view 123 NUMBER --repo OWNER/REPO --json body --jq .body > RUN/visual-report.md
@@ -76,22 +74,6 @@ gh pr-artifact publish 123 --repo OWNER/REPO --commit HEAD_SHA \
   --name visual-report --body-file RUN/visual-report.md
 ```
 
-## Publish the transcript
-
-The transcript belongs to no commit. Pass an empty commit, so that the artifact stays in the list
-after new commits.
-
-```sh
-gh pr-artifact publish 123 --repo OWNER/REPO --commit '' \
-  --name transcript --body-file RUN/transcript.md
-```
-
-The whole text is the body, because only images and videos can be attached. GitHub documents no
-maximum size for a body. If a long transcript fails, treat it as one that the platform cannot take.
-
-The rules on this page about commits and local paths are for reports. When you read the transcript
-back, `commitOid` must be empty and the text must match your file.
-
 ## Check the result
 
 A complete upload exits with 0 and prints `created` or `updated`. An error exit can still save the
@@ -101,13 +83,12 @@ artifact without some of its files. Read it back.
 gh pr-artifact view 123 NUMBER --repo OWNER/REPO --json body,commitOid,url
 ```
 
-For a report, `commitOid` must be the head commit. The body must name the tested commit, link every
+`commitOid` must be the head commit. The body must name the tested commit, link every
 image and have no local paths left. After a push, `gh pr-artifact list 123 --repo OWNER/REPO` must show every
 report. Put each `url` in the `## Evidence` section of the description.
 
 Uploaded files stay on GitHub even when the command fails, and a retry uploads them again. Find the
-cause before you publish again. If files are still missing, put the whole report in the description
-and name the missing files and the error.
+cause before you publish again.
 
 Delete an artifact or change someone else's only when the user asks. If you published a secret,
-tell the user at once. A new version leaves the old one in the edit history.
+tell the user at once: a new version leaves the old one in the edit history.

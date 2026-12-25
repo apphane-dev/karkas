@@ -59,4 +59,4 @@ A command checks the structure of the glossary. A reviewer judges the writing. S
 
 ## Set your own rules
 
-Put engineering boundaries in `AGENTS.md`. Use [KARKAS.md](/docs/rules/) to point skills to your task reader, specs, verification and review policy. Change the corresponding task or configuration when you change a [CI check](/docs/verification/). Editing an instruction alone leaves the automated check in place.
+Put engineering boundaries in [AGENTS.md](/docs/rules/), with links to your task reader, specs, checks and review policy. Change the corresponding task or configuration when you change a [CI check](/docs/verification/). Editing an instruction alone leaves the automated check in place.

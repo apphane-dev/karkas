@@ -43,7 +43,6 @@ export function measure(ref) {
 		skills,
 		references,
 		startup,
-		workflow: count(read(template + 'KARKAS.md')),
 		factory: count(read('AGENTS.md')),
 	}
 }
@@ -89,11 +88,7 @@ export function report(before, after) {
 		...rows,
 		'',
 		'Full entries include front matter. Read references only for the step that needs them. Zero means absent or empty.',
-		...table(
-			'On demand',
-			{ 'Project KARKAS.md': before.workflow, ...before.references },
-			{ 'Project KARKAS.md': after.workflow, ...after.references },
-		),
+		...table('On demand', before.references, after.references),
 		...table(
 			'Separate factory checkout',
 			{ 'Root AGENTS.md': before.factory },

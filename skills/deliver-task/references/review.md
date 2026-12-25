@@ -5,19 +5,20 @@ description: For authors requesting a review or resolving findings before handof
 
 # Run the review loop
 
+The reviewer did not write the change. Prefer a model from another vendor.
+
 ## Choose reviewers
 
-Ask for review as `AGENTS.md` describes. Use one general `review-change` reviewer. On the first
-pass add a focused review for each affected area below, within the project's delegation rules
-and budget:
+Use one general `review-change` reviewer. On the first pass add a focused review for each
+affected area:
 
-- Changes to reactive state, persistence or actions: use `reatom-review` when installed.
+- Changes to reactive state, persistence or actions: use `reatom-review`.
 - Visible changes, interaction or text: give the interface reviewer the relevant scenarios
   and UX skills. One reviewer covers the interaction across those skills.
 - Other areas: use specialists the project names for the affected code.
 
-Run reviews sequentially unless parallel work is authorized. If a specialist is unavailable,
-give the general reviewer those checks and report the gap. A specialist checks only its area.
+A specialist checks only its area. Give reviewers the project rules, repository path, base and head
+commits, intent, scope, check results and the path to the evidence.
 
 Keep one list across reviewers. Record the reviewed head, reviewer, severity, location and
 outcome of each finding. Verify each finding.
@@ -28,13 +29,10 @@ outcome of each finding. Verify each finding.
   request. Do the same for a declined one when its reason should stop the question from returning.
   Give the reason for any other declined finding in the review list.
 
-Ask again only when a blocker or a `should` was open or behaviour changed. Include the general
+Ask again when a blocker or a `should` was open or behaviour changed. Include the general
 review and only the specialists with open findings or changed code in their area. Give them the
 open findings and the new changes.
 
 After three consecutive rounds without approval, stop before you push. Give the user both
-positions and your recommendation. After an approval, the count starts again.
-
-If no independent reviewer is available, say so. When you may push and **Review** does not require
-approval first, open the pull request and write at the top that it waits for a person's review.
-Otherwise hand over the branch as unapproved.
+positions and your recommendation. Never report a review that did not happen, and never treat a
+limit as an approval.

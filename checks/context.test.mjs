@@ -24,7 +24,6 @@ test('the comparison keeps both commits and distinguishes absent references from
 		sha: 'abc',
 		skills: { build: [12, 150] },
 		references: {},
-		workflow: 15,
 		startup: { Task: 9 },
 		factory: 100,
 	}

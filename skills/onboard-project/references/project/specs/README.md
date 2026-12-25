@@ -62,4 +62,4 @@ links. Use the heading slug for a section link.
 Run `mise run check:specs` to check titles, scenario IDs, references, local links, the marked
 glossary and the backlog. It fails on an empty, repeated or contradictory glossary entry. It
 reports the number of glossary terms. If it is 0, check that the marker is there. The checker skips the original brief and external URLs. It also checks local links
-in the project workflow file.
+in `AGENTS.md`.

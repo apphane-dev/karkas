@@ -5,11 +5,8 @@ description: Use when asked to review a branch, diff, pull request, spec or back
 
 # Review a change
 
-Read the project root's `KARKAS.md` if present. Apply **Review** to scope, specialists,
-severity, comment checks, follow-ups and the verdict. Use **Specs**, **Backlog** and
-**Verification** to locate requirements and assess evidence. Use the defaults below only
-where the project leaves a choice open. Report missing sources as gaps and withhold any
-verdict that depends on them.
+The project's `AGENTS.md` takes precedence over this skill. If a tool, a skill or access is missing, do
+what you can without it and say what was missing.
 
 Judge the change from the files. State your role. Do not edit, commit, post a
 comment or publish evidence.
@@ -26,24 +23,24 @@ For a specialist brief, apply only the requested checks and say which area you c
    For server rendering, check isolation between requests and the data sent to the browser.
    For a backend change, check the contract on both sides. A fake client cannot prove that
    the server enforces a rule.
-   Check changes to stored data, links and APIs against the explicit compatibility decision.
-   If a decision is missing, name the affected reader or writer and ask for the decision.
-   Require a migration or fallback only when the agreed behaviour needs it.
+   Check changes to stored data, links and APIs against the compatibility decision. A missing decision
+   is a finding: name the affected reader or writer. Require a migration or fallback only when the
+   agreed behaviour needs it.
 4. **Need.** What concrete failure or requirement justifies each new mechanism? Check existing code,
    types and library APIs first. For a Reatom helper, check [Reatom Reusables](https://reatom.github.io/reusables/).
    Check copied code against the project's core version, dependencies and cleanup needs.
    A catalog match alone is no reason to replace working code. Apply the same standard to your proposed fixes.
 5. **Tests.** Check coverage of the scenarios and read each changed assertion as described below.
 6. **Checks.** Did the change disable a rule, lower a threshold, skip a test or add an ignore entry without
-   a reason that holds? If the project keeps generated files in
-   `.var/`, does a new tool, task or script write elsewhere without one?
+   a reason that holds? Does a new tool, task or script write where the
+   project's rules for generated files do not allow it?
 7. **Interface.** Can people use the app with a keyboard and a screen reader? Does late content move a
    control under the pointer? For in-place changes, check browser evidence that scroll offsets and
    nearby content stay put throughout repeated clicks and keyboard actions. Load-time CLS alone
    cannot show this. Flag duplicate copy and instructions meant for developers.
-8. **Writing.** Read each changed comment, document and UI string against the project's writing rules
-   (default "Writing" in `AGENTS.md`), in every locale. Without such rules, flag comments that repeat
-   the code or contradict it, false claims and inconsistent terms.
+8. **Writing.** Read each changed comment, document and UI string against the project's writing rules,
+   in every locale. Flag comments that repeat the code or contradict it, false claims and
+   inconsistent terms.
    - Is each claim true? Check it against the code, a command or its source.
    - Does each domain term match the glossary and its translation? Search the change for the
      synonyms to avoid and for domain terms the glossary lacks. A check of the glossary's structure
@@ -77,21 +74,16 @@ invented or impossible to check through the app? Can each part ship in its propo
 - Prefer deleting to adding. When a correction needs a new mechanism, first ask whether anyone would miss the
   rule that causes it.
 - List a real defect unrelated to the change after the findings, as a proposed backlog entry. Say what
-  a person sees, how to reproduce it, why it can wait and what would settle it. It counts for
-  the verdict only if a project rule says so.
-- Real risks aside, propose a failure without a plausible cause as an unproven entry too, as the
-  project's backlog guide describes (default `specs/backlog/README.md`). Such an entry is never a
-  `blocker` or a `should`.
+  a person sees, how to reproduce it, why it can wait and what would settle it. It does not count for the verdict.
+- Real risks aside, propose a failure without a plausible cause as an unproven entry too, as
+  `specs/backlog/README.md` describes. Such an entry is never a `blocker` or a `should`.
 - Do not ask for unrelated work, for tests of unlikely cases, or for your own taste.
-- By default, in a follow-up, judge the open findings and what changed because of them. Report
+- In a follow-up, judge the open findings and what changed because of them. Report
   something new only if it is a blocker. Say for each earlier finding whether it is resolved.
 
-Apply project severity to every reachable path, including unchanged code. Keep each project
-blocker at that severity. Use the project's reply format and approval criteria when specified.
-
-By default, use `blocker` for a wrong or missing result or an assertion that catches no regression.
+Apply severity to every reachable path, including unchanged code. Use `blocker` for a wrong or missing result or an assertion that catches no regression.
 Use `should` for other defects people will encounter and `nit` for minor issues. A false claim or a
 term that misleads is a `should`. Wording that only reads badly is a `nit`.
 
-The default reply gives one line per finding, `[severity] file:line problem. Fix: smallest correction`.
+The reply gives one line per finding, `[severity] file:line problem. Fix: smallest correction`.
 List gaps. End with `VERDICT: CHANGES` for an open blocker or `should`, otherwise `VERDICT: APPROVE`.

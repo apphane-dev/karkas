@@ -21,7 +21,7 @@ Write `skills/verify-app/SKILL.md`. Describe the test environment, sample sign-i
 source = "path:skills/verify-app"
 ```
 
-Run `mise install` and `mise skills sync`. Inspect the installed copy. Link the skill from **Verification** in `KARKAS.md`.
+Run `mise install` and `mise skills sync`. Inspect the installed copy. Link the skill from `AGENTS.md`.
 
 ## Skills from npm packages
 
@@ -36,7 +36,7 @@ In each new clone or worktree, run `mise skills sync` after you install the pack
 
 ## Specialist reviews
 
-Choose specialists for the areas that carry risk. A change to public summaries may need a privacy review. A dialog needs keyboard and focus checks. Record the trigger, scope, severity and when to follow up in **Review**. Check delegation permissions before starting another agent.
+Choose specialists for the areas that carry risk. A change to public summaries may need a privacy review. A dialog needs keyboard and focus checks. Record the trigger, scope, severity and when to follow up in `AGENTS.md`. Check delegation permissions before starting another agent.
 
 ## Contribution process
 

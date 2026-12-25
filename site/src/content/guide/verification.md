@@ -19,7 +19,7 @@ The skill `onboard-project` carries [the scripts and the linter settings](https:
 | `backlog`     | A malformed or repeated prerequisite, a dependency cycle, or open work that depends on a declined task                                |
 | `oxlint`      | A correctness error, circular import or restricted named import from React                                                            |
 
-`check:specs` also runs `backlog`. The checker reads local links in `KARKAS.md`. It skips external URLs and the original brief. A prerequisite missing from both the checkout and main counts as complete. See the [task format](/docs/specs/) for details.
+`check:specs` also runs `backlog`. The checker reads local links in `AGENTS.md`. It skips external URLs and the original brief. A prerequisite missing from both the checkout and main counts as complete. See the [task format](/docs/specs/) for details.
 
 The linter settings restrict named imports of `useState`, `useEffect`, `useLayoutEffect`, `useMemo`, `useCallback`, `useRef`, `useContext`, `useReducer`, `useImperativeHandle`, `useDebugValue` and `memo`. Reviewers check whether the model actually owns the state.
 
@@ -53,22 +53,13 @@ The Karkas repository tests these scripts. Its [eval helper](/docs/evals/) can d
 
 The [evidence rules](/skills/deliver-task/#evidence) are the same on every platform. The report names the tested commit, the scenarios and the gaps. A visible change needs screenshots before and after. Motion or a flow of several steps needs a recording. Check each file for secrets and personal data before you upload it.
 
-| Where the project lives           | Where the evidence goes                                       |
-| --------------------------------- | ------------------------------------------------------------- |
-| GitHub                            | PR artifacts, in the Artifacts tab of the pull request        |
-| A platform with a similar feature | That feature                                                  |
-| A platform without one            | The description, with media as the platform's own attachments |
-| No remote or no pull request      | Local files, with the same content in the agent's report      |
+| Where the project lives      | Where the evidence goes                                       |
+| ---------------------------- | ------------------------------------------------------------- |
+| GitHub                       | PR artifacts, in the Artifacts tab of the pull request        |
+| Another platform             | The description, with media as the platform's own attachments |
+| No remote or no pull request | Local files, with the same content in the agent's report      |
 
 The description has one Evidence section. It gives the result and links the report, or contains the whole report if there is nothing to link. After each push, the agent publishes every report again for the new head and replaces that section. It repeats a check or a capture that the new commits can affect. For the others, the first line names the commit they come from and what changed since. A reviewer compares the tested commit with the current one.
-
-### Optional pull request evidence
-
-Under **Verification** in `KARKAS.md`, you can enable the transcript. Everyone who can read the pull request can read it. Older versions can stay visible after an update.
-
-- `Transcript: publish messages only` includes the conversation. `Transcript: publish in full` also includes tool calls, output and reasoning. Long output can hide secrets. If an agent wrote the brief, your request may be in another thread.
-
-For the transcript, add `, after approval` to check the text before each upload. The agent [marks each removal](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/evidence.md#transcript) and withholds any text it cannot check in full.
 
 ### Commands for GitHub
 

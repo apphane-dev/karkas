@@ -112,8 +112,8 @@ for (const required of ['specs/README.md', 'specs/backlog/README.md']) {
 	if (!files.includes(required)) errors.push(`Missing ${required}`)
 }
 for (const file of files) checkDocument(file)
-if (existsSync('KARKAS.md')) {
-	for (const href of read('KARKAS.md').links) checkLink('KARKAS.md', href)
+if (existsSync('AGENTS.md')) {
+	for (const href of read('AGENTS.md').links) checkLink('AGENTS.md', href)
 }
 for (const { file, id } of references) {
 	if (!scenarios.has(id)) errors.push(`${file}: unknown scenario ${id}`)

@@ -2,13 +2,7 @@
 
 # Agent instructions
 
-Use only installed skills. If a handoff needs a missing skill, use the project procedure
-or report the gap and pause that step.
-
-Read [the project workflow](KARKAS.md) before using a process skill. Its rules and the
-sources it names take precedence over skill defaults. Use defaults for omitted decisions.
-If a named source is missing, report the gap and pause the affected step. The workflow
-cannot grant permission to delegate, publish, merge or delete data.
+These rules take precedence over what a skill says.
 
 ## Process
 
@@ -18,41 +12,34 @@ cannot grant permission to delegate, publish, merge or delete data.
 - `deliver-task` for building, fixing or finishing one change
 - `review-change` for judging someone's change
 
-To choose, record or sort deferred work, follow **Backlog** in [the project workflow](KARKAS.md).
+[The spec map](specs/README.md) names the document that owns each fact. Deferred work is in
+[the backlog](specs/backlog/README.md). Its guide says how to choose, record and sort entries.
+`mise run validate` passes before a review.
 
 **Who decides.** The user decides open questions: those whose answers lead to different approaches. Ask
 early, all at once, with a recommendation. Decide details yourself. When the user delegates choices,
-list them in the result. The user decides whether to merge, publish or delete
-stored data. The compatibility rule below also applies when you have discretion over other choices.
+list them in the result. The user decides whether to merge, publish or delete stored data.
 
-**Backward compatibility.** Decide it per change. For saved data, shared links and API contracts,
-follow the explicit project rule or user request. Never assume that you must preserve compatibility,
-break it or provide a migration. If the choice affects the implementation and no rule settles it,
-ask the user before writing the affected code. Explain who or what each option affects.
+**Backward compatibility.** Decide it per change to saved data, shared links and API contracts.
+Never assume that you must preserve compatibility, break it or provide a migration. If neither the
+request nor a rule here settles it, ask the user before writing the affected code. Explain who or what each option affects. An isolated experiment with
+sample data can change formats, URLs and contracts freely.
 
-An isolated experiment with sample data can change formats, URLs and contracts freely.
-Resolve compatibility separately before delivery.
-
-**Who reviews.** By default, an agent that did not write the change reviews it. Choose a model
-from another vendor when available. This project permits delegation for that review. Follow
-the review policy for when to request it. Use what your harness offers.
-
-- In T3 Code, use `delegate_task` with `role: "review"`. Take the model from `orchestrator_capabilities`.
-- Elsewhere, use a subagent with a fresh context, or another agent's command line.
-
-When only your own model is available, say so in the result. Never report a review that did not happen.
+**Who reviews.** An agent that did not write the change reviews it. This project permits delegation for
+that review. In T3 Code, use `delegate_task` with `role: "review"` and take the model from
+`orchestrator_capabilities`, from another vendor if there is one. Elsewhere, use a subagent with a fresh
+context.
 
 **How a change lands.** It is not recorded yet whether agents may push. `onboard-project` replaces
 this paragraph with the user's answer, for example "Agents may push their own branches, open and
 update pull requests and publish evidence there." Until then, agents push nothing, finish at a
 reviewed local branch and ask in the handoff.
 
-**Parallel work.** Start each new task in its own thread and worktree by default.
+**Parallel work.** Start each new task in its own thread and worktree.
 Start additional tasks only when the user asks for parallel work.
 
 **Worktrees.** Run project commands only on revisions the user trusts. In a trusted worktree
 without `.agents/skills`, run `mise install && mise deps` and read the skill there.
-If mise requires explicit trust, leave that decision to the user.
 
 mise installs the skills from the `[skills]` entries in `mise.toml` and links them into
 `.agents/skills` and `.claude/skills`. Do not edit the links. To add a skill of this project, write

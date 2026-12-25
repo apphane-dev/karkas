@@ -14,7 +14,7 @@ Looking for the earlier React starter with its demo app? It is in the branch
 
 - **Any stack.** An app that you already have keeps its package manager, commands and task format. In an empty
   repository the agent recommends a stack and waits for your choice.
-- **Your rules first.** `KARKAS.md` in your repository takes precedence over what a skill does by default.
+- **Your rules first.** `AGENTS.md` in your repository takes precedence over a skill.
 - **Skills in one lockfile.** They cover a change from the request to a reviewed pull request. An upgrade
   is a diff in `mise.lock` that you review.
 - **Plain files.** Specs and backlog entries are Markdown in Git. The scripts are copies that you own.
