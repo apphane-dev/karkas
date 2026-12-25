@@ -54,19 +54,20 @@ Apply only the choices in the request. Explain any missing prerequisite.
   Include the environments, sign-in with sample data, storage and service checks, and
   expected observations. Register it with mise using `source = "path:skills/verify-app"`
   under `[skills.verify-app]`. Link it from **Verification**. Check the installed copy.
-- **Skills in installed packages.** Look for `skills/*/SKILL.md` in the installed packages that the
-  project lists as dependencies. In the setup report, offer the skills that fit the project's work.
-  Say that each linked skill can add to the context at startup, and link only what the user chooses:
+- **Skills in installed packages.** After the package install in "Verify the setup", look for
+  `skills/*/SKILL.md` in the packages that the project lists as dependencies. In the setup report, offer the
+  skills that fit the project's work. Say that each linked skill can add to the context at startup, and link
+  only what the user chooses:
   - Under `[skills.<name>]` set `source = "node_modules:<package>"`. Add `path` if the skill is
-    outside `skills/<name>` in the package.
+    outside `skills/<name>` in the package. mise looks in `node_modules` beside the configuration and
+    above it. For a package installed only in a workspace, use the mise configuration of that
+    workspace and run the sync there.
   - The source needs mise 2026.12.17 or newer. Everybody on the project and its CI must upgrade first.
     Raise the project's `min_version` in the same change.
-  - Run `mise skills sync` after the package install, and put it in that order in the setup
-    instructions. mise does not notice an install by the package manager. If the project has
-    `[deps.skills]`, add `depends` with the name of the provider that installs the packages, such as
-    `depends = ["nub"]`. Otherwise the sync can run first and leave the skill out.
-  - A missing package only gives a warning. Check in a new clone that the link exists after the setup
-    commands.
+  - `mise skills sync` must follow the package install. If `[deps]` runs both, name the install
+    provider in `[deps.skills]`, such as `depends = ["nub"]`. Otherwise put the two commands in that order
+    in the setup instructions.
+  - A missing package only gives a warning, so check the link in a new clone.
 - **Worktree actions.** In T3 Code, use Worktree mode and the project's `t3.json`
   actions. For a custom app, map Prepare, App, Test and Validate to existing commands.
   Keep setup manual. Review the checkout before trusting and running it.
