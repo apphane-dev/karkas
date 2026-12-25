@@ -49,9 +49,9 @@ agents only when the user asks for them.
 **Publication.** The site publishes itself from `main` after the tests pass, so a merge also publishes it.
 Publish by hand or from another branch only when the user explicitly asks for that publication.
 
-**Backward compatibility.** Skills also run in projects that installed an earlier version, so follow
-[the publishing rule](docs/workflow.md#publish-a-change-to-the-skills). For anything else, ask
-before you write code that depends on the answer.
+**Backward compatibility.** Until the user says that others use Karkas, assume that only the user does.
+Change formats, names and commands without compatibility code or migration. Say in the pull request
+what to do in a project that already uses them.
 
 **Scope of the product.** Karkas does not run agents. Design for a person who works in T3 Code and
 keep the skills usable in other harnesses. Some choices are deliberately
