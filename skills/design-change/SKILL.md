@@ -8,8 +8,8 @@ description: Use before the first code edit of any change to what the app shows,
 Answer the questions below and show the answers. It takes a few sentences for a small change
 and every question for a new screen.
 
-Skip it for a fix that restores specified behaviour without new states or steps, and for a technical
-change that a person using the app cannot notice.
+Skip it when a fix restores specified behaviour without adding states or steps, or when a
+technical change is invisible to a person using the app.
 
 ## Questions
 
@@ -26,8 +26,8 @@ Use the [design questions](references/questions.md) for product, interface and c
 Identify the user, states, owners and compatibility decision before implementation.
 
 Specs describe earlier choices and tell you what else to update. When the request differs from one,
-follow the request, update the spec in the same change and say which choice it replaces. A spec that
-does not exist yet does not block the change.
+follow the request, update the spec in the same change and say which choice it replaces. You can
+start before a spec exists.
 
 ## An open question
 
@@ -37,8 +37,8 @@ choose it and move on.
 
 - **The user decides open questions.** Ask before you write code that depends on the answer. The
   message must make sense without the rest of the conversation: the goal, what you found, each
-  approach with its result and cost, your recommendation. Offer an experiment when the
-  approaches cannot be compared without trying them. Start the project's trial process
+  approach with its result and cost, your recommendation. Offer an experiment when
+  comparing the approaches requires trying them. Start the project's trial process
   (default `experiment`) only if the user accepts. Pause delivery until the user asks to build
   the chosen approach.
 - **The user told you to decide.** Choose within the project rules and list the choice in the

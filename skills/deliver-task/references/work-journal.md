@@ -125,6 +125,6 @@ changes it.
 - **You hear a decision, but another agent has the journal.** Pass it the person's words, the full SHA and
   the day. Do not pass your thread.
 - **`.var/` was deleted.** Record the events again from your own messages.
-- **No journal or no ignored `.var/`.** Do not invent events or overwrite a valid
+- **The journal is missing, or Git does not ignore `.var/`.** Do not invent events or overwrite a valid
   snapshot. If the project enabled publication of the snapshot, write the summary by hand. Say what
   is missing and whether a published decision still applies.

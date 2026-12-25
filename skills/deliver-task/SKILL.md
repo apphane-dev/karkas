@@ -117,8 +117,8 @@ each review comment against the current commit.
 - After three follow-up pushes that still need another fix, stop and explain why.
 
 Then read the live pull request. It is ready when it is open, up to date with its base and mergeable,
-its required checks pass, an independent reviewer approved it and no review that the host requires is
-missing. Do not wait for a person's review.
+its required checks pass, an independent reviewer approved it and every review that the host requires is
+in. Do not wait for a person's review.
 
 Stop there. Report the link, the head commit, any changes since the last reviewed commit and one
 state: ready, waiting for a named person, or blocked by a named problem. Say so if the project has

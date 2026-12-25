@@ -9,8 +9,8 @@ What the app must do and why. Agents and people read this before they change the
 the same pull request as the code.
 
 This is not spec-driven development. A request drives the work, and the specs record what was agreed.
-Nothing is generated from them. A spec that says something else, or does not exist yet, does not block
-a change.
+Nothing is generated from them. You can start a change before its spec exists, or when the
+spec says something else.
 
 | Document                        | Owns                                                                       |
 | ------------------------------- | -------------------------------------------------------------------------- |
