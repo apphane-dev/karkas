@@ -27,6 +27,8 @@ outside the site: the shared project scripts, `checks/` and `evals/`.
 
 ## Set up a clone
 
+`min_version` in `mise.toml` names the oldest mise that can read the configuration.
+
 The root mise config uses `[deps]`, so it needs the experimental setting:
 
 ```bash
@@ -35,8 +37,8 @@ cd karkas
 mise settings experimental=true
 mise trust
 mise install
-mise skills sync
 nub install
+mise skills sync
 nub exec --cwd site playwright install chromium
 ```
 
@@ -145,10 +147,13 @@ branch, so a merge publishes them. See [Workflow](workflow.md).
 
 - The process skills come from `skills/` in the same checkout. An edit applies at once, and `mise.lock`
   does not list them.
-- `mise install` fetches the third-party skills and locks their commits in `mise.lock`.
+- `mise install` fetches the skills from other repositories and locks their commits in `mise.lock`.
+- `fallow` comes from the installed npm package. `pnpm-lock.yaml` sets its version, and `mise.lock` does not
+  list it.
 
-Run `mise skills sync` at the root to link both kinds into `.agents/skills/` and `.claude/skills/`. The
-first `mise run` also triggers this step through `deps.skills`. Both directories are gitignored.
+After the package install, run `mise skills sync` at the root to link them all into `.agents/skills/` and
+`.claude/skills/`. The first `mise run` also triggers this step through `deps.skills`, which waits for
+`deps.nub`. Both directories are gitignored.
 
 `mise run skills:update` updates the locked commits and refreshes the links. `mise run lint:skills` fails
 when the lockfile is stale. It runs in `hk check`, before a push and in CI.

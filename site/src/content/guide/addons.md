@@ -23,6 +23,17 @@ source = "path:skills/verify-app"
 
 Run `mise install` and `mise skills sync`. Inspect the installed copy. Link the skill from **Verification** in `KARKAS.md`.
 
+## Skills from npm packages
+
+Some npm packages ship skills for agents. mise can link one from `node_modules`, so the skill matches the installed version of the package. Ask the onboarding skill which of your packages have one. Choose only what your work needs, because each linked skill can add to the context at the start of a thread.
+
+```toml
+[skills.fallow]
+source = "node_modules:fallow"
+```
+
+In each new clone or worktree, run `mise skills sync` after you install the packages.
+
 ## Specialist reviews
 
 Choose specialists for the areas that carry risk. A change to public summaries may need a privacy review. A dialog needs keyboard and focus checks. Record the trigger, scope, severity and when to follow up in **Review**. Check delegation permissions before starting another agent.

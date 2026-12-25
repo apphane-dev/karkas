@@ -1,4 +1,4 @@
-min_version = "2026.12.9" # required for `frontmatter_remove` on a skill
+min_version = "2026.12.17" # required for the skill source `node_modules:`
 
 [tools]
 "npm:@nubjs/nub" = "0.11.5"

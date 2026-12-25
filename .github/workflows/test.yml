@@ -28,6 +28,7 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
+          min_version: 2026.12.17
           install: true
           # Child configs use `vars.repo_root`, which `mise install --monorepo` cannot resolve.
           monorepo: false
