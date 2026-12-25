@@ -15,8 +15,8 @@ When work finds a defect or a gap in a dependency, the agent prefers a fix there
 
 A local workaround names the upstream reference and says when to remove it.
 
-This belongs in several skills: `deliver-task` when a workaround appears, `review-change` when a workaround has no
-upstream reference, and `improve-process`. Change them together, with their Russian pages.
+This belongs in two skills: `deliver-task` when a workaround appears and `review-change` when a workaround has no
+upstream reference. Change them together, with their Russian pages.
 
 Decide first: do we track an open contribution as an entry with `next: signal` that asks to remove the workaround after
 a release? Recommended: yes. The backlog has that value already, and nothing else would remind anyone.

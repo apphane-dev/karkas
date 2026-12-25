@@ -21,8 +21,7 @@ spec says something else.
 | `decisions/<slug>.md`           | a choice that is expensive to reverse and looks strange without its reason |
 | [`backlog/`](backlog/README.md) | deferred work, including future plans                                      |
 
-A document exists once there is something to say in it. The skill `shape-product` writes the first
-`product.md` and `design.md` from a brief. Without them, a change starts the document it needs.
+A document exists once there is something to say in it. A change starts the document it needs.
 
 - Each fact has one owner. Other documents link to it.
 - A plan in `changes/` lasts until its final part ships. The parts that nobody builds yet are in the

@@ -16,7 +16,7 @@ and summarize the startup and invocation deltas. Repeat for a new head.
 
 [The command](context.mjs) counts each input separately with the pinned development tokenizer.
 It models a fresh project with all process skills. A catalogue row looks like
-`- accept-app: (file: /project/.agents/skills/accept-app/SKILL.md)` plus a newline.
+`- deliver-task: (file: /project/.agents/skills/deliver-task/SKILL.md)` plus a newline.
 The fixed path removes worktree name variance. Add the shipped AGENTS.md and one fixed
 task. A harness can also send descriptions, wrappers, tool definitions and personal rules.
 The estimate cannot tell you their cost or predict cache hits.
@@ -30,7 +30,7 @@ Root AGENTS.md describes a separate factory checkout.
 
 With authorization, use an app server that reports per-request usage. Keep the executable,
 model, reasoning effort, tier, user configuration, permissions and path fixed. In a disposable
-Git root write the shipped AGENTS.md and KARKAS.md and the twelve entry files under
+Git root write the shipped AGENTS.md and KARKAS.md and the entry files under
 `.agents/skills/` from one commit. Repeat at the same path for the other commit.
 
 1. Start a fresh server and ephemeral read-only thread for each run. Confirm the resolved

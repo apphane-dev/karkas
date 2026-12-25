@@ -14,13 +14,13 @@ In spec-driven development (SDD) you write a detailed spec first, and the agent 
 - **Nothing is generated from a spec.** Editing `product.md` does not change the app. The file has rules and scenarios, with no code or build steps in it.
 - **A spec cannot refuse a change.** It records earlier choices and shows what else to update. If you now want something else, the agent changes the spec too.
 
-A new product does start with specs. [Shape product](/skills/shape-product/) turns a brief into short first versions, because it is cheaper to correct a sentence than an app. They describe the app, including agreed parts that are still in the backlog. After that, each change updates them.
+In a new product the first change starts the specs. They describe the app, including agreed parts that are still in the backlog. After that, each change updates them.
 
 ### Why we work this way
 
 - **You learn details by building.** A long spec written before the code is full of guesses that look like decisions. When two ways to share a note are hard to compare on paper, [try both](/skills/experiment/) and write down the one you chose.
 - **Two full descriptions drift apart.** If the spec repeats what the code already says, someone has to keep both correct. We keep what the code cannot tell you: the rule, the scenario and the reason for a costly decision.
-- **A spec proves nothing.** `mise run check:specs` finds broken links and unknown scenarios. It cannot tell whether the app does what the text says. Browser scenarios, review and [accept-app](/skills/accept-app/) check the app itself.
+- **A spec proves nothing.** `mise run check:specs` finds broken links and unknown scenarios. It cannot tell whether the app does what the text says. Browser scenarios and [review](/skills/review-change/) check the app itself.
 
 Plans and backlog entries are temporary. The change that does the work deletes them.
 
@@ -68,9 +68,9 @@ You rarely write an entry yourself. The agent adds one, and tells you about it, 
 - you say "later";
 - an idea first needs your choice, a measurement or an event;
 - you say no to an idea that will come up again;
-- a [new product](/skills/shape-product/) or a [large change](/skills/plan-delivery/) has parts that nobody is doing yet.
+- a new product or a large change has parts that nobody is doing yet.
 
-During a review or an audit the agent only proposes an entry and waits for your answer. An entry does not reserve work for anyone. Git shows who is doing what.
+During a review the agent only proposes an entry and waits for your answer. An entry does not reserve work for anyone. Git shows who is doing what.
 
 The file goes away in the change that does the work, or when its reason no longer helps anyone.
 

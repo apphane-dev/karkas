@@ -87,8 +87,8 @@ export function parts(lang?: string) {
 			name: t("Skills", "Навыки"),
 			short: t("Skills", "Навыки"),
 			what: t(
-				"Twelve instructions, from shaping a product to testing the finished app. The agent opens the one that matches your request.",
-				"Двенадцать инструкций, от первой идеи до приёмки. Агент открывает ту, что подходит к вашему запросу.",
+				"Instructions for one kind of work each, such as building a change or reviewing it. The agent opens the one that matches your request.",
+				"Инструкции, каждая для своей работы: сделать изменение, проверить его. Агент открывает ту, что подходит к вашему запросу.",
 			),
 			without: t(
 				"You explain how to deliver a task. Tomorrow, in a new chat, you explain it again.",
@@ -101,7 +101,7 @@ export function parts(lang?: string) {
 				"Строка из навыка, по которому агент делает задачу: не отключать правила и не пропускать тесты.",
 			),
 			href: prefix + "/skills/",
-			link: t("Read all twelve", "Прочитать все двенадцать"),
+			link: t("Read the skills", "Прочитать навыки"),
 		},
 		{
 			id: "checks",

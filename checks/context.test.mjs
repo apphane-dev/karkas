@@ -5,22 +5,15 @@ import { measure, report } from '../evals/context.mjs'
 test('startup counts the shipped instructions, catalogue and one task', () => {
 	const { skills, startup, references } = measure('HEAD')
 	assert.deepEqual(Object.keys(skills), [
-		'accept-app',
-		'audit-product',
-		'coordinate-work',
 		'deliver-task',
 		'design-change',
 		'experiment',
-		'improve-process',
-		'manage-backlog',
 		'onboard-project',
-		'plan-delivery',
 		'review-change',
-		'shape-product',
 	])
 	assert.equal(startup.Task, 9)
-	assert.equal(startup['Skill catalogue'], 253)
-	assert.equal(startup['Estimated startup'], startup['Project AGENTS.md'] + 262)
+	assert.equal(startup['Skill catalogue'], 103)
+	assert.equal(startup['Estimated startup'], startup['Project AGENTS.md'] + 112)
 	assert.equal(skills['deliver-task'][0], 22)
 	assert.ok(skills['deliver-task'][1] > 0)
 	assert.ok(references['deliver-task/evidence.md'] > 0)

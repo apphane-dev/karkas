@@ -76,6 +76,6 @@ On GitHub, the agent uses the `gh pr-artifact` extension, which is in preview. T
 
 ## Test the product
 
-Use [accept-app](/skills/accept-app/) for product acceptance. List the scenarios you ran, observations, sample data, real services and gaps. Reload after saving. Advance the browser clock for date changes. Check a narrow screen and keyboard navigation. A successful build alone cannot tell you whether the app restored the right note.
+Run the product scenarios in the built app. List the scenarios you ran, observations, sample data, real services and gaps. Reload after saving. Advance the browser clock for date changes. Check a narrow screen and keyboard navigation. A successful build alone cannot tell you whether the app restored the right note.
 
 Scroll partway down the page. Switch between short and long explanations and reset the choice. Repeat with the keyboard. Compare the scroll position and the next heading before, during and after each action. [Cumulative Layout Shift (CLS)](https://web.dev/articles/cls) can exclude shifts within 500 ms of a click or keypress.

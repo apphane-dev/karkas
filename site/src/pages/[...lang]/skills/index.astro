@@ -5,7 +5,7 @@ import { indexPaths, locale } from "../../../lib/i18n";
 
 export const getStaticPaths = indexPaths;
 const { t } = locale(Astro.params.lang);
-const title = t("Twelve skills", "Двенадцать навыков");
+const title = t("Skills", "Навыки");
 const summary = t(
 	"A skill is a page of instructions that the agent opens when your request matches it. These are the files your project installs, word for word.",
 	"Навык — это страница инструкций. Агент открывает её, когда она подходит к вашему запросу. В проект ставятся английские оригиналы, здесь их перевод.",

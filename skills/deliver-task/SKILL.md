@@ -9,8 +9,10 @@ Read the project root's `KARKAS.md` if present. Follow its four sections and the
 they name. Use the defaults below only for decisions the project leaves open. If a named
 source is unavailable, report it and pause the affected step. The file grants no permissions.
 
-Deliver one change per pull request. Use **Specs** for larger changes
-(default `plan-delivery`) and trials (default `experiment`).
+Deliver one change per pull request. If a request is too large for one, split it into parts that
+each leave a usable app. Build the first and record the others in the backlog. If the project has
+no backlog, put in your report everything that these steps and the review would record there.
+Follow **Specs** for a plan, if the project keeps one, and for trials (default `experiment`).
 
 A request to build a change is a request to finish it. Unless the user sets an earlier end,
 continue through checks, review and, when permitted, the pull request and CI. At any step, ask
@@ -22,9 +24,9 @@ about open questions as `design-change` describes. Continue work that does not d
   own branch. If the request builds on specs or a plan that have not landed, start from their
   branch. Never work on main itself.
 - A request is enough to start. It needs no backlog entry, plan or spec first. Do not add an entry for it.
-- For "take the next task", follow "Choose work" in `manage-backlog`. For a backlog entry, read it
-  and check that its prerequisites are on main. If a decision or prerequisite blocks the work,
-  explain what it needs.
+- For "take the next task", run the project's backlog reader (default `mise run backlog`) on current
+  main. Take one ready entry and say why you chose it. For a backlog entry, read it and check that
+  its prerequisites are on main. If a decision or prerequisite blocks the work, explain what it needs.
 - Work from the brief you got. Do not
   read the thread that started you to look for more context. If a fact is missing, ask that agent for it.
 
@@ -48,8 +50,9 @@ procedure in place of the corresponding checks below. Identify which calls reach
 services, which used fixtures and what you could not verify. Keep logs and
 screenshots local until you publish them as "Evidence" below describes.
 
-Do not fix an unrelated defect here. Record it with `manage-backlog` on this branch.
-Real risks aside, do the same with a failure that you find and that lacks a plausible cause.
+Do not fix an unrelated defect here. Record it in the backlog on this branch, as the project's
+guide describes (default `specs/backlog/README.md`). Real risks aside, do the same with a failure
+that you find and that lacks a plausible cause.
 
 1. Build the path from the source of the content or data to the visible result in each locale.
    Include the states from the design.
@@ -64,8 +67,8 @@ Real risks aside, do the same with a failure that you find and that lacks a plau
 4. Remove what the change makes unused. Reread the changed comments, documents and UI copy
    against the project's writing rules (default "Writing" in `AGENTS.md`).
 5. If the change completes a backlog entry, close it under **Backlog**. By default, remove its file
-   in the same change. For the last part of a plan, close the plan under **Specs** (default
-   "Finish the change" in `plan-delivery`).
+   in the same change. For the last part of a plan, run its combined scenario and close
+   the plan under **Specs**. By default, remove the plan.
 6. Run the required checks (default `mise run validate`) and fix the failures that this change
    caused. For any other failure, show that the base fails too and report it. Never disable
    a rule, lower a threshold or skip a test to pass. When a check is wrong for this project,

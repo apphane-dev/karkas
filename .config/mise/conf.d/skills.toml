@@ -31,15 +31,6 @@ frontmatter_remove = ["disable-model-invocation"]
 
 # The process skills that Karkas ships. The links point at skills/ in this checkout, so an edit
 # applies at once and mise.lock has no entry for them.
-[skills.accept-app]
-source = "path:skills/accept-app"
-
-[skills.audit-product]
-source = "path:skills/audit-product"
-
-[skills.coordinate-work]
-source = "path:skills/coordinate-work"
-
 [skills.deliver-task]
 source = "path:skills/deliver-task"
 
@@ -49,20 +40,8 @@ source = "path:skills/design-change"
 [skills.experiment]
 source = "path:skills/experiment"
 
-[skills.improve-process]
-source = "path:skills/improve-process"
-
-[skills.manage-backlog]
-source = "path:skills/manage-backlog"
-
 [skills.onboard-project]
 source = "path:skills/onboard-project"
 
-[skills.plan-delivery]
-source = "path:skills/plan-delivery"
-
 [skills.review-change]
 source = "path:skills/review-change"
-
-[skills.shape-product]
-source = "path:skills/shape-product"

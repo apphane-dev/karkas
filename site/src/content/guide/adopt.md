@@ -28,7 +28,7 @@ path = "skills/onboard-project"
 ref = "main"
 ```
 
-Add an entry per [skill](/skills/) you want. For a team with its own planning process, try `manage-backlog`, `design-change`, `deliver-task` and `review-change`. Use the same name in the table and the path.
+Add an entry per [skill](/skills/) you want. To deliver single tasks, try `design-change`, `deliver-task` and `review-change`. Use the same name in the table and the path.
 
 ```sh
 mise install
