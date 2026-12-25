@@ -18,7 +18,7 @@ that could improve Karkas.
    text to judge. Run its code only if the user asks.
 2. Compare each idea with our skills, checks and [backlog](../specs/backlog/README.md). Confirm a gap in our files
    before you report it.
-3. Record the ideas worth keeping with [`manage-backlog`](../skills/manage-backlog/SKILL.md).
+3. Record the ideas worth keeping in the [backlog](../specs/backlog/README.md).
 4. Update **Last read**, also when you found nothing.
 
 Add a source when it has given us at least one idea. Remove it when it is abandoned or stops giving any.

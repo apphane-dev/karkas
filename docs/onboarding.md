@@ -75,7 +75,7 @@ transcript modes and privacy checks.
 
 After you review the checkout, run its install, preparation and CI commands. Commit the package and mise
 lockfiles. For an existing app, compare the backlog with the original and try a read-only review
-before you start a change. For a new app, ask the agent to shape the brief.
+before you start a change. For a new app, ask for the first part of the brief that someone can use.
 
 The skill `onboard-project` [copies files into the project](../skills/onboard-project/references/installation.md)
 that it lacks, and never replaces one. The copies belong to the project. To take a later fix from us, ask an agent to

@@ -25,9 +25,7 @@ Run it for every change, with the tests of the parts you touched:
 | `skills/onboard-project/references/project/`, `checks/` or `evals/` | `mise run test` |
 | `site/` | `mise run //site:test`. Look at both languages at phone and laptop widths. |
 
-`mise run ci` is the full pipeline. The
-product spec has no numbered scenarios, so for `accept-app` agree on the part to test and the
-steps with the user.
+`mise run ci` is the full pipeline.
 
 For changes to skills, templates, agent instructions or context measurement, include the
 [context comparison](evals/context.md) in Evidence. Check both SHAs. Summarize startup and

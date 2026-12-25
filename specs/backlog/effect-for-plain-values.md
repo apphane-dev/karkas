@@ -30,4 +30,4 @@ Decide first:
 - How much may it add to the bundle? Measure the first use.
 - Which part can a linter check, for example `Match` in place of an `else if` chain?
 
-This is too large for one change. Start with the rule and one real use, then plan the rest with `plan-delivery`.
+This is too large for one change. Start with the rule and one real use, then put the rest in the backlog.

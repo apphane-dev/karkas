@@ -49,4 +49,4 @@ To check the result, go to the worktree where the agent worked. Run the command 
 
 ## Start a feature
 
-Say what you want, for example “People should be able to share a note.” The agent starts from that. For a new product with a brief, or to rethink the whole app, begin with “Shape the product from the brief.” Keep each new task in a fresh thread and worktree. See [daily work](/docs/workflow/) for a complete example.
+Say what you want, for example “People should be able to share a note.” The agent starts from that. For a new product, put the brief in the repository and ask for the first part that someone can use. Keep each new task in a fresh thread and worktree. See [daily work](/docs/workflow/) for a complete example.

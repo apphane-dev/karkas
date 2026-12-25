@@ -6,23 +6,11 @@ part: work
 summary: Follow one example, a weekly planner, from a request to a tested change. Start at the step that matches the request.
 ---
 
-## Shape the product
-
-“Build a weekly planner that keeps my work on this device.”
-
-[Shape product](/skills/shape-product/) turns a brief into a glossary, rules, scenarios and design. The parts that nobody builds yet go into the backlog. The agent groups open choices that change the approach. If you ask it to decide, check its assumptions. Keep the original brief intact.
-
 ## Compare options
 
 “Show me two ways to send my plan for the week to a friend.”
 
 [Experiment](/skills/experiment/) uses isolated sample data. Try text and a file with the same plan. Check how a recipient reads the result. A trial ends with observations and a recommendation. Choose a direction before requesting delivery.
-
-## Split work that needs several changes
-
-“Plan backup and restore in separate pull requests.”
-
-[Plan delivery](/skills/plan-delivery/) records the order and combined acceptance scenario. Export can ship first. Import depends on the format. If you say “build the export now”, the work starts at once and only the import waits in the backlog. A single pull request needs no plan. [Manage backlog](/skills/manage-backlog/) keeps the backlog current. [Coordinate work](/skills/coordinate-work/) checks dependencies, active branches and shared files. It recommends work. Request parallel work explicitly if needed.
 
 ## Deliver one result
 
@@ -32,10 +20,12 @@ You can start right here. No spec, plan or backlog entry has to exist first. Use
 
 Asking for the export means asking for a finished export. The agent fixes what a reviewer finds and asks again. If your project lets agents push, it opens a pull request, waits for CI and repairs what its change broke. You get the link and one state: ready, waiting for a person, or blocked by a named problem.
 
-## Review and accept
+## Work in several parts
 
-[Review change](/skills/review-change/) traces the affected paths and reports consequences. [Accept app](/skills/accept-app/) runs the product scenarios against the built app. For the final import task, export the plan for a week and restore it into an empty planner. Compare the dates, order and content. Close the plan with the final change. The user decides when to merge.
+“Add backup and restore.”
 
-## Maintain the project
+One pull request holds one change. Export can ship first. Import depends on its format. The agent builds the export and puts the import in the backlog. After you merge, ask “What can start now?” It reads the backlog on current main and recommends an entry that is ready. Request parallel work explicitly if needed.
 
-Ask [audit product](/skills/audit-product/) to check a class of defects across screens. For example, look for controls that move when data arrives. Use [improve process](/skills/improve-process/) when the same mistake recurs. Try the proposed rule on the original task and an unrelated control.
+## Review the result
+
+[Review change](/skills/review-change/) traces the affected paths and reports consequences. Try the result yourself too. For the import, export the plan for a week and restore it into an empty planner. Compare the dates, order and content. The user decides when to merge.

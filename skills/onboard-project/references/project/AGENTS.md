@@ -13,17 +13,10 @@ cannot grant permission to delegate, publish, merge or delete data.
 ## Process
 
 - `onboard-project` for setting up the project or choosing optional tools
-- `shape-product` for turning a brief or an app idea into the first specs
 - `design-change` for a change to what the app shows or does
 - `experiment` for trying alternatives before choosing one
-- `plan-delivery` for dividing a change into several pull requests
-- `coordinate-work` for organizing work or checking several branches
 - `deliver-task` for building, fixing or finishing one change
-- `manage-backlog` for choosing, recording or sorting deferred work
 - `review-change` for judging someone's change
-- `accept-app` for testing the whole app against the spec
-- `audit-product` for checking existing code and screens for a class of issues
-- `improve-process` for investigating repeated agent mistakes
 
 **Who decides.** The user decides open questions: those whose answers lead to different approaches. Ask
 early, all at once, with a recommendation. Decide details yourself. When the user delegates choices,

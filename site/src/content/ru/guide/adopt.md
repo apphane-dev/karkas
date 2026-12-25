@@ -28,7 +28,7 @@ path = "skills/onboard-project"
 ref = "main"
 ```
 
-Добавьте раздел для каждого нужного [навыка](/ru/skills/). Используйте одно имя в заголовке и в пути. Если команда сама планирует работу, попробуйте `manage-backlog`, `design-change`, `deliver-task` и `review-change`.
+Добавьте раздел для каждого нужного [навыка](/ru/skills/). Используйте одно имя в заголовке и в пути. Чтобы выполнять отдельные задачи, хватит `design-change`, `deliver-task` и `review-change`.
 
 ```sh
 mise install

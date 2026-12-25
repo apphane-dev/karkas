@@ -6,7 +6,7 @@ added: 2026-12-25
 
 # Acceptance should catch unintended scroll and layout jumps during interaction
 
-A Playwright helper for `accept-app` could track scroll position and the positions of the target
+A Playwright helper for checks in the running app could track scroll position and the positions of the target
 and nearby content before, during and after real user input. Observe would flag suspicious movement.
 Assert would check explicit expectations and allow intended changes.
 

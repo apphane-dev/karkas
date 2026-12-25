@@ -73,5 +73,4 @@ In the setup report, mention once that the user can enable the transcript
 for pull requests under **Verification** in `KARKAS.md`. Do not ask for a decision. It is off by
 default. Keep an existing setting unless the user requests a change.
 
-Start product work only when requested. Use `shape-product` for a new brief and
-`deliver-task` for an implementation request.
+Start product work only when requested, with `deliver-task`.

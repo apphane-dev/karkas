@@ -53,12 +53,12 @@ Use the project procedure if the sibling is absent. Report an unmet prerequisite
 | --- | --- |
 | Permissions and routing | Project AGENTS.md |
 | Project settings and overrides | Project KARKAS.md |
-| First specs, one interaction, disposable variants | `shape-product`, `design-change`, `experiment` respectively |
-| Entry format and fields | Project backlog README and reader. `manage-backlog` handles consent, selection and unproven failures |
-| Plan and closure | `plan-delivery`. `coordinate-work` checks live branches and passes decisions |
+| One interaction, disposable variants | `design-change`, `experiment` respectively |
+| Entry format, when to add an entry, unproven failures | Project backlog README and reader |
+| Splitting a request, closing a plan | `deliver-task` |
 | Report content and publication | [Evidence](../skills/deliver-task/references/evidence.md), [platform commands](../skills/deliver-task/references/github-pr-artifacts.md) |
-| Observations and judgment | `accept-app` collects results, `review-change` assesses proof, `audit-product` checks recurring problems |
-| Setup and corrections | `onboard-project` adapts copies. `improve-process` tests a correction at its source |
+| Observations and judgment | `deliver-task` collects results, `review-change` assesses them |
+| Setup | `onboard-project` adapts copies |
 
 Update the Russian entry and its digest together. English pages render the entry.
 Explain choices and outcomes in both guides. Keep test expectations independent of
@@ -90,14 +90,14 @@ ref = "main"
 ```
 
 For a smaller set, replace the wildcard entry with one entry per skill. For example,
-install `manage-backlog`, `design-change`, `deliver-task` and `review-change` to deliver
-single tasks with your own planning process. Add `onboard-project` if an agent should also add the missing files.
+install `design-change`, `deliver-task` and `review-change` to deliver single tasks. Add
+`onboard-project` if an agent should also add the missing files.
 Repeat this entry with each name and path.
 
 ```toml
-[skills.manage-backlog]
+[skills.deliver-task]
 source = "github:apphane-dev/karkas"
-path = "skills/manage-backlog"
+path = "skills/deliver-task"
 ref = "main"
 ```
 
@@ -116,7 +116,7 @@ minimum_release_age_excludes = ["github:apphane-dev/karkas"]
 ```
 
 mise asks the GitHub API for the newest commit, and GitHub allows 60 anonymous requests an hour from one address.
-A first install of our twelve skills made one request. With the UX skills from
+A first install of our skills made one request. With the UX skills from
 [our `mise.toml`](../skills/onboard-project/references/project/mise.toml) it made 26. An install from a committed
 lockfile made none. If an install fails with `403` from `api.github.com`, set `GITHUB_TOKEN` or wait an hour.
 
@@ -181,13 +181,12 @@ and code. In Karkas the request drives the work, and the spec records what was a
 - **A spec does not block a change.** It records earlier choices and shows what else to update. When you want
   something else, the agent changes the spec too.
 
-A new product does start with short specs from the brief, because a sentence is cheaper to correct than an app.
-After that each change updates them.
+In a new product the first change starts the specs. After that each change updates them.
 
 We work this way for three reasons. A long spec written before the code is full of guesses that look like
 decisions. A spec that repeats the code drifts from it, so we keep only what the code cannot tell you: the rules,
-the scenarios and the reasons for costly decisions. And a spec proves nothing about the app. Browser scenarios,
-review and `accept-app` check the app itself.
+the scenarios and the reasons for costly decisions. And a spec proves nothing about the app. Browser scenarios
+and review check the app itself.
 
 ## Defaults
 
@@ -234,9 +233,8 @@ project wants another limit or a loop only on request.
 **Simplify the rule, not the code around it.** Agents answer a rare case with a mechanism, and the mechanism has
 rare cases of its own. When a rule costs more than a person gains from it, the rule changes.
 
-**Test the running app.** `accept-app` performs every scenario in the production build. For time-sensitive
-behaviour it also advances the browser clock. Scenarios can all pass while the page left open since Friday fails
-on Monday.
+**Test the running app.** The agent performs the scenarios at a laptop and a phone width, looks at the result
+and reloads after a change to stored data. A passing test does not show overlap or cut-off text.
 
 **A request to build is a request to finish.** The agent goes on through checks, review, the pull request and CI,
 because a branch that nobody followed to a green check leaves that work to you. It asks about open
@@ -264,28 +262,18 @@ Sharing a copy and editing together have different costs. The agent asks which r
 1. **"A copy. Let me try text and a file."** [Experiment](../skills/experiment/SKILL.md)
    gives you the same sample week in two previews. Try each on your phone. You can ask for
    another version without committing to delivery.
-2. **"Plan the file option."** [Plan delivery](../skills/plan-delivery/SKILL.md) checks main.
-   Exporting a readable file works on its own. Importing it into another planner needs the file
-   format. You asked only for a plan, so both go to the backlog, and the import entry names the
-   export entry in `after`. The plan describes how to verify the round trip. If you say "build the
-   export now", work starts at once and only the import gets an entry. A single PR needs no plan file.
-3. **"What can start now?"** [Coordinate work](../skills/coordinate-work/SKILL.md) checks
-   dependencies, active branches and shared files. It recommends work and waits. Ask it to
-   start work in parallel when you want more agents.
-4. **"Deliver the export."** [Deliver task](../skills/deliver-task/SKILL.md) starts on main
-   in a worktree and gets the affected areas reviewed. If agents may push, it opens a pull request
-   and stays with it until CI finishes. Then it reports the result. After you merge,
-   ask for an updated plan. The final delivery checks the round trip and removes the plan.
+2. **"Deliver the file option."** [Deliver task](../skills/deliver-task/SKILL.md) starts on main
+   in a worktree. Exporting a readable file works on its own. Importing it into another planner needs
+   the file format. The agent builds the export and records the import in the backlog. It gets the
+   affected areas reviewed. If agents may push, it opens a pull request and stays with it until CI
+   finishes. Then it reports the result.
+3. **"What can start now?"** After you merge, the agent runs `mise run backlog` on current main and
+   recommends a ready entry. Ask for parallel work when you want more agents.
 
 ### Maintain a project
 
-- Ask for a periodic [backlog check](../skills/manage-backlog/SKILL.md) to find waiting events
-  that have occurred. You can schedule that request in your agent tool.
-- Ask for an [audit](../skills/audit-product/SKILL.md) to find similar defects across the app.
-  For example, check whether controls move when late data arrives. Verify the affected screens
-  before assigning fixes.
-- Ask [why a review missed a defect](../skills/improve-process/SKILL.md) to test the rule
-  against the task that exposed the gap and a different task.
+Ask the agent to compare the backlog with current main from time to time. It finds entries whose
+question has an answer by now and events that have occurred. You can schedule that request in your agent tool.
 
 ### Try a change to the skills
 

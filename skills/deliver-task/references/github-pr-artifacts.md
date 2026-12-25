@@ -31,7 +31,6 @@ Use one Markdown artifact for each kind of content that you have.
 | ------------------- | ------------------------------------------------ |
 | `verification`      | Check results, scenarios and gaps                |
 | `visual-report`     | Screenshots before and after, recordings         |
-| `acceptance-report` | The table from `accept-app`                      |
 | `review-list`       | Review findings that do not fit the description  |
 | `transcript`        | The transcript, if the project keeps it          |
 

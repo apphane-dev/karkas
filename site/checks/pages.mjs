@@ -11,7 +11,6 @@ const ids = readdirSync("../skills", { withFileTypes: true })
 const read = (path) => readFileSync(path, "utf8");
 
 export function translations() {
-	assert.equal(ids.length, 12);
 	assert.deepEqual(
 		readdirSync("src/content/ru/skills").sort(),
 		ids.map((id) => id + ".md"),

@@ -15,7 +15,7 @@ The checks turned out to be the useful part, because an agent can run them too. 
 ## What is new
 
 - **Specs, a backlog and project rules.** They are files in your repository. An agent reads them before it changes anything. [This is not spec-driven development](/docs/specs/#this-is-not-spec-driven-development), and one sentence from you is enough to start.
-- **Twelve skills.** They cover the work [from a first idea to testing the finished app](/skills/), with a separate review in between.
+- **Skills.** They cover a change [from the request to a pull request](/skills/), with a separate review in between.
 - **Your own repository.** Paste a few settings and ask your agent for [the setup](/docs/setup/). It keeps the stack and commands you have. In an empty repository it [recommends a stack](/docs/stack/).
 
 ## What stayed

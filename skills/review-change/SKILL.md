@@ -79,8 +79,9 @@ invented or impossible to check through the app? Can each part ship in its propo
 - List a real defect unrelated to the change after the findings, as a proposed backlog entry. Say what
   a person sees, how to reproduce it, why it can wait and what would settle it. It counts for
   the verdict only if a project rule says so.
-- Real risks aside, propose a failure without a plausible cause as an unproven entry too, as "Record an
-  entry" in `manage-backlog` describes. Such an entry is never a `blocker` or a `should`.
+- Real risks aside, propose a failure without a plausible cause as an unproven entry too, as the
+  project's backlog guide describes (default `specs/backlog/README.md`). Such an entry is never a
+  `blocker` or a `should`.
 - Do not ask for unrelated work, for tests of unlikely cases, or for your own taste.
 - By default, in a follow-up, judge the open findings and what changed because of them. Report
   something new only if it is a blocker. Say for each earlier finding whether it is resolved.

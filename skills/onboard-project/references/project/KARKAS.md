@@ -15,12 +15,12 @@ To require consent for every new entry, say so here.
 
 Use the [spec map](specs/README.md) to find and update the owner of each fact.
 Keep domain terms and their translations in the [glossary](specs/README.md#glossary).
-Use `experiment` for trials and `plan-delivery` for changes that need several pull requests.
+Use `experiment` for trials.
 
 ## Verification
 
 Follow the [project checks](AGENTS.md) for this stack. Run `mise run validate` before
-review. For acceptance, use `accept-app` and report which scenarios you exercised.
+review.
 
 Evidence: not recorded yet. `onboard-project` replaces this line with the place where pull
 requests get their evidence. Until then, use "Where to publish" in `deliver-task/references/evidence.md` if installed.
