@@ -1,5 +1,5 @@
 ---
-# For teams comparing skill revisions.
+description: For teams comparing skill revisions.
 title: Evaluate the skills
 order: 12
 part: check

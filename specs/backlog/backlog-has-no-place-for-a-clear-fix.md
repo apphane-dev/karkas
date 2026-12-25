@@ -1,5 +1,4 @@
 ---
-# For maintainers deciding how to record defects with a known fix.
 worth: later
 next: decision
 added: 2026-12-24

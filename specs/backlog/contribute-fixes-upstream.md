@@ -1,5 +1,4 @@
 ---
-# For maintainers deciding how to handle dependency defects.
 worth: yes
 next: decision
 added: 2026-12-24

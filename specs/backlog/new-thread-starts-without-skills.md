@@ -1,5 +1,4 @@
 ---
-# For maintainers investigating skill discovery in a fresh worktree.
 worth: later
 next: decision
 added: 2026-12-24

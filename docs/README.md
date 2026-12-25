@@ -18,8 +18,8 @@ description: For reviewers comparing a report with the current pull request.
 ---
 ```
 
-Keep a single header. Skills use their trigger descriptions. Site collections and
-backlog entries keep their fields and use a comment inside the existing header.
+Keep a single header. Skills use their trigger descriptions. Site pages add
+`description` to their own fields. Backlog entries are exempt.
 Use a leading Markdown comment for agent instructions, imports and PR templates.
 Write it in the document's language. Check generated files and downloads too.
 Preserve project formats and verbatim user text.

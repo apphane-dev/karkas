@@ -1,5 +1,4 @@
 ---
-# For maintainers reducing what an agent reads to deliver one task.
 worth: later
 next: decision
 added: 2026-12-25

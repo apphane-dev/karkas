@@ -29,7 +29,7 @@ grep -q 'Uncommitted changes' "$root/choose/result.json"
 	mkdir -p specs/changes
 	printf '%s\n' '<!-- For developers planning backup and restore. -->' '# Backup and restore' > specs/changes/backup.md
 	for slug in backup restore; do
-		printf '%s\n' '---' '# For developers planning backup and restore.' 'worth: yes' 'next: ready' 'added: 2026-02-01' '---' "# $slug" > "specs/backlog/$slug.md"
+		printf '%s\n' '---' 'worth: yes' 'next: ready' 'added: 2026-02-01' '---' "# $slug" > "specs/backlog/$slug.md"
 	done
 	git add specs
 	git commit -qm 'Plan backup and restore'

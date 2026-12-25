@@ -139,8 +139,9 @@ its readers.
 UI copy and names in code. Avoid the synonyms it lists. Add a new domain term in the change that
 introduces it.
 
-**Documents.** Start Markdown files with the reader and when to use the file.
-Use the existing header or a comment when the format fixes the fields. Preserve verbatim requests.
+**Documents.** Start Markdown files with the reader and when to use the file,
+in the `description` field of the header. Use an HTML comment in a file that cannot have a header.
+Backlog entries are exempt. Preserve verbatim requests.
 Describe the app without history or comparison with earlier code. When code changes,
 correct the documents that describe it in the same change.
 

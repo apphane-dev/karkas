@@ -1,5 +1,5 @@
 ---
-# For teams installing Karkas for the first time.
+description: For teams installing Karkas for the first time.
 title: Set up a project
 summary: Copy two things, settings for mise and a request for your agent. This page runs nothing and saves nothing.
 order: 1
