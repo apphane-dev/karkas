@@ -32,7 +32,7 @@ A command decides whether the glossary is complete and free of contradictions. I
 | A marker without a table right below it, or a second marker                            | Whether a definition is clear and a needed term is missing                |
 | A missing column, a translation column without a language code, or a repeated language | Whether UI copy, specs and code use the terms and their translations      |
 | A row with too many or too few cells, an empty term, meaning or translation            | Whether a synonym to avoid is wrong in this sentence                      |
-| A term defined twice, or one translation for two terms in the same language            | Whether a comment explains a constraint or narrates the code              |
+| A term defined twice, or one translation for two terms in the same language            | Whether a comment is needed                                               |
 | A term that its own row tells people to avoid                                          | Whether a claim is true, and whether prose is concise and fits its reader |
 
 Each message gives the file, line and fix.

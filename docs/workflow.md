@@ -216,8 +216,8 @@ expensive to add to finished code.
 
 **Each change gives a usable result.** It can deliver a complete article or a form that saves a record.
 
-**Writing has rules in every stack.** `AGENTS.md` owns them. A comment explains a constraint or a decision.
-Prose states checked facts for a named reader. The product spec holds a [glossary](../skills/onboard-project/references/project/specs/README.md#glossary)
+**Writing has rules in every stack.** `AGENTS.md` owns them. Code has no comment by default, because a
+needless one does more harm than a missing one. Prose states checked facts for a named reader. The product spec holds a [glossary](../skills/onboard-project/references/project/specs/README.md#glossary)
 with one meaning per term, its preferred translations and the synonyms to avoid. `mise run check:specs` fails on an
 incomplete or contradictory entry. A reviewer judges comments, claims, tone and how the terms are used.
 
