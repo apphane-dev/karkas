@@ -11,6 +11,7 @@ prune = true
 # Not `auto_sync`: it would also link the skills into each project of the monorepo.
 [deps.skills]
 auto = true
+depends = ["nub"] # A sync before the package install leaves out the skills in node_modules.
 sources = [".config/mise/conf.d/skills.toml", "mise.lock"]
 outputs = [".agents/skills", ".claude/skills"]
 run = "mise skills sync"
@@ -26,6 +27,11 @@ source = "github:cursor/plugins"
 path = "pstack/skills/typescript-best-practices"
 ref = "main"
 frontmatter_remove = ["disable-model-invocation"]
+
+# From the installed npm package, so it matches the version in pnpm-lock.yaml and nothing is locked here.
+# The package also ships `fallow-setup`, which is for projects without Fallow.
+[skills.fallow]
+source = "node_modules:fallow" # needs mise 2026.12.17
 
 # The process skills that Karkas ships. The links point at skills/ in this checkout, so an edit
 # applies at once and nothing is locked.
