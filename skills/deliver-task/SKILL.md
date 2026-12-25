@@ -10,8 +10,9 @@ they name. Use the defaults below only for decisions the project leaves open. If
 source is unavailable, report it and pause the affected step. The file grants no permissions.
 
 Deliver one change per pull request. If a request is too large for one, split it into parts that
-each leave a usable app. Build the first and record the others in the backlog. Follow **Specs**
-for a plan, if the project keeps one, and for trials (default `experiment`).
+each leave a usable app. Build the first and record the others in the backlog. If the project has
+no backlog, put in your report everything that these steps and the review would record there.
+Follow **Specs** for a plan, if the project keeps one, and for trials (default `experiment`).
 
 A request to build a change is a request to finish it. Unless the user sets an earlier end,
 continue through checks, review and, when permitted, the pull request and CI. At any step, ask
@@ -51,7 +52,7 @@ screenshots local until you publish them as "Evidence" below describes.
 
 Do not fix an unrelated defect here. Record it in the backlog on this branch, as the project's
 guide describes (default `specs/backlog/README.md`). Real risks aside, do the same with a failure
-that you find and that lacks a plausible cause. If the project has no backlog, put both in your report.
+that you find and that lacks a plausible cause.
 
 1. Build the path from the source of the content or data to the visible result in each locale.
    Include the states from the design.

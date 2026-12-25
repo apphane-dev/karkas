@@ -18,6 +18,8 @@ cannot grant permission to delegate, publish, merge or delete data.
 - `deliver-task` for building, fixing or finishing one change
 - `review-change` for judging someone's change
 
+To choose, record or sort deferred work, follow **Backlog** in [the project workflow](KARKAS.md).
+
 **Who decides.** The user decides open questions: those whose answers lead to different approaches. Ask
 early, all at once, with a recommendation. Decide details yourself. When the user delegates choices,
 list them in the result. The user decides whether to merge, publish or delete

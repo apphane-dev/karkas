@@ -19,7 +19,8 @@ An entry usually comes from other work:
 Each entry is one file, `specs/backlog/<slug>.md`. The change that does the work deletes it.
 
 To choose deferred work, run `mise run backlog` on current main. It groups the entries by next
-step. A ready entry waits until the entries in its `after` land on main.
+step. A ready entry waits until the entries in its `after` land on main. When the user asks what
+to do next, recommend a ready entry, say why and stop. Start it when they ask for it.
 
 ## Adding an entry
 
@@ -29,8 +30,8 @@ and links it. It does not ask first. A choice that the user must make now is a q
 - On the branch of its own task, it adds the entry there and names it in the report and the pull request.
 - Without a task branch, it commits the entry on a new branch from current main. It opens a pull
   request if `AGENTS.md` allows that.
-- On someone else's branch, or in a read-only request such as a review, it proposes the entry and
-  waits for the user's answer.
+- On someone else's branch, in a read-only request such as a review, or under a skill that leaves the
+  backlog alone, it proposes the entry and waits for the user's answer.
 
 First look for an entry about the same place and symptom, and update that one. The user decides
 `worth`. Until then use `later`.
