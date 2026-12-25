@@ -67,7 +67,7 @@ trusts. If mise asks for trust, leave that decision to the user. In a trusted wo
 `.agents/skills`, run this and read the skills there:
 
 ```sh
-mise install && mise run prepare
+mise install && mise deps
 ```
 
 If your harness does not list a skill after that, read `.agents/skills/<name>/SKILL.md`. Edit

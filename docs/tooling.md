@@ -13,7 +13,7 @@ frontend tooling, and hk for fast file-scoped quality checks.
 | File                                      | Responsibility                                                        |
 | ----------------------------------------- | --------------------------------------------------------------------- |
 | `mise.toml`                               | Monorepo roots                                                        |
-| `.config/mise/conf.d/_config.toml`        | Shared tools, environment, and automatic workspace installation       |
+| `.config/mise/conf.d/_config.toml`        | Shared tools, environment and the steps of `mise deps`                |
 | `.config/mise/conf.d/tasks-*.toml`        | Root orchestration                                                    |
 | `site/mise.toml`                          | Astro site tasks                                                      |
 | `.config/hk.pkl`                          | hk check/fix and Git-hook orchestration                               |
@@ -29,25 +29,22 @@ outside the site: the shared project scripts, `checks/` and `evals/`.
 
 `min_version` in `mise.toml` names the oldest mise that can read the configuration.
 
-The root mise config uses `[deps]`, so it needs the experimental setting:
-
 ```bash
 git clone https://github.com/apphane-dev/karkas.git
 cd karkas
-mise settings experimental=true
 mise trust
 mise install
-nub install
-mise skills sync
+mise deps
 nub exec --cwd site playwright install chromium
 ```
 
-`nub install` also synchronizes Astro types and installs hk hooks.
+`mise deps` installs the packages, links the skills, writes the Astro types and installs the Git hooks.
+`mise run` from the root first repeats the steps whose files changed.
 
 ## Common commands
 
 ```bash
-nub install                 # install the workspace and run prepare
+mise deps                   # packages, skills, Astro types and Git hooks
 nub ci                      # frozen CI-equivalent install
 mise run dev:site           # Astro site
 mise run build              # build the site
@@ -66,16 +63,12 @@ mise run clean              # delete .var/ with builds, reports and caches
 
 ## Responsibility split
 
-- **Nub** installs all workspaces from `pnpm-lock.yaml` and runs package lifecycle scripts.
-- **mise** owns named workflows, code generation, builds, tests, and cross-project ordering.
+- **Nub** installs all workspaces from `pnpm-lock.yaml`.
+- **mise** owns checkout setup, named workflows, code generation, builds, tests, and cross-project ordering.
 - **Vite+** runs Vite, formatting and linting. The site declares it.
 - **The Node test runner** runs `checks/` and the site tests.
 - **hk** calls mise-backed format and lint steps plus root Fallow, skill and spec checks.
 - **Fallow** checks dead code, duplicates, and complexity.
-
-The root `prepare` task calls child preparation with `mise run --no-deps`. This prevents a
-nested mise invocation from starting another automatic Nub install while Nub is already
-running the workspace lifecycle.
 
 ## CI and deployment
 
@@ -151,9 +144,8 @@ branch, so a merge publishes them. See [Workflow](workflow.md).
 - `fallow` comes from the installed npm package. `pnpm-lock.yaml` sets its version, and `mise.lock` does not
   list it.
 
-After the package install, run `mise skills sync` at the root to link them all into `.agents/skills/` and
-`.claude/skills/`. The first `mise run` also triggers this step through `deps.skills`, which waits for
-`deps.nub`. Both directories are gitignored.
+`mise install` links them into `.agents/skills/` and `.claude/skills/`. In a new checkout it warns that `fallow`
+is not installed, and `mise deps` links that one after the packages. Both directories are gitignored.
 
 `mise run skills:update` updates the locked commits and refreshes the links. `mise run lint:skills` fails
 when the lockfile is stale. It runs in `hk check`, before a push and in CI.

@@ -56,7 +56,7 @@ reviewed local branch and ask in the handoff.
 Start additional tasks only when the user asks for parallel work.
 
 **Worktrees.** Run project commands only on revisions the user trusts. In a trusted worktree
-without `.agents/skills`, run `mise install && mise run prepare` and read the skill there.
+without `.agents/skills`, run `mise install && mise deps` and read the skill there.
 If mise requires explicit trust, leave that decision to the user.
 
 mise installs the skills from the `[skills]` entries in `mise.toml` and links them into

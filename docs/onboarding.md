@@ -92,8 +92,9 @@ compare them with the installed skill.
   `.var/verification/`. Each run records the command, timestamps, revision and dirty state before and after the
   checks, the log and a list of files.
 
-The project supplies `prepare`, `dev`, `test:run`, `validate` and `ci` for its stack. The carried `KARKAS.md`,
+The project supplies `dev`, `test:run`, `validate` and `ci` for its stack. The carried `KARKAS.md`,
 `t3.json` and `verify` call them by these names. Define the ones you use or change the names there.
+Put setup steps such as generated types and Git hooks in `[deps]`, where `mise deps` runs them.
 
 A missing Git revision is recorded as `null`. A dirty checkout needs a diff to explain
 what the checks covered. `KARKAS_EVIDENCE` holds the path of the directory during the run, so a browser test can save
