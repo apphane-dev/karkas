@@ -26,7 +26,7 @@ For a new app, put a brief in `specs/brief.md` if you have one. Say who the app 
 
 Commit `.gitignore`, `mise.toml`, `mise.lock` and the brief. A new worktree has only committed files.
 
-Open the repository in your agent tool. In T3 Code, check that new threads use Worktree mode, and start a thread. The new worktree does not have the skills yet. Run the three commands above in it, then paste the request.
+Open the repository in T3 Code. Check that new threads use Worktree mode, and start a thread. The new worktree does not have the skills yet. Run the three commands above in it, then paste the request.
 
 The request starts the [onboarding skill](/skills/onboard-project/). Include any local setup steps, platform requirements or [project rules](/docs/rules/). Check its report before starting product work.
 

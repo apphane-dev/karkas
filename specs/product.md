@@ -22,8 +22,10 @@ setup. They start in one of two places:
 In both, the agent adds the rules, specs guide, backlog format and scripts that the repository lacks. It never
 replaces a file.
 
-They work in a harness that they choose. We design for T3 Code, because it shows many threads side
-by side and lets one vendor's model ask another's for a review.
+They work in T3 Code. It shows many threads side by side, gives each task a worktree and lets one
+vendor's model ask another's for a review. Karkas may depend on these features and on what T3 Code
+records about a thread. In another harness the skills are plain files that an agent can read. We do
+not promise that every step works there.
 
 ## What it consists of
 

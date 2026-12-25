@@ -53,8 +53,8 @@ Publish by hand or from another branch only when the user explicitly asks for th
 Change formats, names and commands without compatibility code or migration. Say in the pull request
 what to do in a project that already uses them.
 
-**Scope of the product.** Karkas does not run agents. Design for a person who works in T3 Code and
-keep the skills usable in other harnesses. Some choices are deliberately
+**Scope of the product.** Karkas does not run agents. Design for a person who works in T3 Code. A
+skill may depend on it. Name the dependency where the step needs it. Some choices are deliberately
 [not opinions](docs/workflow.md#not-opinions). Demo apps belong in their own repositories.
 
 **Public text.** Documents, site copy, commits and pull requests never name the user's other

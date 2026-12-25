@@ -8,9 +8,9 @@ description: For maintainers installing, updating or changing process skills.
 ## Overview
 
 Karkas gives a project what coding agents need to build and maintain it: specs, a backlog, process skills,
-code rules, and checks. It does not run the agents. You work in a harness of your choice. T3 Code is the one
-we design for, because it shows many threads side by side and lets an agent on one vendor's model ask
-another vendor's model for a review.
+code rules, and checks. It does not run the agents. You work in T3 Code, which
+shows many threads side by side and lets an agent on one vendor's model ask another vendor's model for a
+review. [Another harness](../specs/product.md#who-it-is-for) may lack what a step needs.
 
 [Set up the project](onboarding.md) and [choose a stack](stack.md) to match the brief.
 Use `onboard-project` for custom commands, rules, optional checks and PR templates.
@@ -191,7 +191,7 @@ review and `accept-app` check the app itself.
 
 ## Defaults
 
-**The harness runs the agents.** You see each thread, answer it and redirect it. A program that starts agents
+**T3 Code runs the agents.** You see each thread, answer it and redirect it. A program that starts agents
 in the background can do none of that, and works only for a project it starts from nothing.
 
 **The backlog holds deferred work.** A request starts without an entry. Entries keep future plans, defects found
@@ -250,7 +250,7 @@ agent stops at a reviewed local branch and asks.
 
 ## Not opinions
 
-- The harness and the models. The skills name T3 Code tools only where they save a step.
+- The models. Choose them in T3 Code.
 - The component library. Choose it for the interaction.
 - A single data source. Each application [picks its own](stack.md#choose-a-data-source).
 
