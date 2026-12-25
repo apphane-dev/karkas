@@ -29,12 +29,12 @@ ref = "main"
 frontmatter_remove = ["disable-model-invocation"]
 
 # pnpm-lock.yaml pins the package, so mise.lock has no entry for this skill.
-# The package also ships `fallow-setup`, which is for projects without Fallow.
+# `fallow-setup`, the other skill in the package, stays out: Fallow is already set up here.
 [skills.fallow]
 source = "node_modules:fallow" # needs mise 2026.12.17
 
 # The process skills that Karkas ships. The links point at skills/ in this checkout, so an edit
-# applies at once and nothing is locked.
+# applies at once and mise.lock has no entry for them.
 [skills.accept-app]
 source = "path:skills/accept-app"
 
