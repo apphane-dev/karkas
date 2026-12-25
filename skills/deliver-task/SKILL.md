@@ -97,8 +97,8 @@ Wait until CI finishes, with the watcher of your harness. Check each failure and
 each review comment against the current commit. [Weigh a fix that adds a
 mechanism](#weigh-a-fix-that-adds-a-mechanism) here too.
 
-- For a defect that this change caused, fix it, repeat the affected checks and the review above,
-  then push and update the evidence.
+- For a defect that this change caused, fix it or defer it by that rule. After a fix, repeat the
+  affected checks and the review above, then push and update the evidence.
 - For a failure with another cause, show the evidence, such as the same failure on the base. A second
   run that passes proves nothing about the cause. Name the failure in the report. Do not fix it here or
   add a commit for it. Report a failure that you cannot explain as unresolved.
