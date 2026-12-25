@@ -44,8 +44,8 @@ authorised, merges, publishes or deletes data.
 **Delegation.** You may delegate the review that [KARKAS.md](KARKAS.md#review) requires. Start other
 agents only when the user asks for them.
 
-**Publication.** The GitHub workflow that publishes the site is switched off.
-Turn it on, run it or publish by hand only when the user explicitly asks for that publication.
+**Publication.** The site publishes itself from `main` after the tests pass, so a merge also publishes it.
+Publish by hand or from another branch only when the user explicitly asks for that publication.
 
 **Backward compatibility.** Skills also run in projects that installed an earlier version, so follow
 [the publishing rule](docs/workflow.md#publish-a-change-to-the-skills). For anything else, ask

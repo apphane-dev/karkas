@@ -1,14 +1,25 @@
 name: Deploy to Cloudflare Pages
 
 on:
+  workflow_run:
+    workflows: [Test]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
-
-concurrency:
-  group: deploy-cloudflare-pages
-  cancel-in-progress: false
 
 jobs:
   deploy:
+    # `push` excludes a fork whose branch is also called main. `github.sha` is the tip of main, so a slower
+    # test run of an earlier commit cannot replace a newer site.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_sha == github.sha)
+    # On the job, so that a run which the condition skips cannot displace a waiting deployment.
+    concurrency:
+      group: deploy-cloudflare-pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

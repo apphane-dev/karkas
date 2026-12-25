@@ -13,5 +13,5 @@ describes. The site and the [news item](../../site/src/content/updates/starter-t
 factory as available. npm has `create-karkas` 0.1.0, which creates the earlier React starter.
 
 Wait for the user to ask for the release. Then try the settings from the setup page in an empty repository and in
-one with an app, and publish the site. Ask the user whether to deprecate the npm package. Set the date of the
+one with an app. The site publishes itself from `main`. Ask the user whether to deprecate the npm package. Set the date of the
 news item to that day.
