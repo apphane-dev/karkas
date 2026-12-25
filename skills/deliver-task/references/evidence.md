@@ -33,7 +33,8 @@ could not upload. Without a pull request, give the report and the file paths in 
 Never commit the files to the repository as a substitute.
 
 Keep one `## Evidence` section in the description, or use the title that the project's template gives
-it. State the tested commit and the result in a line or two, then link the published report. On a
-rerun, replace only the text from that heading to the next `##` heading.
+it. State the tested commit and the result in a line or two, then link the published report. Inside
+the section use `###` or lower headings. On a rerun, replace only the text from that heading to the
+next `##` heading.
 
 Read the published result back before you say that the evidence is attached.

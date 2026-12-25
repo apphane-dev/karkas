@@ -32,7 +32,8 @@ For a specialist brief, apply only the requested checks and say which area you c
    A catalog match alone is no reason to replace working code. Apply the same standard to your proposed fixes.
 5. **Tests.** Check coverage of the scenarios and read each changed assertion as described below.
 6. **Checks.** Did the change disable a rule, lower a threshold, skip a test or add an ignore entry without
-   a reason that holds? Does a new tool, task or script write outside `.var/` without one?
+   a reason that holds? Does a new tool, task or script write where the
+   project's rules for generated files do not allow it?
 7. **Interface.** Can people use the app with a keyboard and a screen reader? Does late content move a
    control under the pointer? For in-place changes, check browser evidence that scroll offsets and
    nearby content stay put throughout repeated clicks and keyboard actions. Load-time CLS alone

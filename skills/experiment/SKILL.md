@@ -32,7 +32,8 @@ a file. If the question is visual, show the same content in each design.
 ## Let the user try it
 
 Give each variant a short name, steps to try, what gets easier, what gets harder and what you
-simulated or left unchecked. Recommend one with a reason. Ask which to refine, combine or drop.
+simulated or left unchecked. Recommend one with a reason. Ask which to refine, combine or drop
+unless the user delegated the choice.
 Revise the chosen variants against the same task. A preference alone keeps the trial open.
 
 When asked to build, use the [delivery handoff](references/delivery.md).

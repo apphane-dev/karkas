@@ -34,11 +34,11 @@ The agent asks once whether agents may push their branches and open pull request
 
 The agent adds only what your repository lacks. The files are copies that you own and edit.
 
-| It adds                                             | Unless you already have                          |
-| --------------------------------------------------- | ------------------------------------------------ |
-| `AGENTS.md` with rules for agents                   | Agent instructions. Then it adds a link to yours |
-| `specs/backlog/` and the command `mise run backlog` | A task format                                    |
-| `specs/README.md`, which says what goes where       | A place for product rules                        |
+| It adds                                             | Unless you already have                                                         |
+| --------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `AGENTS.md` with rules for agents                   | Agent instructions. Then it adds the list of skills and the rules you agreed to |
+| `specs/backlog/` and the command `mise run backlog` | A task format                                                                   |
+| `specs/README.md`, which says what goes where       | A place for product rules                                                       |
 
 In a new app, builds, reports and caches go to `.var/`, a folder that Git ignores. In an existing one the agent proposes this and moves nothing until you agree.
 

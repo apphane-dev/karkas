@@ -29,7 +29,7 @@ not depend on the answer.
 Use `design-change`. Resolve open questions before writing dependent code.
 
 Check backward compatibility for technical changes too. If the change affects saved data, shared
-links or an API and no project rule settles compatibility, ask the user before you write that part.
+links or an API and neither the request nor a project rule settles compatibility, ask the user before you write that part.
 
 ## 3. Build it
 
@@ -72,8 +72,8 @@ finding, look for the same defect across the whole change.
 Update the branch from main. If that changed code, repeat the affected checks and the review.
 
 Push and open a pull request when the user's request or `AGENTS.md` allows it. That covers later pushes
-to the same pull request. Without permission, hand over the local branch, ask whether agents may push,
-open pull requests and publish evidence there, and offer to record the answer in `AGENTS.md`.
+to the same pull request. Otherwise hand over the local branch. If `AGENTS.md` records no answer, ask
+whether agents may push, open pull requests and publish evidence there, and offer to record it.
 
 The description says what a person can do now, the choices you made yourself, what you checked and
 where, what you could not check, and the backlog entries you added. For data changes, state what each

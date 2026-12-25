@@ -5,6 +5,9 @@ description: Use to set up a new project or adopt Karkas in an existing reposito
 
 # Onboard a project
 
+The project's `AGENTS.md` takes precedence over this skill. If a tool, a skill or access is missing, do
+what you can without it and say what was missing.
+
 ## Inspect the checkout
 
 Read the request, brief, README, agent instructions, package
@@ -40,8 +43,8 @@ choices. Omit optional additions until requested.
 - For comments, prose and domain terms, link the project's style guide and glossary. If it has none,
   propose short rules and a glossary. Keep the format of an existing glossary.
 - For an existing project, propose "Generated files" from our `AGENTS.md`. List what its tools write
-  elsewhere and what a move would affect, such as CI or deployment. Move present outputs only when
-  the user agrees.
+  elsewhere and what a move would affect, such as CI or deployment. Move present outputs and
+  add the section only when the user agrees.
 - For a custom stack, identify the real commands for each step. Point verification at
   the existing checks. Confirm the reader understands the project's task format.
 

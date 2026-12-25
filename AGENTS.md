@@ -84,11 +84,13 @@ Publish evidence as PR artifacts on `apphane-dev/karkas`.
 ## Review
 
 Every change needs a formal APPROVE before it goes to `main`, on the exact version you hand over,
-the last fix included. Run a review loop with Astra 6.3, with the `sol-loop` skill if your harness has
-it. If Astra is unavailable, say so and leave the change unapproved. Do not substitute a model.
+the last fix included. The reviewer did not write the change. Run a review loop with Astra 6.3, with the
+`sol-loop` skill if your harness has it. If Astra is unavailable, say so and leave the change
+unapproved. Do not substitute a model.
 
-This is stricter than `deliver-task`, which asks for a new round only when a fix changes behaviour.
-Check text against [Shared rules](#shared-rules).
+Stop after three rounds in a row without approval. The change stays unapproved, and the user decides
+what happens next. After an approval, any further fix needs a new round. This is stricter than
+`deliver-task`. Check text against [Shared rules](#shared-rules).
 
 ## Worktrees
 

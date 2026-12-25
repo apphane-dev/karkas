@@ -21,8 +21,8 @@ early, all at once, with a recommendation. Decide details yourself. When the use
 list them in the result. The user decides whether to merge, publish or delete stored data.
 
 **Backward compatibility.** Decide it per change to saved data, shared links and API contracts.
-Never assume that you must preserve compatibility, break it or provide a migration. If the request does
-not settle it, ask the user before writing the affected code. Explain who or what each option affects. An isolated experiment with
+Never assume that you must preserve compatibility, break it or provide a migration. If neither the
+request nor a rule here settles it, ask the user before writing the affected code. Explain who or what each option affects. An isolated experiment with
 sample data can change formats, URLs and contracts freely.
 
 **Who reviews.** An agent that did not write the change reviews it. This project permits delegation for
