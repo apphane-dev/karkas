@@ -18,9 +18,10 @@ By default, the brief is `specs/brief.md` or what the user wrote. See `specs/REA
 ## 1. Start from a green base
 
 Read the project README and `AGENTS.md`. In a new project, run its setup and CI
-commands, by default `mise run prepare` and `mise run ci`. Install Chromium if its browser tests need
-it. If the project has no such commands yet, report the gap. Commit the tool and package locks
-that setup creates. Each worktree must start with the same versions.
+commands. The defaults are `mise run prepare` if that task exists and `mise deps` otherwise, then
+`mise run ci`. Install Chromium if its browser tests need it. If the project has no such commands
+yet, report the gap. Commit the tool and package locks that setup creates.
+Each worktree must start with the same versions.
 
 ## 2. Talk about what the brief leaves open
 

@@ -31,7 +31,8 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
   Then run `mise install` and commit `mise.lock`, or the next clone starts with a changed lockfile.
 - Installed files are read-only, and so is a plain copy. Make each copy writable.
 - The copied documents name commands, files and skills. Change or remove each mention of one that the
-  project does not have. Every task they name must appear in `mise tasks`.
+  project does not have. Every task they name must appear in `mise tasks`. If the project has its own
+  `prepare` task, write `mise run prepare` in place of `mise deps` in the copied `AGENTS.md` and `t3.json`.
 - `backlog` and `journal` supply their own Node. Point the `file` of `journal` at
   `scripts/pr-journal.mjs` in the installed `deliver-task` directory. Check `mise run journal --help`.
   If another task uses that name, keep it and run the journal by path as `deliver-task` describes.

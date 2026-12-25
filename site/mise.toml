@@ -8,21 +8,8 @@ site_out_dir = "{{ vars.repo_root }}/.var/dist/site"
 [env]
 '_'.path = { path = "{{ vars.repo_root }}/node_modules/.bin" }
 
-[tasks.prepare]
-description = "Sync Astro content collection types"
-run = "nub exec astro sync --config astro.config.mjs"
-sources = [
-	"../skills/*/SKILL.md",
-	"../skills/*/references/*.md",
-	"src/content.config.ts",
-	"src/content/**/*",
-	"astro.config.mjs",
-]
-outputs = [".astro/**/*"]
-
 [tasks.build]
 description = "Build landing site"
-depends = ["prepare"]
 run = "nub exec astro build --config astro.config.mjs"
 sources = [
 	"../skills/*/SKILL.md",
@@ -40,7 +27,6 @@ run = "node scripts/stills.mjs"
 
 [tasks.dev]
 description = "Start Astro development server"
-depends = ["prepare"]
 run = "nub exec astro dev --config astro.config.mjs"
 
 [tasks.format]
@@ -53,12 +39,10 @@ run = "nub exec vp fmt --check . '!**/*.astro'"
 
 [tasks.lint]
 description = "Lint landing-site code"
-depends = ["prepare"]
 run = "nub exec vp lint --tsconfig tsconfig.json"
 
 [tasks."lint:fix"]
 description = "Lint landing-site code and apply fixes"
-depends = ["prepare"]
 run = "nub exec vp lint --fix --tsconfig tsconfig.json"
 
 [tasks.test]

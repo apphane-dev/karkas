@@ -24,5 +24,18 @@ sources = ["pnpm-lock.yaml", "package.json", "site/package.json"]
 outputs = ["node_modules/.modules.yaml"]
 run = "nub install"
 
+[deps.git-hooks]
+auto = true
+sources = [".config/hk.pkl"]
+run = "hk install --mise"
+
+[deps.site-types]
+auto = true
+depends = ["nub"]
+dir = "site"
+sources = ["astro.config.mjs", "src/content.config.ts"]
+outputs = [".astro/content.d.ts", ".astro/types.d.ts"]
+run = "nub exec astro sync --config astro.config.mjs >&2"
+
 [shell_alias]
 mr = "mise run"

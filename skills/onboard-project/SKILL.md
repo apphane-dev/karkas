@@ -63,10 +63,10 @@ adapt links to installed skills and verify every named command.
 
 ## Verify the setup
 
-Run the trusted project's install, preparation and CI commands. If the project
-defines them, use `mise run prepare` and `mise run verify`. Install Chromium if its browser tests
-need it. Check the backlog output and links to the owning documents. A new backlog prints
-"The backlog is empty."
+Run the trusted project's install, preparation and CI commands. For preparation, use
+`mise run prepare` if the project has that task and `mise deps` otherwise. For CI, use
+`mise run verify` if the project has it. Install Chromium if its browser tests need it. Check
+the backlog output and links to the owning documents. A new backlog prints "The backlog is empty."
 Compare the original and resulting task lists for an existing app. Report the stack,
 commands run, evidence, changes to lockfiles and any unverified integrations.
 

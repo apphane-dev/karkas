@@ -4,7 +4,7 @@
 	"scripts": [
 		{
 			"name": "Prepare",
-			"command": "mise install && mise run prepare",
+			"command": "mise install && mise deps",
 			"icon": "configure",
 			"runOnWorktreeCreate": false
 		},

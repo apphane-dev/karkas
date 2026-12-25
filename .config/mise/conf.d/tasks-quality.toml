@@ -91,7 +91,6 @@ run = "nub exec fallow fix --config .config/fallow.toml --yes"
 [tasks.validate]
 description = "Run the full local quality pipeline with auto-fixes"
 run = [
-	{ task = "prepare" },
 	{ task = "format" },
 	{ task = "lint:fix" },
 	{ task = "test" },
@@ -105,7 +104,6 @@ run = "node evals/context.mjs"
 [tasks.ci]
 description = "Run all CI checks without auto-fixes"
 run = [
-	{ task = "prepare" },
 	{ task = "format:check" },
 	{ task = "lint:skills" },
 	{ task = "check:specs" },

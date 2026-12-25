@@ -8,8 +8,7 @@
 		"build": "mise run build",
 		"dev": "mise run dev",
 		"format": "mise run format",
-		"lint": "mise run lint",
-		"prepare": "mise run --no-deps prepare"
+		"lint": "mise run lint"
 	},
 	"devDependencies": {
 		"astro": "^7.5.3",
