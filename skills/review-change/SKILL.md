@@ -78,8 +78,8 @@ invented or impossible to check through the app? Can each part ship in its propo
 - Prefer deleting to adding. When a correction needs a new mechanism, first ask whether anyone would miss the
   rule that causes it.
 - List a real defect unrelated to the change after the findings, as a proposed backlog entry. Say what
-  a person sees, how to reproduce it, why it can wait and what would settle it. It does not count for
-  the verdict unless a project rule says so.
+  a person sees, how to reproduce it, why it can wait and what would settle it. It counts for
+  the verdict only if a project rule says so.
 - Do not ask for unrelated work, for tests of unlikely cases, or for your own taste.
 - By default, in a follow-up, judge the open findings and what changed because of them. Report
   something new only if it is a blocker. Say for each earlier finding whether it is resolved.
@@ -87,7 +87,7 @@ invented or impossible to check through the app? Can each part ship in its propo
 Apply project severity to every reachable path, including unchanged code. Keep each project
 blocker at that severity. Use the project's reply format and approval criteria when specified.
 
-By default, use `blocker` for a wrong or missing result or an assertion with no regression to catch.
+By default, use `blocker` for a wrong or missing result or an assertion that catches no regression.
 Use `should` for other defects people will encounter and `nit` for minor issues. A false claim or a
 term that misleads is a `should`. Wording that only reads badly is a `nit`.
 

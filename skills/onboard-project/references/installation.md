@@ -18,7 +18,7 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has `specs/README.md`, our backlog format and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
 | `.config/scripts/verify.mjs`, task `verify` | The project has Node and a task `ci` |
 | Task `journal` | The project has `deliver-task` and no task named `journal` |
-| Task `clean` | The project follows "Generated files", has no task `clean` and keeps nothing in `.var/` that a command cannot make again |
+| Task `clean` | The project follows "Generated files", has no task `clean`, and a command can make everything in `.var/` again |
 | `t3.json` | The user asks for worktree actions in T3 Code |
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
 | Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors. `modern-web-guidance` also needs its tool, the task `web-guidance` and `.config/mise/modern-web-guidance.patch` |
