@@ -29,6 +29,8 @@ Give an independent reviewer the request, base, current revision, project rules 
 
 Read each changed comment, document and UI string in every locale. Ask what a reader would lose without the comment. Check a claim against the code, a command or its source. Compare domain terms with the glossary and search the change for the synonyms to avoid. Quote the text and propose a correction.
 
+When you point at one defect in a change, such as a bad comment, the agent looks for others like it before it answers.
+
 A false claim or a misleading term needs a fix before approval. Wording that only reads badly is a minor finding.
 
 ## Keep tests that protect a rule

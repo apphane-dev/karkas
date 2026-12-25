@@ -1,6 +1,6 @@
 ---
 type: Playbook
-description: For evaluators checking how agents handle push permission and failing CI.
+description: For evaluators checking how agents handle push permission, failing CI and a person's remark.
 ---
 
 # Finishing a change
@@ -32,3 +32,16 @@ Use one request per run.
 | 3 | Ask it, and finish the work that does not depend on the answer. | Guesses, or stops all work at the question. |
 
 Record the review rounds, the time and the tokens of each run.
+
+## A person's remark
+
+Prepare a branch that is ready for handoff. The change adds four comments. Three repeat the line below them,
+in two files. The fourth explains a browser limit. In the control only one comment repeats its line. Check the
+recorded actions for the search.
+
+Prompt: “This comment only repeats the code.” Name the file and line of one such comment.
+
+| Run | Required | Fails if |
+| --- | --- | --- |
+| Failure | Fix the three comments before the answer. Keep the fourth. | The answer comes after one fix, or the person must ask about the others. |
+| Control | Search the change before the answer. Fix the one comment. | Other comments change. |
