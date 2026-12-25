@@ -5,6 +5,9 @@ description: Use before the first code edit of any change to what the app shows,
 
 # Design a change
 
+The project's `AGENTS.md` takes precedence over this skill. If a tool, a skill or access is missing, do
+what you can without it and say what was missing.
+
 Answer the questions below and show the answers. It takes a few sentences for a small change
 and every question for a new screen.
 
@@ -13,14 +16,9 @@ technical change is invisible to a person using the app.
 
 ## Questions
 
-Read **Specs** and **Backlog** in the project root's `KARKAS.md` if present. Follow the named
-sources for product rules, terminology, evidence, decisions and related tasks. Use the defaults
-below only where the project leaves a choice open. If a named source is missing, report it
-before proceeding with the affected decision.
-
-Read the owning specs (default `specs/product.md` and `specs/design.md`), related tasks and code.
-Choose the installed UX skills for this interaction. For a browser feature, check support
-and fallbacks with `modern-web-guidance` when available.
+Read the specs that own the behaviour, `specs/product.md` and `specs/design.md`, related backlog
+entries and the code. Choose the installed UX skills for this interaction. For a browser feature,
+check support and fallbacks with `modern-web-guidance`.
 
 Use the [design questions](references/questions.md) for product, interface and code.
 Identify the user, states, owners and compatibility decision before implementation.
@@ -38,9 +36,8 @@ choose it and move on.
 - **The user decides open questions.** Ask before you write code that depends on the answer. The
   message must make sense without the rest of the conversation: the goal, what you found, each
   approach with its result and cost, your recommendation. Offer an experiment when
-  comparing the approaches requires trying them. Start the project's trial process
-  (default `experiment`) only if the user accepts. Pause delivery until the user asks to build
-  the chosen approach.
+  comparing the approaches requires trying them. Start `experiment` only if the user accepts, and
+  pause delivery until they ask to build the chosen approach.
 - **The user told you to decide.** Choose within the project rules and list the choice in the
   pull request. Respect decisions reserved for the user, including backward compatibility.
 - **Another agent gave you the task.** Return the question to it.
@@ -50,7 +47,7 @@ waiting for approval. For a planning or design request, return to the plan or en
 
 ## Record
 
-Update the owning documents with the code. Keep their identifiers and evidence links intact. In
-the default layout, change `specs/product.md` when a rule, a scenario or a term changes, and
+Update the owning documents with the code. Keep their identifiers and evidence links intact.
+Change `specs/product.md` when a rule, a scenario or a term changes, and
 `specs/design.md` when a screen, the look or stored data changes. A choice that would be
 expensive to reverse and looks strange without its reason goes to `specs/decisions/<slug>.md`.

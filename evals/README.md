@@ -17,7 +17,6 @@ changes. These trials use model calls and stay outside mandatory CI.
 - [Review](cases/review.md)
 - [Evidence of a fix](cases/repair.md)
 - [Finishing a change](cases/delivery.md)
-- [Optional evidence at setup](cases/setup.md)
 - [Evidence for a pull request](cases/evidence.md)
 
 ## Set up a comparison

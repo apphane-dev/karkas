@@ -27,8 +27,7 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 
 | File | Why it matters |
 | --- | --- |
-| `KARKAS.md` | Which project rules the skills use |
-| `AGENTS.md` | Which skill applies when, who decides, who reviews |
+| `AGENTS.md` | Which skill applies when, who decides, who reviews, which rules win over a skill |
 | `specs/README.md` | Which document owns what |
 | `specs/backlog/README.md` | What the backlog holds and the entry format |
 | `.config/scripts/glossary.mjs` | Which glossary errors fail `mise run check:specs` |
@@ -40,19 +39,19 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 | Part                                    | Owner       | How it changes                                             |
 | --------------------------------------- | ----------- | ---------------------------------------------------------- |
 | Process skills                          | Karkas      | `mise skills upgrade` in the project, a reviewable lock change |
-| `KARKAS.md`, `AGENTS.md`, `specs/`, checks, `t3.json` | the project | edit it                                                    |
+| `AGENTS.md`, `specs/`, checks, `t3.json` | the project | edit it                                                    |
 
 ### Maintain an instruction
 
 Put triggers, required steps, stop conditions and handoffs in the owning `SKILL.md`.
 Link a detailed procedure at the step that needs it. Keep the file in that skill's
 `references/` so a single-skill install works. Name a sibling only for a handoff.
-Use the project procedure if the sibling is absent. Report an unmet prerequisite.
+State a fallback once, at the top of the skill. Add a condition only where the agent must act
+differently and can tell which case it is in.
 
 | Decision | Owner |
 | --- | --- |
-| Permissions and routing | Project AGENTS.md |
-| Project settings and overrides | Project KARKAS.md |
+| Permissions, routing and overrides | Project AGENTS.md |
 | One interaction, disposable variants | `design-change`, `experiment` respectively |
 | Entry format, when to add an entry, unproven failures | Project backlog README and reader |
 | Splitting a request, closing a plan | `deliver-task` |
@@ -69,7 +68,7 @@ loading each entry and the files a particular task needs.
 ## Add the skills to a repository
 
 Use mise 2026.12.9 or newer. Add the skills to your mise configuration, install them and commit the settings with
-`.gitignore` and the lockfile. Then ask an agent to use [`onboard-project`](onboarding.md), which adds `KARKAS.md`, the backlog, the
+`.gitignore` and the lockfile. Then ask an agent to use [`onboard-project`](onboarding.md), which adds the backlog, the
 rules and the scripts that the project lacks. The steps are the same in an empty repository.
 
 Merge the following entries into your configuration. Keep any existing skill directories
@@ -122,45 +121,29 @@ lockfile made none. If an install fails with `403` from `api.github.com`, set `G
 
 ### Choose the project rules
 
-Agents read `KARKAS.md` as instructions. Link to the rules you already maintain. Use
-[this workflow](../skills/onboard-project/references/project/KARKAS.md) as a starting
-point or include only the decisions you want to change. For writing, link your style guide or copy
-the [Writing section](../skills/onboard-project/references/project/AGENTS.md#writing). The skills read
-your existing glossary in its own format. For example, a project with
-its own task format and verification skill can use this file.
+The rules in your `AGENTS.md` take precedence over a skill. Link to the rules you already maintain and
+write down the decisions you want to change. [Our `AGENTS.md`](../skills/onboard-project/references/project/AGENTS.md)
+is a starting point. For writing, link your style guide or copy the
+[Writing section](../skills/onboard-project/references/project/AGENTS.md#writing). The skills read
+your existing glossary in its own format. For example, a project with its own task format and
+verification skill can add this.
 
 ```md
-# Project workflow
+## Process
 
-## Backlog
+Deferred work follows [the task format](work/README.md). `mise run queue` lists it.
+Get the author's consent before writing a finding.
 
-Use [the task format](work/README.md) and `mise run queue`.
-Check for duplicates by slug, location and symptom. Preserve specialist questions
-and declined entries. Get the author's consent before writing a finding.
+[The handbook](handbook/index.md) owns product rules and vocabulary.
+[The change process](handbook/changes.md) covers trials, plans and closure.
 
-## Specs
+Follow `verify-app` for setup, saved data and service checks. Run `mise run check` before a review.
+Put evidence in the merge request description.
 
-Use [the handbook](handbook/index.md) for product rules, vocabulary and evidence.
-Follow [the change process](handbook/changes.md) for trials, plans and closure.
-Keep decision identifiers and links to evidence.
-
-## Verification
-
-Follow `verify-app` for setup, affected paths, saved data and service checks.
-Run `mise run check` before submission. Report fixtures, real services and gaps.
-Evidence: the merge request description, with media as attachments.
-
-## Review
-
-Follow [the review rules](AGENTS.md#review) for severity, specialists and replies.
-Keep blockers on all reachable paths.
-Track findings and the comment pass in one list per reviewed commit.
+[The review rules](handbook/review.md) set severity, specialists and replies.
 ```
 
-Each skill follows explicit project decisions before its defaults. Omit a setting,
-section or the whole file to use the corresponding defaults. A missing referenced rule
-or verifier leaves that step unresolved. Report it and continue independent work.
-The file cannot authorize delegation, publication, merging or data deletion.
+No rule in a skill authorizes delegation, publication, merging or data deletion.
 
 Use a reader that understands your task format. Our `mise run backlog` reads
 [this format](../skills/onboard-project/references/project/specs/backlog/README.md).
@@ -227,7 +210,7 @@ round on something a linter can say.
 
 **Another model reviews.** A model tends to accept the mistakes it makes. A finding needs a consequence, and
 a follow-up stays on the open findings, or reviews never end. The loop ends at an approval. After three
-rounds in a row without one, you get both positions and decide. Say in **Review** of `KARKAS.md` if your
+rounds in a row without one, you get both positions and decide. Say in `AGENTS.md` if your
 project wants another limit or a loop only on request.
 
 **Simplify the rule, not the code around it.** Agents answer a rare case with a mechanism, and the mechanism has

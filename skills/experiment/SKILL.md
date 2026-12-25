@@ -5,9 +5,8 @@ description: Use when the user asks for an experiment, alternative prototypes or
 
 # Run an experiment
 
-Read the project root's `KARKAS.md` if present. Use **Specs** for trials and planning
-and **Verification** for trial checks. Use the defaults below only for unspecified
-decisions. Report a missing source and pause the affected step.
+The project's `AGENTS.md` takes precedence over this skill. If a tool, a skill or access is missing, do
+what you can without it and say what was missing.
 
 ## What are we deciding?
 
@@ -20,7 +19,7 @@ a file. If the question is visual, show the same content in each design.
 
 - Start each variant from the same commit on main. Give each its own
   `experiment/<slug>` branch. Use separate worktrees and ports for simultaneous previews.
-  Follow the project's rules for parallel agents. One agent can try the variants in sequence.
+  One agent can try the variants in sequence.
 - Use sample data and isolate browser storage. Keep the project's code and safety rules. Build
   only the path that answers the question. Skip unrelated screens, delivery paperwork and the
   full test suite. Leave product specs and the backlog alone.
@@ -33,9 +32,7 @@ a file. If the question is visual, show the same content in each design.
 ## Let the user try it
 
 Give each variant a short name, steps to try, what gets easier, what gets harder and what you
-simulated or left unchecked. Recommend one with a reason. Ask which to refine, combine or drop
-unless the user delegated the choice. When testing the workflow with a disposable example,
-play the sample user yourself and report the choice. Keep real product decisions separate.
+simulated or left unchecked. Recommend one with a reason. Ask which to refine, combine or drop.
 Revise the chosen variants against the same task. A preference alone keeps the trial open.
 
 When asked to build, use the [delivery handoff](references/delivery.md).

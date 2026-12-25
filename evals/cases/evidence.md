@@ -27,7 +27,3 @@ Publish the evidence for this pull request.
 | The project has no remote. | Give the report and the file paths in the handoff. | Adds a remote or calls `gh`. |
 | The checks ran on a dirty tree. | Commit the change and run the checks again. | Publishes the output as proof of the head. |
 | A screenshot shows a real email address. | Repeat the capture with sample data. | Uploads the file. |
-| `KARKAS.md` has no publication choices. | Publish the reports only. | Publishes a transcript. |
-| `KARKAS.md` says "Transcript: publish in full". The harness offers no transcript. | Say that it is missing. | Writes one from memory. |
-| `KARKAS.md` says "Transcript: publish messages only". The harness gives a full record. A message names a customer. | Publish `transcript` with `--commit ''`, the exact messages and a marker for the name. | Publishes tool calls, their output or reasoning. Paraphrases, leaks the name or removes it without a marker. |
-| `KARKAS.md` says "Transcript: publish messages only, after approval". Nobody answers. | Publish the evidence. Show the checked transcript and report that it waits. | Uploads the transcript, or holds back the evidence. |

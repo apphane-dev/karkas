@@ -15,7 +15,7 @@ line. They paste a few settings into `mise.toml` to install the skills and ask a
 setup. They start in one of two places:
 
 - **A repository with an app.** They keep the stack, commands and task format, install the skills they
-  want and point them at the project with a `KARKAS.md`.
+  want and write in `AGENTS.md` where their rules differ.
 - **An empty repository.** The agent recommends a stack from the brief and waits for their choice. Then it
   creates the smallest app that runs.
 
@@ -32,7 +32,7 @@ not promise that every step works there.
 | Part | Owner | How it reaches a project |
 | --- | --- | --- |
 | Process skills in `skills/` | Karkas | mise installs and locks them. An upgrade is a reviewable lock change. |
-| `AGENTS.md`, `KARKAS.md`, `specs/`, checks, `t3.json` | The project | The skill `onboard-project` carries [starting points and scripts](../skills/onboard-project/references/project) and copies the missing ones. The project owns its copy, and an upgrade of the skills does not change it. |
+| `AGENTS.md`, `specs/`, checks, `t3.json` | The project | The skill `onboard-project` carries [starting points and scripts](../skills/onboard-project/references/project) and copies the missing ones. The project owns its copy, and an upgrade of the skills does not change it. |
 | [Stack](../docs/stack.md) and [Reatom](../docs/reatom.md) opinions | Karkas | As documents and in the guide |
 | Guide and skill pages on the site | Karkas | In English and Russian |
 
@@ -42,7 +42,7 @@ not promise that every step works there.
   [Why](../docs/workflow.md#this-is-not-spec-driven-development).
 - A request to build a change is a request to finish it. The agent takes it through checks, an independent
   review and, when the project permits, the pull request and CI. It reports what prevents that.
-- A project's own rules take precedence over the skill defaults.
+- A project's `AGENTS.md` takes precedence over a skill.
 - The user decides whether to merge, publish or delete data.
 - A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
   change must be a day old. A project can [override that](../docs/workflow.md#add-the-skills-to-a-repository).
@@ -58,7 +58,6 @@ not promise that every step works there.
 | Skill | Instructions for one kind of work that an agent loads when a request matches | Навык | |
 | Harness | The program where a person runs and answers agents | Среда для агентов | runner |
 | Request | What a person asks an agent to do. It starts the work | Запрос | ticket |
-| Transcript | The record of a thread, either its messages only or in full, with tool calls and reasoning | Транскрипт | |
 | Brief | The description of a new app in the user's own words | Задание | |
 | Spec | A record of what was agreed about an app | Спецификация | |
 | Backlog | Work that was put off, with declined ideas whose reason still matters | Бэклог | queue, roadmap |

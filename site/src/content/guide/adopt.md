@@ -49,4 +49,4 @@ Run the reader again. Compare the output with the baseline. Ask “What can star
 
 ## Update or replace a skill
 
-Run `mise skills upgrade`, then `mise skills sync`. Review the lockfile diff and try an affected [eval](/docs/evals/). An upgrade leaves your `AGENTS.md` and `KARKAS.md` as they are, and their rules win over the new defaults. For example, if `KARKAS.md` allows a review loop only on request, the agent keeps to that. For a local replacement, declare the skill by name with `source = "path:skills/deliver-task"` under `[skills.deliver-task]`. Edit the source file in the project. Let mise manage the installed links.
+Run `mise skills upgrade`, then `mise skills sync`. Review the lockfile diff and try an affected [eval](/docs/evals/). An upgrade leaves your `AGENTS.md` as it is, and its rules win over a skill. For example, if it allows a review loop only on request, the agent keeps to that. For a local replacement, declare the skill by name with `source = "path:skills/deliver-task"` under `[skills.deliver-task]`. Edit the source file in the project. Let mise manage the installed links.

@@ -32,7 +32,6 @@ description: For designers and agents checking an interaction before implementat
 - For each new fact, module or type: who owns it, and why does no present owner fit?
 - When does a person first need the content? What must work before scripts run? Which data
   must stay on the server?
-- Do existing files, links or clients depend on the change? Find the explicit compatibility
-  decision in the project rules or user request. If the answer changes the implementation
-  and no decision applies, ask the user before proceeding with that part.
+- Do existing files, links or clients depend on the change? Which project rule or request settles
+  compatibility?
 - Does the structure follow the code rules in `AGENTS.md`?

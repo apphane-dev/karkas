@@ -21,7 +21,7 @@ The fixed path removes worktree name variance. Add the shipped AGENTS.md and one
 task. A harness can also send descriptions, wrappers, tool definitions and personal rules.
 The estimate cannot tell you their cost or predict cache hits.
 
-A full entry costs extra when invoked. KARKAS.md and the Markdown references have separate
+A full entry costs extra when invoked. The Markdown references have separate
 counts. Add only the files a task reads. A smaller entry can still cost more for a particular
 task. The onboarding template tree contains project files, outside the reference counts.
 Root AGENTS.md describes a separate factory checkout.
@@ -30,7 +30,7 @@ Root AGENTS.md describes a separate factory checkout.
 
 With authorization, use an app server that reports per-request usage. Keep the executable,
 model, reasoning effort, tier, user configuration, permissions and path fixed. In a disposable
-Git root write the shipped AGENTS.md and KARKAS.md and the entry files under
+Git root write the shipped AGENTS.md and the entry files under
 `.agents/skills/` from one commit. Repeat at the same path for the other commit.
 
 1. Start a fresh server and ephemeral read-only thread for each run. Confirm the resolved

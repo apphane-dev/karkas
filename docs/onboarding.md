@@ -11,7 +11,7 @@ Karkas requires mise 2026.12.9 or newer.
 
 **A repository with an app.** Keep its package manager, stack, checks and spec layout.
 [Add the skills](workflow.md#add-the-skills-to-a-repository) with mise. Use the actual project
-commands in the verification section.
+commands.
 
 **An empty repository.** Add the skills in the same way and ask an agent to set up the project. Put a brief in
 `specs/brief.md` if you have one. Write it the way you would explain the app to a colleague: who it is for, what
@@ -28,8 +28,7 @@ verification skill for saving and reopening a document.”
 | Project file | Decision |
 | --- | --- |
 | README | Prerequisites, install, code generation, sample data, environment variable names, local servers and CI |
-| AGENTS.md | Code boundaries, languages, writing rules, accessibility, compatibility decisions, delegation, whether agents may push and open pull requests, release authority |
-| KARKAS.md | Task reader and format, owning documents, verification commands, place for evidence, review severity and specialists |
+| AGENTS.md | Code boundaries, languages, writing rules, accessibility, compatibility decisions, delegation, whether agents may push and open pull requests, release authority, task format, owning documents, checks, review severity and specialists |
 | mise.toml | Pinned tools, skills, tasks and project dependencies |
 | .gitignore | `.var/` for [generated files](../skills/onboard-project/references/project/AGENTS.md#generated-files), and the links to skills |
 | t3.json | Worktree mode and actions for setup, development, tests and checks |
@@ -37,37 +36,24 @@ verification skill for saving and reopening a document.”
 Use `mise.local.toml` for machine-specific overrides. Check ignore rules before adding
 local files. Keep secrets in the project's secret store.
 
-### Choose the place for evidence
-
-The skill finds the platform that hosts your pull requests and records one line under
-**Verification** in `KARKAS.md`. For example, `Evidence: PR artifacts on OWNER/REPO` or
-`Evidence: the merge request description, with media as attachments`. The
-[starting point](../skills/onboard-project/references/project/KARKAS.md) has a line that says the place is not recorded.
+### Publish evidence
 
 Agents follow the [evidence rules](../skills/deliver-task/references/evidence.md) on every
 platform. To publish on GitHub, install the
 [PR artifacts extension](https://github.com/github/gh-pr-artifact) and use an account with
-write access. Without them, the evidence goes in the pull request description.
-
-### Optional pull request evidence
-
-The setup report mentions the transcript. It is off by default. To enable it, edit its line
-under **Verification** in `KARKAS.md`. For example, `Transcript: publish messages only, after approval`
-lets you check the text before each upload.
-
-See [the publication rules](../skills/deliver-task/references/evidence.md) for the
-transcript modes and privacy checks.
+write access. Without them, the evidence goes in the pull request description. For another place, say
+so in `AGENTS.md`.
 
 ## Select optional additions
 
 - Adapt the [PR template](../skills/onboard-project/references/pull-request-template.md)
   to your forge and review process. Check existing templates first.
 - Add a local verification skill for real services, authentication or persistent data.
-  Register it with mise and link it from the workflow. Use sample accounts and isolated storage.
+  Register it with mise and link it from `AGENTS.md`. Use sample accounts and isolated storage.
 - Choose specialist reviews for the parts of the app that need them. A review request alone grants
   no permission to publish or merge.
 - By default, review repeats until approval, up to three rounds in a row. Each round is at least one
-  model run. For another limit, or a loop only on request, say so under **Review** in `KARKAS.md`.
+  model run. For another limit, or a loop only on request, say so in `AGENTS.md`.
 - Import the actions in T3 Code and check that new threads use Worktree mode. Review
   the checkout before running Prepare. In another harness, run the same project tasks.
 
@@ -86,6 +72,6 @@ compare them with the installed skill.
   and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md). It needs the
   packages `marked` and `github-slugger`, so the skill adds it only to a project with a `package.json`.
 
-The project supplies `dev`, `test:run` and `validate` for its stack. The carried `KARKAS.md`
+The project supplies `dev`, `test:run` and `validate` for its stack. The carried `AGENTS.md`
 and `t3.json` call them by these names. Define the ones you use or change the names there.
 Put setup steps such as generated types and Git hooks in `[deps]`, where `mise deps` runs them.

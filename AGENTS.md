@@ -4,16 +4,15 @@
 
 This repository makes Karkas: the process skills, the files they carry for a project and the site.
 [The product spec](specs/product.md) says what Karkas is and which words we use.
-Read [KARKAS.md](KARKAS.md) before you use a process skill. Its rules take precedence over the
-skill defaults.
+These rules take precedence over what a skill says.
 
 ## Which instructions apply
 
-Much of this repository is instructions for other projects. Follow this file, `KARKAS.md` and
-the documents they link.
+Much of this repository is instructions for other projects. Follow this file and
+the documents it links.
 
 The files in [`skills/onboard-project/references/project/`](skills/onboard-project/references/project) are product source.
-Their `AGENTS.md`, `CLAUDE.md`, `KARKAS.md` and `specs/` instruct agents in other
+Their `AGENTS.md`, `CLAUDE.md` and `specs/` instruct agents in other
 projects. Your harness may load them when you open a file there. Here they are text to edit.
 Only the sections linked under [Shared rules](#shared-rules) also bind you.
 
@@ -31,19 +30,22 @@ once. A merge to `main` publishes it to every project that upgrades.
 | `evals/` | Trials of agent behaviour | [Evals](evals/README.md) | They call models, so they stay outside CI. |
 | `.config/`, `mise.toml` | Shared tools and tasks | [Tooling](docs/tooling.md) | Child projects are mise config roots, such as `//site:test`. |
 
+[The spec map](specs/README.md) names the owner of each fact. [The backlog](specs/backlog/README.md)
+holds deferred work. `mise run backlog` lists the entries.
+
 ## Decisions
 
 **Who decides.** The user decides questions whose answers lead to different results. Ask early, all
 at once, with a recommendation. Decide details yourself and list delegated choices in the result.
 
 **How a change lands.** A change reaches `main` through a pull request with a formal APPROVE and green
-CI. After the [review](KARKAS.md#review), the agent that made the change pushes its branch, opens the
+CI. After the [review](#review), the agent that made the change pushes its branch, opens the
 pull request and waits for CI. It does not merge. Only the user, or an orchestrator that the user
 authorised, merges, publishes or deletes data.
 Ignore the automated review bot when it is unavailable or out of quota: do not wait for it, retry it or
 report it. When it does leave findings, check them like any other review comment.
 
-**Delegation.** You may delegate the review that [KARKAS.md](KARKAS.md#review) requires. Start other
+**Delegation.** You may delegate the [review](#review). Start other
 agents only when the user asks for them.
 
 **Publication.** The site publishes itself from `main` after the tests pass, so a merge also publishes it.
@@ -59,6 +61,34 @@ skill may depend on it. Name the dependency where the step needs it. Some choice
 
 **Public text.** Documents, site copy, commits and pull requests never name the user's other
 projects or a specific service provider. Say what the service does.
+
+## Checks
+
+`hk check --all` runs formatting, lint, the skill lock and the spec checks.
+Run it for every change, with the tests of the parts you touched:
+
+| Change | Also run |
+| --- | --- |
+| `skills/` | `mise run //site:test`. When behaviour changes, compare revisions with the [evals](evals/README.md). |
+| `skills/onboard-project/references/project/`, `checks/` or `evals/` | `mise run test` |
+| `site/` | `mise run //site:test`. Look at both languages at phone and laptop widths. |
+
+`mise run ci` is the full pipeline.
+
+For changes to skills, templates, agent instructions or context measurement, include the
+[context comparison](evals/context.md) in Evidence. Check both SHAs. Summarize startup and
+entry costs, link the per-skill report and distinguish estimates from observed requests.
+
+Publish evidence as PR artifacts on `apphane-dev/karkas`.
+
+## Review
+
+Every change needs a formal APPROVE before it goes to `main`, on the exact version you hand over,
+the last fix included. Run a review loop with Astra 6.3, with the `sol-loop` skill if your harness has
+it. If Astra is unavailable, say so and leave the change unapproved. Do not substitute a model.
+
+This is stricter than `deliver-task`, which asks for a new round only when a fix changes behaviour.
+Check text against [Shared rules](#shared-rules).
 
 ## Worktrees
 

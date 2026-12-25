@@ -10,7 +10,6 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 
 | Files | Add them when |
 | --- | --- |
-| `KARKAS.md` | The project has none |
 | `AGENTS.md` | The project has no agent instructions |
 | `CLAUDE.md`, which imports `AGENTS.md` | The project has none, and the user's harness reads that name |
 | `specs/backlog/README.md`, `.config/scripts/backlog.mts`, task `backlog` | The project has no task format |
@@ -21,10 +20,8 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
 | Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors. `modern-web-guidance` also needs its tool, the task `web-guidance` and `.config/mise/modern-web-guidance.patch` |
 
-- Never replace a file that the project has. Add to an existing `AGENTS.md` a link to `KARKAS.md` and
-  the rules that the user agreed to.
-- `KARKAS.md` links to the sections "Process" and "Writing" of our `AGENTS.md`. In a project with its
-  own `AGENTS.md`, link to the project's rules there, or add those sections if the user agrees.
+- Never replace a file that the project has. Add to an existing `AGENTS.md` our "Process" section and the
+  other rules that the user agreed to.
 - Merge tasks and settings into the project's mise configuration. Do not copy `mise.toml` over it.
   Then run `mise install` and commit `mise.lock`, or the next clone starts with a changed lockfile.
 - Installed files are read-only, and so is a plain copy. Make each copy writable.
@@ -49,7 +46,7 @@ Apply only the choices in the request. Explain any missing prerequisite.
 - **Local skill.** Put project verification steps in `skills/verify-app/SKILL.md`.
   Include the environments, sign-in with sample data, storage and service checks, and
   expected observations. Register it with mise using `source = "path:skills/verify-app"`
-  under `[skills.verify-app]`. Link it from **Verification**. Check the installed copy.
+  under `[skills.verify-app]`. Link it from "Process" in `AGENTS.md`. Check the installed copy.
 - **Skills in installed packages.** After the package install in "Verify the setup", look for
   `skills/*/SKILL.md` in the packages that the project lists as dependencies. In the setup report, offer the
   skills that fit the project's work. Say that each linked skill can add to the context at startup, and link
@@ -68,5 +65,5 @@ Apply only the choices in the request. Explain any missing prerequisite.
   actions. For a custom app, map Prepare, App, Test and Validate to existing commands.
   Keep setup manual. Review the checkout before trusting and running it.
 - **Review specialists.** Match the selected skills to the affected parts of the
-  stack. Document the triggers, scope and severity rules in **Review**. Follow the
+  stack. Document the triggers, scope and severity rules in `AGENTS.md`. Follow the
   user's limits on delegation.

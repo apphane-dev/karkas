@@ -18,33 +18,24 @@ Say whether agents may push their own branches, open and update pull requests an
 
 Decide compatibility for each affected contract. For example, an importer might read a single date as a one-day range and write only ranges. State which versions can read and write, how to migrate and how to recover. If no rule settles a choice that affects the implementation, the agent must ask before it makes that change.
 
-## Direct skills with KARKAS.md
+## Point the skills at your documents
 
-Use one section per decision. Link to the document that owns each rule. This example assumes a custom queue and a [local verification skill](/docs/addons/).
+The rules in `AGENTS.md` take precedence over a skill. Link to the document that owns each rule and write down only the decisions you want to change. This example assumes a custom queue and a [local verification skill](/docs/addons/).
 
 ```md
-# Project workflow
+## Process
 
-## Backlog
-
-Read [the task format](work/README.md). Run `mise run queue`.
+Deferred work follows [the task format](work/README.md). `mise run queue` lists it.
 Check for duplicates before recording a finding.
 
-## Specs
+[The handbook](handbook/index.md) owns product rules and scenarios.
 
-Use [the handbook](handbook/index.md) for product rules and scenarios.
-
-## Verification
-
-Follow `verify-app`. Run `mise run check` before submission.
+Follow `verify-app`. Run `mise run check` before a review.
 Show that a saved note reopens in a second tab.
-Evidence: PR artifacts on `OWNER/REPO`.
 
-## Review
-
-Use [the review rules](AGENTS.md#review) for severity and specialists.
+[The review rules](handbook/review.md) set severity and specialists.
 ```
 
-The Evidence line names the [place for evidence](/docs/verification/#publish-the-evidence). The onboarding skill finds your platform and records it.
+Agents publish evidence in [the usual place for your platform](/docs/verification/#publish-the-evidence). For another place, add a line here.
 
-Each skill uses its defaults for omitted decisions. A missing document or verifier leaves that step open. The agent reports the gap and continues independent work. Workflow instructions cannot grant permission to publish, merge, delegate or delete data.
+If a tool, a skill or access is missing, the agent does what it can without it and says what was missing. No rule in a skill gives permission to publish, merge, delegate or delete data.
