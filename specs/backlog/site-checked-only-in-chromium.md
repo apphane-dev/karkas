@@ -1,5 +1,4 @@
 ---
-# For maintainers planning browser and accessibility coverage.
 worth: later
 next: probe
 added: 2026-12-24

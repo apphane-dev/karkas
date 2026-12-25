@@ -1,5 +1,4 @@
 ---
-# For maintainers deciding which code rules to automate.
 worth: later
 next: decision
 added: 2026-12-24

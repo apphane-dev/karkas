@@ -1,5 +1,4 @@
 ---
-# For maintainers checking readiness for the first release.
 worth: yes
 next: signal
 after: demo-apps-built-with-the-factory

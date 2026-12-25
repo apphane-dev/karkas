@@ -1,6 +1,6 @@
 ---
 name: manage-backlog
-description: Use when asked what to work on next, to record, triage or clean up backlog entries, when the user puts work off, or when work turns up a defect or idea that should not be done now.
+description: Use when asked what to work on next, to record, triage or clean up backlog entries, when the user puts work off, or when you find a defect or are about to suggest work that should not be done now.
 ---
 
 # Manage the backlog
@@ -31,11 +31,18 @@ user wants parallel work. Say why in a sentence each. Use `deliver-task` to buil
 ## Record an entry
 
 Apply the project's write rules to additions, edits and deletions, including during triage. A
-project can require consent for every entry. Preserve its fields. By default:
+project can require consent for every entry. Preserve its fields.
+
+By default, when you name work for later in a report, status or recommendation, record it in the
+same turn and link the entry. Do not ask first or wait for a reminder. Leave out choices the user
+must make now and work that starts at once. Where the entry goes:
 
 - On the branch of your own task, add the entry. Name it in your report and in the pull request.
-- On someone else's branch, or in a read-only request such as a review or an audit, propose the
-  entry and wait for the user's answer.
+- Without a task branch, for example when you coordinate, commit it on a new branch in a separate
+  worktree from current main. Use one branch for all such entries until it lands. Push it and open
+  a pull request if `AGENTS.md` allows that. Otherwise name the local branch.
+- On someone else's branch, in a read-only request such as a review or an audit, or when the skill
+  you follow limits backlog writes, propose the entry and wait for the user's answer.
 
 1. Look for a duplicate by slug, affected location and symptom. Reuse that entry.
 2. Use the project's entry format for the file name, reproduction, outcome and fields.

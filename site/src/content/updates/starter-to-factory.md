@@ -1,5 +1,5 @@
 ---
-# For users of the starter exploring the project workflow.
+description: For users of the starter exploring the project workflow.
 title: The starter became a software factory
 date: 2026-12-24T12:00:00Z
 tag: architecture

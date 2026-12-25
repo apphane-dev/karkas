@@ -1,5 +1,5 @@
 ---
-# For teams checking results and choosing what to publish.
+description: For teams checking results and choosing what to publish.
 title: Deterministic checks
 order: 10
 part: check

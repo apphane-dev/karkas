@@ -5,25 +5,6 @@ description: For contributors writing or reviewing Karkas documentation.
 
 # Documentation Approach
 
-## Identify the reader
-
-Start each Markdown file with who should read it and when. For standalone guides,
-specs, eval cases and skill references use the [Open Knowledge Format fields](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md#41-frontmatter).
-Choose a short `type` such as `Reference` or `Playbook`. Write one sentence in `description`.
-
-```yaml
----
-type: Playbook
-description: For reviewers comparing a report with the current pull request.
----
-```
-
-Keep a single header. Skills use their trigger descriptions. Site collections and
-backlog entries keep their fields and use a comment inside the existing header.
-Use a leading Markdown comment for agent instructions, imports and PR templates.
-Write it in the document's language. Check generated files and downloads too.
-Preserve project formats and verbatim user text.
-
 ## Goal
 
 Keep docs source-first and easy to scan.

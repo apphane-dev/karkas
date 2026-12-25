@@ -100,7 +100,7 @@ function writeTask(cwd, slug, next, title) {
 	write(
 		cwd,
 		`specs/backlog/${slug}.md`,
-		`---\n# For contributors choosing planner work.\nworth: yes\nnext: ${next}\nadded: 2026-01-31\n---\n\n# ${title}\n`,
+		`---\nworth: yes\nnext: ${next}\nadded: 2026-01-31\n---\n\n# ${title}\n`,
 	)
 }
 

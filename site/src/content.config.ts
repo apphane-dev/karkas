@@ -3,6 +3,7 @@ import { defineCollection, z } from "astro:content";
 
 const update = z.object({
 	title: z.string(),
+	description: z.string(),
 	date: z.coerce.date(),
 	summary: z.string(),
 	tag: z.enum(["deployment", "testing", "architecture", "tooling", "design"]),
@@ -11,6 +12,7 @@ const update = z.object({
 });
 const chapter = z.object({
 	title: z.string(),
+	description: z.string(),
 	summary: z.string(),
 	order: z.number(),
 	part: z.enum(["start", "shape", "work", "check"]),

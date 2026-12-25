@@ -20,7 +20,8 @@ sources before starting affected work.
    outlive a squash merge. Verify the outcome before starting dependent work.
 
 Report what landed, what is active, what can start together and what waits. Give a reason and
-the next action for each blocker. Link the work. For a status or recommendation request, stop.
+the next action for each blocker. Link the work. Record work you name for later with
+`manage-backlog`, also when the user asked only for a status. For a status or recommendation request, stop.
 
 ## Start only authorized work
 

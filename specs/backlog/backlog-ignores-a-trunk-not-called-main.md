@@ -1,5 +1,4 @@
 ---
-# For maintainers checking dependencies on another default branch.
 worth: later
 next: decision
 added: 2026-12-24

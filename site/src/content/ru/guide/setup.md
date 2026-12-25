@@ -1,5 +1,5 @@
 ---
-# Для команд при первой установке Karkas.
+description: Для команд при первой установке Karkas.
 title: Настройка проекта
 order: 1
 part: start
