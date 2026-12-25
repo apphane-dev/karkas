@@ -83,4 +83,3 @@ Follow the [Writing](skills/onboard-project/references/project/AGENTS.md#writing
 [Generated files](skills/onboard-project/references/project/AGENTS.md#generated-files) sections that we ship. The glossary they
 mention is [ours](specs/product.md#glossary). The structure of `docs/` has
 [its own rules](docs/README.md). Write documents, comments and commits in English.
-[Identify the reader](docs/README.md#identify-the-reader) at the top of each Markdown file.
