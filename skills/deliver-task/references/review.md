@@ -24,6 +24,7 @@ Keep one list across reviewers. Record the reviewed head, reviewer, severity, lo
 outcome of each finding. Verify each finding.
 
 - For a confirmed defect, make the smallest fix. Prefer deleting to adding.
+- When that fix adds a mechanism, [weigh it first](../SKILL.md#weigh-a-fix-that-adds-a-mechanism).
 - For a false alarm, give a file and line, test or command output.
 - For a real finding that is unrelated or deferred, add a backlog entry in this pull
   request. Do the same for a declined one when its reason should stop the question from returning.

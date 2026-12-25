@@ -67,6 +67,15 @@ Commit the work and run the [review loop](references/review.md) until the review
 A person's remark about the change is a finding too, at any step. Before you fix or answer any
 finding, look for the same defect across the whole change.
 
+### Weigh a fix that adds a mechanism
+
+Before you build it, say who meets the defect, what must happen for that and what they lose. A test that
+forces the defect shows that it is possible, not that anyone gets there.
+
+- Build the fix when people plausibly get there, or when a rare case loses real data, opens access or
+  cannot be undone.
+- Otherwise decline it. Record the reason and what would reopen the question in the backlog.
+
 ## 5. Hand it over
 
 Update the branch from main. If that changed code, repeat the affected checks and the review.
