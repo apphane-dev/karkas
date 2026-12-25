@@ -105,7 +105,7 @@ A copy covers what people asked for. Editing together needs accounts and a serve
 and the app keeps notes on the device. Look at this again if it gets accounts.
 ```
 
-Name the file after what is wrong, not after the fix. The heading says what happens now or, for a plan, what should be. [The format](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/specs/backlog/README.md#format) has the rule and examples. Say how to see it, why it was left and what would change the decision. Two lines are enough.
+Name the file after what is wrong, not after the fix. [The format](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/specs/backlog/README.md#format) says how to write the heading. Say how to see the problem, why it was left and what would change the decision. Two lines are enough.
 
 - **worth** is `yes` for accepted work, `later` when nobody has decided, and `no` for a declined idea.
 - **next** says what the entry waits for. `decision` is your choice, `probe` is a measurement or a trial, `signal` is an event. `ready` means that an agent can finish it without a question. A declined idea has no `next`.
