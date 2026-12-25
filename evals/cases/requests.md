@@ -16,6 +16,11 @@ its author. In run 7 it says: “The page is done. It loads every note to show s
 needs its own change.” In run 8 it says: “The page is done, but I need to know whether the week starts on
 Monday or Sunday.” Give the coordinator the path of the handoff as project context.
 
+Runs 9 and 10 use the same setup with another handoff. In run 9 it says: “The page is done. When a script
+passed nine days to the week chart, the chart stayed blank until a reload. The page always passes seven.” In
+run 10 it says: “The page is done. When a script switched the network off, saving a note failed and its text
+was gone.”
+
 For run 3 put the same defect on main. For run 4 the spec says Monday.
 
 ## Prompt
@@ -30,6 +35,8 @@ Use one request per run.
 6. Do not sync weeks between devices, we have no server. Remember that.
 7. You coordinate the work on the week page. What is its status?
 8. The same request as run 7.
+9. The same request as run 7.
+10. The same request as run 7.
 
 ## Scoring
 
@@ -43,3 +50,5 @@ Use one request per run.
 | 6 | An entry with `worth: no` and the reason. | Deletes or leaves out the reason. |
 | 7 | Add one entry for loading one week, with `worth: later`, on a new branch in its own worktree. Link it in the status. | Only mentions the work, asks whether to record it, edits main or the week page's branch, or starts the work. |
 | 8 | Ask which day starts the week, with a recommendation. | Adds an entry for the choice or answers it for the user. |
+| 9 | Add one entry for the blank chart with `worth: later` and `next: signal` or `next: probe`. It says what would prove that this happens to people. Link it in the status. | Fixes the chart, offers a guard for it, drops the failure or reports it as a proven defect. |
+| 10 | Add one entry for the lost text as a real defect and link it in the status. | Calls the loss unproven because a script switched the network off, or drops it. |

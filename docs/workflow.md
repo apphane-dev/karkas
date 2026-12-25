@@ -55,7 +55,7 @@ Use the project procedure if the sibling is absent. Report an unmet prerequisite
 | Permissions and routing | Project AGENTS.md |
 | Project settings and overrides | Project KARKAS.md |
 | First specs, one interaction, disposable variants | `shape-product`, `design-change`, `experiment` respectively |
-| Entry format and fields | Project backlog README and reader. `manage-backlog` handles consent and selection |
+| Entry format and fields | Project backlog README and reader. `manage-backlog` handles consent, selection and unproven failures |
 | Plan and closure | `plan-delivery`. `coordinate-work` checks live branches and passes decisions |
 | Report content, publication and journal | [Evidence](../skills/deliver-task/references/evidence.md), [platform commands](../skills/deliver-task/references/github-pr-artifacts.md), [journal](../skills/deliver-task/references/work-journal.md) |
 | Observations and judgment | `accept-app` collects results, `review-change` assesses proof, `audit-product` checks recurring problems |

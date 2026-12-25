@@ -41,5 +41,7 @@ For a requested publication, use **Verification** and the installed
 `deliver-task/references/evidence.md` defaults. If neither supplies a procedure,
 keep the report local and report the gap.
 
-Use `manage-backlog` to check for duplicates and propose entries for the findings. Add them when the
-user agrees. Fix the findings in the same run only if the user asked for it.
+Use `manage-backlog` to check for duplicates and propose entries for the findings. Real risks
+aside, report a failure without a plausible cause as unproven, uncaught errors included ("Record an
+entry" there). Add the entries when the user agrees. Fix the findings in the same run only if the
+user asked for it.

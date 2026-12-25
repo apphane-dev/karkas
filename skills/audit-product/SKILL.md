@@ -19,6 +19,8 @@ app against user scenarios use `accept-app`. For one diff use `review-change`.
    fixed. For visual or timing claims, reproduce the state in the app. Mark anything you could
    only infer from source as unverified, with a way to check it.
 3. Give each finding a location, affected person or caller, consequence and reproduction.
+   Real risks aside, mark a failure without a plausible cause as unproven ("Record an entry" in
+   `manage-backlog`).
    Distinguish a broken requirement from a suggested improvement. Look for the same cause
    elsewhere before proposing individual fixes.
 4. Combine duplicates, check the backlog and rank by consequence. Group related fixes by
