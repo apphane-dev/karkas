@@ -27,8 +27,7 @@ outside the site: the shared project scripts, `checks/` and `evals/`.
 
 ## Set up a clone
 
-Use mise 2026.12.17 or newer. An older mise cannot read the configuration and reports `invalid skill source`.
-`mise self-update 2026.12.17` installs that release.
+`min_version` in `mise.toml` names the oldest mise that can read the configuration.
 
 The root mise config uses `[deps]`, so it needs the experimental setting:
 

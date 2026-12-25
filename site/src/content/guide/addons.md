@@ -32,7 +32,7 @@ Some npm packages ship skills for agents. mise can link one from `node_modules`,
 source = "node_modules:fallow"
 ```
 
-This needs mise 2026.12.17 or later. An older version cannot read the project configuration, so everybody on the project and your CI must upgrade first. Then add the skill and raise `min_version` in `mise.toml`. In each new clone or worktree, run `mise skills sync` after you install the packages. This does not work with Yarn Plug'n'Play, which has no `node_modules`.
+In each new clone or worktree, run `mise skills sync` after you install the packages.
 
 ## Specialist reviews
 
