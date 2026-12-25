@@ -28,7 +28,6 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          # Same as in mise.toml. By default the action can install or keep an older mise, which cannot read skills.toml.
           min_version: 2026.12.17
           install: true
           # Child configs use `vars.repo_root`, which `mise install --monorepo` cannot resolve.
