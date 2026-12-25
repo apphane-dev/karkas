@@ -1,5 +1,4 @@
 ---
-# For evaluators running several trials on one machine.
 worth: later
 next: decision
 added: 2026-12-25

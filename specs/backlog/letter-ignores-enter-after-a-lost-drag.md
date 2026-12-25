@@ -1,5 +1,4 @@
 ---
-# For maintainers of the clay letters on the homepage.
 worth: later
 next: decision
 added: 2026-12-25
