@@ -8,7 +8,7 @@ description: Use before the first code edit of any change to what the app shows,
 Answer the questions below and show the answers. It takes a few sentences for a small change
 and every question for a new screen.
 
-Skip it when a fix only restores specified behaviour with the same states and steps, or when a
+Skip it when a fix restores specified behaviour without adding states or steps, or when a
 technical change is invisible to a person using the app.
 
 ## Questions
@@ -37,8 +37,8 @@ choose it and move on.
 
 - **The user decides open questions.** Ask before you write code that depends on the answer. The
   message must make sense without the rest of the conversation: the goal, what you found, each
-  approach with its result and cost, your recommendation. Offer an experiment when a
-  person must try the approaches to compare them. Start the project's trial process
+  approach with its result and cost, your recommendation. Offer an experiment when
+  comparing the approaches requires trying them. Start the project's trial process
   (default `experiment`) only if the user accepts. Pause delivery until the user asks to build
   the chosen approach.
 - **The user told you to decide.** Choose within the project rules and list the choice in the
