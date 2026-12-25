@@ -50,7 +50,7 @@ services, which used fixtures and what you could not verify. When the project of
 screenshots local until you publish them as "Evidence" below describes.
 
 Do not fix an unrelated defect here. Record it with `manage-backlog` on this branch.
-Do the same with a failure that you find and that lacks a plausible cause.
+Real risks aside, do the same with a failure that you find and that lacks a plausible cause.
 
 1. Build the path from the source of the content or data to the visible result in each locale.
    Include the states from the design.

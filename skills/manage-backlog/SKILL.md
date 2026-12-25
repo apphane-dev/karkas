@@ -44,13 +44,12 @@ must make now and work that starts at once. Where the entry goes:
 - On someone else's branch, in a read-only request such as a review or an audit, or when the skill
   you follow limits backlog writes, propose the entry and wait for the user's answer.
 
-When you find a failure, fix it only if you can name what a real person plausibly does or meets that
-causes it. Otherwise, for example when only a script caused it, record it as unproven. Use
-`worth: later` with `next: signal` for a report from a real person, or `next: probe` for a check
-that someone can make.
-Say what would prove that it happens to people. An entry with `worth: no` for the same failure
-already settles it. Real risks count as proven: loss of saved data, security, accessibility, and
-failures rare for one person but expected across many, such as a lost network.
+When you find a failure, fix it only if it is a real risk (loss of saved data, security,
+accessibility, or a failure rare for one person but expected across many, such as a lost network) or
+you can name what a real person plausibly does or meets that causes it. Otherwise, for example when
+only a script caused it, record it as unproven. Use `worth: later` with `next: signal` for a report
+from a real person, or `next: probe` for a check that someone can make. Say what would prove that it
+happens to people. An entry with `worth: no` for the same failure already settles it.
 
 1. Look for a duplicate by slug, affected location and symptom. Reuse that entry.
 2. Use the project's entry format for the file name, reproduction, outcome and fields.
