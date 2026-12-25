@@ -4,7 +4,7 @@ next: decision
 added: 2026-12-25
 ---
 
-# A full delivery loads fewer tokens
+# A full delivery should load fewer tokens
 
 An agent that reads `deliver-task` and all its references loads 6679 tokens at `2c053c4`, against 6443 at
 `377b500`. In the same range the mean `SKILL.md` fell from 1211.5 to 795.7. Moving procedures into references
