@@ -39,7 +39,7 @@ run = [
 ]
 
 [tasks."lint:skills"]
-description = "Check that every third-party skill is locked"
+description = "Check that mise.lock is up to date"
 run = "mise lock --check >/dev/null"
 
 [tasks.journal]

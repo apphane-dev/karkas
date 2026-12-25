@@ -25,14 +25,14 @@ Run `mise install` and `mise skills sync`. Inspect the installed copy. Link the 
 
 ## Skills from npm packages
 
-Some npm packages ship skills for agents. mise can link one from `node_modules`, so the skill matches the installed version of the package. Ask the onboarding skill which of your packages have one. Choose only what your work needs, because each description loads in every thread.
+Some npm packages ship skills for agents. mise can link one from `node_modules`, so the skill matches the installed version of the package. Ask the onboarding skill which of your packages have one. Choose only what your work needs, because each linked skill can add to the context at the start of a thread.
 
 ```toml
 [skills.fallow]
 source = "node_modules:fallow"
 ```
 
-This needs mise 2026.12.17 or later. An older version stops at every command in the project, so everybody on the project and your CI must upgrade first. Then add the skill and raise `min_version` in `mise.toml`. In each new clone or worktree, run `mise skills sync` after you install the packages. This does not work with Yarn Plug'n'Play, which has no `node_modules`.
+This needs mise 2026.12.17 or later. An older version cannot read the project configuration, so everybody on the project and your CI must upgrade first. Then add the skill and raise `min_version` in `mise.toml`. In each new clone or worktree, run `mise skills sync` after you install the packages. This does not work with Yarn Plug'n'Play, which has no `node_modules`.
 
 ## Specialist reviews
 

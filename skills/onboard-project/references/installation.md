@@ -56,11 +56,11 @@ Apply only the choices in the request. Explain any missing prerequisite.
   under `[skills.verify-app]`. Link it from **Verification**. Check the installed copy.
 - **Skills in installed packages.** Look for `skills/*/SKILL.md` in the installed packages that the
   project lists as dependencies. In the setup report, offer the skills that fit the project's work.
-  Say that each description loads in every thread, and link only what the user chooses:
+  Say that each linked skill can add to the context at startup, and link only what the user chooses:
   - Under `[skills.<name>]` set `source = "node_modules:<package>"`. Add `path` if the skill is
     outside `skills/<name>` in the package.
-  - The source needs mise 2026.12.17. An older mise stops at every command in the project. Everybody
-    on the project and its CI must upgrade first. Raise the project's `min_version` to 2026.12.17 or
+  - The source needs mise 2026.12.17. An older mise cannot read the project's configuration.
+    Everybody on the project and its CI must upgrade first. Raise the project's `min_version` to 2026.12.17 or
     newer in the same change.
   - Run `mise skills sync` after the package install, and put it in that order in the setup
     instructions. mise does not notice an install by the package manager. If the project has
