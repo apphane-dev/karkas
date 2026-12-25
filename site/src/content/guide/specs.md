@@ -99,7 +99,7 @@ worth: no
 added: 2026-01-31
 ---
 
-# Two people do not edit one note together
+# We will not let two people edit one note together
 
 A copy covers what people asked for. Editing together needs accounts and a server,
 and the app keeps notes on the device. Look at this again if it gets accounts.

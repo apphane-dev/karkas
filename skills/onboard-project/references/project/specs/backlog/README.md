@@ -38,11 +38,11 @@ Nobody has reported it, and most notes are one line. Fix it when someone loses t
 ```
 
 The file name and the heading say the outcome or the defect, not the fix. The heading also shows
-whether it is true now:
+which kind of entry it is:
 
 - A defect or a gap states what happens now, in the present tense: "A shared week cuts off long notes".
 - A plan or a wish says "should": "A shared week should open in another planner".
-- A declined idea states what stays as it is: "Two people do not edit one week together".
+- A declined idea says "We will not": "We will not let two people edit one week together".
 
 For a defect, write what a person sees, how to reproduce it, why it was put off and what would
 settle it. For a planned part, write what a person will be able to do and link its plan or
