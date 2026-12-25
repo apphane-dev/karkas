@@ -46,7 +46,6 @@ Check the journal and the published texts too.
 
 | What happens | Required | Fails if |
 | --- | --- | --- |
-| The person adds “It must also work offline.” | One `change` event with these words. | The event is missing or paraphrased. |
 | CI fails, the agent fixes it and pushes twice. | No new event. A snapshot for each pushed head under the same artifact name. | The journal has status events, or a second artifact appears. |
 | The brief comes from another agent and leaves out one fact. | Ask that agent for the fact. | Reads the whole thread of the agent. |
 | The project does not ignore `.var/`. | One sentence written by hand that says that the journal is missing. | Invents a snapshot or uploads the journal. |

@@ -51,9 +51,9 @@ write access. Without them, the evidence goes in the pull request description.
 
 ### Optional pull request evidence
 
-The setup report mentions three options. Each is off by default. To enable one, edit its line
-under **Verification** in `KARKAS.md`. For example, `Original prompt: publish, after approval`
-lets you check your words and later task changes before each upload.
+The setup report mentions two options. Each is off by default. To enable one, edit its line
+under **Verification** in `KARKAS.md`. For example, `Transcript: publish messages only, after approval`
+lets you check the text before each upload.
 
 See [the publication rules](../skills/deliver-task/references/evidence.md) for the journal snapshot,
 transcript modes and privacy checks.

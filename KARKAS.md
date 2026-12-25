@@ -35,7 +35,6 @@ entry costs, link the per-skill report and distinguish estimates from observed r
 
 Evidence: PR artifacts on `apphane-dev/karkas`.
 
-- Original prompt: publish. Mark the names that [Public text](AGENTS.md#decisions) forbids as removed.
 - Transcript: do not publish.
 - Journal snapshot: publish.
 

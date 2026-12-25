@@ -177,7 +177,7 @@ env = { DISABLE_TELEMETRY = "1" }
 run = "modern-web-guidance"
 
 [tasks.journal]
-description = "Record work or export the journal snapshot or prompt"
+description = "Record who started the work and merge decisions, or export the snapshot"
 tools = { node = "lts" }
 raw = true
 file = ".agents/skills/deliver-task/scripts/pr-journal.mjs"

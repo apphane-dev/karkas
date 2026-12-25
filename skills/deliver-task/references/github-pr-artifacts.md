@@ -35,7 +35,6 @@ Use one Markdown artifact for each kind of content that you have.
 | `acceptance-report` | The table from `accept-app`                      |
 | `review-list`       | Review findings that do not fit the description  |
 | `origin-and-merge-decision` | Journal snapshot in a JSON code block, if enabled |
-| `original-prompt`   | The original prompt, if the project keeps it     |
 | `transcript`        | The transcript, if the project keeps it          |
 
 Publishing under the same name updates your artifact. Keep the commit, date and run number out of
@@ -82,7 +81,7 @@ gh pr-artifact publish 123 --repo OWNER/REPO --commit HEAD_SHA \
 
 ## Publish a text that belongs to no commit
 
-The snapshot of the work journal, the original prompt and the transcript are not reports on a commit.
+The snapshot of the work journal and the transcript are not reports on a commit.
 `deliver-task` says when to publish each. Run the snapshot example only with "Journal snapshot: publish" in **Verification**.
 Pass an empty commit, so that the artifact stays in the list
 after new commits. The JSON goes in a code block, because an artifact is Markdown or HTML.
@@ -100,8 +99,6 @@ snapshot=$(mise run journal prepare HEAD_SHA PERMISSION) &&
   gh pr-artifact publish 123 --repo OWNER/REPO --commit '' \
     --name origin-and-merge-decision --body-file RUN/origin-and-merge-decision.md
 ```
-
-If the project enabled the prompt, update it when a message changes the task.
 
 The whole text is the body, because only images and videos can be attached. GitHub documents no
 maximum size for a body. If a long transcript fails, treat it as one that the platform cannot take.

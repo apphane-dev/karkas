@@ -25,8 +25,8 @@ about open questions as `design-change` describes. Continue work that does not d
 - For "take the next task", follow "Choose work" in `manage-backlog`. For a backlog entry, read it
   and check that its prerequisites are on main. If a decision or prerequisite blocks the work,
   explain what it needs.
-- Record the request in the [work journal](#work-journal). Work from the brief you got. Do not read the
-  thread that started you to look for more context. If a fact is missing, ask that agent for it.
+- Record who started the work in the [work journal](#work-journal). Work from the brief you got. Do not
+  read the thread that started you to look for more context. If a fact is missing, ask that agent for it.
 
 ## 2. Design it
 
@@ -78,8 +78,6 @@ Commit the work. Follow **Review** for when to start a review, who reviews each 
 comment checks, replies and when to stop. Unless it says otherwise, review, fix and ask again
 until the reviewer approves. Respect delegation limits. Give reviewers the project rules,
 repository path, base and head commits, intent, scope, check results and the path to the evidence.
-If the project keeps the [original prompt](references/evidence.md#original-prompt-and-transcript), give them the checked
-copy too.
 
 A person's remark about the change is a finding too, at any step. Before you fix or answer any
 finding, look for the same defect across the whole change.
@@ -133,13 +131,13 @@ decides about the merge, [record it](#work-journal) first.
 
 ## Evidence
 
-Use [reporting and publication rules](references/evidence.md) when collecting evidence,
-sharing a checked prompt or updating the pull request. Read [artifact commands](references/github-pr-artifacts.md)
+Use [reporting and publication rules](references/evidence.md) when collecting evidence
+or updating the pull request. Read [artifact commands](references/github-pr-artifacts.md)
 for GitHub. Check permission and privacy before each upload. Keep optional texts private
 unless individually enabled. Obtain any required human approval for each version.
 
 ### Work journal
 
 Follow [journal events and commands](references/work-journal.md) from the start.
-Check privacy before recording. Append only the request, changes to it and a person's
-merge decisions. Never publish the journal. Publish a snapshot only when enabled.
+Append only who started the work and a person's merge decisions. Never publish the journal.
+Publish a snapshot only when enabled.

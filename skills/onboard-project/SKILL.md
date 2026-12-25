@@ -70,9 +70,9 @@ need it. Check the backlog output and links to the owning documents. A new backl
 Compare the original and resulting task lists for an existing app. Report the stack,
 commands run, evidence, changes to lockfiles and any unverified integrations.
 
-In the setup report, mention once that the user can enable the original prompt, transcript and
-journal snapshot separately for pull requests under **Verification** in `KARKAS.md`. Do not ask for a
-decision. All three are off by default. Keep existing settings unless the user requests a change.
+In the setup report, mention once that the user can enable the transcript and journal
+snapshot separately for pull requests under **Verification** in `KARKAS.md`. Do not ask for a
+decision. Both are off by default. Keep existing settings unless the user requests a change.
 
 Start product work only when requested. Use `shape-product` for a new brief and
 `deliver-task` for an implementation request.

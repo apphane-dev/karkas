@@ -1,22 +1,20 @@
 ---
 type: Playbook
-description: For agents recording a request, a task change or a merge decision.
+description: For agents recording who started the work or a merge decision.
 ---
 
 # Work journal
 
-Before recording text, apply the [privacy checks](evidence.md#original-prompt-and-transcript).
 Never publish the journal.
 
-Each worktree has one append-only journal in `.var/deliver-task/`. It holds the request, the messages that
-changed the task, who started the thread and what a person decided about the merge. Write only with the journal task,
-which adds the time. If `journal` names this task, run `mise run journal --help` for examples.
+Each worktree has one append-only journal in `.var/deliver-task/`. It holds who started the thread
+and what a person decided about the merge. Write only with the journal task, which adds the time.
+If `journal` names this task, run `mise run journal --help` for examples.
 Otherwise run it by path as described under [Commands](#commands).
 
 | When | What to do |
 | --- | --- |
-| The work starts | `start` with the origin and the request |
-| A message changes the task | `change` with that message |
+| The work starts | `start` with the origin |
 | A person decides about the merge | `decision`, then `prepare` for the current PR head and publish if enabled before anyone merges |
 | Before every push | `prepare` a snapshot for the commit that you push |
 | After the push, when the pull request is open | If enabled, update the snapshot in place |
@@ -33,7 +31,7 @@ rebase, and silence are not decisions. A decision with a condition counts once t
 
 **Snapshot.** Publish only if **Verification** in `KARKAS.md` says "Journal snapshot: publish".
 Check before each upload or update. Otherwise keep the snapshot local and omit the summary and link,
-even when the project publishes the original prompt or transcript.
+even when the project publishes the transcript.
 
 When enabled, publish a separate artifact. In the evidence section, say who started the work and what
 a person decided about the merge. Link the artifact there. If artifacts are unavailable, give only
@@ -50,8 +48,7 @@ Run these commands from the worktree root. If `journal` is missing or names anot
 
 ```sh
 mise run journal --help
-mise run journal start ORIGIN SOURCE < request.txt
-mise run journal change ID SOURCE < change.txt
+mise run journal start ORIGIN
 mise run journal decision ID merge HEAD_SHA 2026-12-24
 mise run journal decision ID unknown
 ```
@@ -67,14 +64,6 @@ tmp=$(mktemp "$dir/current.XXXXXX") &&
   mv "$tmp" "$dir/current.json"
 ```
 
-```sh
-dir=.var/deliver-task
-tmp=$(mktemp "$dir/prompt.XXXXXX") &&
-  mise run journal prompt > "$tmp" &&
-  test -s "$tmp" &&
-  mv "$tmp" "$dir/original-prompt.md"
-```
-
 ID is a name that you choose once for each event. A retry with the same ID and content adds nothing and
 keeps the first line. If another command holds the journal lock, retry when it finishes. If a
 command stopped early, check that no command is running before you remove the lock directory
@@ -82,13 +71,12 @@ command stopped early, check that no command is running before you remove the lo
 
 ## Events
 
-There are three. The script refuses any other event, a missing field and an unknown field, also when it
+There are two. The script refuses any other event, a missing field and an unknown field, also when it
 reads the journal.
 
 | Event | Fields | Records |
 | --- | --- | --- |
-| `start` | `origin`, `source`, `text` | The launch and its request. The first line, and the only one of its kind |
-| `change` | `source`, `text` | A later message that changes the scope or the requirements, a decision on a detail of the task included |
+| `start` | `origin` | The launch. The first line, and the only one of its kind |
 | `decision` | `value`, `head`, `date` | What a person decided about the merge. `value: unknown` has no `head` and no `date` |
 
 Each line also has `event`, `id` and `recordedAt`. The script sets `recordedAt` to the time of writing in
@@ -99,7 +87,6 @@ UTC. The `date` of a decision is the day when the person decided, which can be e
 | Name | Values |
 | --- | --- |
 | ORIGIN | `person`. `agent-on-request`: the person asked to start a thread or to delegate, for this task or as a standing instruction. `agent-own-initiative`: the agent said that it was its own decision. `agent-unknown-reason`. `automation`, such as a schedule or a CI event. `unknown` |
-| SOURCE | `person`: the person's own words. `quote`: their words, quoted in an agent's brief. `brief`: an agent wrote the text and quotes nothing |
 | Decision | `merge`, `hold` or `decline`, with the full SHA of the head it is for and a date as `YYYY-MM-DD` or `unknown`. `unknown` alone: a person decided, but you do not have clear words |
 | PERMISSION | `granted`: a person allowed merges in general. `none`. `unknown`: you cannot tell. It is never a decision about this pull request |
 

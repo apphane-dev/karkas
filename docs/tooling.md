@@ -56,7 +56,7 @@ mise run //site:test        # site navigation and setup form
 hk check                    # changed-file quality check
 hk check --all              # repository-wide fast quality check
 hk fix                      # format/lint fixes
-mise run journal --help     # record work and export a snapshot or prompt
+mise run journal --help     # record who started the work and merge decisions
 mise run backlog            # deferred work on Karkas
 mise run check:specs        # links, glossary and backlog format in specs/
 mise run validate           # full local pipeline with fixes
