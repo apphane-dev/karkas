@@ -80,18 +80,16 @@ The description has one Evidence section. It gives the result and links the repo
 
 Under **Verification** in `KARKAS.md`, enable only what you want to share. Everyone who can read the pull request can read these items. Older versions can stay visible after an update.
 
-- `Original prompt: publish` lets reviewers compare the result with your request and each later message that changed the task.
 - `Transcript: publish messages only` includes the conversation. `Transcript: publish in full` also includes tool calls, output and reasoning. Long output can hide secrets. If an agent wrote the brief, your request may be in another thread.
 - `Journal snapshot: publish` shares the origin and merge decision described below.
 
-For the prompt or transcript, add `, after approval` to check the text before each upload. If the prompt needs approval, the transcript does too because it can contain the prompt. The agent [marks each removal](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/evidence.md#original-prompt-and-transcript) and withholds any text it cannot check in full.
+For the transcript, add `, after approval` to check the text before each upload. The agent [marks each removal](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/evidence.md#transcript) and withholds any text it cannot check in full.
 
 ### Origin and merge decision
 
 The journal stays on your machine. Enable the snapshot to show who started the work
-and what you decided about merging. You can share it without sharing the request.
-Check whether your decision covers a new commit after a push. The snapshot grants
-no permission to merge. See [journal fields and commands](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/work-journal.md).
+and what you decided about merging. Check whether your decision covers a new commit
+after a push. The snapshot grants no permission to merge. See [journal fields and commands](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/work-journal.md).
 
 Example snapshot after you decide to merge
 

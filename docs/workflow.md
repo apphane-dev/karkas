@@ -317,5 +317,4 @@ a deletion once. A reviewer can decide whether a negative assertion protects a c
 ### Publish a change to the skills
 
 Merge it to `main`. Projects take it when they run `mise skills upgrade`.
-Skills must work with the `AGENTS.md` and `specs/` of older projects, so keep the names of files and commands
-that they mention.
+When a change affects them, follow [Backward compatibility](../AGENTS.md#decisions).

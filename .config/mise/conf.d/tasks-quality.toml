@@ -43,7 +43,7 @@ description = "Check that mise.lock is up to date"
 run = "mise lock --check >/dev/null"
 
 [tasks.journal]
-description = "Record work or export the journal snapshot or prompt"
+description = "Record who started the work and merge decisions, or export the snapshot"
 tools = { node = "lts" }
 raw = true
 file = "skills/deliver-task/scripts/pr-journal.mjs"

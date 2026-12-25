@@ -52,17 +52,13 @@ Read the published result back before you say that the evidence is attached.
 
 For the journal snapshot follow [Work journal](work-journal.md).
 
-## Original prompt and transcript
+## Transcript
 
-A project can keep two more texts with its pull requests. Each is a separate choice. Publish one
-only if **Verification** records a yes for it. They go to the same place as the evidence, need the
-same permission and get a link in the same section.
+A project can keep the transcript with its pull requests. Publish it only if **Verification**
+records a yes for it. It goes to the same place as the evidence, needs the same permission and
+gets a link in the same section.
 
-- **Original prompt.** The person's own words that started the work, verbatim and in their language,
-  then each later message that changed the task. The command `prompt` of the [work journal](work-journal.md)
-  prints it, with a label where an agent quoted the words or wrote the brief. Without the journal, put it
-  together from your messages with the same labels.
-- **Transcript.** The record of the thread that did the work, as the harness gives it. "Messages only"
+- **Content.** The record of the thread that did the work, as the harness gives it. "Messages only"
   keeps what the person and the agents wrote to each other and leaves out tool calls, their output
   and reasoning. "In full" keeps those too. If the yes names neither, use messages only. Start with
   the mode and the time of the last message. If the harness gives no record, say so. Never write one
@@ -71,18 +67,15 @@ same permission and get a link in the same section.
   the fence longer than any run of backticks in the text.
 - **Privacy.** Make the check above. Look also for names of customers and other projects, and for the
   person's private instructions. Replace each find with a marker such as `[removed: customer name]`
-  and change nothing else. Do it before you record a text in the journal, because entries stay as they
-  are. Read a transcript to the end, tool output included. A search for secrets
+  and change nothing else. Read the transcript to the end, tool output included. A search for secrets
   finds only the formats it knows. If you cannot read all of it or make it safe, do not publish it
   and say so.
 - **After approval.** If the recorded yes says "after approval", show the person the checked file and
   what you removed. Upload it only after they approve that version. Another agent cannot approve it.
-  Ask again for each new version. A transcript can contain the prompt, so a prompt that needs approval
-  makes the transcript need it too. Finish the other work meanwhile. Say in the handoff whether the
+  Ask again for each new version. Finish the other work meanwhile. Say in the handoff whether the
   person approved the text, refused it or has not answered.
-- **Updates.** Keep one of each. They describe no commit, so a new commit alone changes neither. Add a
-  message that changes the task to the prompt and publish it again. Publish the transcript when you hand
-  over. Update it only from the same thread. An agent in another thread leaves it alone.
-- **No place for it.** Without another place, put the prompt at the end of the evidence section in the
-  description, and keep it there on a rerun. A transcript never goes there. If the platform cannot take
+- **Updates.** Keep one transcript. It describes no commit, so a new commit alone does not change it.
+  Publish it when you hand over. Update it only from the same thread. An agent in another thread
+  leaves it alone.
+- **No place for it.** Never put the transcript in the description. If the platform cannot take
   the whole transcript, do not cut or split it. Say why it is missing and give the path of the local file.
