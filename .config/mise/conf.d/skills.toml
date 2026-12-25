@@ -9,12 +9,15 @@ dirs = [".agents/skills", ".claude/skills"]
 prune = true
 
 # Not `auto_sync`: it would also link the skills into each project of the monorepo.
+[hooks]
+postinstall = "mise skills sync"
+
 [deps.skills]
 auto = true
 depends = ["nub"] # A sync before the package install leaves out the skills in node_modules.
 sources = [".config/mise/conf.d/skills.toml", "mise.lock"]
 outputs = [".agents/skills", ".claude/skills"]
-run = "mise skills sync"
+run = "mise skills sync >&2" # Its stdout would end up in `mise run journal prepare … > file`.
 
 [skills.unslop]
 source = "github:cursor/plugins"

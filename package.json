@@ -10,7 +10,6 @@
 		"fix": "mise run fix",
 		"format": "mise run format",
 		"lint": "mise run lint",
-		"prepare": "mise run --no-deps prepare",
 		"test": "mise run test",
 		"validate": "mise run validate"
 	},
