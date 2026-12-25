@@ -27,7 +27,7 @@ requests get their evidence. Until then, use "Where to publish" in `deliver-task
 
 - Transcript: do not publish.
 
-To enable it, change the line to `publish`. See `deliver-task/references/evidence.md` for the options.
+To enable it, write `- Transcript: publish messages only.` See `deliver-task/references/evidence.md` for the options.
 
 ## Review
 

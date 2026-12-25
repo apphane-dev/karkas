@@ -86,6 +86,6 @@ compare them with the installed skill.
   and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md). It needs the
   packages `marked` and `github-slugger`, so the skill adds it only to a project with a `package.json`.
 
-The project supplies `dev`, `test:run`, `validate` and `ci` for its stack. The carried `KARKAS.md`
+The project supplies `dev`, `test:run` and `validate` for its stack. The carried `KARKAS.md`
 and `t3.json` call them by these names. Define the ones you use or change the names there.
 Put setup steps such as generated types and Git hooks in `[deps]`, where `mise deps` runs them.

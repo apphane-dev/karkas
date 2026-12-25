@@ -129,5 +129,5 @@ Merge only when the user directly tells you to. Never turn on automatic merging.
 
 Use [reporting and publication rules](references/evidence.md) when collecting evidence
 or updating the pull request. Read [artifact commands](references/github-pr-artifacts.md)
-for GitHub. Check permission and privacy before each upload. Keep optional texts private
-unless individually enabled. Obtain any required human approval for each version.
+for GitHub. Check permission and privacy before each upload. Publish the transcript
+only if the project enabled it. Obtain any required human approval for each version.

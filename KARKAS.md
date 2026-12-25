@@ -16,13 +16,13 @@ Run `mise run backlog` to list the entries.
 
 ## Verification
 
-`hk check --all` runs formatting, lint, the skill lock, the spec checks and the audit of
-changed code. Run it for every change, with the tests of the parts you touched:
+`hk check --all` runs formatting, lint, the skill lock and the spec checks.
+Run it for every change, with the tests of the parts you touched:
 
 | Change | Also run |
 | --- | --- |
 | `skills/` | `mise run //site:test`. When behaviour changes, compare revisions with the [evals](evals/README.md). |
-| `skills/onboard-project/references/project/`, `skills/deliver-task/scripts/`, `checks/` or `evals/` | `mise run test` |
+| `skills/onboard-project/references/project/`, `checks/` or `evals/` | `mise run test` |
 | `site/` | `mise run //site:test`. Look at both languages at phone and laptop widths. |
 
 `mise run ci` is the full pipeline. The

@@ -12,8 +12,8 @@ Write the report in Markdown next to the files it shows. Use a directory
 that Git ignores. Follow the project's writing rules. The report
 records one commit, so it can compare the result with the base.
 
-- **Commit.** Name the full SHA that you tested. Run the checks on a
-  clean tree. Never relabel an old run.
+- **Commit.** Name the full SHA that you tested. Commit first, then run
+  the checks that you report. Never relabel an old run.
 - **Results.** List the scenarios with what you saw, the commands with their exit codes, and the
   gaps. Quote the log lines that matter instead of pasting the log.
 - **Screenshots.** Show a visible change before and after at both widths. Take the first one from
