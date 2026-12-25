@@ -123,8 +123,9 @@ a consequence for someone using this app before it becomes a review finding.
 These rules cover code comments, documents, UI copy, tasks and pull requests in every
 language of the project.
 
-**Comments.** Explain a constraint, a decision or a fact from outside the file, such as a browser
-bug or a service limit. Delete a comment that narrates the code or the edit you made.
+**Comments.** Write none by default. Add one only for a fact that a reader needs and cannot work out
+from the code, its history, an error message or a document. In doubt, leave it out: a needless
+comment does more harm than a missing one.
 
 **Prose.** Start with what the reader needs and cut what they can do without. State what you
 checked: a command you ran, a result you saw, a number with its source. Mark an assumption as one.

@@ -20,7 +20,7 @@ Run reviews sequentially unless parallel work is authorized. If a specialist is 
 give the general reviewer those checks and report the gap. A specialist checks only its area.
 
 Keep one list across reviewers. Record the reviewed head, reviewer, severity, location and
-outcome of each finding. Verify each finding and check for the same defect across the diff.
+outcome of each finding. Verify each finding.
 
 - For a confirmed defect, make the smallest fix. Prefer deleting to adding.
 - For a false alarm, give a file and line, test or command output.
@@ -33,8 +33,7 @@ review and only the specialists with open findings or changed code in their area
 open findings and the new changes.
 
 After three consecutive rounds without approval, stop before you push. Give the user both
-positions and your recommendation. The limit ends the loop and approves nothing. After an
-approval, the count starts again.
+positions and your recommendation. After an approval, the count starts again.
 
 If no independent reviewer is available, say so. When you may push and **Review** does not require
 approval first, open the pull request and write at the top that it waits for a person's review.

@@ -41,7 +41,7 @@ The [stack](/docs/stack/) determines which rules apply.
 
 These rules apply to every stack. They live in the Writing section of `AGENTS.md`.
 
-- **Comments explain what code cannot show.** Write down a constraint, a decision or a browser bug. Delete a comment that narrates the next line or the edit.
+- **No comment by default.** Write one only for a fact that a reader needs and cannot work out from the code, its history, an error message or a document. A needless comment does more harm than a missing one.
 - **Prose states checked facts.** Start with what the reader needs. Give a number its source and mark an assumption. Cut praise that would fit any product and closing summaries that repeat the text.
 - **Each text has a reader.** UI copy tells people what they can do or what happened. Contributor documents name files and commands. Write each language directly.
 - **One word has one meaning.** The project owns a [glossary](/docs/specs/#keep-a-glossary) with definitions, preferred translations and synonyms to avoid. Specs, UI copy and code use its terms.

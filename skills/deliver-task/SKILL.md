@@ -81,6 +81,9 @@ repository path, base and head commits, intent, scope, check results and the pat
 If the project keeps the [original prompt](references/evidence.md#original-prompt-and-transcript), give them the checked
 copy too.
 
+A person's remark about the change is a finding too, at any step. Before you fix or answer any
+finding, look for the same defect across the whole change.
+
 For defaults, follow the [review loop](references/review.md) from reviewer selection
 through fixes and follow-ups. Stop before pushing after three consecutive rounds without
 approval. A limit never grants approval.

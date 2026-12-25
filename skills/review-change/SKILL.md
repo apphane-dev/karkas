@@ -44,7 +44,6 @@ For a specialist brief, apply only the requested checks and say which area you c
 8. **Writing.** Read each changed comment, document and UI string against the project's writing rules
    (default "Writing" in `AGENTS.md`), in every locale. Without such rules, flag comments that repeat
    the code or contradict it, false claims and inconsistent terms.
-   - What would a reader lose without this comment?
    - Is each claim true? Check it against the code, a command or its source.
    - Does each domain term match the glossary and its translation? Search the change for the
      synonyms to avoid and for domain terms the glossary lacks. A check of the glossary's structure
