@@ -27,6 +27,10 @@ Docs should avoid duplicating large code blocks that are already clear in source
 
 See `docs/tooling.md` for the Nub / Vite+ / mise / hk split, namespaced project tasks and Fallow.
 
+## Sources of ideas
+
+[Sources to revisit](sources.md) lists similar projects, when we last read each one and how to check them again.
+
 ## Standard Structure
 
 Use this structure for new docs and refactors:
