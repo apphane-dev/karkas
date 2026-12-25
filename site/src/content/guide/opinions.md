@@ -10,7 +10,8 @@ summary: Karkas gives agents defaults for design, delivery and review. Your repo
 
 - **Keep decisions in the repository.** The brief preserves the original request. Product specs own the rules and scenarios. Design owns screens, states and storage. Link to the document that owns each fact.
 - **Let the request drive, not the spec.** This is [not spec-driven development](/docs/specs/#this-is-not-spec-driven-development). Ask for the change you want. No spec or backlog entry has to exist first. The agent updates the spec in the same pull request as the code.
-- **Start each task in a fresh thread and worktree.** The agent tool runs the work. Ask for parallel tasks when you need them.
+- **Work in T3 Code.** Karkas is built for it and may depend on its threads, worktrees and reviews. In another tool some steps may not work.
+- **Start each task in a fresh thread and worktree.** T3 Code runs the work. Ask for parallel tasks when you need them.
 - **Ask about decisions that change the implementation.** Explain the consequences and recommend an option. Handle routine details independently. Report choices the user delegated.
 - **Decide compatibility explicitly.** For saved data, shared links and APIs, follow the project rule or the user's decision. If the choice affects the code and remains open, ask before implementing that part.
 - **Keep experiments disposable.** Compare alternatives with the same sample data. Agree on the result before changing the product contract.

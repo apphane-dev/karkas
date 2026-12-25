@@ -19,7 +19,6 @@ changes. These trials use model calls and stay outside mandatory CI.
 - [Finishing a change](cases/delivery.md)
 - [Optional evidence at setup](cases/setup.md)
 - [Evidence for a pull request](cases/evidence.md)
-- [Work journal](cases/journal.md)
 
 ## Set up a comparison
 
@@ -41,7 +40,6 @@ changes. These trials use model calls and stay outside mandatory CI.
 ## Tools
 
 - [Git and backlog trials](trials.md) prepare a starter and check the resulting worktree.
-- [Publication trials](publication.md) use a local fake host. Disable network access separately.
 - [Context measurement](context.md) compares static estimates without calling a model.
   Report live first-request usage separately from whole-run totals.
 

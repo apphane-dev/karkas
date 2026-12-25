@@ -176,12 +176,6 @@ description = "Search or read the installed web platform guides"
 env = { DISABLE_TELEMETRY = "1" }
 run = "modern-web-guidance"
 
-[tasks.journal]
-description = "Record who started the work and merge decisions, or export the snapshot"
-tools = { node = "lts" }
-raw = true
-file = ".agents/skills/deliver-task/scripts/pr-journal.mjs"
-
 [tasks.backlog]
 description = "List ready tasks, dependencies and pending decisions"
 run = "node .config/scripts/backlog.mts"
@@ -190,7 +184,3 @@ tools = { node = "24" } # runs TypeScript as it is, whatever Node the project us
 [tasks."check:specs"]
 description = "Check document links, scenario IDs, the glossary and task dependencies"
 run = ["node .config/scripts/specs.mjs", { task = "backlog" }]
-
-[tasks.verify]
-description = "Run CI and save local evidence for this revision"
-run = "node .config/scripts/verify.mjs"

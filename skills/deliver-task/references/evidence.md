@@ -8,12 +8,12 @@ description: For delivery agents preparing or updating pull request evidence.
 Follow the project's evidence rules first. The defaults are the same on every platform.
 Only the place of publication changes.
 
-Write the report in Markdown next to the files it shows. Use the folder that `mise run verify`
-printed or another directory that Git ignores. Follow the project's writing rules. The report
+Write the report in Markdown next to the files it shows. Use a directory
+that Git ignores. Follow the project's writing rules. The report
 records one commit, so it can compare the result with the base.
 
-- **Commit.** Name the full SHA that you tested. In `report.json` from `mise run verify`,
-  `before` and `after` must have the same `head` and `dirty: false`. Never relabel an old run.
+- **Commit.** Name the full SHA that you tested. Commit first, then run
+  the checks that you report. Never relabel an old run.
 - **Results.** List the scenarios with what you saw, the commands with their exit codes, and the
   gaps. Quote the log lines that matter instead of pasting the log.
 - **Screenshots.** Show a visible change before and after at both widths. Take the first one from
@@ -49,8 +49,6 @@ heading to the next `##` heading.
 If the usual place fails, use the description and say why. If media cannot be uploaded, list the
 local files by their path in the project. Never commit them to the repository as a substitute.
 Read the published result back before you say that the evidence is attached.
-
-For the journal snapshot follow [Work journal](work-journal.md).
 
 ## Transcript
 

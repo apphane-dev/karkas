@@ -14,7 +14,7 @@ The linter also runs without type information, so it misses a promise that nobod
 Candidates, each with its cost:
 
 - **Layers.** Steiger with its Feature-Sliced Design plugin checks imports between layers. Two dev dependencies.
-- **Unused code and duplicates.** Fallow, as in this repository. It needs exceptions for sample code.
+- **Unused code and duplicates.** Fallow. It needs exceptions for sample code.
 - **Type-aware lint.** An option of oxlint with one more dependency.
 - **Coverage thresholds.** Tests that run against the production build need separate instrumentation.
 

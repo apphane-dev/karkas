@@ -22,8 +22,10 @@ setup. They start in one of two places:
 In both, the agent adds the rules, specs guide, backlog format and scripts that the repository lacks. It never
 replaces a file.
 
-They work in a harness that they choose. We design for T3 Code, because it shows many threads side
-by side and lets one vendor's model ask another's for a review.
+They work in T3 Code. It shows many threads side by side, gives each task a worktree and lets one
+vendor's model ask another's for a review. Karkas may depend on these features and on what T3 Code
+records about a thread. In another harness the skills are plain files that an agent can read. We do
+not promise that every step works there.
 
 ## What it consists of
 
@@ -56,7 +58,6 @@ by side and lets one vendor's model ask another's for a review.
 | Skill | Instructions for one kind of work that an agent loads when a request matches | Навык | |
 | Harness | The program where a person runs and answers agents | Среда для агентов | runner |
 | Request | What a person asks an agent to do. It starts the work | Запрос | ticket |
-| Work journal | The private file in a worktree where an agent notes who started the work and the merge decision | Журнал работы | |
 | Transcript | The record of a thread, either its messages only or in full, with tool calls and reasoning | Транскрипт | |
 | Brief | The description of a new app in the user's own words | Задание | |
 | Spec | A record of what was agreed about an app | Спецификация | |

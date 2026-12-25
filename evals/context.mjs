@@ -1,5 +1,3 @@
-import { writeFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { encode } from 'gpt-tokenizer/encoding/o200k_base'
 import manifest from '../package.json' with { type: 'json' }
@@ -106,15 +104,6 @@ export function report(before, after) {
 
 if (import.meta.main) {
 	const [, , base, head = 'HEAD'] = process.argv
-	if (base === '--verification') {
-		const folder = process.env.KARKAS_EVIDENCE
-		if (folder) {
-			const target = process.env.KARKAS_BASE || 'origin/main'
-			const from = git('merge-base', target, 'HEAD').trim()
-			writeFileSync(join(folder, 'context.md'), report(measure(from), measure('HEAD')) + '\n')
-		}
-	} else {
-		if (!base) throw new Error('Usage: node evals/context.mjs BASE [HEAD]')
-		console.log(report(measure(base), measure(head)))
-	}
+	if (!base) throw new Error('Usage: node evals/context.mjs BASE [HEAD]')
+	console.log(report(measure(base), measure(head)))
 }

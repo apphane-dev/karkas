@@ -25,7 +25,7 @@ about open questions as `design-change` describes. Continue work that does not d
 - For "take the next task", follow "Choose work" in `manage-backlog`. For a backlog entry, read it
   and check that its prerequisites are on main. If a decision or prerequisite blocks the work,
   explain what it needs.
-- Record who started the work in the [work journal](#work-journal). Work from the brief you got. Do not
+- Work from the brief you got. Do not
   read the thread that started you to look for more context. If a fact is missing, ask that agent for it.
 
 ## 2. Design it
@@ -45,8 +45,7 @@ retry. Repeat the same steps after the fix. Report any gaps in this evidence.
 
 Use **Verification** for the test tools, environments, commands and evidence. Follow its
 procedure in place of the corresponding checks below. Identify which calls reached real
-services, which used fixtures and what you could not verify. When the project offers
-`mise run verify`, use it to record CI results for the committed revision. Keep logs and
+services, which used fixtures and what you could not verify. Keep logs and
 screenshots local until you publish them as "Evidence" below describes.
 
 Do not fix an unrelated defect here. Record it with `manage-backlog` on this branch.
@@ -91,8 +90,6 @@ approval. A limit never grants approval.
 Update the branch from main. If that changed code, repeat the affected checks and apply the
 review policy before handoff.
 
-Before every push, prepare the snapshot of the [work journal](#work-journal).
-
 Push and open a pull request when the project has a remote and the user's request or `AGENTS.md` allows it.
 That covers later pushes to the same pull request. Otherwise hand over the local branch and say so.
 If there is a remote and no recorded answer, ask in the handoff whether agents may push their own
@@ -126,18 +123,11 @@ Stop there. Report the link, the head commit, any changes since the last reviewe
 state: ready, waiting for a named person, or blocked by a named problem. Say so if the project has
 no CI or you could not wait for it.
 
-Merge only when the user directly tells you to. Never turn on automatic merging. When the user
-decides about the merge, [record it](#work-journal) first.
+Merge only when the user directly tells you to. Never turn on automatic merging.
 
 ## Evidence
 
 Use [reporting and publication rules](references/evidence.md) when collecting evidence
 or updating the pull request. Read [artifact commands](references/github-pr-artifacts.md)
-for GitHub. Check permission and privacy before each upload. Keep optional texts private
-unless individually enabled. Obtain any required human approval for each version.
-
-### Work journal
-
-Follow [journal events and commands](references/work-journal.md) from the start.
-Append only who started the work and a person's merge decisions. Never publish the journal.
-Publish a snapshot only when enabled.
+for GitHub. Check permission and privacy before each upload. Publish the transcript
+only if the project enabled it. Obtain any required human approval for each version.

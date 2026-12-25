@@ -18,7 +18,8 @@ Looking for the earlier React starter with its demo app? It is in the branch
 - **Twelve skills, one lockfile.** They cover the work from the first idea to a test of the finished app. An upgrade
   is a diff in `mise.lock` that you review.
 - **Plain files.** Specs and backlog entries are Markdown in Git. The scripts are copies that you own.
-- **No agent runner.** You work in [T3 Code](https://github.com/pingdotgg/t3code) or another agent tool, and you merge.
+- **No agent runner.** You work in [T3 Code](https://github.com/pingdotgg/t3code), and you merge. Karkas depends on it, so
+  some steps may not work in another agent tool.
 
 You tell the agent: "Long notes get cut off. Not now, put it in the backlog." The skill tells it how to record the
 defect. This is from a trial in a small notes app, where the entry became `specs/backlog/long-note-loses-its-end.md`:

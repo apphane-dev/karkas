@@ -23,7 +23,7 @@ test('startup counts the shipped instructions, catalogue and one task', () => {
 	assert.equal(startup['Estimated startup'], startup['Project AGENTS.md'] + 262)
 	assert.equal(skills['deliver-task'][0], 22)
 	assert.ok(skills['deliver-task'][1] > 0)
-	assert.ok(references['deliver-task/work-journal.md'] > 0)
+	assert.ok(references['deliver-task/evidence.md'] > 0)
 })
 
 test('the comparison keeps both commits and distinguishes absent references from entry changes', () => {

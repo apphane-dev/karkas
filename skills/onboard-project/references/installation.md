@@ -16,8 +16,6 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `specs/backlog/README.md`, `.config/scripts/backlog.mts`, task `backlog` | The project has no task format |
 | `specs/README.md` | The project has no place for product rules |
 | `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has `specs/README.md`, our backlog format and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
-| `.config/scripts/verify.mjs`, task `verify` | The project has Node and a task `ci` |
-| Task `journal` | The project has `deliver-task` and no task named `journal` |
 | Task `clean` | The project follows "Generated files", has no task `clean`, and the project's commands can recreate every file in `.var/` |
 | `t3.json` | The user asks for worktree actions in T3 Code |
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
@@ -33,14 +31,11 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 - The copied documents name commands, files and skills. Change or remove each mention of one that the
   project does not have. Every task they name must appear in `mise tasks`. If the project has its own
   `prepare` task, write `mise run prepare` in place of `mise deps` in the copied `AGENTS.md` and `t3.json`.
-- `backlog` and `journal` supply their own Node. Point the `file` of `journal` at
-  `scripts/pr-journal.mjs` in the installed `deliver-task` directory. Check `mise run journal --help`.
-  If another task uses that name, keep it and run the journal by path as `deliver-task` describes.
+- The task `backlog` supplies its own Node.
 - Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. They hold links to paths on one machine,
   and Git shows them after a first sync in a linked worktree. If the project keeps its own skills
   there, ignore only the links and `.mise-skills.json`.
-- Add `.var/` to `.gitignore` in every new app and whenever you install `verify`. Otherwise propose
-  it for the work journal of `deliver-task`.
+- Add `.var/` to `.gitignore` in every new app. Otherwise propose it for reports and screenshots.
 
 ## Optional additions
 
