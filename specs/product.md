@@ -56,7 +56,6 @@ by side and lets one vendor's model ask another's for a review.
 | Skill | Instructions for one kind of work that an agent loads when a request matches | Навык | |
 | Harness | The program where a person runs and answers agents | Среда для агентов | runner |
 | Request | What a person asks an agent to do. It starts the work | Запрос | ticket |
-| Work journal | The private file in a worktree where an agent notes who started the work and the merge decision | Журнал работы | |
 | Transcript | The record of a thread, either its messages only or in full, with tool calls and reasoning | Транскрипт | |
 | Brief | The description of a new app in the user's own words | Задание | |
 | Spec | A record of what was agreed about an app | Спецификация | |

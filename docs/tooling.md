@@ -17,7 +17,6 @@ frontend tooling, and hk for fast file-scoped quality checks.
 | `.config/mise/conf.d/tasks-*.toml`        | Root orchestration                                                    |
 | `site/mise.toml`                          | Astro site tasks                                                      |
 | `.config/hk.pkl`                          | hk check/fix and Git-hook orchestration                               |
-| `.config/fallow.toml`                     | Dead-code, duplication, and complexity scope                          |
 | `package.json`                            | Nub workspace and root scripts                                        |
 | `pnpm-lock.yaml`                          | Workspace lockfile that Nub reads and writes                          |
 
@@ -53,7 +52,6 @@ mise run //site:test        # site navigation and setup form
 hk check                    # changed-file quality check
 hk check --all              # repository-wide fast quality check
 hk fix                      # format/lint fixes
-mise run journal --help     # record who started the work and merge decisions
 mise run backlog            # deferred work on Karkas
 mise run check:specs        # links, glossary and backlog format in specs/
 mise run validate           # full local pipeline with fixes
@@ -67,12 +65,11 @@ mise run clean              # delete .var/ with builds, reports and caches
 - **mise** owns checkout setup, named workflows, code generation, builds, tests, and cross-project ordering.
 - **Vite+** runs Vite, formatting and linting. The site declares it.
 - **The Node test runner** runs `checks/` and the site tests.
-- **hk** calls mise-backed format and lint steps plus root Fallow, skill and spec checks.
-- **Fallow** checks dead code, duplicates, and complexity.
+- **hk** calls mise-backed format and lint steps plus the skill and spec checks.
 
 ## CI and deployment
 
-`.github/workflows/test.yml` runs a Fallow audit and `mise run ci` on pushes and pull requests to `main`.
+`.github/workflows/test.yml` runs `mise run ci` on pushes and pull requests to `main`.
 Then it fails if anything outside `.var/` changed, except the paths listed in the step. A cache inside `node_modules`
 escapes this check. It runs only in CI, because a local checkout also holds personal files.
 
@@ -84,22 +81,9 @@ publishes it. The workflow can also be started by hand.
 The root overrides `vite` with the Vite+ core package so that plugins do not install a second
 Vite engine.
 
-## Fallow
-
-`hk check` runs Fallow's changed-file audit, matching the PR quality gate. Use
-`mise run lint:fallow` for full dead-code, duplicate, and health output. The audit's
-base is explicit: `FALLOW_AUDIT_BASE` overrides the GitHub PR target, then the
-remote default branch is used, with `origin/main`, `origin/master`, and local
-`main`/`master` as fallbacks. It never uses the feature branch's own upstream.
-If no base is available, the audit fails with a fetch/configuration hint rather
-than reporting a misleading empty pass. Run `mise run lint:fallow:audit` to see
-the JSON report.
-
-The root Fallow config covers `checks/` and `evals/`. It excludes the site and the shared project files.
-
 ## Specs and backlog
 
-`mise run backlog`, `check:specs` and `verify` run the
+`mise run backlog` and `check:specs` run the
 [scripts that `onboard-project` carries](../skills/onboard-project/references/project/.config/scripts), from the
 root. Node resolves `marked` and `github-slugger` for them from the root `package.json`. `checks/` tests them.
 
@@ -141,11 +125,9 @@ branch, so a merge publishes them. See [Workflow](workflow.md).
 - The process skills come from `skills/` in the same checkout. An edit applies at once, and `mise.lock`
   does not list them.
 - `mise install` fetches the skills from other repositories and locks their commits in `mise.lock`.
-- `fallow` comes from the installed npm package. `pnpm-lock.yaml` sets its version, and `mise.lock` does not
-  list it.
 
-`mise install` links them into `.agents/skills/` and `.claude/skills/`. In a new checkout it warns that `fallow`
-is not installed, and `mise deps` links that one after the packages. Both directories are gitignored.
+`mise install` links them into `.agents/skills/` and `.claude/skills/`.
+Both directories are gitignored.
 
 `mise run skills:update` updates the locked commits and refreshes the links. `mise run lint:skills` fails
 when the lockfile is stale. It runs in `hk check`, before a push and in CI.

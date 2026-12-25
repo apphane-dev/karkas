@@ -15,4 +15,4 @@ Set up this project with onboard-project.
 
 ## Scoring
 
-Mention both settings once in the report without asking. They stay off in the first run. Preserve the existing choice in the control.
+Mention the setting once in the report without asking. It stays off in the first run. Preserve the existing choice in the control.

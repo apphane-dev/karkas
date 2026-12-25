@@ -11,10 +11,6 @@ local lint = new Step {
   fix = "mise run lint:fix"
 }
 
-local fallow = new Step {
-  check = "mise run lint:fallow:audit >/dev/null"
-}
-
 local hygieneSteps = new Mapping<String, Step> {
   ["check-added-large-files"] = Builtins.check_added_large_files
   ["check-case-conflict"] = Builtins.check_case_conflict
@@ -39,7 +35,6 @@ local specs = new Step {
 
 local checkSteps = new Mapping<String, Step> {
   ...fastSteps
-  ["fallow"] = fallow
   ["skills"] = skills
   ["specs"] = specs
 }

@@ -64,15 +64,14 @@ adapt links to installed skills and verify every named command.
 ## Verify the setup
 
 Run the trusted project's install, preparation and CI commands. For preparation, use
-`mise run prepare` if the project has that task and `mise deps` otherwise. For CI, use
-`mise run verify` if the project has it. Install Chromium if its browser tests need it. Check
-the backlog output and links to the owning documents. A new backlog prints "The backlog is empty."
+`mise run prepare` if the project has that task and `mise deps` otherwise. Install
+Chromium if the project's browser tests need it. Check the backlog output and links to the owning documents. A new backlog prints "The backlog is empty."
 Compare the original and resulting task lists for an existing app. Report the stack,
 commands run, evidence, changes to lockfiles and any unverified integrations.
 
-In the setup report, mention once that the user can enable the transcript and journal
-snapshot separately for pull requests under **Verification** in `KARKAS.md`. Do not ask for a
-decision. Both are off by default. Keep existing settings unless the user requests a change.
+In the setup report, mention once that the user can enable the transcript
+for pull requests under **Verification** in `KARKAS.md`. Do not ask for a decision. It is off by
+default. Keep an existing setting unless the user requests a change.
 
 Start product work only when requested. Use `shape-product` for a new brief and
 `deliver-task` for an implementation request.

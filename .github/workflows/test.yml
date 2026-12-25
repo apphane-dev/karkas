@@ -12,7 +12,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      pull-requests: write
 
     steps:
       - name: Checkout code
@@ -40,18 +39,6 @@ jobs:
       - name: Install dependencies
         run: nub ci
 
-      - name: Run Fallow audit
-        uses: fallow-rs/fallow@24e8f4ba29795d510fa75364f3ed530817eb8e83 # v3.59.1
-        with:
-          version: 3.59.1
-          command: audit
-          config: .config/fallow.toml
-          format: json
-          fail-on-issues: true
-          comment: true
-          annotations: true
-          artifacts-dir: .var/fallow
-
       - name: Install Playwright browsers
         run: nub exec --cwd site playwright install --with-deps chromium
 
@@ -60,11 +47,10 @@ jobs:
         env:
           CI: true
 
-      # Astro fixes `.astro`, the harnesses fix the skill directories, and the Fallow action above
-      # restores its cache to `.fallow`.
+      # Astro fixes `.astro`, and the harnesses fix the skill directories.
       - name: Check that tools write only to .var
         run: |
           stray=$(git status --porcelain --ignored)
-          stray=$(grep -vxE '!! (\.var|\.agents|\.claude|\.fallow|(site/)?node_modules|site/\.astro)/' <<< "$stray" || true)
+          stray=$(grep -vxE '!! (\.var|\.agents|\.claude|(site/)?node_modules|site/\.astro)/' <<< "$stray" || true)
           echo "$stray"
           test -z "$stray"

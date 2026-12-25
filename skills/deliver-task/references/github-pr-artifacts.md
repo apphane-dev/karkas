@@ -21,8 +21,7 @@ gh repo view OWNER/REPO --json viewerPermission
 Uploading media needs write access to the repository that hosts the pull request. GitHub Enterprise
 Server does not support it. If the extension is missing, give the user the command
 `gh extension install github/gh-pr-artifact` and install it only with their consent. While
-anything is missing, publish in the description and say why. Never put a transcript or
-snapshot JSON there. If the project enabled the snapshot, give only the summary and the reason.
+anything is missing, publish in the description and say why. Never put a transcript there.
 
 ## Choose names
 
@@ -34,7 +33,6 @@ Use one Markdown artifact for each kind of content that you have.
 | `visual-report`     | Screenshots before and after, recordings         |
 | `acceptance-report` | The table from `accept-app`                      |
 | `review-list`       | Review findings that do not fit the description  |
-| `origin-and-merge-decision` | Journal snapshot in a JSON code block, if enabled |
 | `transcript`        | The transcript, if the project keeps it          |
 
 Publishing under the same name updates your artifact. Keep the commit, date and run number out of
@@ -57,7 +55,7 @@ gh pr-artifact publish 123 --repo OWNER/REPO --commit HEAD_SHA \
 - Refer to a file relative to the report, as in `![Saved week at 1280 px](after-1280.png)`. The
   text says what the image shows. Put a video reference in a paragraph of its own.
 - Repeat `--attach` for each file. A reference alone uploads nothing. Only images and videos can be
-  attached, so quote the lines you need from `checks.log` and `report.json`.
+  attached, so quote the lines you need from the log.
 
 ## Publish again after a new commit
 
@@ -79,31 +77,20 @@ gh pr-artifact publish 123 --repo OWNER/REPO --commit HEAD_SHA \
   --name visual-report --body-file RUN/visual-report.md
 ```
 
-## Publish a text that belongs to no commit
+## Publish the transcript
 
-The snapshot of the work journal and the transcript are not reports on a commit.
-`deliver-task` says when to publish each. Run the snapshot example only with "Journal snapshot: publish" in **Verification**.
-Pass an empty commit, so that the artifact stays in the list
-after new commits. The JSON goes in a code block, because an artifact is Markdown or HTML.
-
-After each push and each decision, prepare the enabled snapshot for the current PR head. Use the
-[journal command](work-journal.md#commands) for the project. This example uses `jq` to check the
-fresh output. Stop on any error. Never publish a saved snapshot after a failed export.
+The transcript belongs to no commit. Pass an empty commit, so that the artifact stays in the list
+after new commits.
 
 ```sh
-snapshot=$(mise run journal prepare HEAD_SHA PERMISSION) &&
-  printf '%s\n' "$snapshot" | jq -es '
-    length == 1 and (.[0] | has("startedBy") and has("mergeDecision") and has("standingMergePermission"))
-  ' >/dev/null &&
-  printf '```json\n%s\n```\n' "$snapshot" > RUN/origin-and-merge-decision.md &&
-  gh pr-artifact publish 123 --repo OWNER/REPO --commit '' \
-    --name origin-and-merge-decision --body-file RUN/origin-and-merge-decision.md
+gh pr-artifact publish 123 --repo OWNER/REPO --commit '' \
+  --name transcript --body-file RUN/transcript.md
 ```
 
 The whole text is the body, because only images and videos can be attached. GitHub documents no
 maximum size for a body. If a long transcript fails, treat it as one that the platform cannot take.
 
-The rules on this page about commits and local paths are for reports. When you read one of these texts
+The rules on this page about commits and local paths are for reports. When you read the transcript
 back, `commitOid` must be empty and the text must match your file.
 
 ## Check the result

@@ -16,7 +16,6 @@ another vendor's model for a review.
 Use `onboard-project` for custom commands, rules, optional checks and PR templates.
 
 Run `mise run check:specs` for document links, scenario IDs, the glossary, task fields and dependencies.
-Run `mise run verify` for the project CI checks and a local report under `.var/verification/`.
 Agents publish the results by the [evidence rules](../skills/deliver-task/references/evidence.md). On GitHub
 they use PR artifacts. Elsewhere they use a similar feature or the request's description.
 
@@ -57,7 +56,7 @@ Use the project procedure if the sibling is absent. Report an unmet prerequisite
 | First specs, one interaction, disposable variants | `shape-product`, `design-change`, `experiment` respectively |
 | Entry format and fields | Project backlog README and reader. `manage-backlog` handles consent, selection and unproven failures |
 | Plan and closure | `plan-delivery`. `coordinate-work` checks live branches and passes decisions |
-| Report content, publication and journal | [Evidence](../skills/deliver-task/references/evidence.md), [platform commands](../skills/deliver-task/references/github-pr-artifacts.md), [journal](../skills/deliver-task/references/work-journal.md) |
+| Report content and publication | [Evidence](../skills/deliver-task/references/evidence.md), [platform commands](../skills/deliver-task/references/github-pr-artifacts.md) |
 | Observations and judgment | `accept-app` collects results, `review-change` assesses proof, `audit-product` checks recurring problems |
 | Setup and corrections | `onboard-project` adapts copies. `improve-process` tests a correction at its source |
 

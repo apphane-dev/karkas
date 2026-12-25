@@ -51,11 +51,11 @@ write access. Without them, the evidence goes in the pull request description.
 
 ### Optional pull request evidence
 
-The setup report mentions two options. Each is off by default. To enable one, edit its line
+The setup report mentions the transcript. It is off by default. To enable it, edit its line
 under **Verification** in `KARKAS.md`. For example, `Transcript: publish messages only, after approval`
 lets you check the text before each upload.
 
-See [the publication rules](../skills/deliver-task/references/evidence.md) for the journal snapshot,
+See [the publication rules](../skills/deliver-task/references/evidence.md) for the
 transcript modes and privacy checks.
 
 ## Select optional additions
@@ -81,22 +81,11 @@ The skill `onboard-project` [copies files into the project](../skills/onboard-pr
 that it lacks, and never replaces one. The copies belong to the project. To take a later fix from us, ask an agent to
 compare them with the installed skill.
 
-- If setup added the journal task, `mise run journal --help` shows examples. If the task is missing
-  or the name belongs to another task, [run the installed file by path](../skills/deliver-task/references/work-journal.md#commands).
-  Both forms supply Node.
 - `mise run backlog` lists the deferred work. It needs no Node in the project, because the task brings its own.
 - `mise run check:specs` checks the [spec format](../skills/onboard-project/references/project/specs/README.md)
   and the [backlog rules](../skills/onboard-project/references/project/specs/backlog/README.md). It needs the
   packages `marked` and `github-slugger`, so the skill adds it only to a project with a `package.json`.
-- `mise run verify` runs `mise run ci` and returns its exit status. It prints a directory under
-  `.var/verification/`. Each run records the command, timestamps, revision and dirty state before and after the
-  checks, the log and a list of files.
 
-The project supplies `dev`, `test:run`, `validate` and `ci` for its stack. The carried `KARKAS.md`,
-`t3.json` and `verify` call them by these names. Define the ones you use or change the names there.
+The project supplies `dev`, `test:run`, `validate` and `ci` for its stack. The carried `KARKAS.md`
+and `t3.json` call them by these names. Define the ones you use or change the names there.
 Put setup steps such as generated types and Git hooks in `[deps]`, where `mise deps` runs them.
-
-A missing Git revision is recorded as `null`. A dirty checkout needs a diff to explain
-what the checks covered. `KARKAS_EVIDENCE` holds the path of the directory during the run, so a browser test can save
-its last page there. Agents check logs and images before they publish them as
-[evidence](../skills/deliver-task/references/evidence.md).

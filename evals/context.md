@@ -9,8 +9,6 @@ Run `mise run context BASE HEAD` from the factory root with the same installed d
 for both commits. Use the merge base with the PR target. The command reads Git objects.
 It ignores local edits. No checkout, model or account is required.
 
-`mise run verify` saves `context.md` beside `report.json`. It compares HEAD with the merge base
-of `origin/main`. For a stack or an offline clone, set `KARKAS_BASE` to the target ref or commit.
 Include the comparison in the verification artifact. Under Evidence link it, give both SHAs
 and summarize the startup and invocation deltas. Repeat for a new head.
 

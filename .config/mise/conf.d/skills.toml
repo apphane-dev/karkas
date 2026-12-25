@@ -30,10 +30,6 @@ path = "pstack/skills/typescript-best-practices"
 ref = "main"
 frontmatter_remove = ["disable-model-invocation"]
 
-# `fallow-setup`, the other skill in the package, stays out: Fallow is already set up here.
-[skills.fallow]
-source = "node_modules:fallow"
-
 # The process skills that Karkas ships. The links point at skills/ in this checkout, so an edit
 # applies at once and mise.lock has no entry for them.
 [skills.accept-app]

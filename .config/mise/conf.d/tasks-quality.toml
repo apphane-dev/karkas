@@ -42,12 +42,6 @@ run = [
 description = "Check that mise.lock is up to date"
 run = "mise lock --check >/dev/null"
 
-[tasks.journal]
-description = "Record who started the work and merge decisions, or export the snapshot"
-tools = { node = "lts" }
-raw = true
-file = "skills/deliver-task/scripts/pr-journal.mjs"
-
 [tasks.backlog]
 description = "List ready tasks, dependencies and pending decisions"
 run = "node {{ vars.project }}/.config/scripts/backlog.mts"
@@ -56,45 +50,12 @@ run = "node {{ vars.project }}/.config/scripts/backlog.mts"
 description = "Check document links, scenario IDs, the glossary and task dependencies"
 run = ["node {{ vars.project }}/.config/scripts/specs.mjs", { task = "backlog" }]
 
-[tasks.verify]
-description = "Run CI and save local evidence for this revision"
-run = "node {{ vars.project }}/.config/scripts/verify.mjs"
-
-[tasks."lint:fallow"]
-description = "Check dead code, duplication, and complexity"
-run = [{ tasks = ["lint:fallow:dead-code", "lint:fallow:dupes", "lint:fallow:health"] }]
-
-[tasks."lint:fallow:audit"]
-description = "Audit changes against the target/default branch"
-run = "bash .config/scripts/fallow-audit.sh"
-
-[tasks."lint:fallow:dead-code"]
-description = "Check dead-code findings against the Fallow baseline"
-run = "nub exec fallow dead-code --config .config/fallow.toml --fail-on-issues"
-
-[tasks."lint:fallow:dupes"]
-description = "Check duplicate-code findings against the Fallow baseline"
-run = "nub exec fallow dupes --config .config/fallow.toml --fail-on-issues"
-
-[tasks."lint:fallow:health"]
-description = "Check complexity findings"
-run = "nub exec fallow health --config .config/fallow.toml --complexity --fail-on-issues"
-
-[tasks."lint:fallow:fix:preview"]
-description = "Preview Fallow unused-export and dependency fixes"
-run = "nub exec fallow fix --config .config/fallow.toml --dry-run"
-
-[tasks."lint:fallow:fix"]
-description = "Apply Fallow unused-export and dependency fixes"
-run = "nub exec fallow fix --config .config/fallow.toml --yes"
-
 [tasks.validate]
 description = "Run the full local quality pipeline with auto-fixes"
 run = [
 	{ task = "format" },
 	{ task = "lint:fix" },
 	{ task = "test" },
-	{ task = "lint:fallow" },
 ]
 
 [tasks.context]
@@ -109,7 +70,5 @@ run = [
 	{ task = "check:specs" },
 	{ task = "lint" },
 	{ task = "test" },
-	{ task = "lint:fallow" },
 	{ task = "build" },
-	"node evals/context.mjs --verification",
 ]

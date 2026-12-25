@@ -20,16 +20,14 @@ Use `experiment` for trials and `plan-delivery` for changes that need several pu
 ## Verification
 
 Follow the [project checks](AGENTS.md) for this stack. Run `mise run validate` before
-review. Use `mise run verify` for a CI run with local evidence.
-For acceptance, use `accept-app` and report which scenarios you exercised.
+review. For acceptance, use `accept-app` and report which scenarios you exercised.
 
 Evidence: not recorded yet. `onboard-project` replaces this line with the place where pull
 requests get their evidence. Until then, use "Where to publish" in `deliver-task/references/evidence.md` if installed.
 
 - Transcript: do not publish.
-- Journal snapshot: do not publish.
 
-To enable an item, change its line to `publish`. See `deliver-task/references/evidence.md` for the options.
+To enable it, change the line to `publish`. See `deliver-task/references/evidence.md` for the options.
 
 ## Review
 

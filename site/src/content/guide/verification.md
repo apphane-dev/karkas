@@ -49,20 +49,6 @@ Mocked requests and in-memory queries leave live permissions and persistence unv
 
 The Karkas repository tests these scripts. Its [eval helper](/docs/evals/) can detect changes to main, edits during read-only requests, invalid entries, an entry for an immediate request, missing plan files and incomplete delivery. A reviewer still checks the agent's actions and the result in the app.
 
-## Keep a record
-
-Run `mise run verify`. It runs `mise run ci`, saves its output and returns its exit status.
-
-## Read a report
-
-Open the printed folder under `.var/verification/`. Each run has a separate directory.
-
-- `report.json` lists the command, timestamps, exit code, files and Git state before and after the checks. A missing revision appears as `null`.
-- `checks.log` combines standard output and errors. Start at the first failing command.
-- The variable `KARKAS_EVIDENCE` holds the path of the folder. Browser tests can save screenshots there.
-
-If the tree was dirty, inspect the diff or rerun on a clean commit.
-
 ## Publish the evidence
 
 The [evidence rules](/skills/deliver-task/#evidence) are the same on every platform. The report names the tested commit, the scenarios and the gaps. A visible change needs screenshots before and after. Motion or a flow of several steps needs a recording. Check each file for secrets and personal data before you upload it.
@@ -78,30 +64,11 @@ The description has one Evidence section. It gives the result and links the repo
 
 ### Optional pull request evidence
 
-Under **Verification** in `KARKAS.md`, enable only what you want to share. Everyone who can read the pull request can read these items. Older versions can stay visible after an update.
+Under **Verification** in `KARKAS.md`, you can enable the transcript. Everyone who can read the pull request can read it. Older versions can stay visible after an update.
 
 - `Transcript: publish messages only` includes the conversation. `Transcript: publish in full` also includes tool calls, output and reasoning. Long output can hide secrets. If an agent wrote the brief, your request may be in another thread.
-- `Journal snapshot: publish` shares the origin and merge decision described below.
 
 For the transcript, add `, after approval` to check the text before each upload. The agent [marks each removal](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/evidence.md#transcript) and withholds any text it cannot check in full.
-
-### Origin and merge decision
-
-The journal stays on your machine. Enable the snapshot to show who started the work
-and what you decided about merging. Check whether your decision covers a new commit
-after a push. The snapshot grants no permission to merge. See [journal fields and commands](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/work-journal.md).
-
-Example snapshot after you decide to merge
-
-```json
-{
-	"startedBy": "agent-on-request",
-	"mergeDecision": "merge",
-	"decidedHead": "6dcb09b5b57875f334f61aebed695e2e4193db5e",
-	"decidedOn": "2026-12-24",
-	"standingMergePermission": "none"
-}
-```
 
 ### Commands for GitHub
 

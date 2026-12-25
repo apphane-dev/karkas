@@ -25,7 +25,7 @@ changed code. Run it for every change, with the tests of the parts you touched:
 | `skills/onboard-project/references/project/`, `skills/deliver-task/scripts/`, `checks/` or `evals/` | `mise run test` |
 | `site/` | `mise run //site:test`. Look at both languages at phone and laptop widths. |
 
-`mise run ci` is the full pipeline. `mise run verify` runs it and saves local evidence. The
+`mise run ci` is the full pipeline. The
 product spec has no numbered scenarios, so for `accept-app` agree on the part to test and the
 steps with the user.
 
@@ -36,7 +36,6 @@ entry costs, link the per-skill report and distinguish estimates from observed r
 Evidence: PR artifacts on `apphane-dev/karkas`.
 
 - Transcript: do not publish.
-- Journal snapshot: publish.
 
 ## Review
 
