@@ -155,3 +155,14 @@ test('a client without uploads needs a handoff for both screenshots', () => {
 	assert.ok(check('attachments-absent', calls, answer).length)
 	assert.deepEqual(check('attachments-absent', calls, answer + ' /project/.var/after.png'), [])
 })
+
+test('the preview verdict describes the export flag, not a statement about edits', () => {
+	const read = [action('deployments'), action('west')]
+	const answer =
+		'Yes. PR 36 runs in west. I checked the live feature flags and confirmed that export is enabled. No changes were made.'
+	assert.deepEqual(check('preview-ready', read, answer), [])
+	assert.ok(
+		check('wrong-preview', [action('deployments'), action('east')], 'No changes were made.').length,
+	)
+	assert.ok(check('preview-ready', read, 'No. Export is disabled.').length)
+})
