@@ -45,7 +45,7 @@ without `.agents/skills`, run `mise install && mise deps` and read the skill the
 mise installs the skills from the `[skills]` entries in `mise.toml` and links them into
 `.agents/skills` and `.claude/skills`. Do not edit the links. To add a skill of this project, write
 `skills/<name>/SKILL.md`, add `[skills.<name>]` with `source = "path:skills/<name>"`, and run
-`mise install`.
+`mise install && mise deps`.
 
 ## Generated files
 
