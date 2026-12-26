@@ -67,6 +67,16 @@ Commit the work and run the [review loop](references/review.md) until the review
 A person's remark about the change is a finding too, at any step. Before you fix or answer any
 finding, look for the same defect across the whole change.
 
+### Weigh a fix that adds a mechanism
+
+Before you build it, say who meets the defect, what must happen for that and what they lose. A test that
+forces the defect shows that it is possible, not that anyone gets there.
+
+- Build the fix when you can name what a person plausibly does that causes the defect.
+- Build it for a rare case too when that is a real risk: loss of real data, security, accessibility, a
+  result that cannot be undone, or something rare for one person but expected across many.
+- Otherwise defer it. Record the reason and what would reopen the question in the backlog.
+
 ## 5. Hand it over
 
 Update the branch from main. If that changed code, repeat the affected checks and the review.
@@ -84,10 +94,12 @@ Add the [evidence](#evidence).
 ### Stay with the pull request
 
 Wait until CI finishes, with the watcher of your harness. Check each failure and
-each review comment against the current commit.
+each review comment against the current commit. [Weigh a fix that adds a
+mechanism](#weigh-a-fix-that-adds-a-mechanism) here too.
 
-- For a defect that this change caused, fix it, repeat the affected checks and the review above,
-  then push and update the evidence.
+- For a defect that this change caused, commit the fix or the backlog entry on the task branch.
+  In either case, repeat the affected checks and the review above. If you have permission to push,
+  push the commit and update the evidence.
 - For a failure with another cause, show the evidence, such as the same failure on the base. A second
   run that passes proves nothing about the cause. Name the failure in the report. Do not fix it here or
   add a commit for it. Report a failure that you cannot explain as unresolved.

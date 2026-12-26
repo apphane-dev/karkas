@@ -44,7 +44,8 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 ### Maintain an instruction
 
 Put triggers, required steps, stop conditions and handoffs in the owning `SKILL.md`.
-Link a detailed procedure at the step that needs it. Keep the file in that skill's
+Keep mandatory rules in `SKILL.md`. A long command can cut off a reference before the agent sees the
+rule. Link a detailed procedure at the step that needs it. Keep the file in that skill's
 `references/` so a single-skill install works. Name a sibling only for a handoff.
 State a fallback once, at the top of the skill. Add a condition only where the agent must act
 differently and can tell which case it is in.
