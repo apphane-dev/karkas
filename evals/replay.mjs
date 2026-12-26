@@ -12,7 +12,7 @@ import {
 import { tmpdir, homedir } from 'node:os'
 import { resolve, join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { grade } from './replay-grade.mjs'
+import { gradeSession } from './replay-grade.mjs'
 import { cases } from './replay-cases.mjs'
 
 const read = (path) => readFileSync(path, 'utf8')
@@ -221,21 +221,10 @@ async function trial(c, index) {
 		.filter((i) => i.type === 'agent_message' && i.phase !== 'commentary')
 		.at(-1)?.text
 	const usage = events.find((e) => e.type === 'turn.completed')?.usage
-	const calls = existsSync(trace) ? jsonl(trace) : []
-	if (
-		code !== 0 ||
-		!usage ||
-		!final ||
-		!existsSync(trace) ||
-		calls.some((a) => !a.valid) ||
-		items.some(
-			(i) =>
-				i.type === 'command_execution' ||
-				(i.type === 'mcp_tool_call' && (i.server !== 'project' || i.status !== 'completed')),
-		)
-	)
-		throw Error('Incomplete or unexpected tool session. Inspect ' + dir)
-	const errors = grade(c, calls, final)
+	if (code !== 0 || !usage || !final || !existsSync(trace))
+		throw Error('Incomplete tool session. Inspect ' + dir)
+	const calls = jsonl(trace)
+	const errors = gradeSession(c, calls, final, items)
 	return { status: errors.length ? 'fail' : 'pass', errors, usage, final, calls }
 }
 let next = 0,

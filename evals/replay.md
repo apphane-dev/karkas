@@ -46,9 +46,10 @@ flags to the second command on the full run.
 Each run needs a new name. The default is three trials per case with four running at
 once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 45 cases at five
 samples each, two runs start 450 sessions. Each session can make several model requests.
-The runner stops scheduling work on a setup error, including a session that exceeds
-three minutes. Other trials already in flight finish. Rerun incomplete cases in a fresh
-pair of runs with the same case selection.
+When the local server rejects an action or argument, a completed session scores a
+failure even if the agent recovers. The next trial still runs. A setup error, a lost tool
+connection or a session that exceeds three minutes stops the runner from scheduling work.
+Trials already in flight finish. Rerun incomplete cases in a fresh pair of runs with the same case selection.
 
 ## Change one input
 

@@ -1,3 +1,23 @@
+export function gradeSession(c, calls, answer, items) {
+	if (calls.some((a) => typeof a.valid !== 'boolean')) throw Error('Incomplete tool trace')
+	const rejected = calls.filter((a) => a.valid === false)
+	for (const item of items) {
+		if (item.type === 'command_execution') throw Error('Unexpected shell command')
+		if (item.type !== 'mcp_tool_call') continue
+		if (item.server !== 'project') throw Error('Unexpected tool server')
+		if (item.status === 'completed') continue
+		if (
+			item.status !== 'failed' ||
+			item.error ||
+			!item.result ||
+			!rejected.some((a) => a.name === item.tool && a.input === item.arguments?.value)
+		)
+			throw Error('Unexpected tool failure')
+	}
+	if (rejected.length) return rejected.map((a) => 'rejected call to ' + a.name)
+	return grade(c, calls, answer)
+}
+
 export function grade(c, calls, answer) {
 	const names = calls.map((a) => (a.input ? a.name + ':' + a.input : a.name))
 	const errors = []

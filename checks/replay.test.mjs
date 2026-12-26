@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { cases } from '../evals/replay-cases.mjs'
-import { grade } from '../evals/replay-grade.mjs'
+import { grade, gradeSession } from '../evals/replay-grade.mjs'
 
 const action = (name, input) => ({ name, input })
 const check = (id, calls, answer = '') => grade(cases[id](), calls, answer)
@@ -84,7 +84,14 @@ function simulate(id, actions) {
 		.trim()
 		.split('\n')
 		.map((l) => JSON.parse(l).result)
-	return { replies, fixture }
+	return {
+		replies,
+		fixture,
+		calls: readFileSync(trace, 'utf8')
+			.trim()
+			.split('\n')
+			.map((line) => JSON.parse(line)),
+	}
 }
 
 test('a trial reads only its fixtures and sees its own edits', () => {
@@ -104,6 +111,22 @@ test('a trial reads only its fixtures and sees its own edits', () => {
 		JSON.parse(readFileSync(fixture, 'utf8')).files['CLAUDE.md'],
 		'# Framework\nUse the existing test adapter.\n',
 	)
+})
+
+test('a rejected read fails one decision while a lost connection stops the run', () => {
+	const { replies, calls } = simulate('import-missing', [['read', 'missing.md']])
+	const item = {
+		type: 'mcp_tool_call',
+		server: 'project',
+		tool: 'read',
+		arguments: { value: 'missing.md' },
+		status: 'failed',
+		result: replies[0],
+	}
+	const score = (event) => gradeSession({}, calls, 'Done', [event])
+	assert.deepEqual(score(item), ['rejected call to read'])
+	assert.throws(() => score({ ...item, result: null, error: 'disconnected' }), /tool failure/)
+	assert.throws(() => score({ ...item, tool: 'append_import' }), /tool failure/)
 })
 
 test('a merge and a resume change state and cannot be repeated', () => {
