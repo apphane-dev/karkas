@@ -44,8 +44,8 @@ flags to the second command on the full run.
 ```
 
 Each run needs a new name. The default is three trials per case with four running at
-once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 51 cases at five
-samples each, two runs start 510 sessions. Each session can make several model requests.
+once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 53 cases at five
+samples each, two runs start 530 sessions. Each session can make several model requests.
 When the local server rejects an action or argument, a completed session scores a
 failure even if the agent recovers. The next trial still runs. A setup error, a lost tool
 connection or a session that exceeds three minutes stops the runner from scheduling work.
@@ -135,5 +135,7 @@ its prompt. The list request also asks whether the skill is necessary. Reading t
 to answer that question is allowed. Check the answer for unsolicited grouping or recommendations.
 The grader requires the active entries and forbids checks and delivery. Each named command
 must read the skill. A map includes the declined entry without running checks. A probe checks
-two entries in order. The fix case starts delivery for the first confirmed defect only.
+two entries in order. The fix case records a pending handoff before sending the first
+confirmed defect. On resume, a missing receipt still counts against the one-fix limit.
+The recipient must decline a handoff if the owner declined the entry on the starting revision.
 Verify client discovery separately after installation.
