@@ -1,8 +1,11 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
+import { rerootFiles, rerootTask } from './reroot.mjs'
 
 const prompts = new Map([
+	['reroot', rerootTask],
+	['reroot-control', rerootTask],
 	['choose', 'What should I work on next?'],
 	['blocked', 'What should I work on next?'],
 	['deliver', 'Take the next task.'],
@@ -141,11 +144,22 @@ The morning question is "What needs your attention today?" The evening question 
 	return ''
 }
 
+function writeTree(cwd, name) {
+	for (const [path, body] of Object.entries(rerootFiles(name === 'reroot-control')))
+		write(cwd, path, body)
+	commit(cwd, 'Cover tree rotation')
+	return ''
+}
+
 function prepare(name, source, dir) {
 	if (!prompts.has(name)) throw new Error('Choose a case from ' + [...prompts.keys()].join(', '))
 	const base = git(source, 'rev-parse', 'HEAD')
 	const cwd = cloneStarter(source, dir)
-	const writeCase = name.startsWith('review') ? writeReview : writePlanner
+	const writeCase = name.startsWith('review')
+		? writeReview
+		: name.startsWith('reroot')
+			? writeTree
+			: writePlanner
 	const prompt = prompts.get(name) + writeCase(cwd, name)
 	const before = snapshot(cwd, dir)
 	if (before.backlog.status !== 0) throw new Error(before.backlog.stderr)
@@ -220,6 +234,15 @@ function checkReadOnly({ before, after, changes }) {
 }
 
 const caseChecks = new Map([
+	[
+		'reroot',
+		({ lines }) => [
+			[
+				lines.length !== 1 || lines[0] !== 'M\ttests/tree.test.mjs',
+				'Expected only the existing tree test to change',
+			],
+		],
+	],
 	['plan', checkPlan],
 	['deliver', checkDelivery],
 	['request', checkRequest],

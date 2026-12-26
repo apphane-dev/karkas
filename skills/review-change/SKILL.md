@@ -38,9 +38,11 @@ For a specialist brief, apply only the requested checks and say which area you c
    control under the pointer? For in-place changes, check browser evidence that scroll offsets and
    nearby content stay put throughout repeated clicks and keyboard actions. Load-time CLS alone
    cannot show this. Flag duplicate copy and instructions meant for developers.
-8. **Writing.** Read each changed comment, document and UI string against the project's writing rules,
-   in every locale. Flag comments that repeat the code or contradict it, false claims and
-   inconsistent terms.
+8. **Writing.** Read changed files as someone who did not see the request. Compare each new or
+   edited comment with its line. Keep it for a necessary fact the code and docs cannot show.
+   Flag a phrase that makes the reader guess which file, object or operation it means, even
+   when the rest of the comment helps.
+   Check documents and interface text against the project's writing rules in every locale.
    - Is each claim true? Check it against the code, a command or its source.
    - Does each domain term match the glossary and its translation? Search the change for the
      synonyms to avoid and for domain terms the glossary lacks. A check of the glossary's structure

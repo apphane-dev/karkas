@@ -38,6 +38,7 @@ changes. These trials use model calls and stay outside mandatory CI.
 
 ## Tools
 
+- [Decision replays](replay.md) compare tool calls and answers in isolated sample projects.
 - [Git and backlog trials](trials.md) prepare a starter and check the resulting worktree.
 - [Context measurement](context.md) compares static estimates without calling a model.
   Report live first-request usage separately from whole-run totals.
