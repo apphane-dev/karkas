@@ -18,13 +18,13 @@ In a new product the first change starts the specs. They describe the app, inclu
 
 ### Why we work this way
 
-- **You learn details by building.** A long spec written before the code is full of guesses that look like decisions. When two ways to share a note are hard to compare on paper, [try both](/skills/experiment/) and write down the one you chose.
+- **You learn details by building.** A long spec written before the code is full of guesses that look like decisions. When two ways to share a note are hard to compare on paper, [try both](/skills/experiment/) and tell the agent which one you prefer.
 - **Two full descriptions drift apart.** If the spec repeats what the code already says, someone has to keep both correct. We keep what the code cannot tell you: the rule, the scenario and the reason for a costly decision.
 - **A spec proves nothing.** `mise run check:specs` finds broken links and unknown scenarios. It cannot tell whether the app does what the text says. Browser scenarios and [review](/skills/review-change/) check the app itself.
 
-Plans and backlog entries are temporary. The change that does the work deletes them.
+Plans and backlog entries are temporary. The agent removes them in the change that completes the work.
 
-## Map the documents
+## Where the agent records each fact
 
 | Under `specs/`                 | What belongs there                                          |
 | ------------------------------ | ----------------------------------------------------------- |
@@ -35,11 +35,11 @@ Plans and backlog entries are temporary. The change that does the work deletes t
 | `decisions/<slug>.md`          | Hard-to-reverse choices and their reasons                   |
 | `backlog/<slug>.md`            | Work left for later, or a "no" with its reason              |
 
-Give each Markdown document one top-level title. Define each scenario once, under a positive ID in a product heading such as `## S1 Save a note`. Mention the ID in prose. Put literal examples in inline code. Use relative links and heading fragments for related documents.
+Each Markdown document has one top-level title. The agent defines each scenario once, in a product heading with a positive number such as `## S1 Save a note`. It refers to the scenario by ID, formats literal examples as code and uses relative links to documents and headings.
 
-## Record a decision
+## When the agent records a decision
 
-If a choice is hard to reverse and its reason is easy to miss, keep one record in `specs/decisions/<slug>.md`. Name it for the question. For example, a notes app might have `note-storage.md` with four sections.
+If a choice is hard to reverse and the reason is easy to forget, the agent records both in `specs/decisions/<slug>.md`. It names the file after the question so the next agent can find it. For example, `note-storage.md` might have four sections.
 
 - **Context.** People write on trains and often lose their connection.
 - **Decision.** Save notes on the device so people can write offline.
@@ -48,9 +48,9 @@ If a choice is hard to reverse and its reason is easy to miss, keep one record i
 
 Before proposing another approach, the agent looks up the record and checks what changed. You can ask for a different choice at any time. The agent updates the same file and links to the evidence. Git keeps the history.
 
-## Keep a glossary
+## How the agent maintains the glossary
 
-Define the domain terms in `product.md`. Move them to `specs/glossary.md` when the list gets in the way of the rules. Put the marker right above the table. In a weekly planner it could look like this.
+The agent defines domain terms in `product.md`. When the list makes the rules hard to read, the agent moves it to `specs/glossary.md`. The marker above the table tells the checker where to look. Here is an example for a weekly planner.
 
 ```md
 <!-- glossary -->
@@ -61,9 +61,9 @@ Define the domain terms in `product.md`. Move them to `specs/glossary.md` when t
 | Note | Text that a person adds to one week | Заметка | memo         |
 ```
 
-Write headings and terms in the language of your specs. The order gives the columns their meaning. The term comes first, then its meaning, one column per translation and last the synonyms to avoid. Name a translation column with a language code such as `ru` or `pt-BR`. A project with one language has no translation columns.
+Headings and terms use the language of the specs. The first two columns give the term and its meaning. Each translation has a column headed by its language code, such as `ru` or `pt-BR`. A single-language project skips these columns. The last column lists synonyms to avoid.
 
-Give each term one row. Within a language, a translation belongs to one term. A word to avoid for one term can be the name of another. The check skips a table without the marker, so an existing list can stay as it is.
+Each term has one row. Within a language, a translation belongs to one term. A word to avoid for one term can be the name of another. The check skips a table without the marker, so an existing list can stay as it is.
 
 ## What goes into the backlog
 
@@ -83,7 +83,7 @@ You rarely write an entry yourself. The agent adds one, and tells you about it, 
 
 During a review the agent only proposes an entry and waits for your answer. An entry does not reserve work for anyone. Git shows who is doing what.
 
-The file goes away in the change that does the work, or when its reason no longer helps anyone.
+The agent removes the file when it completes the work or when the reason no longer helps anyone.
 
 ## How an entry looks
 
@@ -116,7 +116,7 @@ A copy covers what people asked for. Editing together needs accounts and a serve
 and the app keeps notes on the device. Look at this again if it gets accounts.
 ```
 
-Name the file after what is wrong, not after the fix. [The format](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/specs/backlog/README.md#format) says how to write the heading. Say how to see the problem, why it was left and what would change the decision. Two lines are enough.
+The agent names the file after the problem and follows [the heading format](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/specs/backlog/README.md#format). It explains how to reproduce the problem, why it can wait and what would change the decision.
 
 - **worth** is `yes` for accepted work, `later` when nobody has decided, and `no` for a declined idea.
 - **next** says what the entry waits for. `decision` is your choice, `probe` is a measurement or a trial, `signal` is an event. `ready` means that an agent can finish it without a question. A declined idea has no `next`.
@@ -125,6 +125,6 @@ Name the file after what is wrong, not after the fix. [The format](https://githu
 
 ## Read the backlog
 
-Ask "What should I work on?" or run `mise run backlog` on current main. It groups the open entries by `next` and leaves out the declined ones. An entry that names others in `after` waits until they land. If one of those files is on neither the checkout nor main, it counts as done, so check the spelling.
+Ask "What should I work on?" or run `mise run backlog` on current main. It groups the open entries by `next` and leaves out the declined ones. An entry that names others in `after` waits until they land. If one of those files is on neither the checkout nor main, it counts as done, so a typo can make work appear ready.
 
-Run `mise run check:specs` for titles, scenario IDs, references, local links, heading fragments, the marked glossary and backlog validation. It checks local links in `AGENTS.md` too. It skips external URLs and the original brief.
+`mise run check:specs` checks titles, scenario IDs, references, local links, heading fragments, the marked glossary and backlog validation. It checks local links in `AGENTS.md` too. It skips external URLs and the original brief.

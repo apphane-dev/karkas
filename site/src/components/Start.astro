@@ -8,8 +8,8 @@ const { t, prefix } = locale(Astro.params.lang);
 		<h2>{t("Start with your repository", "Начните со своего репозитория")}</h2>
 		<p>
 			{t(
-				"Keep the stack, the commands and the task format. Install the skills and say in AGENTS.md where your documents are. An empty repository works too. Paste the same settings and ask your agent to set it up.",
-				"Стек, команды и формат задач остаются вашими. Поставьте навыки и напишите в AGENTS.md, где лежат ваши документы. Подойдёт и пустой репозиторий: вставьте те же настройки и попросите агента всё подготовить.",
+				"Install the skills and ask the agent to set up your repository. It keeps your stack, commands and task format and links to your documents from AGENTS.md. The same settings work in an empty repository.",
+				"Установите навыки и попросите агента настроить репозиторий. Он сохранит стек, команды и формат задач, а в AGENTS.md добавит ссылки на ваши документы. Те же настройки подойдут для пустого репозитория.",
 			)}
 		</p>
 		<a href={prefix + "/docs/adopt/"}>

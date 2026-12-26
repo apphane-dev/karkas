@@ -23,8 +23,8 @@ const steps = [
 	{
 		title: t("It builds in its own worktree", "Пишет в отдельном рабочем дереве"),
 		text: t(
-			"The code, the browser scenario and the updated spec go into one change. If the work was waiting in the backlog, its entry goes away too.",
-			"Код, сценарий для браузера и обновлённая спецификация идут одним изменением. Если работа ждала в бэклоге, запись удаляется вместе с ним.",
+			"The agent includes the code, browser scenario and updated spec in one change. If the task was in the backlog, the agent removes its entry too.",
+			"Агент включает код, сценарий для браузера и обновлённую спецификацию в одно изменение. Если задача ждала в бэклоге, агент удаляет и её запись.",
 		),
 		...skill("deliver-task"),
 		alt: t(
