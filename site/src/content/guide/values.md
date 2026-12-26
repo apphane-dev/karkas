@@ -1,37 +1,53 @@
 ---
-description: For people deciding which choices to keep and what to delegate to an agent.
+description: For people who want to delegate the search for a solution and judge the result.
 title: Karkas values
 order: 2
 part: start
-summary: The clearer you make the goal and the limits, the more work an agent can do on its own.
+summary: We want agents to work more independently. You set the direction, check the result and can revisit any decision.
 ---
 
-## You decide what matters
+## Agents exercise their own judgment
 
-“I want to share a note by link.” Can the recipient edit the text? The answer determines who can change your note. The agent explains the consequences and recommends an option. You can decide or delegate that choice to the agent.
+“Add folders. It takes me too long to find my notes.” You have a solution in mind. We expect the agent to find out where you lose time. If you open the same three notes every day, the agent might suggest pinning them to the top of the list and explain why that would help.
 
-Say you choose read-only access. The agent can now find where the project checks permissions, change the code and choose the tests on its own. You can leave those steps to the agent and still decide when to merge, publish or delete data.
+You can choose an approach yourself or leave it to the agent. If you delegate the choice, the agent tells you what it chose and why.
 
-## A request is enough to start
+## Complexity needs a reason
 
-That one sentence about sharing a note is enough to start the conversation. The agent records what you agree on in the [spec](/docs/specs/) alongside the code change. The backlog holds work you decide to put off.
+Every setting has a cost. Someone using the app has to learn when to change it. Someone working on the code has another case to handle.
+
+So we ask what happens if we add nothing. If you can already sort notes by when you last opened them, try finding the notes you need in that order.
+
+## Decisions are open to question
+
+Suppose the [spec](/docs/specs/) says new notes go first. A test confirms that they do. Who relies on that order? What would those people lose if pinned notes came first?
+
+The answers help you decide whether to change the order. If you do, the agent updates the code, spec and tests together.
+
+## Experiments leave room for surprises
+
+When the choice is hard, you can ask the agent to run an [experiment](/skills/experiment/). In one version you file notes in folders. In another you can open a note by typing a few words from its contents, even if you forget the title.
+
+Try finding the same note both ways. A throwaway prototype can skip the polish. Each version still needs to let you find and open the note.
+
+## We measure the outcome that matters
+
+When a team spends too long waiting for checks, we measure the time from pushing a change to getting the CI result. Suppose the agent makes the tests twice as fast. If the build runs alongside them and still finishes last, the team waits just as long. The agent checks where the time goes and keeps looking for the cause of the delay.
+
+## A report stands on its own
+
+You open the report a week later. Can you tell what got in someone's way and what they can do now?
+
+For note search, two short recordings can show someone finding the same note before and after the change. You can see which steps they get to skip. The agent tells you what it could not verify and which decisions still need your attention.
+
+## We look for a common cause
+
+The search box loses focus when you rename a note. It happens again when you delete one. If both actions recreate the search box, the app can keep the field in place and update just the list. Other changes to the list will then leave the cursor in place too.
+
+An [automated check](/docs/verification/) earns its place when it can reliably tell you that the bug has returned.
 
 ## The agent sees the work through
 
-The owner needs to send a link and the recipient needs to open it and read the note. The agent checks that whole sequence. If a review needs your permission, the agent asks and keeps working on anything that can proceed without your answer.
+A request to speed up search includes checking that people can find the note more easily. The agent shows the result, arranges a [review](/docs/review/) with your permission and fixes the defects it uncovers.
 
-## You can check the result
-
-How do you know the recipient cannot change the note? A screenshot shows that the edit button is missing. A test sends an edit request as the recipient and checks that the server rejects it and the text stays the same. The agent shows you [what passed](/docs/verification/) and tells you what it could not check.
-
-## Decisions stay with the project
-
-The next agent to work on collaborative editing needs to know what a link lets someone do. It can read that rule in the repository. You can spare yourself a search through past conversations.
-
-## Experience shapes the rules
-
-If reviewers keep catching the same mistake, turn it into an automated check. The next author can catch it while still working on the code.
-
-## The team sets its own rules
-
-You know which constraints apply to your project. Write them in the [project rules](/docs/rules/). When a skill recommends something different, the agent follows the project rules.
+While you consider a decision, the agent keeps working on anything that can proceed without your answer. If work stops, the agent explains what stands in the way and who can help. You decide when to merge, publish or delete data.
