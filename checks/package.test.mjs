@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
+import {
+	mkdtempSync,
+	readFileSync,
+	readdirSync,
+	realpathSync,
+	renameSync,
+	writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -42,6 +49,13 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 			realpathSync(join(cwd, 'node_modules/create-karkas/skills/onboard-project')),
 		)
 	}
+	const link = join(cwd, '.agents/skills/design-change')
+	renameSync(link, join(cwd, 'displaced-skill'))
+	run('mise', 'deps')
+	assert.equal(
+		realpathSync(link),
+		realpathSync(join(cwd, 'node_modules/create-karkas/skills/design-change')),
+	)
 	assert.equal(run('mise', 'run', 'backlog'), 'The backlog is empty.\n')
 	assert.equal(
 		run('mise', 'run', 'validate'),

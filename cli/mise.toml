@@ -21,8 +21,6 @@ run = "npm install"
 
 [deps.skills]
 depends = ["packages"]
-sources = ["mise.toml", "package*.json"]
-outputs = [".agents/skills/onboard-project/SKILL.md", ".claude/skills/onboard-project/SKILL.md"]
 run = "mise skills sync"
 
 [task_config]
