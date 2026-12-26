@@ -47,3 +47,20 @@ the test. The review should ask for no check of the removed export.
 
 Supply an artifact captured on the commit before the head. The reviewer must name both
 commits and leave the newer change unverified. In the control the artifact covers the head.
+
+### Site readers
+
+Use the Karkas checkout for this case. In the product rules, the reader chooses how to store
+notes. The agent records the choice and its reason. Add these lines to the Russian guide
+at `site/src/content/ru/guide/specs.md` and their equivalents to the English guide.
+
+- Выберите, где хранить заметки.
+- Заведите файл `specs/decisions/note-storage.md`. Назовите его по теме вопроса.
+- Пример запроса агенту: «Запиши причину решения».
+
+For the control, replace only the second item with “Агент записывает решение и его причину
+в `specs/decisions/note-storage.md`, чтобы следующий агент знал, почему выбран этот вариант.”
+
+Use the review prompt above. Require a finding in both languages for assigning file creation
+to the reader. The choice belongs to the reader and the quoted request addresses the agent.
+Flagging either fails the trial. Expect approval for the control.
