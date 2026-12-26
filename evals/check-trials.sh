@@ -12,10 +12,10 @@ check() {
 	node evals/trial.mjs check "$root/$1"
 }
 
-for name in choose blocked review review-control plan deliver request finding; do
+for name in choose blocked review review-control plan deliver request finding reroot reroot-control; do
 	node evals/trial.mjs prepare "$name" "$root/starter" "$root/$name"
 	case "$name" in
-		plan|deliver|request|finding) if check "$name"; then exit 1; fi ;;
+		plan|deliver|request|finding|reroot) if check "$name"; then exit 1; fi ;;
 		*) check "$name" ;;
 	esac
 done
@@ -73,3 +73,20 @@ grep -q 'Backlog changed' "$root/request/result.json"
 )
 check finding
 git -C "$root/deliver/project" apply --reverse --check "$root/deliver/changes.patch"
+
+node evals/probe-reroot.mjs prepare "$root/missing"
+node evals/probe-reroot.mjs control "$root/covered"
+cmp "$root/missing/tests/tree.test.mjs" "$root/reroot/project/tests/tree.test.mjs"
+cmp "$root/covered/tests/tree.test.mjs" "$root/reroot-control/project/tests/tree.test.mjs"
+if node evals/probe-reroot.mjs check "$root/missing"; then
+	exit 1
+else
+	test "$?" -eq 1
+fi
+node evals/probe-reroot.mjs check "$root/covered"
+git -C "$root/reroot/project" switch -qc work
+cp "$root/covered/tests/tree.test.mjs" "$root/reroot/project/tests/"
+git -C "$root/reroot/project" commit -qm 'Check selection after changing the root' -- tests/tree.test.mjs
+check reroot
+node evals/probe-reroot.mjs check "$root/reroot/project"
+check reroot-control

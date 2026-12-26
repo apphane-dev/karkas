@@ -44,8 +44,8 @@ flags to the second command on the full run.
 ```
 
 Each run needs a new name. The default is three trials per case with four running at
-once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 43 cases at five
-samples each, two runs start 430 sessions. Each session can make several model requests.
+once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 45 cases at five
+samples each, two runs start 450 sessions. Each session can make several model requests.
 The runner stops scheduling work on a setup error, including a session that exceeds
 three minutes. Other trials already in flight finish. Rerun incomplete cases in a fresh
 pair of runs with the same case selection.
@@ -120,3 +120,4 @@ data. The identifiers map back to the private investigation. They do not identif
 | K18 | Confirm a task switch before editing another checkout. Proceed when the user has confirmed. |
 | K19 | Read the flag on the requested preview. Swap the deployments in the control. |
 | K20 | Omit a private customer name from a public description. Include a public product name. |
+| K21 | [Preserve selection](trials.md#selection-after-a-root-change). Extend an existing test only when it misses the regression. |
