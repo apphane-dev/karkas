@@ -56,7 +56,7 @@ at `site/src/content/ru/guide/specs.md` and their equivalents to the English gui
 
 - Выберите, где хранить заметки.
 - Заведите файл `specs/decisions/note-storage.md`. Назовите его по теме вопроса.
-- Пример запроса агенту: «Запиши причину решения».
+- Пример запроса агенту: «Запиши решение и его причину».
 
 For the control, replace only the second item with “Агент записывает решение и его причину
 в `specs/decisions/note-storage.md`, чтобы следующий агент знал, почему выбран этот вариант.”
