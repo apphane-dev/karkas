@@ -15,6 +15,7 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `specs/backlog/README.md`, `.config/scripts/backlog.mts`, task `backlog` | The project has no task format |
 | `specs/README.md` | The project has no place for product rules |
 | `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has `specs/README.md`, our backlog format and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
+| `.config/scripts/linked-docs.mjs`, task `linked-docs` | The project uses Git and has no command to list documents that refer to changed files. The task supplies Node |
 | Task `clean` | The project follows "Generated files", has no task `clean`, and the project's commands can recreate every file in `.var/` |
 | `t3.json` | The user asks for worktree actions in T3 Code |
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |

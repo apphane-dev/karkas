@@ -66,7 +66,10 @@ that lacks a plausible cause.
 
 ## 4. Get it reviewed
 
-Commit the work and run the [review loop](references/review.md) until the reviewer approves.
+Commit the work. If the project has `linked-docs`, run `mise run linked-docs <base>` against the
+target branch. Read the listed lines and commit any corrections before review.
+
+Run the [review loop](references/review.md) until the reviewer approves.
 
 A person's remark about the change is a finding too, at any step. Before you fix or answer any
 finding, look for the same defect across the whole change.

@@ -48,8 +48,9 @@ For a specialist brief, apply only the requested checks and say which area you c
      synonyms to avoid and for domain terms the glossary lacks. A check of the glossary's structure
      says nothing about how the words are used.
    - Quote the text and propose the shorter or corrected version.
-9. **Documents.** Search the specs and docs for links to changed paths, including names before
-   moves and deletions. Read those passages. Are they still true? Is a statement repeated where
+9. **Documents.** For a committed change at `HEAD`, use `mise run linked-docs <base>` if available.
+   Otherwise search the specs and docs for links to changed paths, including names before moves
+   and deletions. Read the passages, even in documents the change edits. Are they still true? Is a statement repeated where
    a link would do?
 
 ## Tests and evidence
