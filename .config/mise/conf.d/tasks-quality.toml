@@ -46,6 +46,11 @@ run = "mise lock --check >/dev/null"
 description = "List ready tasks, dependencies and pending decisions"
 run = "node {{ vars.project }}/.config/scripts/backlog.mts"
 
+[tasks.linked-docs]
+description = "List Markdown references to files changed since the merge base with <base>"
+usage = 'arg "<base>"'
+run = 'node {{ vars.project }}/.config/scripts/linked-docs.mjs "${usage_base?}"'
+
 [tasks."check:specs"]
 description = "Check document links, scenario IDs, the glossary and task dependencies"
 run = ["node {{ vars.project }}/.config/scripts/specs.mjs", { task = "backlog" }]
