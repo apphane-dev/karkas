@@ -61,7 +61,7 @@ mise run clean              # delete .var/ with builds, reports and caches
 
 ## Responsibility split
 
-- **Nub** installs all workspaces from `pnpm-lock.yaml`.
+- **Nub** installs all workspaces from `pnpm-lock.yaml`. See [why we use Nub](../specs/decisions/package-manager.md).
 - **mise** owns checkout setup, named workflows, code generation, builds, tests, and cross-project ordering.
 - **Vite+** runs Vite, formatting and linting. The site declares it.
 - **The Node test runner** runs `checks/` and the site tests.
