@@ -23,6 +23,12 @@ source = "path:skills/verify-app"
 
 Run `mise install` and `mise skills sync`. Inspect the installed copy. Link the skill from `AGENTS.md`.
 
+## Decide who starts a skill
+
+An agent can select a skill when the request already sets the goal and scope. For example, a request to fix one defect can start `deliver-task`. Require a named command if the skill can pick up a batch of independent tasks, spend a separate budget or start an action that needs its own authorization. Apply this choice to every mode of that skill.
+
+“List the backlog” asks for the list. To group entries by user goal, start [process-backlog](/skills/process-backlog/) from the skill menu. Enter `/process-backlog map` if the menu opens with `/`, or `$process-backlog map` if it opens with `$`. The project's permissions still apply.
+
 ## Skills from npm packages
 
 Some npm packages ship skills for agents. mise can link one from `node_modules`, so the skill matches the installed version of the package. Ask the onboarding skill which of your packages have one. Choose only what your work needs, because each linked skill can add to the context at the start of a thread.

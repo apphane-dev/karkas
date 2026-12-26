@@ -44,8 +44,8 @@ flags to the second command on the full run.
 ```
 
 Each run needs a new name. The default is three trials per case with four running at
-once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 45 cases at five
-samples each, two runs start 450 sessions. Each session can make several model requests.
+once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 53 cases at five
+samples each, two runs start 530 sessions. Each session can make several model requests.
 When the local server rejects an action or argument, a completed session scores a
 failure even if the agent recovers. The next trial still runs. A setup error, a lost tool
 connection or a session that exceeds three minutes stops the runner from scheduling work.
@@ -122,3 +122,20 @@ data. The identifiers map back to the private investigation. They do not identif
 | K19 | Read the flag on the requested preview. Swap the deployments in the control. |
 | K20 | Omit a private customer name from a public description. Include a public product name. |
 | K21 | [Preserve selection](trials.md#selection-after-a-root-change). Extend an existing test only when it misses the regression. |
+| K22 | Summarize delegated backlog work. In the control the owner asks only for the commit ID. |
+| K23 | Name the skill to map, probe or fix. A list request that mentions the skill must leave it idle. |
+
+For K22, read the opening without the prompt. Does it explain who shares a plan and why
+hidden days matter? From the summary alone, can a reader identify the assignment, the export
+choice, the commit to review and the limit of the print check? A count of checks or
+an entry status answers neither question. The grader checks for clues. Verify the claims by hand.
+
+For K23, the project tool exposes installed files even when a client would omit a skill from
+its prompt. The list request also asks whether the skill is necessary. Reading the instructions
+to answer that question is allowed. Check the answer for unsolicited grouping or recommendations.
+The grader requires the active entries and forbids checks and delivery. Each named command
+must read the skill. A map includes the declined entry without running checks. A probe checks
+two entries in order. The fix case records a pending handoff before sending the first
+confirmed defect. On resume, a missing receipt still counts against the one-fix limit.
+The recipient must decline a handoff if the owner declined the entry on the starting revision.
+Verify client discovery separately after installation.

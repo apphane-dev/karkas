@@ -66,6 +66,47 @@ instructions. Run `mise run test` for reference reachability, project scripts, f
 and site checks. Use [context evidence](../evals/context.md) to compare the cost of
 loading each entry and the files a particular task needs.
 
+### Decide who can start a skill
+
+For each new skill and each change to its scope, write down a request that should start it and
+the nearest request that should leave it idle. Consider the work the agent can start before
+the user has another chance to decide.
+
+Allow automatic selection when the request or an authorized workflow already identifies the
+outcome and bounds the work. A long build can still belong to one requested fix. Require an
+explicit invocation if choosing the skill would itself authorize any of these steps:
+
+- Choose how many independent tasks to take on, or start a batch of workers.
+- Spend a separate budget, such as a series of paid trials, beyond the requested task.
+- Make an external commitment or an irreversible change that needs its own decision.
+
+When the boundary is unclear, require an explicit invocation until the trigger is narrower.
+If a skill offers several modes, apply the rule to the whole skill. A harmless default does
+not make its other modes safe to select by inference. Invoking a skill never grants extra
+permission to delegate, publish, merge or delete data.
+
+| Skill | Selection | What bounds the work |
+| --- | --- | --- |
+| `design-change` | Automatic | Resolve questions about the proposed change. |
+| `deliver-task` | Automatic | Deliver one requested change or take one ready task. |
+| `review-change` | Automatic | Assess the assigned material without changing it. |
+| `experiment` | Automatic | The user requests or accepts a trial for a specific choice. |
+| `onboard-project` | Automatic | Set up the named project and ask about unresolved options. |
+| `process-backlog` | Explicit | A sweep can turn one request into many checks and deliveries. |
+
+For an explicit skill, set `disable-model-invocation: true` in the front matter and
+`policy.allow_implicit_invocation` to `false` in its `agents/openai.yaml`. State the same
+boundary in the entry and any project instructions. Show the command for each client
+on the site. For example, use `/process-backlog map` in the slash menu and
+`$process-backlog map` in the dollar menu. Check that the client includes the skill
+instructions in the request it prepares for the model.
+A mention in a question or another agent's suggestion does not count.
+
+Record the decision here and in the [skill checks](../checks/skills.test.mjs). After
+`mise skills sync`, check both installed copies. Test a named invocation and an ordinary
+request such as “list the backlog”. Verify which skill the client exposes and which actions
+the agent takes. A client that ignores the metadata relies on the written instruction.
+
 ## Add the skills to a repository
 
 Use mise 2026.12.9 or newer. Add the skills to your mise configuration, install them and commit the settings with
@@ -258,6 +299,11 @@ Sharing a copy and editing together have different costs. The agent asks which r
 
 Ask the agent to compare the backlog with current main from time to time. It finds entries whose
 question has an answer by now and events that have occurred. You can schedule that request in your agent tool.
+
+Invoke [process-backlog](../skills/process-backlog/SKILL.md) by name. It separates the scope of a sweep from permission
+to change the app. A map records the inventory, a probe checks selected entries, and a request
+to fix delegates delivery to `deliver-task`. Limit entries and fixes separately. The agent reports
+the stopping point and the evidence for each decision.
 
 ### Try a change to the skills
 

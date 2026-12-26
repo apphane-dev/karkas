@@ -9,11 +9,12 @@ test('startup counts the shipped instructions, catalogue and one task', () => {
 		'design-change',
 		'experiment',
 		'onboard-project',
+		'process-backlog',
 		'review-change',
 	])
 	assert.equal(startup.Task, 9)
-	assert.equal(startup['Skill catalogue'], 103)
-	assert.equal(startup['Estimated startup'], startup['Project AGENTS.md'] + 112)
+	assert.equal(startup['Skill catalogue'], 125)
+	assert.equal(startup['Estimated startup'], startup['Project AGENTS.md'] + 134)
 	assert.equal(skills['deliver-task'][0], 22)
 	assert.ok(skills['deliver-task'][1] > 0)
 	assert.ok(references['deliver-task/evidence.md'] > 0)

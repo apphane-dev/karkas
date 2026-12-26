@@ -35,6 +35,13 @@ const requests: Record<string, { ask: Text; result: Text }> = {
 			"Агент проверит стек, команды и правила проекта и запишет их там, где их найдут другие агенты.",
 		],
 	},
+	"process-backlog": {
+		ask: ["/process-backlog map", "/process-backlog map"],
+		result: [
+			"If $ opens your skill menu, use $process-backlog map. The agent groups entries by user goal and suggests a first check.",
+			"Если меню навыков открывает символ $, введите $process-backlog map. Агент сгруппирует записи по целям пользователей и предложит первую проверку.",
+		],
+	},
 	"review-change": {
 		ask: ["Review this branch.", "Посмотри эту ветку"],
 		result: [

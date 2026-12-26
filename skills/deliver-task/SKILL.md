@@ -22,6 +22,10 @@ not depend on the answer.
 - A request is enough to start. Do not add a backlog entry for it.
 - For "take the next task", run `mise run backlog` on current main. Take one ready entry and say why
   you chose it. If a decision or a prerequisite blocks an entry, explain what it needs.
+- For a `process-backlog` handoff, check the entry and its prerequisites on the actual starting
+  commit before accepting. If you cannot confirm the same task is still eligible, decline
+  without starting. Return the handoff ID, starting commit and decision to the coordinator.
+  Explain any refusal.
 - Work from the brief you got. Do not read the thread that started you. Ask that agent for a missing fact.
 
 ## 2. Design it
@@ -78,6 +82,13 @@ forces the defect shows that it is possible, not that anyone gets there.
 - Otherwise defer it. Record the reason and what would reopen the question in the backlog.
 
 ## 5. Hand it over
+
+Write the final reply for someone who missed the assignment. For delegated, scheduled or
+backlog work, open with the user's goal, why it matters and the source of the task.
+Answer each question in the summary itself. Separate changes from investigations.
+For a change, explain the choice, reason and effect. Point to the decision to review and its
+commit or file, even for local work. For a probe, give the result, its limits and what would
+settle any open question. Check that each example matches the behaviour you verified.
 
 Update the branch from main. If that changed code, repeat the affected checks and the review.
 

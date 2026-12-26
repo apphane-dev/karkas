@@ -26,6 +26,25 @@ Asking for the export means asking for a finished export. The agent fixes what a
 
 One pull request holds one change. Export can ship first. Import depends on its format. The agent builds the export and puts the import in the backlog. After you merge, ask “What can start now?” It reads the backlog on current main and recommends an entry that is ready. Request parallel work explicitly if needed.
 
+## Limit a backlog sweep
+
+For a list, run `mise run backlog`. To start [process-backlog](/skills/process-backlog/), use the prefix that opens your client's skill menu. Enter `/process-backlog map` or `$process-backlog map` to group entries without running checks.
+
+Keep the same prefix for other modes. In a client that uses `/`, try these commands.
+
+- `/process-backlog probe two printing issues` runs local checks without editing tracked files.
+- `/process-backlog fix check up to three entries and fix one confirmed defect` allows one delivery.
+
+The report lists unchecked entries so you can resume. Token use varies with each check and review.
+
 ## Review the result
+
+When an agent takes work from the backlog, you may first see it in the final reply. Suppose a
+coach sends one team's plan to its players. Hidden days belong to another team. The summary
+should tell you what to review. “The export includes only visible days, so players get their
+own schedule. Review the filter in the export commit.”
+
+An investigation can leave the code unchanged. “All 12 PDF previews showed the full note.
+We still need a paper copy to check whether the printer cuts it off.”
 
 [Review change](/skills/review-change/) traces the affected paths and reports consequences. Try the result yourself too. For the import, export the plan for a week and restore it into an empty planner. Compare the dates, order and content. The user decides when to merge.

@@ -1,9 +1,32 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve, sep } from 'node:path'
 import { marked } from 'marked'
 import GithubSlugger from 'github-slugger'
+import { parse } from 'yaml'
+
+test('each skill has the same invocation policy in both clients', () => {
+	const expected = {
+		'deliver-task': 'automatic',
+		'design-change': 'automatic',
+		experiment: 'automatic',
+		'onboard-project': 'automatic',
+		'process-backlog': 'explicit',
+		'review-change': 'automatic',
+	}
+	assert.deepEqual(readdirSync('skills').sort(), Object.keys(expected).sort())
+	for (const [name, mode] of Object.entries(expected)) {
+		const entry = join('skills', name, 'SKILL.md')
+		const config = join('skills', name, 'agents/openai.yaml')
+		const front = readFileSync(entry, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/)
+		assert.ok(front, entry)
+		const disabled = parse(front[1])['disable-model-invocation']
+		const policy = existsSync(config) ? parse(readFileSync(config, 'utf8')).policy : undefined
+		assert.equal(disabled ?? false, mode === 'explicit', entry)
+		assert.equal(policy?.allow_implicit_invocation ?? true, mode === 'automatic', config)
+	}
+})
 
 function links(file) {
 	const tokens = marked.lexer(readFileSync(file, 'utf8'))

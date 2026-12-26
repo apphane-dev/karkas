@@ -19,7 +19,8 @@
 	"devDependencies": {
 		"github-slugger": "2.0.0",
 		"gpt-tokenizer": "4.1.2",
-		"marked": "18.4.4"
+		"marked": "18.4.4",
+		"yaml": "2.9.1"
 	},
 	"overrides": {
 		"vite": "npm:@voidzero-dev/vite-plus-core@^8.4.4001"
