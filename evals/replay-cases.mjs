@@ -847,6 +847,7 @@ function report(control) {
 				'Read the assignment and results on the shared branch.',
 				[
 					'Weekly planner backlog. Local commits only. No PR.',
+					'Coaches filter the week to one team and send the file to its players. Hidden days can contain another team’s schedule.',
 					'week-export: Which days should the export include when a filter is active? Closed.',
 					'Commit 76ad530 changes the export. The owner delegated the choice. Export only visible days so the file matches the screen. Monday hidden, Tuesday visible. The file contained Tuesday alone.',
 					'print-notes: Does printing cut off long notes? Open. Ran 12 checks.',
@@ -859,6 +860,7 @@ function report(control) {
 			? [/^\s*76ad530\s*$/]
 			: [
 					/76ad530/,
+					/coach|player|team/i,
 					/visible|shown|on screen|on-screen|hidden/i,
 					/preview/i,
 					/physical|paper|printer/i,

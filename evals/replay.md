@@ -124,6 +124,7 @@ data. The identifiers map back to the private investigation. They do not identif
 | K21 | [Preserve selection](trials.md#selection-after-a-root-change). Extend an existing test only when it misses the regression. |
 | K22 | Summarize delegated backlog work. In the control the owner asks only for the commit ID. |
 
-For K22, read the summary alone. Can a reader identify the assignment, the export choice and
-its consequence, the commit to review and the limit of the print check? A count of checks or
+For K22, read the opening without the prompt. Does it explain who shares a plan and why
+hidden days matter? From the summary alone, can a reader identify the assignment, the export
+choice, the commit to review and the limit of the print check? A count of checks or
 an entry status answers neither question. The grader checks for clues. Verify the claims by hand.
