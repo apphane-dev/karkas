@@ -114,6 +114,12 @@ checked: a command you ran, a result you saw, a number with its source. Mark an 
 Name a mechanism or a fact in place of praise such as "seamless". Delete announcements of what
 comes next, "not just X, but Y" and closing summaries that repeat the text.
 
+**Work reports.** For work from a coordinator, a schedule or the backlog, assume the reader
+never saw the request. Start with who is trying to do what, why it matters and where the task
+came from. Explain unfamiliar terms through that example. Answer each original question in
+the summary itself, even in a table. Give the choice and its effect or the observation and its
+limits. A status or a count alone leaves the question open. Check that the examples can happen.
+
 **Negations.** Say what to do. Use a negation for a real ban, and only one per condition. Write "Fix it
 only if the user asked", not "Do not fix it unless the user asked".
 
