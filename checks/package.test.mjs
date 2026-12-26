@@ -8,7 +8,7 @@ import {
 	renameSync,
 	writeFileSync,
 } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 
@@ -34,6 +34,10 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 	const cwd = mkdtempSync(join(tmpdir(), 'karkas-'))
 	const env = {
 		...process.env,
+		HOME: mkdtempSync(join(dist, 'home-')),
+		MISE_DATA_DIR:
+			process.env.MISE_DATA_DIR ??
+			join(process.env.XDG_DATA_HOME ?? join(homedir(), '.local/share'), 'mise'),
 		MISE_TRUSTED_CONFIG_PATHS: cwd,
 		MISE_CONFIG_DIR: join(dist, 'config'),
 	}
@@ -43,6 +47,7 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 		'create-karkas': `file:${archive}`,
 	})
 	run('mise', 'deps')
+	assert.equal(read(join(cwd, 'package-lock.json')).name, 'app')
 	for (const dir of ['.agents', '.claude']) {
 		assert.equal(
 			realpathSync(join(cwd, dir, 'skills/onboard-project')),

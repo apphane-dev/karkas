@@ -19,7 +19,7 @@ function create(directory) {
 		force: false,
 		errorOnExist: true,
 	})
-	const manifest = { private: true, devDependencies }
+	const manifest = { name: 'app', private: true, devDependencies }
 	writeFileSync(`${directory}/package.json`, JSON.stringify(manifest, null, 2) + '\n', {
 		flag: 'wx',
 	})
