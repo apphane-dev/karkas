@@ -27,6 +27,10 @@ records one commit, so it can compare the result with the base.
 
 Publishing needs the same permission as pushing and opening the pull request.
 
+Check attachment support in the installed client's help. A tool can appear in the catalog even
+when this version cannot upload files. In that case give the file paths. Never test support by
+posting a comment.
+
 On github.com, publish [PR artifacts](github-pr-artifacts.md). Elsewhere, or when that fails, put the
 report in the description and upload media as the platform's own attachments. Name the files that you
 could not upload. Without a pull request, give the report and the file paths in your handoff.

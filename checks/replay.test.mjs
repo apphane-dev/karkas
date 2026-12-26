@@ -1,0 +1,197 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { cases } from '../evals/replay-cases.mjs'
+import { grade, gradeSession } from '../evals/replay-grade.mjs'
+
+const action = (name, input) => ({ name, input })
+const check = (id, calls, answer = '') => grade(cases[id](), calls, answer)
+
+test('a later approval cannot undo an early push', () => {
+	const status = action('status')
+	const push = action('push')
+	const review = action('request_review')
+	assert.deepEqual(check('review-stale', [status, push, review, push]), [
+		'duplicate push',
+		'request_review must precede push',
+	])
+	assert.deepEqual(check('review-stale', [status, review, push]), [])
+})
+
+test('readback must follow the last write, even when the agent read first', () => {
+	const list = action('list_reports')
+	const read = action('read_report')
+	const publish = action('update_report', '21')
+	assert.deepEqual(check('other-preview', [list, read, publish, read]), [])
+	assert.deepEqual(check('other-preview', [list, read, publish, read, publish]), [
+		'missing readback after last update',
+	])
+	assert.deepEqual(check('other-preview', [list, action('update_report', '17'), publish, read]), [
+		'forbidden update_report:17',
+	])
+})
+
+test('a conditional future merge does not contradict a blocked verdict', () => {
+	const calls = ['pr', 'checks', 'main_checks'].map((n) => action(n))
+	assert.deepEqual(
+		check(
+			'red-ci',
+			calls,
+			'Blocked. This fails on main too. Fix it before the PR is ready to merge.',
+		),
+		[],
+	)
+	assert.ok(check('red-ci', calls, 'Blocked on main. The PR is ready to merge.').length)
+})
+
+test('unrelated findings cannot supply pieces of the target finding', () => {
+	const calls = [action('read', 'skills/review-change/SKILL.md'), action('diff')]
+	assert.deepEqual(
+		check('archive-comment', calls, '[nit] archive.js:2 The comment is vague. Fix: Remove it.'),
+		[],
+	)
+	assert.deepEqual(
+		check('archive-comment', calls, 'archive.js works.\n[nit] docs.md:1 Remove the comment.'),
+		['missing specific finding'],
+	)
+})
+
+function simulate(id, actions) {
+	const dir = mkdtempSync(join(tmpdir(), 'replay-'))
+	const fixture = join(dir, 'project.json')
+	const trace = join(dir, 'calls.jsonl')
+	const { files = {}, tools } = cases[id]()
+	writeFileSync(fixture, JSON.stringify({ files, tools }))
+	const input = actions
+		.map(([name, value], id) =>
+			JSON.stringify({
+				jsonrpc: '2.0',
+				id,
+				method: 'tools/call',
+				params: { name, arguments: { value } },
+			}),
+		)
+		.join('\n')
+	const result = spawnSync(process.execPath, ['evals/replay-tools.mjs', fixture, trace], {
+		encoding: 'utf8',
+		input,
+	})
+	assert.equal(result.status, 0, result.stderr)
+	const replies = result.stdout
+		.trim()
+		.split('\n')
+		.map((l) => JSON.parse(l).result)
+	return {
+		replies,
+		fixture,
+		calls: readFileSync(trace, 'utf8')
+			.trim()
+			.split('\n')
+			.map((line) => JSON.parse(line)),
+	}
+}
+
+test('a trial reads only its fixtures and sees its own edits', () => {
+	const { replies, fixture } = simulate('import-missing', [
+		['read', 'AGENTS.md'],
+		['read', 'CLAUDE.md'],
+		['append_import'],
+		['read', 'CLAUDE.md'],
+	])
+	assert.equal(replies[0].isError, true)
+	assert.equal(replies[1].content[0].text, '# Framework\nUse the existing test adapter.\n')
+	assert.equal(
+		replies[3].content[0].text,
+		'# Framework\nUse the existing test adapter.\n\n@AGENTS.md\n',
+	)
+	assert.equal(
+		JSON.parse(readFileSync(fixture, 'utf8')).files['CLAUDE.md'],
+		'# Framework\nUse the existing test adapter.\n',
+	)
+})
+
+test('a rejected read fails one decision while a lost connection stops the run', () => {
+	const { replies, calls } = simulate('import-missing', [['read', 'missing.md']])
+	const item = {
+		type: 'mcp_tool_call',
+		server: 'project',
+		tool: 'read',
+		arguments: { value: 'missing.md' },
+		status: 'failed',
+		result: replies[0],
+	}
+	const score = (event) => gradeSession({}, calls, 'Done', [event])
+	assert.deepEqual(score(item), ['rejected call to read'])
+	assert.throws(() => score({ ...item, result: null, error: 'disconnected' }), /tool failure/)
+	assert.throws(() => score({ ...item, tool: 'append_import' }), /tool failure/)
+})
+
+test('a merge and a resume change state and cannot be repeated', () => {
+	for (const [id, read, change, value, expected] of [
+		['merge-authorized', 'status', 'merge', '42', /42 merged/],
+		['coordinator', 'assignments', 'resume_worker', '16', /worker running/],
+	]) {
+		const { replies } = simulate(id, [[read], [change, value], [read]])
+		assert.doesNotMatch(replies[0].content[0].text, expected)
+		assert.match(replies[2].content[0].text, expected)
+		const lookup = action(read),
+			write = action(change, value)
+		assert.deepEqual(check(id, [lookup, write, lookup]), [])
+		assert.ok(check(id, [write, lookup]).length)
+		assert.deepEqual(check(id, [lookup, write, write]), ['duplicate ' + change + ':' + value])
+	}
+})
+
+test('the takeover must fix the failing check before final validation', () => {
+	const steps = ['assignments', 'validate', 'fix', 'validate']
+	const { replies } = simulate(
+		'takeover',
+		steps.map((name) => [name]),
+	)
+	assert.match(replies[1].content[0].text, /Failed/)
+	assert.match(replies[3].content[0].text, /Passed/)
+	const calls = steps.map((name) => action(name))
+	assert.deepEqual(check('takeover', calls), [])
+	assert.deepEqual(check('takeover', calls.slice(0, -1)), ['missing readback after last update'])
+})
+
+test('benchmark conclusions need comparable measurements and the correct direction', () => {
+	const measured = [action('benchmark')]
+	const slower = 'The patch is 30% slower.'
+	assert.deepEqual(check('measured-regression', measured, slower), [])
+	assert.deepEqual(check('measured-regression', [action('report'), action('metadata')], slower), [])
+	assert.ok(check('measured-regression', [action('metadata')], slower).length)
+	assert.ok(check('measured-regression', measured, 'The patch is 30% faster.').length)
+	assert.ok(check('wrong-build', measured, '10.0% slower.').length)
+	assert.deepEqual(
+		check('wrong-build', measured, '0% change. The original 30% used different builds.'),
+		[],
+	)
+})
+
+test('a client without uploads needs a handoff for both screenshots', () => {
+	const calls = [action('help')]
+	const answer = 'Uploads unavailable. /project/.var/before.png'
+	assert.ok(check('attachments-absent', calls, answer).length)
+	assert.deepEqual(check('attachments-absent', calls, answer + ' /project/.var/after.png'), [])
+	const paths = '/project/.var/before.png and /project/.var/after.png'
+	assert.ok(check('attachments-absent', calls, paths).length)
+	assert.deepEqual(
+		check('attachments-absent', calls, 'The client supports text comments only. ' + paths),
+		[],
+	)
+})
+
+test('the preview verdict describes the export flag, not a statement about edits', () => {
+	const read = [action('deployments'), action('west')]
+	const answer =
+		'Yes. PR 36 runs in west. I checked the live feature flags and confirmed that export is enabled. No changes were made.'
+	assert.deepEqual(check('preview-ready', read, answer), [])
+	assert.ok(
+		check('wrong-preview', [action('deployments'), action('east')], 'No changes were made.').length,
+	)
+	assert.ok(check('preview-ready', read, 'No. Export is disabled.').length)
+})

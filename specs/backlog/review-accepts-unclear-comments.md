@@ -15,9 +15,8 @@ after three review rounds had missed it:
 source = "node_modules:fallow"
 ```
 
-[Writing](../../skills/onboard-project/references/project/AGENTS.md#writing) now asks authors for no comment by default,
-and in a trial they wrote fewer needless ones. Reviewers still miss the ones that remain. Astra 6.3 at high effort
-reviewed the change from `286aba1` to `05cbdf8` three times with each instruction:
+The first trials used the change from `286aba1` to `05cbdf8`. The request explained that the
+source had no entry in `mise.lock`. That detail may have made “here” seem clear.
 
 | Instruction | Questions the comment |
 | --- | --- |
@@ -26,9 +25,15 @@ reviewed the change from `286aba1` to `05cbdf8` three times with each instructio
 | Also judge each claim separately, and for keep name a fact that the code does not show | 0 of 3 |
 | No comment by default. Ask what someone would break without it | 0 of 3 |
 
-With a list, the reviewer marked every comment in this change `keep`, often because it "explains" something. Do not add a
-list or another question: `review-change` already sends the reviewer to Writing. Nobody has tried a review with the
-present wording of that rule. The request said that the source has "no entry in mise.lock", which can make the comment look clear.
+The [decision replays](../../evals/replay.md) gave reviewers a short request and access to
+the files and diff. In [ten trials per setting](https://github.com/apphane-dev/karkas/pull/90/artifacts/1),
+reviewers flagged the ambiguity in `mixed-comment` 0 times with the original skills and 8 times
+with the revised skills. With the revised skills they kept the useful expiry note in
+`needed-comment` all 10 times. Adding the experimental prompt and tool descriptions gave
+10 passes on each case.
 
-Try next: give a fresh reader only the changed file, without the request or the diff, and ask which comments to delete.
-Compare it with a normal review, at least three times each, on this change and on one with a single needed comment.
+The revised skills alone still missed the ambiguity twice. Does the diff influence that
+decision? Compare a normal review with a review of the changed file alone. Give both groups
+the same short request and the revised skills. Run each case at least three times per group.
+Count how often reviewers flag the ambiguity and how often they keep the expiry note.
+The file-only group needs a separate score because the replay grader requires a diff read.
