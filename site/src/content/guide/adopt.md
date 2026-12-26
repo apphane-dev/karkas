@@ -8,7 +8,7 @@ summary: Install the skills you need. The agent adapts them to your stack, packa
 
 ## What the agent checks before setup
 
-When you ask for setup in a clean worktree, the agent saves the task list and check results for comparison. It locates the contribution guide, test accounts, development servers and CI jobs. It checks whether setup needs generated code or sample data.
+When you ask for setup in a clean worktree, the agent saves the task list for comparison. It locates the contribution guide, test accounts, development servers and CI jobs. It checks whether setup needs generated code or sample data.
 
 ## Install the skills
 
