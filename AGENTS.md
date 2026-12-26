@@ -32,6 +32,7 @@ once. A merge to `main` publishes it to every project that upgrades.
 
 [The spec map](specs/README.md) names the owner of each fact. [The backlog](specs/backlog/README.md)
 holds deferred work. `mise run backlog` lists the entries.
+Before proposing a change, search `specs/decisions/` for the affected feature or tool and read matching records.
 
 ## Decisions
 

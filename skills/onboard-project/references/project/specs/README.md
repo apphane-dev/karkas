@@ -30,6 +30,22 @@ A document exists once there is something to say in it. A change starts the docu
   hold no history and no progress. Git shows both.
 - When `product.md` grows too long to read before a change, move one area to `product/<area>.md`.
 
+## Decision records
+
+Use one file per decision in `specs/decisions/`. Name it for the question so the path stays useful
+if the answer changes. For example, use `note-storage.md`. Link to it from the rule it explains.
+
+Give the file a title and four sections in the language of the specs.
+
+- **Context.** What problem do people face? Which constraints matter?
+- **Decision.** What did we choose and why? Link the evidence behind the choice.
+- **Alternatives.** Which other options did we consider? What ruled each one out?
+- **When to reconsider.** What observable change would justify another look?
+
+Before repeating a comparison, check those conditions. If the reasons still hold, use the decision.
+A new user request can change it. Update the same file with the change, keep its links valid and
+let Git track the history.
+
 ## Glossary
 
 The glossary owns the domain terms. Keep it in `product.md`. When it gets in the way of the

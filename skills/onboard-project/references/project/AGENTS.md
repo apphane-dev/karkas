@@ -16,6 +16,7 @@ These rules take precedence over what a skill says.
 [The spec map](specs/README.md) names the document that owns each fact. Deferred work is in
 [the backlog](specs/backlog/README.md). Its guide says how to choose, record and sort entries.
 `mise run validate` passes before a review.
+Before proposing a change, search `specs/decisions/` for the affected feature or tool and read matching records.
 
 **Who decides.** The user decides open questions: those whose answers lead to different approaches. Ask
 early, all at once, with a recommendation. Decide details yourself. When the user delegates choices,
