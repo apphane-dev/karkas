@@ -29,6 +29,7 @@ test('review shows committed references on the topic branch, including both name
 	}
 
 	git('init', '-q', '-b', 'main')
+	git('config', 'grep.column', 'true')
 	mkdirSync(join(cwd, 'docs'))
 	write('old.md', '# Rules')
 	write('unused.js', 'export const unused = true')
