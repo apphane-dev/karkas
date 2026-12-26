@@ -19,8 +19,8 @@ If a tool or skill is missing, report what that prevents and continue independen
   Continue unrelated items within the budget.
 
 A mode sets what you may do. A batch sets how much. For example, “probe two entries about
-printing” or “fix one confirmed defect, check at most three entries”. Without a batch size,
-check one entry unless the user asked for all. Count inconclusive attempts too.
+printing” or “fix one confirmed defect, check at most three entries”. In probe and fix modes,
+check one entry by default. Honour a request for all entries. Count inconclusive attempts too.
 Announce the mode, batch and stop condition before starting. Work serially unless the user
 requests parallel work. Include reviews and retries in the cost.
 

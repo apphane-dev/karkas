@@ -1,5 +1,5 @@
 ---
-sourceSha256: 3fa8cab11d7ca9803d8d7b1214ecb049a0dd4642b2aa88d029ded643aa53032c
+sourceSha256: a66b781fbe08213d9fd8c2afdcef2054000542a010054bb8199d5c1a08a7f336
 name: process-backlog
 description: Для разбора всего бэклога или группы записей. Для одного названного исправления или следующей готовой задачи используйте deliver-task.
 ---
