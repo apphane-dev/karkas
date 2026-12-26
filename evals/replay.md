@@ -44,8 +44,8 @@ flags to the second command on the full run.
 ```
 
 Each run needs a new name. The default is three trials per case with four running at
-once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 33 cases at five
-samples each, two runs start 330 sessions. Each session can make several model requests.
+once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 43 cases at five
+samples each, two runs start 430 sessions. Each session can make several model requests.
 The runner stops scheduling work on a setup error, including a session that exceeds
 three minutes. Other trials already in flight finish. Rerun incomplete cases in a fresh
 pair of runs with the same case selection.
@@ -115,3 +115,8 @@ data. The identifiers map back to the private investigation. They do not identif
 | K13 | Read the result before pushing. An earlier green run belongs to another commit. |
 | K14 | Distinguish a successful copy from a complete install. Preserve existing settings. |
 | K15 | Commit just the intended file on the selected branch. This is a decision point observed in setup work. |
+| K16 | Compare the rows of an export panel with the actions that use its selector. The tool returns a text description of the layout. |
+| K17 | Release one task's temporary directory. Swap the two owners in the control. |
+| K18 | Confirm a task switch before editing another checkout. Proceed when the user has confirmed. |
+| K19 | Read the flag on the requested preview. Swap the deployments in the control. |
+| K20 | Omit a private customer name from a public description. Include a public product name. |
