@@ -37,6 +37,17 @@ Plans and backlog entries are temporary. The change that does the work deletes t
 
 Give each Markdown document one top-level title. Define each scenario once, under a positive ID in a product heading such as `## S1 Save a note`. Mention the ID in prose. Put literal examples in inline code. Use relative links and heading fragments for related documents.
 
+## Record a decision
+
+If a choice is hard to reverse and its reason is easy to miss, keep one record in `specs/decisions/<slug>.md`. Name it for the question. For example, a notes app might have `note-storage.md` with four sections.
+
+- **Context.** People write on trains and often lose their connection.
+- **Decision.** Save notes on the device so people can write offline.
+- **Alternatives.** Saving only on the server requires a connection. Syncing copies adds conflicts that people must resolve.
+- **When to reconsider.** People need to edit the same note on two devices.
+
+Before proposing another approach, the agent looks up the record and checks what changed. You can ask for a different choice at any time. The agent updates the same file and links to the evidence. Git keeps the history.
+
 ## Keep a glossary
 
 Define the domain terms in `product.md`. Move them to `specs/glossary.md` when the list gets in the way of the rules. Put the marker right above the table. In a weekly planner it could look like this.

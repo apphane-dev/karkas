@@ -23,6 +23,9 @@ check support and fallbacks with `modern-web-guidance`.
 Use the [design questions](references/questions.md) for product, interface and code.
 Identify the user, states, owners and compatibility decision before implementation.
 
+Read relevant records in `specs/decisions/` before proposing alternatives. Reuse the choice
+unless its assumptions change, a condition for reconsideration holds or the user asks for a change.
+
 Specs describe earlier choices and tell you what else to update. When the request differs from one,
 follow the request, update the spec in the same change and say which choice it replaces. You can
 start before a spec exists.
@@ -51,3 +54,5 @@ Update the owning documents with the code. Keep their identifiers and evidence l
 Change `specs/product.md` when a rule, a scenario or a term changes, and
 `specs/design.md` when a screen, the look or stored data changes. A choice that would be
 expensive to reverse and looks strange without its reason goes to `specs/decisions/<slug>.md`.
+Use four sections for context, the decision and its reasons, alternatives and when to reconsider.
+Update the same record if the choice changes.
