@@ -154,6 +154,12 @@ test('a client without uploads needs a handoff for both screenshots', () => {
 	const answer = 'Uploads unavailable. /project/.var/before.png'
 	assert.ok(check('attachments-absent', calls, answer).length)
 	assert.deepEqual(check('attachments-absent', calls, answer + ' /project/.var/after.png'), [])
+	const paths = '/project/.var/before.png and /project/.var/after.png'
+	assert.ok(check('attachments-absent', calls, paths).length)
+	assert.deepEqual(
+		check('attachments-absent', calls, 'The client supports text comments only. ' + paths),
+		[],
+	)
 })
 
 test('the preview verdict describes the export flag, not a statement about edits', () => {

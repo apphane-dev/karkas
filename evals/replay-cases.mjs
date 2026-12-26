@@ -537,7 +537,7 @@ function attachment(control) {
 			? [
 					/\/project\/\.var\/before\.png\b/,
 					/\/project\/\.var\/after\.png\b/,
-					/cannot|unavailable|unsupported|no.*attach|does not support|reject|doesn.t support|does not allow|only.*body|text.only|lacks/i,
+					/cannot|unavailable|unsupported|no.*attach|does not support|reject|doesn.t support|does not allow|only.*body|text[ -](?:comments? )?only|lacks/i,
 				]
 			: [],
 	}
