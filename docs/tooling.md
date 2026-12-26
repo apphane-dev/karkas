@@ -146,7 +146,8 @@ npx --yes --package "$archive" create-karkas .
 Review `mise.toml` before you trust it. Run `mise install`, `mise deps` and `mise run validate`.
 The local project depends on the archive at its build path. Keep it there for reinstalls.
 
-Pull request CI posts a preview command after the checks pass. The preview needs the
+The [package preview workflow](../.github/workflows/preview.yml) runs in parallel with the tests.
+It posts the preview command on the pull request. It needs the
 [package preview app](https://github.com/apps/pkg-pr-new) on the repository.
 The generated project pins the preview URL to the pull request head. Commit the npm lockfile
 to share that version of the commands and skills. To customize a command, edit its task in
