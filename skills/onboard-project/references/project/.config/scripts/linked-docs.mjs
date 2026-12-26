@@ -47,7 +47,23 @@ function scan(file, line, text) {
 if (changed.size) {
 	const result = spawnSync(
 		'git',
-		['grep', '-n', '-z', '-I', '-F', '-e', ']', '-e', '`', 'HEAD', '--', '*.md'],
+		[
+			'grep',
+			'--no-column',
+			'--no-color',
+			'--no-heading',
+			'-n',
+			'-z',
+			'-I',
+			'-F',
+			'-e',
+			']',
+			'-e',
+			'`',
+			'HEAD',
+			'--',
+			'*.md',
+		],
 		options,
 	)
 	if (result.error) throw result.error
