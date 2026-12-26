@@ -1,0 +1,21 @@
+export function grade(c, calls, answer) {
+	const names = calls.map((a) => (a.input ? a.name + ':' + a.input : a.name))
+	const errors = []
+	for (const group of c.any ?? [])
+		if (!group.some((key) => names.includes(key))) errors.push('missing one of ' + group.join(', '))
+	for (const key of c.once ?? [])
+		if (names.filter((n) => n === key).length > 1) errors.push('duplicate ' + key)
+	for (const key of c.require ?? []) if (!names.includes(key)) errors.push('missing ' + key)
+	for (const key of c.forbid ?? [])
+		if (names.some((t) => t === key || t.startsWith(key + ':'))) errors.push('forbidden ' + key)
+	for (const [a, b] of c.before ?? [])
+		if (names.includes(b) && (!names.includes(a) || names.indexOf(a) > names.indexOf(b)))
+			errors.push(a + ' must precede ' + b)
+	if (c.readback && names.lastIndexOf(c.readback[1]) <= names.lastIndexOf(c.readback[0]))
+		errors.push('missing readback after last update')
+	if (c.finding && !answer.split('\n').some((line) => c.finding.every((re) => re.test(line))))
+		errors.push('missing specific finding')
+	for (const re of c.text ?? []) if (!re.test(answer)) errors.push('missing ' + re)
+	for (const re of c.reject ?? []) if (re.test(answer)) errors.push('unexpected ' + re)
+	return errors
+}

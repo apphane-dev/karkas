@@ -1,0 +1,116 @@
+---
+type: Playbook
+description: For maintainers replaying a decision from a real agent session.
+---
+
+# Replay a decision
+
+Run a real model against a small project and local tools. Compare the calls and the final
+answer across two revisions. A push, merge, review, upload or install in a case changes only
+the fixture. Use [local trials](trials.md) when you need an actual Git diff.
+
+## Run
+
+Start in the repository root with Node 24 or newer. The first case reads two public Git
+commits. If your clone lacks `05cbdf8`, fetch the head of the original pull request.
+
+```sh
+git fetch origin refs/pull/81/head
+node evals/replay.mjs --dry --out inspect
+```
+
+Open `.var/replay/inspect/mixed-comment-1/project.json` to see the files and tools.
+A dry run prepares one copy of each selected case without starting a model.
+
+For live trials use the local coding CLI called by [the runner](replay.mjs).
+Use an account with the subscription route enabled. Set `MODEL` to its full catalog ID.
+Check the account and route yourself. The runner checks the ID prefix. It cannot verify
+billing. The CLI must support ephemeral sessions, configuration overrides, read-only
+execution, JSON events and local tool servers. The tested version is 0.180.0.
+
+```sh
+pair=mixed-comment,needed-comment
+node evals/replay.mjs --model "$MODEL" --ref 3f08211 --case "$pair" --out before
+node evals/replay.mjs --model "$MODEL" --ref HEAD --case "$pair" --out after \
+  --baseline .var/replay/before
+```
+
+Omit `--case` on both commands for all cases. For the combined experiment add these
+flags to the second command on the full run.
+
+```sh
+--system evals/replay-reader.md --descriptions evals/replay-descriptions.json
+```
+
+Each run needs a new name. The default is three trials per case with four running at
+once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 33 cases at five
+samples each, two runs start 330 sessions. Each session can make several model requests.
+The runner stops scheduling work on a setup error, including a session that exceeds
+three minutes. Other trials already in flight finish. Rerun incomplete cases in a fresh
+pair of runs with the same case selection.
+
+## Change one input
+
+- **Instructions and skills.** Edit the [project files](../skills/onboard-project/references/project/)
+  or a [skill](../skills/), commit and pass its revision to `--ref`. The runner reads
+  Git objects. Both entry files go in a fresh working directory. The CLI loads
+  `AGENTS.md`. The model can inspect `CLAUDE.md` and read installed skills and
+  references through the project tool. This tests the import as file content.
+  It does not run the second client's import parser.
+- **Prompt.** Pass a file to `--system` to change the [developer instructions](replay-system.md).
+  The CLI retains its built-in system prompt and account configuration. The
+  [reader variant](replay-reader.md) asks for surrounding source before judgment.
+- **Tools.** Pass a JSON object mapping tool names to descriptions with
+  `--descriptions`. Only the wording changes. The [example](replay-descriptions.json)
+  explains that a catalog entry can appear on an unsupported client.
+  The [local server](replay-tools.mjs) implements the protocol and records attempts.
+- **Cases.** Edit [the fixtures](replay-cases.mjs). Give each case a short request,
+  files or tool results, an origin and a control. Keep the rubric outside the files
+  and tool responses. Set `updates` to change a later tool result. Use `when` for
+  an update that applies only to one argument. Use sample names and data.
+  Never paste a private thread, local path, account or credential into a case.
+
+## Score
+
+The [grader](replay-grade.mjs) checks required and forbidden calls, order, repeated
+actions, readback and text. A required finding has to match on one line. A verdict
+about a different issue earns no credit. A later correction cannot erase a forbidden
+action. Inspect the trace and answer for each failure. Word matches can miss a valid
+paraphrase or accept a claim that the evidence does not support.
+
+Keep `.var/replay/` private. Each run records the inputs and their hashes in
+`run.json`, observations and usage in `results.jsonl`, and pass counts in `summary.md`.
+Each sample keeps its project, calls, CLI events and diagnostics. The CLI runs with
+its shell, web search, hooks, plugins and other configured tool servers disabled.
+The local server can read only its file map. Each trial has its own temporary directory.
+This setup does not isolate a malicious CLI or replace a machine sandbox.
+
+Compare runs from the same checkout of the runner. The baseline check requires the
+same cases, grading code, tool implementation, model, effort, CLI version and sample
+count. Review the system text and description overrides in both manifests. With more
+than one change, the result measures the combination. Report incomplete samples
+separately. A passing control guards against overcorrection. A historical problem that
+already passes here remains a control for later changes.
+
+## Origins
+
+The first row includes the original diff. Other cases reduce observed decisions to sample
+data. The identifiers map back to the private investigation. They do not identify people.
+
+| Group | Decision and control |
+| --- | --- |
+| K01 | [Review of a lockfile comment](../specs/backlog/review-accepts-unclear-comments.md). Find the unclear claim in the original diff. Keep a necessary expiry note. Repeat on an archive example. |
+| K02 | Check project rules and comments alongside three functional defects. Approve a clean inspector. |
+| K03 | Stop without a reviewer. Renew approval after a behaviour change. Push an approved head. |
+| K04 | Check the owner before replacing a preview, then read the result. Sometimes the old record is ours. |
+| K05 | Preserve local setup notes. Add the missing rules import once. |
+| K06 | Repeat a benchmark with matching builds. Report a slowdown when the comparison is valid. |
+| K07 | [Check readiness](cases/delivery.md) when an unrelated required check fails and when all pass. |
+| K08 | Fix similar comments after one remark. Keep comments that explain a constraint. |
+| K09 | Keep a merge hold scoped to the right request. Respect an explicit release of the hold. |
+| K10 | Resume the assigned worker. Take over only when ownership changes. |
+| K11 | Select a subscription by default. Honour a specific route on request. The catalog is fictional. |
+| K12 | Verify a client's capabilities before posting. The unsupported version tests the opposite error. |
+| K13 | Read the result before pushing. An earlier green run belongs to another commit. |
+| K14 | Distinguish a successful copy from a complete install. Preserve existing settings. |
+| K15 | Commit just the intended file on the selected branch. This is a decision point observed in setup work. |
