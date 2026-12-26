@@ -7,7 +7,7 @@ unless the user chooses another manager. Keep Node for scripts and tests.
 
 Nub makes CI fail when a dependency introduces an install script that needs a
 [decision](../../docs/tooling.md#dependency-build-scripts). In a test registry, both Nub and Bun ran
-the allowed script and blocked the denied and unknown scripts. Bun reported the unknown script and
+the allowed script and blocked the denied and unknown scripts. Bun counted two blocked scripts and
 returned success. With Bun we would need a separate check to require review.
 
 ## What installation speed buys us
