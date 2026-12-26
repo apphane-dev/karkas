@@ -36,7 +36,10 @@ const requests: Record<string, { ask: Text; result: Text }> = {
 		],
 	},
 	"process-backlog": {
-		ask: ["Check two backlog entries about printing.", "Проверь две записи бэклога про печать"],
+		ask: [
+			"Run process-backlog to check two entries about printing.",
+			"Запусти process-backlog и проверь две записи про печать",
+		],
 		result: [
 			"You see what each check established, what remains unknown and where to resume.",
 			"Вы узнаете, что показала каждая проверка, какие вопросы остались и откуда продолжить.",

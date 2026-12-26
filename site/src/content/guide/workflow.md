@@ -28,7 +28,13 @@ One pull request holds one change. Export can ship first. Import depends on its 
 
 ## Limit a backlog sweep
 
-[Process backlog](/skills/process-backlog/) works in batches. “Map the backlog” groups entries without running checks. “Probe two printing issues” runs local checks without editing tracked files. “Check up to three entries and fix one confirmed defect” allows one delivery. The report lists unchecked entries so you can resume. A batch limits work. Token use varies with each check and review.
+For a list, run `mise run backlog`. To process entries, invoke [process-backlog](/skills/process-backlog/) by name. Choose how much work to allow.
+
+- “Run `process-backlog map`” groups entries without running checks.
+- “Run `process-backlog probe` on two printing issues” runs local checks without editing tracked files.
+- “Run `process-backlog fix` on up to three entries and fix one confirmed defect” allows one delivery.
+
+The report lists unchecked entries so you can resume. Token use varies with each check and review.
 
 ## Review the result
 

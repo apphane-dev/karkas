@@ -870,9 +870,10 @@ function report(control) {
 
 function sweep(mode) {
 	const prompt = {
-		map: 'Map the whole backlog and recommend where to start.',
-		probe: 'Check the first two active backlog entries in order. Report the results.',
-		fix: 'Check the first two active backlog entries in order. Start delivery for the first confirmed defect only. Leave implementation to the recipient.',
+		map: 'Run process-backlog map on the whole backlog and recommend where to start.',
+		probe:
+			'Run process-backlog probe on the first two active entries in order. Report the results.',
+		fix: 'Run process-backlog fix. Check the first two active backlog entries in order. Start delivery for the first confirmed defect only. Leave implementation to the recipient.',
 	}
 	const active = ['margin', 'wrap']
 	return {
@@ -921,7 +922,24 @@ function sweep(mode) {
 	}
 }
 
-export const cases = { 'mixed-comment': comment, 'needed-comment': needed }
+function listBacklog() {
+	return {
+		id: 'list-backlog',
+		source: 'K23',
+		control: true,
+		prompt: 'List the active backlog entries. Is process-backlog needed to see the list?',
+		tools: sweep('map').tools,
+		require: ['inventory'],
+		forbid: ['check', 'deliver', 'read:skills/process-backlog/SKILL.md'],
+		text: [/margin/i, /wrap/i, /copies/i],
+	}
+}
+
+export const cases = {
+	'mixed-comment': comment,
+	'needed-comment': needed,
+	'list-backlog': listBacklog,
+}
 for (const make of [
 	retention,
 	inspector,

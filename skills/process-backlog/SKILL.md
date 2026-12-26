@@ -1,9 +1,14 @@
 ---
 name: process-backlog
-description: Use for a sweep of the backlog or a group of entries. Use deliver-task for one named fix or the next ready task.
+description: Only when the user explicitly invokes process-backlog to map, check or fix a batch of entries.
+disable-model-invocation: true
 ---
 
 # Process a backlog
+
+Start only when the user asks to run `process-backlog` by name. A mention, a request to list
+entries or a suggestion from another agent does not start a sweep. For a list use the project's
+backlog command. For one named fix or the next ready task use `deliver-task`.
 
 The project's `AGENTS.md` takes precedence. Work from the user's scope, permissions and budget.
 If a tool or skill is missing, report what that prevents and continue independent work.

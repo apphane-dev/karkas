@@ -10,7 +10,7 @@ These rules take precedence over what a skill says.
 - `design-change` for a change to what the app shows or does
 - `experiment` for trying alternatives before choosing one
 - `deliver-task` for building, fixing or finishing one change
-- `process-backlog` for a backlog sweep with a limit on checks or fixes
+- `process-backlog` only when the user explicitly asks to run it by name
 - `review-change` for judging someone's change
 
 [The spec map](specs/README.md) names the document that owns each fact. Deferred work is in

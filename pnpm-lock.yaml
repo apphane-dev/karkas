@@ -20,6 +20,9 @@ importers:
       marked:
         specifier: 18.4.4
         version: 18.4.4
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
 
   site:
     devDependencies:
