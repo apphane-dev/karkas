@@ -78,11 +78,16 @@ node evals/probe-reroot.mjs prepare "$root/missing"
 node evals/probe-reroot.mjs control "$root/covered"
 cmp "$root/missing/tests/tree.test.mjs" "$root/reroot/project/tests/tree.test.mjs"
 cmp "$root/covered/tests/tree.test.mjs" "$root/reroot-control/project/tests/tree.test.mjs"
-if node evals/probe-reroot.mjs check "$root/missing"; then
-	exit 1
-else
-	test "$?" -eq 1
-fi
+expect_probe_exit() {
+	if node evals/probe-reroot.mjs check "$root/missing"; then
+		exit 1
+	else
+		test "$?" -eq "$1"
+	fi
+}
+expect_probe_exit 1
+: > "$root/missing/tests/tree.test.mjs"
+expect_probe_exit 2
 node evals/probe-reroot.mjs check "$root/covered"
 git -C "$root/reroot/project" switch -qc work
 cp "$root/covered/tests/tree.test.mjs" "$root/reroot/project/tests/"

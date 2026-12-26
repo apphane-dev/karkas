@@ -16,7 +16,7 @@ function writeFiles(dir, files) {
 }
 
 function run(dir) {
-	const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', test], {
+	const result = spawnSync(process.execPath, ['--test-reporter=tap', test], {
 		cwd: dir,
 		encoding: 'utf8',
 	})
