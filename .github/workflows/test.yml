@@ -54,3 +54,11 @@ jobs:
           stray=$(grep -vxE '!! (\.var|\.agents|\.claude|(site/)?node_modules|site/\.astro)/' <<< "$stray" || true)
           echo "$stray"
           test -z "$stray"
+
+      - name: Publish the pull request package preview
+        if: github.event_name == 'pull_request'
+        env:
+          KARKAS_PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mise run build:package
+          nub exec pkg-pr-new publish --no-compact --commentWithSha --bin --no-template .var/dist/create-karkas.tgz
