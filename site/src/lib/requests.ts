@@ -35,6 +35,13 @@ const requests: Record<string, { ask: Text; result: Text }> = {
 			"Агент проверит стек, команды и правила проекта и запишет их там, где их найдут другие агенты.",
 		],
 	},
+	"process-backlog": {
+		ask: ["Check two backlog entries about printing.", "Проверь две записи бэклога про печать"],
+		result: [
+			"You see what each check established, what remains unknown and where to resume.",
+			"Вы узнаете, что показала каждая проверка, какие вопросы остались и откуда продолжить.",
+		],
+	},
 	"review-change": {
 		ask: ["Review this branch.", "Посмотри эту ветку"],
 		result: [

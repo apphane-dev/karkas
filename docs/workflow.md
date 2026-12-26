@@ -259,6 +259,11 @@ Sharing a copy and editing together have different costs. The agent asks which r
 Ask the agent to compare the backlog with current main from time to time. It finds entries whose
 question has an answer by now and events that have occurred. You can schedule that request in your agent tool.
 
+[Process backlog](../skills/process-backlog/SKILL.md) separates the scope of a sweep from permission
+to change the app. A map records the inventory, a probe checks selected entries, and a request
+to fix delegates delivery to `deliver-task`. Limit entries and fixes separately. The agent reports
+the stopping point and the evidence for each decision.
+
 ### Try a change to the skills
 
 Point a scratch project at your branch or your clone instead of `main`:

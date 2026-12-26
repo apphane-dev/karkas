@@ -26,6 +26,10 @@ Asking for the export means asking for a finished export. The agent fixes what a
 
 One pull request holds one change. Export can ship first. Import depends on its format. The agent builds the export and puts the import in the backlog. After you merge, ask “What can start now?” It reads the backlog on current main and recommends an entry that is ready. Request parallel work explicitly if needed.
 
+## Limit a backlog sweep
+
+[Process backlog](/skills/process-backlog/) works in batches. “Map the backlog” groups entries without running checks. “Probe two printing issues” runs local checks without editing tracked files. “Check up to three entries and fix one confirmed defect” allows one delivery. The report lists unchecked entries so you can resume. A batch limits work. Token use varies with each check and review.
+
 ## Review the result
 
 When an agent takes work from the backlog, you may first see it in the final reply. Suppose a

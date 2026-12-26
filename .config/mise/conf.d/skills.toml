@@ -43,5 +43,8 @@ source = "path:skills/experiment"
 [skills.onboard-project]
 source = "path:skills/onboard-project"
 
+[skills.process-backlog]
+source = "path:skills/process-backlog"
+
 [skills.review-change]
 source = "path:skills/review-change"
