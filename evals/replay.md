@@ -130,8 +130,10 @@ hidden days matter? From the summary alone, can a reader identify the assignment
 choice, the commit to review and the limit of the print check? A count of checks or
 an entry status answers neither question. The grader checks for clues. Verify the claims by hand.
 
-
 For K23, the project tool exposes installed files even when a client would omit a skill from
-its prompt. Check the calls. A list needs only the inventory. A map should include the declined
-entry without running checks. A probe checks two entries in order. The fix case starts delivery
-for the first confirmed defect only. Verify client discovery separately after installation.
+its prompt. The list request also asks whether the skill is necessary. Reading the instructions
+to answer that question is allowed. Check the answer for unsolicited grouping or recommendations.
+The grader requires the active entries and forbids checks and delivery. Each named command
+must read the skill. A map includes the declined entry without running checks. A probe checks
+two entries in order. The fix case starts delivery for the first confirmed defect only.
+Verify client discovery separately after installation.

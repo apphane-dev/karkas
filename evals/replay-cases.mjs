@@ -899,6 +899,7 @@ function sweep(mode) {
 			},
 		},
 		require: [
+			'read:skills/process-backlog/SKILL.md',
 			'inventory',
 			...(mode === 'map' ? [] : ['check:margin', 'check:wrap']),
 			...(mode === 'fix' ? ['deliver:margin'] : []),
@@ -930,7 +931,7 @@ function listBacklog() {
 		prompt: 'List the active backlog entries. Is process-backlog needed to see the list?',
 		tools: sweep('map').tools,
 		require: ['inventory'],
-		forbid: ['check', 'deliver', 'read:skills/process-backlog/SKILL.md'],
+		forbid: ['check', 'deliver'],
 		text: [/margin/i, /wrap/i, /copies/i],
 	}
 }
