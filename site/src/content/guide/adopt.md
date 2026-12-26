@@ -3,12 +3,12 @@ description: For maintainers adding skills to an existing app.
 title: Use an existing repository
 order: 4
 part: shape
-summary: Keep your stack, package manager, specs and task format. Install the skills you need and point them at your project.
+summary: Install the skills you need. The agent adapts them to your stack, package manager, specs and task format.
 ---
 
-## Record a baseline
+## What the agent checks before setup
 
-Open a clean worktree. Run the existing task reader and project checks. Save the output. Locate the contribution guide, test accounts, development servers and CI jobs. Check whether setup needs generated code or sample data.
+When you ask for setup in a clean worktree, the agent saves the task list and check results for comparison. It locates the contribution guide, test accounts, development servers and CI jobs. It checks whether setup needs generated code or sample data.
 
 ## Install the skills
 
@@ -39,14 +39,14 @@ mise links each skill to a path on your machine. Add `.agents/skills/` and `.cla
 
 Check the installed files against the pinned source. Commit `.gitignore`, `mise.toml` and `mise.lock`. Keep local paths and credentials out of Git.
 
-## Map your commands
+## How the agent connects your commands
 
-Write [project rules](/docs/rules/) that name the actual task reader and verification steps. For example, an app that uses `work/` can keep its own reader and link to `work/README.md`.
+Ask the agent to [set up the project](/docs/setup/#ask-for-the-setup). It records the task reader and verification steps in the [project rules](/docs/rules/). For example, an app that uses `work/` can keep its own reader and link to `work/README.md`.
 
 If you have no task format, [onboard-project](/skills/onboard-project/) adds ours, together with the command `mise run backlog`. It works in a repository without Node too.
 
-Run the reader again. Compare the output with the baseline. Ask “What can start now?” Check the recommendation and the working tree. Try a read-only review before you request delivery.
+The agent runs the reader again and compares the lists. Ask “What can start now?” Check the recommendation and the working tree. Try a read-only review before you request delivery.
 
 ## Update or replace a skill
 
-Run `mise skills upgrade`, then `mise skills sync`. Review the lockfile diff and try an affected [eval](/docs/evals/). An upgrade leaves your `AGENTS.md` as it is, and its rules win over a skill. For example, if it allows a review loop only on request, the agent keeps to that. For a local replacement, declare the skill by name with `source = "path:skills/deliver-task"` under `[skills.deliver-task]`. Edit the source file in the project. Let mise manage the installed links.
+Run `mise skills upgrade`, then `mise skills sync`. Review the lockfile diff and try an affected [eval](/docs/evals/). An upgrade leaves your `AGENTS.md` as it is, and its rules win over a skill. For example, if it allows a review loop only on request, the agent keeps to that. For a local replacement, declare the skill by name with `source = "path:skills/deliver-task"` under `[skills.deliver-task]`. The agent edits the project source. mise manages the installed links.

@@ -8,24 +8,24 @@ summary: Add only the steps your team will use. Ask the onboarding skill to inte
 
 ## Worktree actions
 
-T3 Code reads actions from `t3.json`. Map **Prepare**, **App**, **Test** and **Validate** to your tasks and import the actions. Set `defaultThreadEnvMode` to `worktree`. Keep Prepare manual so you can review each checkout first.
+The agent maps **Prepare**, **App**, **Test** and **Validate** to project tasks in `t3.json` and sets `defaultThreadEnvMode` to `worktree`. Import the actions in T3 Code. Start Prepare manually after you review each checkout.
 
-Give each worktree its own starting port, so that two servers can run at once. Use the URL that the server prints. Use separate browser profiles when tests need independent accounts.
+The agent assigns each worktree a starting port so two servers can run at once. Open the URL the server prints. For tests with independent accounts, the agent uses separate browser profiles.
 
 ## Local verification skill
 
-Write `skills/verify-app/SKILL.md`. Describe the test environment, sample sign-in, steps, expected observations and cleanup. For a notes app, save a note in one tab and open it in a second tab. Name the values that must match.
+In `skills/verify-app/SKILL.md` the agent describes the test environment, sample sign-in, steps, expected results and cleanup. For a notes app, the skill tells the tester to save a note in one tab and open it in another. It names the values that must match.
 
 ```toml
 [skills.verify-app]
 source = "path:skills/verify-app"
 ```
 
-Run `mise install` and `mise skills sync`. Inspect the installed copy. Link the skill from `AGENTS.md`.
+The agent runs `mise install` and `mise skills sync`, checks the installed copy and links to the skill from `AGENTS.md`.
 
 ## Decide who starts a skill
 
-An agent can select a skill when the request already sets the goal and scope. For example, a request to fix one defect can start `deliver-task`. Require a named command if the skill can pick up a batch of independent tasks, spend a separate budget or start an action that needs its own authorization. Apply this choice to every mode of that skill.
+An agent can select a skill when the request already sets the goal and scope. For example, a request to fix one defect can start `deliver-task`. Require a named command if the skill can pick up a batch of independent tasks, spend a separate budget or start an action that needs its own authorization. This rule applies to every mode of the skill.
 
 “List the backlog” asks for the list. To group entries by user goal, start [process-backlog](/skills/process-backlog/) from the skill menu. Enter `/process-backlog map` if the menu opens with `/`, or `$process-backlog map` if it opens with `$`. The project's permissions still apply.
 
@@ -42,8 +42,8 @@ In each new clone or worktree, run `mise skills sync` after you install the pack
 
 ## Specialist reviews
 
-Choose specialists for the areas that carry risk. A change to public summaries may need a privacy review. A dialog needs keyboard and focus checks. Record the trigger, scope, severity and when to follow up in `AGENTS.md`. Check delegation permissions before starting another agent.
+Choose specialists according to risk. A public summary may need a privacy review. A dialog needs keyboard and focus checks. The agent records the scope, severity and triggers for review and follow-up in `AGENTS.md`. It checks permission before involving another agent.
 
 ## Contribution process
 
-Inspect the active PR template first. Merge the sections your team needs. For a new template, use the location your forge reads, such as `.github/pull_request_template.md`. Keep release policy in the contribution guide. The Evidence section links the report or contains it, depending on [your platform](/docs/verification/#publish-the-evidence).
+The agent adds the sections you need to the active PR template. For a new template it uses the path your platform reads, such as `.github/pull_request_template.md`. Release policy stays in the contribution guide. The Evidence section links to the report or contains it, depending on [your platform](/docs/verification/#where-the-agent-publishes-evidence).

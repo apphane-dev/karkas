@@ -8,7 +8,7 @@ summary: See which mistakes a command finds and what still needs a reviewer.
 
 ## Commands
 
-The skill `onboard-project` carries [the scripts and the linter settings](https://github.com/apphane-dev/karkas/tree/main/skills/onboard-project/references/project) behind this table. Each check has a pass condition in code. `check:specs` needs the packages `marked` and `github-slugger`. Your project defines `mise run ci`. Let it run these checks with your own formatting, types, build and browser scenarios.
+The skill `onboard-project` carries [the scripts and the linter settings](https://github.com/apphane-dev/karkas/tree/main/skills/onboard-project/references/project) behind this table. Each check has a pass condition in code. `check:specs` needs the packages `marked` and `github-slugger`. Your project defines `mise run ci`. The agent can add these checks alongside formatting, type checks, the build and browser scenarios.
 
 | Task          | What fails the check                                                                                                                  |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -41,17 +41,17 @@ Each message gives the file, line and fix.
 specs/product.md:14: ru "Неделя" already translates "Week" on line 12. Give each term its own translation.
 ```
 
-The check compares words in any script and ignores case. Column headings can be in any language. On success it prints the number of glossary terms. If the count is 0, check that the marker is there and the table has rows. The last column always holds the words to avoid, whatever its heading says.
+The check compares words in any script and ignores case. Column headings can be in any language. On success it prints the number of glossary terms. A count of 0 can mean the marker is missing or the table is empty. The last column always holds the words to avoid, whatever its heading says.
 
-Mocked requests and in-memory queries leave live permissions and persistence unverified. Add scenarios for your own product. Use [the review rules](/docs/opinions/) to judge whether each assertion protects a current requirement.
+Mocked requests and in-memory queries leave live permissions and persistence unverified. The agent adds product scenarios. The reviewer checks [which requirement each assertion protects](/docs/opinions/).
 
 ## Factory checks
 
 The Karkas repository tests these scripts. Its [eval helper](/docs/evals/) can detect changes to main, edits during read-only requests, invalid entries, an entry for an immediate request, missing plan files and incomplete delivery. A reviewer still checks the agent's actions and the result in the app.
 
-## Publish the evidence
+## Where the agent publishes evidence
 
-The [evidence rules](/skills/deliver-task/#evidence) are the same on every platform. The report names the tested commit, the scenarios and the gaps. A visible change needs screenshots before and after. Motion or a flow of several steps needs a recording. Check each file for secrets and personal data before you upload it.
+The [evidence rules](/skills/deliver-task/#evidence) are the same on every platform. The report names the tested commit, the scenarios and the gaps. A visible change needs screenshots before and after. Motion or a flow of several steps needs a recording. Before uploading, the agent checks each file for secrets and personal data.
 
 | Where the project lives      | Where the evidence goes                                       |
 | ---------------------------- | ------------------------------------------------------------- |
@@ -65,8 +65,8 @@ The description has one Evidence section. It gives the result and links the repo
 
 On GitHub, the agent uses the `gh pr-artifact` extension, which is in preview. These documents are separate from GitHub Actions artifacts. Uploading media needs write access. If the extension or the access is missing, the agent uses the description and says why. See the [commands for GitHub](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/github-pr-artifacts.md).
 
-## Test the product
+## How the agent tests the product
 
-Run the product scenarios in the built app. List the scenarios you ran, observations, sample data, real services and gaps. Reload after saving. Advance the browser clock for date changes. Check a narrow screen and keyboard navigation. A successful build alone cannot tell you whether the app restored the right note.
+The agent runs product scenarios in the built app and reports observations, sample data, live services and gaps. It tests a narrow screen and keyboard navigation. To check a saved note, it reloads the page and compares the note with the original. For date changes it advances the browser clock.
 
-Scroll partway down the page. Switch between short and long explanations and reset the choice. Repeat with the keyboard. Compare the scroll position and the next heading before, during and after each action. [Cumulative Layout Shift (CLS)](https://web.dev/articles/cls) can exclude shifts within 500 ms of a click or keypress.
+To spot layout shifts, the agent scrolls down, switches between short and long explanations and resets the choice. It repeats the steps with the keyboard. It compares scroll position and the next heading before, during and after each action. [Cumulative Layout Shift (CLS)](https://web.dev/articles/cls) can exclude shifts within 500 ms of a click or keypress.
