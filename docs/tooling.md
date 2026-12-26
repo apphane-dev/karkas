@@ -147,8 +147,17 @@ Review `mise.toml` before you trust it. Run `mise install`, `mise deps` and `mis
 The local project depends on the archive at its build path. Keep it there for reinstalls.
 
 The [package preview workflow](../.github/workflows/preview.yml) runs in parallel with the tests.
-It posts the preview command on the pull request. It needs the
-[package preview app](https://github.com/apps/pkg-pr-new) on the repository.
+Give the [package preview app](https://github.com/apps/pkg-pr-new) access to this repository
+before opening the pull request. If you grant access later, push the next change so the app
+receives the pull request number. A rerun alone can publish a commit without a pull request alias.
+
+To test a specific build, copy the full commit SHA from the successful preview run.
+Replace `<sha>` in the command below and choose an empty destination.
+
+```bash
+npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" my-project
+```
+
 The generated project pins the preview URL to the pull request head. Commit the npm lockfile
 to share that version of the commands and skills. To customize a command, edit its task in
 the project's `mise.toml`.
