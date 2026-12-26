@@ -96,7 +96,10 @@ permission to delegate, publish, merge or delete data.
 
 For an explicit skill, set `disable-model-invocation: true` in the front matter and
 `policy.allow_implicit_invocation` to `false` in its `agents/openai.yaml`. State the same
-boundary in the entry and any project instructions. Show a named invocation on the site.
+boundary in the entry and any project instructions. Show the command for each client
+on the site. For example, use `/process-backlog map` in the slash menu and
+`$process-backlog map` in the dollar menu. Check that the client includes the skill
+instructions in the request it prepares for the model.
 A mention in a question or another agent's suggestion does not count.
 
 Record the decision here and in the [skill checks](../checks/skills.test.mjs). After

@@ -27,7 +27,7 @@ Run `mise install` and `mise skills sync`. Inspect the installed copy. Link the 
 
 An agent can select a skill when the request already sets the goal and scope. For example, a request to fix one defect can start `deliver-task`. Require a named command if the skill can pick up a batch of independent tasks, spend a separate budget or start an action that needs its own authorization. Apply this choice to every mode of that skill.
 
-For example, “List the backlog” asks for the list. “Run `process-backlog map`” asks the agent to read the entries and group them by user goal. Only the second request starts [process-backlog](/skills/process-backlog/). A named command still respects the project's permissions.
+“List the backlog” asks for the list. To group entries by user goal, start [process-backlog](/skills/process-backlog/) from the skill menu. Enter `/process-backlog map` if the menu opens with `/`, or `$process-backlog map` if it opens with `$`. The project's permissions still apply.
 
 ## Skills from npm packages
 

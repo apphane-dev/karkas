@@ -36,13 +36,10 @@ const requests: Record<string, { ask: Text; result: Text }> = {
 		],
 	},
 	"process-backlog": {
-		ask: [
-			"Run process-backlog to check two entries about printing.",
-			"Запусти process-backlog и проверь две записи про печать",
-		],
+		ask: ["/process-backlog map", "/process-backlog map"],
 		result: [
-			"You see what each check established, what remains unknown and where to resume.",
-			"Вы узнаете, что показала каждая проверка, какие вопросы остались и откуда продолжить.",
+			"If $ opens your skill menu, use $process-backlog map. The agent groups entries by user goal and suggests a first check.",
+			"Если меню навыков открывает символ $, введите $process-backlog map. Агент сгруппирует записи по целям пользователей и предложит первую проверку.",
 		],
 	},
 	"review-change": {
