@@ -63,8 +63,8 @@ export function parts(lang?: string) {
 			name: t("Rules", "Правила"),
 			short: t("Rules", "Правила"),
 			what: t(
-				"One file you edit. AGENTS.md says what the code must respect, who decides and where your documents are. Its rules win over a skill.",
-				"Файл, который правите вы. В AGENTS.md записано, чего держаться в коде, кто что решает и где лежат документы. Эти правила важнее навыка.",
+				"You set the rules. The agent records code constraints, who decides and where your documents are in AGENTS.md. These rules take precedence over a skill.",
+				"Вы задаёте правила. В AGENTS.md агент записывает ограничения для кода, кто что решает и где лежат документы. Эти правила важнее навыка.",
 			),
 			without: t(
 				"The agent changes the format in which your app saves notes. Last month’s notes no longer open, and you hear it from a user.",
