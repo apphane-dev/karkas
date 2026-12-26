@@ -131,3 +131,35 @@ Both directories are gitignored.
 
 `mise run skills:update` updates the locked commits and refreshes the links. `mise run lint:skills` fails
 when the lockfile is stale. It runs in `hk check`, before a push and in CI.
+
+## Test the project initializer
+
+Run `mise run build:package`. The archive contains both executables, the process skills and
+their project files. Use an empty directory outside this checkout.
+
+```bash
+archive="$PWD/.var/dist/create-karkas.tgz"
+cd "$(mktemp -d)"
+npx --yes --package "$archive" create-karkas .
+```
+
+Review `mise.toml` before you trust it. Run `mise install` and then `mise run validate`.
+The first task installs the package and links the skills. Run `mise deps` to prepare the project
+without running a task.
+The local project depends on the archive at its build path. Keep it there for reinstalls.
+
+The [package preview workflow](../.github/workflows/preview.yml) runs in parallel with the tests.
+Give the [package preview app](https://github.com/apps/pkg-pr-new) access to this repository
+before opening the pull request. If you grant access later, push the next change so the app
+receives the pull request number. A rerun alone can publish a commit without a pull request alias.
+
+To test a specific build, copy the full commit SHA from the successful preview run.
+Replace `<sha>` in the command below and choose an empty destination.
+
+```bash
+npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" my-project
+```
+
+The generated project pins the preview URL to the pull request head. Commit the npm lockfile
+to share that version of the commands and skills. To customize a command, edit its task in
+the project's `mise.toml`.

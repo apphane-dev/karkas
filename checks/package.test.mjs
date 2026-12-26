@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import {
+	mkdtempSync,
+	readFileSync,
+	readdirSync,
+	realpathSync,
+	renameSync,
+	writeFileSync,
+} from 'node:fs'
+import { homedir, tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test from 'node:test'
+
+const dist = mkdtempSync(join(tmpdir(), 'karkas-dist-'))
+const archive = join(dist, 'create-karkas.tgz')
+const pack = (sha) =>
+	execFileSync(process.execPath, ['cli/pack.mjs', dist], {
+		env: { ...process.env, KARKAS_PREVIEW_SHA: sha },
+	})
+const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
+
+test('the preview installs the same revision that created the project', () => {
+	pack('1234567890abcdef1234567890abcdef12345678')
+	const source = execFileSync('tar', ['-xOf', archive, 'package/dependency.json'])
+	assert.deepEqual(JSON.parse(source), {
+		'create-karkas':
+			'https://pkg.pr.new/apphane-dev/karkas/create-karkas@1234567890abcdef1234567890abcdef12345678',
+	})
+})
+
+test('the packed initializer and project CLI work outside the checkout', () => {
+	pack('')
+	const cwd = mkdtempSync(join(tmpdir(), 'karkas-'))
+	const env = {
+		...process.env,
+		HOME: mkdtempSync(join(dist, 'home-')),
+		MISE_DATA_DIR:
+			process.env.MISE_DATA_DIR ??
+			join(process.env.XDG_DATA_HOME ?? join(homedir(), '.local/share'), 'mise'),
+		MISE_TRUSTED_CONFIG_PATHS: cwd,
+		MISE_CONFIG_DIR: join(dist, 'config'),
+	}
+	const run = (command, ...args) => execFileSync(command, args, { cwd, env, encoding: 'utf8' })
+	run('npx', '--yes', '--package', archive, 'create-karkas', '.')
+	assert.deepEqual(read(join(cwd, 'package.json')).devDependencies, {
+		'create-karkas': `file:${archive}`,
+	})
+	assert.equal(
+		run('mise', 'run', 'validate'),
+		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',
+	)
+	assert.equal(read(join(cwd, 'package-lock.json')).name, 'app')
+	for (const dir of ['.agents', '.claude']) {
+		assert.equal(
+			realpathSync(join(cwd, dir, 'skills/onboard-project')),
+			realpathSync(join(cwd, 'node_modules/create-karkas/skills/onboard-project')),
+		)
+	}
+	const link = join(cwd, '.agents/skills/design-change')
+	renameSync(link, join(cwd, 'displaced-skill'))
+	assert.equal(run('mise', 'run', 'backlog'), 'The backlog is empty.\n')
+	assert.equal(
+		realpathSync(link),
+		realpathSync(join(cwd, 'node_modules/create-karkas/skills/design-change')),
+	)
+	writeFileSync(join(cwd, 'specs/backlog/task.md'), '# Missing fields\n')
+	const check = spawnSync('node_modules/.bin/karkas', ['check', 'specs'], { cwd, encoding: 'utf8' })
+	assert.equal(check.status, 1)
+	assert.match(check.stderr, /task: expected front matter/)
+
+	const existing = mkdtempSync(join(tmpdir(), 'karkas-existing-'))
+	writeFileSync(join(existing, '.gitignore'), 'mine')
+	const result = spawnSync('node_modules/.bin/create-karkas', [existing], { cwd, encoding: 'utf8' })
+	assert.equal(result.status, 1)
+	assert.match(result.stderr, /Directory is not empty/)
+	assert.deepEqual(readdirSync(existing), ['.gitignore'])
+	assert.equal(readFileSync(join(existing, '.gitignore'), 'utf8'), 'mine')
+})
