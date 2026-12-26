@@ -1,7 +1,7 @@
 min_version = "2026.12.17"
 
 [tools]
-node = "24"
+node = "lts"
 
 [settings]
 experimental = true
@@ -14,14 +14,14 @@ prune = true
 source = "node_modules:create-karkas"
 path = "skills/*"
 
-[deps.npm]
-sources = ["package.json", "package-lock.json"]
+[deps.packages]
+sources = ["package*.json"]
 outputs = ["node_modules/create-karkas/package.json"]
 run = "npm install"
 
 [deps.skills]
-depends = ["npm"]
-sources = ["mise.toml", "package-lock.json"]
+depends = ["packages"]
+sources = ["mise.toml", "package*.json"]
 outputs = [".agents/skills/onboard-project/SKILL.md", ".claude/skills/onboard-project/SKILL.md"]
 run = "mise skills sync"
 

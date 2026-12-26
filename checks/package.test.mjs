@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -25,15 +25,26 @@ test('the preview installs the same revision that created the project', () => {
 test('the packed initializer and project CLI work outside the checkout', () => {
 	pack('')
 	const cwd = mkdtempSync(join(tmpdir(), 'karkas-'))
-	const run = (command, ...args) => execFileSync(command, args, { cwd, encoding: 'utf8' })
-	run('npx', '--yes', archive, '.')
+	const env = {
+		...process.env,
+		MISE_TRUSTED_CONFIG_PATHS: cwd,
+		MISE_CONFIG_DIR: join(dist, 'config'),
+	}
+	const run = (command, ...args) => execFileSync(command, args, { cwd, env, encoding: 'utf8' })
+	run('npx', '--yes', '--package', archive, 'create-karkas', '.')
 	assert.deepEqual(read(join(cwd, 'package.json')).devDependencies, {
 		'create-karkas': `file:${archive}`,
 	})
-	run('npm', 'install', '--no-audit', '--no-fund')
-	assert.equal(run('node_modules/.bin/karkas', 'backlog'), 'The backlog is empty.\n')
+	run('mise', 'deps')
+	for (const dir of ['.agents', '.claude']) {
+		assert.equal(
+			realpathSync(join(cwd, dir, 'skills/onboard-project')),
+			realpathSync(join(cwd, 'node_modules/create-karkas/skills/onboard-project')),
+		)
+	}
+	assert.equal(run('mise', 'run', 'backlog'), 'The backlog is empty.\n')
 	assert.equal(
-		run('node_modules/.bin/karkas', 'check', 'specs'),
+		run('mise', 'run', 'validate'),
 		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',
 	)
 	writeFileSync(join(cwd, 'specs/backlog/task.md'), '# Missing fields\n')
