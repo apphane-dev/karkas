@@ -12,7 +12,7 @@ run = "hk fix"
 description = "Format all monorepo projects"
 alias = "fmt"
 run = [
-	"nub exec vp fmt -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
+	"nub exec vp fmt -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts cli checks evals/*.mjs",
 	"mise run //site:format",
 ]
 
@@ -20,21 +20,21 @@ run = [
 description = "Check formatting in all monorepo projects"
 alias = "fmt:check"
 run = [
-	"nub exec vp fmt --check -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
+	"nub exec vp fmt --check -c {{ vars.project }}/.oxfmtrc.json {{ vars.project }}/.config/scripts cli checks evals/*.mjs",
 	"mise run //site:format:check",
 ]
 
 [tasks.lint]
 description = "Lint all monorepo projects"
 run = [
-	"nub exec vp lint -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
+	"nub exec vp lint -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts cli checks evals/*.mjs",
 	"mise run //site:lint",
 ]
 
 [tasks."lint:fix"]
 description = "Lint and fix all monorepo projects"
 run = [
-	"nub exec vp lint --fix -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts checks evals/*.mjs",
+	"nub exec vp lint --fix -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts cli checks evals/*.mjs",
 	"mise run //site:lint:fix",
 ]
 

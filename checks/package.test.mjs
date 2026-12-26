@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test from 'node:test'
+
+const dist = mkdtempSync(join(tmpdir(), 'karkas-dist-'))
+const archive = join(dist, 'create-karkas.tgz')
+const pack = (sha) =>
+	execFileSync(process.execPath, ['cli/pack.mjs', dist], {
+		env: { ...process.env, KARKAS_PREVIEW_SHA: sha },
+	})
+const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
+
+test('the preview installs the same revision that created the project', () => {
+	pack('1234567890abcdef1234567890abcdef12345678')
+	const source = execFileSync('tar', ['-xOf', archive, 'package/dependency.json'])
+	assert.deepEqual(JSON.parse(source), {
+		'create-karkas':
+			'https://pkg.pr.new/apphane-dev/karkas/create-karkas@1234567890abcdef1234567890abcdef12345678',
+	})
+})
+
+test('the packed initializer and project CLI work outside the checkout', () => {
+	pack('')
+	const cwd = mkdtempSync(join(tmpdir(), 'karkas-'))
+	const run = (command, ...args) => execFileSync(command, args, { cwd, encoding: 'utf8' })
+	run('npx', '--yes', archive, '.')
+	assert.deepEqual(read(join(cwd, 'package.json')).devDependencies, {
+		'create-karkas': `file:${archive}`,
+	})
+	run('npm', 'install', '--no-audit', '--no-fund')
+	assert.equal(run('node_modules/.bin/karkas', 'backlog'), 'The backlog is empty.\n')
+	assert.equal(
+		run('node_modules/.bin/karkas', 'check', 'specs'),
+		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',
+	)
+	writeFileSync(join(cwd, 'specs/backlog/task.md'), '# Missing fields\n')
+	const check = spawnSync('node_modules/.bin/karkas', ['check', 'specs'], { cwd, encoding: 'utf8' })
+	assert.equal(check.status, 1)
+	assert.match(check.stderr, /task: expected front matter/)
+
+	const existing = mkdtempSync(join(tmpdir(), 'karkas-existing-'))
+	writeFileSync(join(existing, '.gitignore'), 'mine')
+	const result = spawnSync('node_modules/.bin/create-karkas', [existing], { cwd, encoding: 'utf8' })
+	assert.equal(result.status, 1)
+	assert.match(result.stderr, /Directory is not empty/)
+	assert.deepEqual(readdirSync(existing), ['.gitignore'])
+	assert.equal(readFileSync(join(existing, '.gitignore'), 'utf8'), 'mine')
+})
