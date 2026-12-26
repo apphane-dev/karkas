@@ -143,7 +143,9 @@ cd "$(mktemp -d)"
 npx --yes --package "$archive" create-karkas .
 ```
 
-Review `mise.toml` before you trust it. Run `mise install`, `mise deps` and `mise run validate`.
+Review `mise.toml` before you trust it. Run `mise install` and then `mise run validate`.
+The first task installs the package and links the skills. Run `mise deps` to prepare the project
+without running a task.
 The local project depends on the archive at its build path. Keep it there for reinstalls.
 
 The [package preview workflow](../.github/workflows/preview.yml) runs in parallel with the tests.

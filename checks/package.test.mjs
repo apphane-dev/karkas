@@ -46,7 +46,10 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 	assert.deepEqual(read(join(cwd, 'package.json')).devDependencies, {
 		'create-karkas': `file:${archive}`,
 	})
-	run('mise', 'deps')
+	assert.equal(
+		run('mise', 'run', 'validate'),
+		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',
+	)
 	assert.equal(read(join(cwd, 'package-lock.json')).name, 'app')
 	for (const dir of ['.agents', '.claude']) {
 		assert.equal(
@@ -56,15 +59,10 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 	}
 	const link = join(cwd, '.agents/skills/design-change')
 	renameSync(link, join(cwd, 'displaced-skill'))
-	run('mise', 'deps')
+	assert.equal(run('mise', 'run', 'backlog'), 'The backlog is empty.\n')
 	assert.equal(
 		realpathSync(link),
 		realpathSync(join(cwd, 'node_modules/create-karkas/skills/design-change')),
-	)
-	assert.equal(run('mise', 'run', 'backlog'), 'The backlog is empty.\n')
-	assert.equal(
-		run('mise', 'run', 'validate'),
-		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',
 	)
 	writeFileSync(join(cwd, 'specs/backlog/task.md'), '# Missing fields\n')
 	const check = spawnSync('node_modules/.bin/karkas', ['check', 'specs'], { cwd, encoding: 'utf8' })
