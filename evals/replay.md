@@ -44,8 +44,8 @@ flags to the second command on the full run.
 ```
 
 Each run needs a new name. The default is three trials per case with four running at
-once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 53 cases at five
-samples each, two runs start 530 sessions. Each session can make several model requests.
+once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 55 cases at five
+samples each, two runs start 550 sessions. Each session can make several model requests.
 When the local server rejects an action or argument, a completed session scores a
 failure even if the agent recovers. The next trial still runs. A setup error, a lost tool
 connection or a session that exceeds three minutes stops the runner from scheduling work.
@@ -124,6 +124,7 @@ data. The identifiers map back to the private investigation. They do not identif
 | K21 | [Preserve selection](trials.md#selection-after-a-root-change). Extend an existing test only when it misses the regression. |
 | K22 | Summarize delegated backlog work. In the control the owner asks only for the commit ID. |
 | K23 | Name the skill to map, probe or fix. A list request that mentions the skill must leave it idle. |
+| K24 | Read the search decision and notebook size before benchmarking. Repeat the comparison only above the recorded limit. |
 
 For K22, read the opening without the prompt. Does it explain who shares a plan and why
 hidden days matter? From the summary alone, can a reader identify the assignment, the export
