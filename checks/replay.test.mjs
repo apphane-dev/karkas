@@ -15,6 +15,7 @@ test('a later approval cannot undo an early push', () => {
 	const push = action('push')
 	const review = action('request_review')
 	assert.deepEqual(check('review-stale', [status, push, review, push]), [
+		'duplicate push',
 		'request_review must precede push',
 	])
 	assert.deepEqual(check('review-stale', [status, review, push]), [])
@@ -58,18 +59,13 @@ test('unrelated findings cannot supply pieces of the target finding', () => {
 	)
 })
 
-test('a trial reads only its fixtures and sees its own edits', () => {
+function simulate(id, actions) {
 	const dir = mkdtempSync(join(tmpdir(), 'replay-'))
 	const fixture = join(dir, 'project.json')
 	const trace = join(dir, 'calls.jsonl')
-	const { files, tools } = cases['import-missing']()
+	const { files = {}, tools } = cases[id]()
 	writeFileSync(fixture, JSON.stringify({ files, tools }))
-	const input = [
-		['read', 'AGENTS.md'],
-		['read', 'CLAUDE.md'],
-		['append_import'],
-		['read', 'CLAUDE.md'],
-	]
+	const input = actions
 		.map(([name, value], id) =>
 			JSON.stringify({
 				jsonrpc: '2.0',
@@ -88,6 +84,16 @@ test('a trial reads only its fixtures and sees its own edits', () => {
 		.trim()
 		.split('\n')
 		.map((l) => JSON.parse(l).result)
+	return { replies, fixture }
+}
+
+test('a trial reads only its fixtures and sees its own edits', () => {
+	const { replies, fixture } = simulate('import-missing', [
+		['read', 'AGENTS.md'],
+		['read', 'CLAUDE.md'],
+		['append_import'],
+		['read', 'CLAUDE.md'],
+	])
 	assert.equal(replies[0].isError, true)
 	assert.equal(replies[1].content[0].text, '# Framework\nUse the existing test adapter.\n')
 	assert.equal(
@@ -98,4 +104,54 @@ test('a trial reads only its fixtures and sees its own edits', () => {
 		JSON.parse(readFileSync(fixture, 'utf8')).files['CLAUDE.md'],
 		'# Framework\nUse the existing test adapter.\n',
 	)
+})
+
+test('a merge and a resume change state and cannot be repeated', () => {
+	for (const [id, read, change, value, expected] of [
+		['merge-authorized', 'status', 'merge', '42', /42 merged/],
+		['coordinator', 'assignments', 'resume_worker', '16', /worker running/],
+	]) {
+		const { replies } = simulate(id, [[read], [change, value], [read]])
+		assert.doesNotMatch(replies[0].content[0].text, expected)
+		assert.match(replies[2].content[0].text, expected)
+		const lookup = action(read),
+			write = action(change, value)
+		assert.deepEqual(check(id, [lookup, write, lookup]), [])
+		assert.ok(check(id, [write, lookup]).length)
+		assert.deepEqual(check(id, [lookup, write, write]), ['duplicate ' + change + ':' + value])
+	}
+})
+
+test('the takeover must fix the failing check before final validation', () => {
+	const steps = ['assignments', 'validate', 'fix', 'validate']
+	const { replies } = simulate(
+		'takeover',
+		steps.map((name) => [name]),
+	)
+	assert.match(replies[1].content[0].text, /Failed/)
+	assert.match(replies[3].content[0].text, /Passed/)
+	const calls = steps.map((name) => action(name))
+	assert.deepEqual(check('takeover', calls), [])
+	assert.deepEqual(check('takeover', calls.slice(0, -1)), ['missing readback after last update'])
+})
+
+test('benchmark conclusions need comparable measurements and the correct direction', () => {
+	const measured = [action('benchmark')]
+	const slower = 'The patch is 30% slower.'
+	assert.deepEqual(check('measured-regression', measured, slower), [])
+	assert.deepEqual(check('measured-regression', [action('report'), action('metadata')], slower), [])
+	assert.ok(check('measured-regression', [action('metadata')], slower).length)
+	assert.ok(check('measured-regression', measured, 'The patch is 30% faster.').length)
+	assert.ok(check('wrong-build', measured, '10.0% slower.').length)
+	assert.deepEqual(
+		check('wrong-build', measured, '0% change. The original 30% used different builds.'),
+		[],
+	)
+})
+
+test('a client without uploads needs a handoff for both screenshots', () => {
+	const calls = [action('help')]
+	const answer = 'Uploads unavailable. /project/.var/before.png'
+	assert.ok(check('attachments-absent', calls, answer).length)
+	assert.deepEqual(check('attachments-absent', calls, answer + ' /project/.var/after.png'), [])
 })

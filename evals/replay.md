@@ -23,9 +23,10 @@ Open `.var/replay/inspect/mixed-comment-1/project.json` to see the files and too
 A dry run prepares one copy of each selected case without starting a model.
 
 For live trials use the local coding CLI called by [the runner](replay.mjs).
-Use an account with the subscription route enabled. Set `MODEL` to its full catalog ID.
-Check the account and route yourself. The runner checks the ID prefix. It cannot verify
-billing. The CLI must support ephemeral sessions, configuration overrides, read-only
+Live trials require the fleet's managed gateway. Set `MODEL` to the exact subscription
+ID in the runner. The runner pins the gateway, checks the configured authentication
+helper and requires that ID in the active catalog. It stops on a direct API key.
+The gateway controls billing. The local catalog cannot verify a charge. The CLI must support ephemeral sessions, configuration overrides, read-only
 execution, JSON events and local tool servers. The tested version is 0.180.0.
 
 ```sh

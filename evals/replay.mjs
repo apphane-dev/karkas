@@ -42,8 +42,32 @@ function count(key, n, max) {
 const samples = flags.dry ? 1 : count('samples', 3, 20)
 const jobs = count('jobs', 4, 12)
 const model = flags.dry ? 'codex/dry' : flags.model
-if (!/^codex\/[a-z0-9.-]+$/.test(model ?? ''))
-	throw Error('Supply the full subscription model ID with --model.')
+const route = ['-c', 'model_provider="cpa"']
+if (!flags.dry) {
+	if (model !== 'codex/gpt-6.3-astra') throw Error('Use the exact subscription model ID.')
+	const home = process.env.CODEX_HOME || join(homedir(), '.codex')
+	const settings = read(join(home, 'config.toml'))
+	const auth = settings.split(/^\[model_providers\.cpa\.auth\]\s*$/m)[1]?.split(/^\[/m)[0]
+	const helper = join(homedir(), '.local/bin/cpa-key')
+	if (
+		process.env.OPENAI_API_KEY ||
+		process.env.CODEX_API_KEY ||
+		!existsSync(helper) ||
+		!auth?.split('\n').includes('command = ' + JSON.stringify(helper))
+	)
+		throw Error('Expected the managed subscription gateway and command authentication.')
+	const catalog = JSON.parse(
+		execFileSync('codex', [...route, 'debug', 'models'], {
+			cwd: tmpdir(),
+			encoding: 'utf8',
+			maxBuffer: 32 * 1024 * 1024,
+		}),
+	)
+	if (
+		!catalog.models.some((m) => m.slug === model && m.visibility === 'list' && m.supported_in_api)
+	)
+		throw Error('Subscription model unavailable in the active catalog.')
+}
 if (!/^[a-zA-Z0-9_-]+$/.test(flags.out ?? ''))
 	throw Error('Use --out NAME for a new run under .var/replay.')
 const ref = git('rev-parse', '--verify', '--end-of-options', (flags.ref ?? 'HEAD') + '^{commit}')
@@ -86,6 +110,8 @@ const skills =
 	']'
 const config = {
 	model,
+	route,
+	runner: hash(read('evals/replay.mjs')),
 	cli,
 	grader: hash(read('evals/replay-grade.mjs')),
 	tools: hash(read(server)),
@@ -146,6 +172,7 @@ async function trial(c, index) {
 	if (flags.dry) return { status: 'prepared', errors: [] }
 	const args = [
 		'exec',
+		...route,
 		'--ephemeral',
 		'--skip-git-repo-check',
 		'--no-read-memories',
