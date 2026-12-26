@@ -60,5 +60,7 @@ jobs:
         env:
           KARKAS_PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          mise run build:package
-          nub exec pkg-pr-new publish --no-compact --commentWithSha --bin --no-template .var/dist/create-karkas.tgz
+          source_dir=$(mktemp -d)
+          git archive "$KARKAS_PREVIEW_SHA" | tar -x -C "$source_dir"
+          (cd "$source_dir" && node cli/pack.mjs)
+          nub exec pkg-pr-new publish --no-compact --commentWithSha --bin --no-template "$source_dir/.var/dist/create-karkas.tgz"
