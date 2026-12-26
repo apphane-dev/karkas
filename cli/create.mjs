@@ -31,7 +31,6 @@ function create(directory) {
 	console.log(`In ${directory}, review mise.toml and run:
   mise trust
   mise install
-  mise deps
   mise run validate`)
 }
 

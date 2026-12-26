@@ -15,13 +15,15 @@ source = "node_modules:create-karkas"
 path = "skills/*"
 
 [deps.packages]
+auto = true
 sources = ["package*.json"]
 outputs = ["node_modules/create-karkas/package.json"]
-run = "npm install"
+run = "npm install >&2"
 
 [deps.skills]
+auto = true
 depends = ["packages"]
-run = "mise skills sync"
+run = "mise skills sync >&2"
 
 [task_config]
 dir = "{{ config_root }}"

@@ -81,6 +81,7 @@ one with only hidden files. It writes the agent rules, spec map, backlog guide, 
 package manifest and mise configuration. The person reviews the configuration before running it.
 
 The project has one development dependency for the commands and process skills.
-After installation, `mise deps` links the skills. `mise run backlog` lists tasks.
+Before `mise run` or `mise exec`, mise installs the package when needed and syncs the skill links.
+`mise run backlog` lists tasks.
 `mise run check:specs` checks the documents and the backlog. The project owns the task
 definitions. The person chooses an application stack with `onboard-project`.
