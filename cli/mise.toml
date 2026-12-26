@@ -1,0 +1,41 @@
+min_version = "2026.12.17"
+
+[tools]
+node = "24"
+
+[settings]
+experimental = true
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+prune = true
+
+[skills.karkas]
+source = "node_modules:create-karkas"
+path = "skills/*"
+
+[deps.npm]
+sources = ["package.json", "package-lock.json"]
+outputs = ["node_modules/create-karkas/package.json"]
+run = "npm install"
+
+[deps.skills]
+depends = ["npm"]
+sources = ["mise.toml", "package-lock.json"]
+outputs = [".agents/skills/onboard-project/SKILL.md", ".claude/skills/onboard-project/SKILL.md"]
+run = "mise skills sync"
+
+[task_config]
+dir = "{{ config_root }}"
+
+[env]
+_.path = "{{ config_root }}/node_modules/.bin"
+
+[tasks.backlog]
+run = "karkas backlog"
+
+[tasks."check:specs"]
+run = "karkas check specs"
+
+[tasks.validate]
+run = [{ task = "check:specs" }]
