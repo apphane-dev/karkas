@@ -32,6 +32,8 @@ test('review shows committed references on the topic branch, including both name
 	git('config', 'grep.column', 'true')
 	mkdirSync(join(cwd, 'docs'))
 	write('old.md', '# Rules')
+	write('usage.MD', '[API](api(v2).js)')
+	write('api.markdown', '[API](api(v2).js "Reference")')
 	write('unused.js', 'export const unused = true')
 	write('docs/index.md', '[Rules](../old.md#rules)\n`main.js`')
 	write('README.md', 'See `unused.js`.')
@@ -42,6 +44,7 @@ test('review shows committed references on the topic branch, including both name
 	git('switch', '-q', 'topic')
 	git('mv', 'old.md', 'new rules.md')
 	git('rm', '-q', 'unused.js')
+	write('api(v2).js', 'export const version = 2')
 	write(
 		'docs/index.md',
 		[
@@ -56,7 +59,7 @@ test('review shows committed references on the topic branch, including both name
 	write('docs/index.md', 'Uncommitted edits')
 	assert.equal(
 		report('main'),
-		'new rules.md\n  docs/index.md:3\n  docs/index.md:4\nold.md\n  docs/index.md:1\nunused.js\n  README.md:1\n',
+		'api(v2).js\n  api.markdown:1\n  usage.MD:1\nnew rules.md\n  docs/index.md:3\n  docs/index.md:4\nold.md\n  docs/index.md:1\nunused.js\n  README.md:1\n',
 	)
 	assert.equal(report('HEAD'), 'No linked documents.\n')
 })

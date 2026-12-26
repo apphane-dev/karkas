@@ -9,7 +9,7 @@ if (!base || process.argv.length !== 3) {
 
 const options = { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
 const git = (...args) => execFileSync('git', args, options)
-process.chdir(git('rev-parse', '--show-toplevel').trimEnd())
+process.chdir(git('rev-parse', '--show-toplevel').slice(0, -1))
 const commit = git('rev-parse', '--verify', '--end-of-options', base + '^{commit}').trim()
 const paths = git('diff', '--name-only', '--no-renames', '-z', commit + '...HEAD', '--')
 const changed = new Set(paths.split('\0').filter(Boolean))
@@ -29,10 +29,23 @@ function linkTarget(file, href) {
 	}
 }
 
+function destination(text) {
+	let depth = 0
+	for (let i = 0; i < text.length; i++) {
+		if (text[i] === '(') depth++
+		if (text[i] === ')' && --depth < 0) return text.slice(0, i)
+	}
+	return text
+}
+
+function display(path) {
+	return /[\r\n]/.test(path) ? JSON.stringify(path) : path
+}
+
 function scan(file, line, text) {
 	const targets = new Set()
-	for (const match of text.matchAll(/\]\(\s*(?:<([^>]+)>|([^\s)]+))/g)) {
-		targets.add(linkTarget(file, match[1] ?? match[2]))
+	for (const match of text.matchAll(/\]\(\s*(?=<([^>]+)>|(\S+))/g)) {
+		targets.add(linkTarget(file, match[1] ?? destination(match[2])))
 	}
 	const definition = text.match(/^ {0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))/)
 	if (definition) targets.add(linkTarget(file, definition[1] ?? definition[2]))
@@ -40,7 +53,7 @@ function scan(file, line, text) {
 	for (const target of targets) {
 		if (!changed.has(target)) continue
 		if (!matches.has(target)) matches.set(target, [])
-		matches.get(target).push(`  ${file}:${line}`)
+		matches.get(target).push(`  ${display(file)}:${line}`)
 	}
 }
 
@@ -62,21 +75,20 @@ if (changed.size) {
 			'`',
 			'HEAD',
 			'--',
-			'*.md',
+			':(icase)*.md',
+			':(icase)*.markdown',
 		],
 		options,
 	)
 	if (result.error) throw result.error
 	if (result.status !== 0 && result.status !== 1) throw new Error(result.stderr)
-	for (const row of result.stdout.split('\n')) {
-		if (!row) continue
-		const [source, line, text] = row.split('\0')
-		scan(source.slice('HEAD:'.length), line, text)
+	for (const [, file, line, text] of result.stdout.matchAll(/HEAD:([^\0]+)\0(\d+)\0([^\n]*)/g)) {
+		scan(file, line, text)
 	}
 }
 
 if (!matches.size) console.log('No linked documents.')
 for (const target of [...matches.keys()].sort()) {
-	console.log(target)
+	console.log(display(target))
 	console.log(matches.get(target).join('\n'))
 }
