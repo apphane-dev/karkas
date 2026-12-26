@@ -49,8 +49,10 @@ For a specialist brief, apply only the requested checks and say which area you c
      says nothing about how the words are used.
    - Quote the text and propose the shorter or corrected version.
 9. **Documents.** Search the specs and docs for links to changed paths, including names before
-   moves and deletions. Read those passages. Are they still true? Is a statement repeated where
-   a link would do?
+   moves and deletions. If the reviewed range ends at `HEAD` and the task exists, start with
+   `mise run linked-docs <base>`. Use the target branch for a PR or the parent of the first
+   reviewed commit for a series. Check references the report can miss, such as multiline links.
+   Read the passages even in edited documents. Are they still true? Would a link avoid repetition?
 
 ## Tests and evidence
 

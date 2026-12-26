@@ -81,6 +81,15 @@ publishes it. The workflow can also be started by hand.
 The root overrides `vite` with the Vite+ core package so that plugins do not install a second
 Vite engine.
 
+## Linked documents
+
+After committing, run `mise run linked-docs origin/main` with the target branch of your change.
+For each file changed since the merge base, the report lists the Markdown files and line numbers
+to reread in `HEAD`. It includes changed documents, both paths of a move and paths of deleted files.
+
+The script looks for single-line Markdown links, link definitions and repository paths in backticks.
+It can also match examples. Check the passages yourself. Matches leave the exit status at zero.
+
 ## Specs and backlog
 
 `mise run backlog` and `check:specs` run the
