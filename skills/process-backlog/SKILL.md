@@ -35,6 +35,17 @@ Report the cost of the first batch before expanding it. Count entries checked an
 separately. Stop starting fixes at the fix limit. Stop checking entries at the check limit.
 Never promote a probe to a fix on your own.
 
+## Track each fix
+
+Before sending a fix, reserve one place against the limit. Save the pending handoff in the
+sweep log or thread with the entry, inventory commit and a unique handoff ID. Include these
+in the brief. If you cannot save the reservation, stop before sending.
+
+Record the recipient's reply under that ID. On resume, match reservations to replies and
+active runs before sending more work. Count accepted and unresolved handoffs against the
+limit, even if no run is visible. Never resend either. Release a reservation only with proof
+that work did not start. If you cannot reconstruct the count, pause fixes and report the gap.
+
 ## Account for the entries
 
 1. Record the base commit and list the entries in scope at that commit. Use the project's backlog

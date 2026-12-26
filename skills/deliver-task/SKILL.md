@@ -22,6 +22,10 @@ not depend on the answer.
 - A request is enough to start. Do not add a backlog entry for it.
 - For "take the next task", run `mise run backlog` on current main. Take one ready entry and say why
   you chose it. If a decision or a prerequisite blocks an entry, explain what it needs.
+- For a `process-backlog` handoff, check the entry and its prerequisites on the actual starting
+  commit before accepting. If you cannot confirm the same task is still eligible, decline
+  without starting. Return the handoff ID, starting commit and decision to the coordinator.
+  Explain any refusal.
 - Work from the brief you got. Do not read the thread that started you. Ask that agent for a missing fact.
 
 ## 2. Design it
