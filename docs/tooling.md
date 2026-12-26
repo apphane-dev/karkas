@@ -140,7 +140,7 @@ their project files. Use an empty directory outside this checkout.
 ```bash
 archive="$PWD/.var/dist/create-karkas.tgz"
 cd "$(mktemp -d)"
-npx --yes "$archive" .
+npx --yes --package "$archive" create-karkas .
 ```
 
 Review `mise.toml` before you trust it. Run `mise install`, `mise deps` and `mise run validate`.
