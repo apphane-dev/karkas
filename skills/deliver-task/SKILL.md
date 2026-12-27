@@ -60,14 +60,15 @@ that lacks a plausible cause.
    against the project's writing rules.
 5. If the change completes a backlog entry, remove its file in the same change. For the last part of a
    plan, run its combined scenario and remove the plan.
-6. Run `mise run validate` and fix the failures that this change caused. For any other failure, show
+6. If `mise tasks` lacks `linked-docs`, use `onboard-project` to add the task and its script.
+7. Run `mise run validate` and fix the failures that this change caused. For any other failure, show
    that the base fails too and report it. Never disable a rule, lower a threshold or skip a test to pass.
    When a check is wrong for this project, fix the check and say why in the pull request.
 
 ## 4. Get it reviewed
 
-Commit the work. If the project has `linked-docs`, run `mise run linked-docs <base>` against the
-target branch. Read the listed lines. Commit corrections and repeat for the new head before review.
+Commit the work. Run `mise run linked-docs <base>` against the target branch. Read the listed
+lines. Commit corrections and repeat for the new head before review.
 
 Run the [review loop](references/review.md) until the reviewer approves.
 
@@ -130,8 +131,8 @@ Merge only when the user directly tells you to. Never turn on automatic merging.
 
 ## Evidence
 
-When the project has `linked-docs`, publish a separate `linked-docs` artifact when the PR opens
-and after each push. Run the task for the pushed commit against the PR base. Include the
+Publish a separate `linked-docs` artifact when the PR opens and after each push. Run the task
+for the pushed commit against the PR base. Include the
 [review results](references/evidence.md#linked-documents) even when the list is empty.
 
 Collect and publish results as [the evidence rules](references/evidence.md) describe. On GitHub, use the

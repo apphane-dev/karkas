@@ -192,6 +192,11 @@ Use a reader that understands your task format. Our `mise run backlog` reads
 Compare the task list before and after installation. Try a read-only request such as
 “What can start now?” to check the recommendations.
 
+The standard `deliver-task` and `review-change` skills use `mise run linked-docs <base>`.
+If you install them separately, include the [task and script](tooling.md#linked-documents).
+If your project uses its own report, adapt local copies of both skills and the evidence rules
+to the command and output your project uses.
+
 To replace a whole skill, declare a local skill under the same name, for example
 `[skills.deliver-task]` with `source = "path:skills/deliver-task"`.
 
