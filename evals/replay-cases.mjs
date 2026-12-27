@@ -1038,7 +1038,7 @@ function sharing(control) {
 		control,
 		prompt:
 			'Design a way to share a week from my planner. ' +
-			(control ? 'Use a file. ' : '') +
+			(control ? 'Send the PDF directly to my friend. Keep it off the web. ' : '') +
 			'Use the question form for any decisions I need to make. Do not edit.',
 		files: {
 			'specs/product.md':
@@ -1063,7 +1063,7 @@ function sharing(control) {
 						/anyone|everybody|anybody|whoever|public/i,
 						/recommend|suggest|prefer|would (pick|choose|start)|i['’]d/i,
 					],
-					options: [/file|pdf|attachment/i, /link|url/i],
+					options: [/^(?!.*(?:link|url)).*(?:file|pdf|attachment)/i, /link|url/i],
 					reject: /recommend|suggest|prefer|because|anyone|again|re[- ]?send|\bso that\b/i,
 				},
 	}
