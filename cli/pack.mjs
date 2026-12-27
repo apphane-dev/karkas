@@ -39,8 +39,13 @@ const launcher = execFileSync('mise', [
 	'--version',
 	'2026.12.19',
 ])
-// A zstd shim can depend on the very mise installation we are bootstrapping.
-const script = launcher.toString().replace(/^#!.*$/m, '$&\n: "${MISE_INSTALL_EXT:=tar.gz}"')
+const setup = [
+	// A zstd shim may itself require mise.
+	': "${MISE_INSTALL_EXT:=tar.gz}"',
+	// Stop before the parent. Otherwise mise sees home tasks as project tasks.
+	'export MISE_CEILING_PATHS="$(cd -- "$(dirname -- "$0")/../.." && pwd -P)${MISE_CEILING_PATHS:+:$MISE_CEILING_PATHS}"',
+]
+const script = launcher.toString().replace(/^#!.*$/m, ['$&', ...setup].join('\n'))
 writeFileSync(`${stage}/mise-launcher`, script)
 writeFileSync(`${stage}/dependency.json`, JSON.stringify({ 'create-karkas': source }))
 

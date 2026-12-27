@@ -33,10 +33,11 @@ test('the preview installs the same revision that created the project', () => {
 })
 
 test('--local-mise keeps the launcher private and bootstraps without a working zstd', () => {
-	const cwd = mkdtempSync(join(tmpdir(), 'karkas local-'))
+	const home = mkdtempSync(join(dist, 'local-home-'))
+	const cwd = mkdtempSync(join(home, 'karkas local-'))
 	const env = {
 		...process.env,
-		HOME: mkdtempSync(join(dist, 'local-home-')),
+		HOME: home,
 		// Exercise the launcher without downloading a second mise binary.
 		MISE_INSTALL_PATH: execFileSync('sh', ['-c', 'command -v mise'], { encoding: 'utf8' }).trim(),
 	}
@@ -49,6 +50,16 @@ test('--local-mise keeps the launcher private and bootstraps without a working z
 	)
 	run('git', 'init', '-q')
 	assert.equal(run('git', 'check-ignore', 'bin/mise'), 'bin/mise\n')
+
+	// With a private config directory, mise can mistake home tasks for project tasks.
+	const tasks = join(home, '.config/mise/tasks')
+	mkdirSync(tasks, { recursive: true })
+	writeFileSync(join(tasks, 'personal'), '#!/bin/sh\n#MISE description="{{env.HOME}}"\n', {
+		mode: 0o755,
+	})
+	const names = JSON.parse(run('./bin/mise', 'tasks', 'ls', '--json')).map((task) => task.name)
+	assert.ok(names.includes('backlog'))
+	assert.ok(!names.includes('personal'))
 
 	// A zstd shim may itself require mise. Capture the request before extraction.
 	writeFileSync(join(cwd, 'zstd'), '#!/bin/sh\nexit 88\n', { mode: 0o755 })

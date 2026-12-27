@@ -207,7 +207,8 @@ cd my-project
 ./bin/mise run backlog
 ```
 
-The launcher downloads mise 2026.12.19 on first use. It keeps tools, settings and caches under
+The launcher downloads mise 2026.12.19 on first use. It stops the search for tasks and
+configuration at the project root. It keeps tools, settings and caches under
 `.var/mise/`. Git ignores the launcher and its data. After `./bin/mise run clean`, the next run
 downloads the tools again.
 
