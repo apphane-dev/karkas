@@ -166,7 +166,7 @@ npx --yes --package "$archive" create-karkas .
 ```
 
 Review `mise.toml` before you trust it. Run `mise install` and then `mise run validate`.
-The first task installs the package and links the skills. Run `mise deps` to prepare the project
+The first task runs `nub install` and links the skills. Run `mise deps` to prepare the project
 without running a task.
 The local project depends on the archive at its build path. Keep it there for reinstalls.
 
@@ -182,6 +182,6 @@ Replace `<sha>` in the command below and choose an empty destination.
 npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" my-project
 ```
 
-The generated project pins the preview URL to the pull request head. Commit the npm lockfile
+The generated project pins the preview URL to the pull request head. Commit `pnpm-lock.yaml`
 to share that version of the commands and skills. To customize a command, edit its task in
 the project's `mise.toml`.

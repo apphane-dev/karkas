@@ -1,6 +1,7 @@
 min_version = "2026.12.17"
 
 [tools]
+"npm:@nubjs/nub" = "0.11.5"
 node = "lts"
 
 [settings]
@@ -16,9 +17,9 @@ path = "skills/*"
 
 [deps.packages]
 auto = true
-sources = ["package*.json"]
+sources = ["package.json", "pnpm-lock.yaml"]
 outputs = ["node_modules/create-karkas/package.json"]
-run = "npm install >&2"
+run = "nub install >&2"
 
 [deps.skills]
 auto = true

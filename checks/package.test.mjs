@@ -50,7 +50,8 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 		run('mise', 'run', 'validate'),
 		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',
 	)
-	assert.equal(read(join(cwd, 'package-lock.json')).name, 'app')
+	assert.equal(read(join(cwd, 'package.json')).name, 'app')
+	assert.match(readFileSync(join(cwd, 'pnpm-lock.yaml'), 'utf8'), /create-karkas/)
 	for (const dir of ['.agents', '.claude']) {
 		assert.equal(
 			realpathSync(join(cwd, dir, 'skills/onboard-project')),
