@@ -153,3 +153,71 @@ Both directories are gitignored.
 
 `mise run skills:update` updates the locked commits and refreshes the links. `mise run lint:skills` fails
 when the lockfile is stale. It runs in `hk check`, before a push and in CI.
+
+## Test the project initializer
+
+Each local build prints a unique archive path. The archive contains both executables, the
+process skills and their project files. Use an empty directory outside this checkout.
+
+```bash
+archive="$(mise run build:package)"
+cd "$(mktemp -d)"
+npx --yes --package "$archive" create-karkas .
+```
+
+Review `.config/mise/config.toml`. If you trust it, run `mise run init` in the project directory.
+By default, mise trusts the configuration when you run the task. It installs missing tools,
+runs `nub install`, links the skills and checks the specs. `init` is an alias for `validate`.
+
+If paranoid mode requires explicit trust, run `mise trust` first. If you disabled automatic tool
+installation, run `mise install` before `mise run init`.
+
+With mise active in your shell, use `mr` to list project tasks or `mr validate` to run one.
+The alias runs `mise run --no-global`. Use `mise run` to include global tasks.
+
+Put builds in `.var/dist/` and other generated files in `.var/<tool>/` as needed.
+Run `mr clean` in the generated project to delete its `.var/` directory.
+
+Keep the archive in place for reinstalls. `mise run clean` removes local builds.
+If a write fails during setup, inspect the files in the destination. Fix the cause and retry
+in an empty directory. The initializer leaves partial files in place.
+
+The [package preview workflow](../.github/workflows/preview.yml) runs in parallel with the tests.
+Give the [package preview app](https://github.com/apps/pkg-pr-new) access to this repository
+before opening the pull request. If you grant access later, push the next change so the app
+receives the pull request number. A rerun alone can publish a commit without a pull request alias.
+
+To test a specific build, copy the full commit SHA from the successful preview run.
+Replace `<sha>` in the command below and choose an empty destination.
+
+```bash
+npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" my-project
+```
+
+### Use a local mise
+
+Add `--local-mise` to the initializer command to use a private installation on macOS or Linux.
+You need Node.js 24 or later, Bash and curl. Review `bin/mise` and `.config/mise/config.toml`
+before the first run. The launcher trusts the project directory.
+
+```bash
+npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" --local-mise my-project
+cd my-project
+./bin/mise run init
+./bin/mise run backlog
+```
+
+The launcher downloads mise 2026.12.19 on first use. It stops the search for tasks and
+configuration at the project root. It keeps tools, settings and caches under
+`.var/mise/`. Git ignores the launcher and its data. After `./bin/mise run clean`, the next run
+downloads the tools again.
+
+For an interactive shell on Linux, run `eval "$(./bin/mise activate zsh)"` in Zsh,
+`eval "$(./bin/mise activate bash)"` in Bash or `./bin/mise activate fish | source` in Fish.
+Use `mr backlog` to check the setup. Run `mise deactivate` to end the session.
+
+### Share the preview
+
+The generated project pins the preview URL to the pull request head. Commit `nub.lock`
+to share that version of the commands and skills. To customize a command, edit its task in
+the project's `.config/mise/config.toml`.

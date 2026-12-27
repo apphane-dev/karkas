@@ -1,0 +1,55 @@
+min_version = "2026.12.17"
+
+[tools]
+"npm:@nubjs/nub" = "0.11.5"
+node = "lts"
+
+[settings]
+experimental = true
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+prune = true
+
+[skills.karkas]
+source = "node_modules:create-karkas"
+path = "skills/*"
+
+[deps.packages]
+auto = true
+sources = ["package.json", "nub.lock"]
+outputs = ["node_modules/create-karkas/package.json"]
+run = "nub install >&2"
+
+[deps.skills]
+auto = true
+depends = ["packages"]
+run = "{{ mise_bin | quote }} skills sync >&2"
+
+[task_config]
+dir = "{{ config_root }}"
+
+[env]
+_.path = "{{ config_root }}/node_modules/.bin"
+
+[shell_alias]
+mr = "mise run --no-global"
+
+[tasks.clean]
+description = "Delete generated files in .var/"
+run = "node -e \"require('node:fs').rmSync('.var', { recursive: true, force: true })\""
+
+[tasks.backlog]
+run = "karkas backlog"
+
+[tasks."check:specs"]
+run = "karkas check specs"
+
+[tasks.validate]
+alias = "init"
+run = [{ task = "check:specs" }]
+
+[tasks.linked-docs]
+description = "List Markdown references to files changed since the merge base with <base>"
+usage = 'arg "<base>"'
+run = 'node node_modules/create-karkas/skills/onboard-project/references/project/.config/scripts/linked-docs.mjs "${usage_base?}"'

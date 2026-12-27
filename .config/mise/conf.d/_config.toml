@@ -38,4 +38,4 @@ outputs = [".astro/content.d.ts", ".astro/types.d.ts"]
 run = "nub exec astro sync --config astro.config.mjs >&2"
 
 [shell_alias]
-mr = "mise run"
+mr = "mise run --no-global"

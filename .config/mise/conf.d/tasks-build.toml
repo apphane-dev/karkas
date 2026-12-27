@@ -4,4 +4,8 @@ run = "mise run //site:build"
 
 [tasks.build]
 description = "Build all monorepo projects"
-run = [{ task = "build:site" }]
+run = [{ task = "build:package" }, { task = "build:site" }]
+
+[tasks."build:package"]
+description = "Pack the project initializer, CLI and skills"
+run = "node cli/pack.mjs"
