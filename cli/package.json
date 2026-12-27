@@ -1,14 +1,20 @@
 {
 	"name": "create-karkas",
 	"version": "0.2.0",
+	"private": true,
 	"description": "Set up Karkas project rules, skills and commands in an empty directory.",
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/apphane-dev/karkas.git",
 		"directory": "cli"
 	},
-	"license": "MIT",
+	"bin": {
+		"create-karkas": "create.mjs",
+		"karkas": "karkas.mjs"
+	},
 	"type": "module",
-	"engines": { "node": ">=24" },
-	"bin": { "create-karkas": "create.mjs", "karkas": "karkas.mjs" }
+	"engines": {
+		"node": ">=24"
+	}
 }

@@ -22,9 +22,16 @@ HK_MISE = 1
 
 [deps.nub]
 auto = true
-sources = ["pnpm-lock.yaml", "package.json", "site/package.json"]
+sources = ["pnpm-lock.yaml", "package.json", "cli/package.json", "site/package.json"]
 outputs = ["node_modules/.modules.yaml"]
 run = "nub install"
+
+[deps.changesets]
+auto = true
+depends = ["nub"]
+sources = ["package.json"]
+outputs = ["pnpm-workspace.yaml"]
+run = """node -e 'const {workspaces} = require("./package.json"); require("node:fs").writeFileSync("pnpm-workspace.yaml", require("yaml").stringify({packages: workspaces}))'"""
 
 [deps.git-hooks]
 auto = true

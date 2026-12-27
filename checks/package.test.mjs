@@ -26,6 +26,7 @@ test('the release pins the generated project to the published package version', 
 	const archive = pack('', '--release')
 	const manifest = JSON.parse(execFileSync('tar', ['-xOf', archive, 'package/package.json']))
 	assert.equal(manifest.name, 'create-karkas')
+	assert.equal(manifest.private, false)
 	assert.match(manifest.version, /^\d+\.\d+\.\d+$/)
 	const cwd = mkdtempSync(join(tmpdir(), 'karkas-release-'))
 	execFileSync('npx', ['--yes', '--package', archive, 'create-karkas', '.'], { cwd })

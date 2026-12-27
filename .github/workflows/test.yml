@@ -44,6 +44,14 @@ jobs:
       - name: Install dependencies
         run: nub ci
 
+      - name: Check the package release note
+        if: >-
+          github.event_name == 'pull_request' && github.event.action != 'closed' &&
+          (github.head_ref != 'changeset-release/main' || github.event.pull_request.head.repo.full_name != github.repository)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: mise run check:changeset "$BASE"
+
       - name: Install Playwright browsers
         run: nub exec --cwd site playwright install --with-deps chromium
 
