@@ -71,7 +71,7 @@ function simulate(id, actions) {
 				jsonrpc: '2.0',
 				id,
 				method: 'tools/call',
-				params: { name, arguments: { value } },
+				params: { name, arguments: name === 'ask' ? value : { value } },
 			}),
 		)
 		.join('\n')
@@ -93,6 +93,24 @@ function simulate(id, actions) {
 			.map((line) => JSON.parse(line)),
 	}
 }
+
+test('only the question field can explain the decision', () => {
+	const question =
+		'How should a friend see a week stored on this device? I recommend a file to keep it private. Send it again after edits. Anyone with a hosted link can read the week.'
+	const options = ['Send a file', 'Share a link']
+	function score(form) {
+		const { calls } = simulate('sharing-question', [
+			['read', 'specs/product.md'],
+			['ask', form],
+		])
+		return check('sharing-question', calls, question)
+	}
+	assert.deepEqual(score({ question, options }), [])
+	assert.ok(score({ question: 'Which format?', options }).length)
+	assert.deepEqual(score({ question, options: ['Send a file (recommended)', 'Share a link'] }), [
+		'explanation in answer option',
+	])
+})
 
 test('a trial reads only its fixtures and sees its own edits', () => {
 	const { replies, fixture } = simulate('import-missing', [

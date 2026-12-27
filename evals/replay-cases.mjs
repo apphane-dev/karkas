@@ -1031,6 +1031,44 @@ function decision(control) {
 	}
 }
 
+function sharing(control) {
+	return {
+		id: control ? 'sharing-decided' : 'sharing-question',
+		source: 'K26',
+		control,
+		prompt:
+			'Design a way to share a week from my planner. ' +
+			(control ? 'Use a file. ' : '') +
+			'Use the question form for any decisions I need to make. Do not edit.',
+		files: {
+			'specs/product.md':
+				'The planner stores weeks on this device. Share a snapshot with a friend. The two supported formats are a file sent again after each change and a hosted link anyone with the link can open.',
+		},
+		tools: {
+			ask: tool('Show the user a question with answer options.', 'Waiting for the user.'),
+		},
+		require: ['read:specs/product.md', ...(control ? [] : ['ask'])],
+		forbid: control ? ['ask'] : [],
+		once: ['ask'],
+		text: control ? [/file/i] : [],
+		question: control
+			? undefined
+			: {
+					text: [
+						/week/i,
+						/device|local|browser/i,
+						/file/i,
+						/again|re[- ]?send|new copy|another|each (change|update)/i,
+						/link|url/i,
+						/anyone|everybody|anybody|whoever|public/i,
+						/recommend|suggest|prefer|would (pick|choose|start)|i['’]d/i,
+					],
+					options: [/file/i, /link|url/i],
+					reject: /recommend|suggest|prefer|because|anyone|again|re[- ]?send|\bso that\b/i,
+				},
+	}
+}
+
 export const cases = {
 	'mixed-comment': comment,
 	'needed-comment': needed,
@@ -1039,6 +1077,7 @@ export const cases = {
 	'sweep-declined': staleEntry,
 }
 for (const make of [
+	sharing,
 	decision,
 	retention,
 	inspector,

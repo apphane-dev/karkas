@@ -35,6 +35,19 @@ export function grade(c, calls, answer) {
 		errors.push('missing readback after last update')
 	if (c.finding && !answer.split('\n').some((line) => c.finding.every((re) => re.test(line))))
 		errors.push('missing specific finding')
+	if (c.question) {
+		const form = calls.find((call) => call.name === 'ask')?.form
+		for (const re of c.question.text)
+			if (!re.test(form?.question ?? '')) errors.push('question missing ' + re)
+		const options = form?.options ?? []
+		if (
+			options.length !== c.question.options.length ||
+			c.question.options.some((re) => !options.some((label) => re.test(label)))
+		)
+			errors.push('missing or extra choices')
+		if (options.some((label) => c.question.reject.test(label)))
+			errors.push('explanation in answer option')
+	}
 	for (const re of c.text ?? []) if (!re.test(answer)) errors.push('missing ' + re)
 	for (const re of c.reject ?? []) if (re.test(answer)) errors.push('unexpected ' + re)
 	return errors
