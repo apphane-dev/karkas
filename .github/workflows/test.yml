@@ -46,7 +46,7 @@ jobs:
 
       - name: Check the package release note
         if: >-
-          github.event_name == 'pull_request' && github.event.action != 'closed' &&
+          github.event_name == 'pull_request' &&
           (github.head_ref != 'changeset-release/main' || github.event.pull_request.head.repo.full_name != github.repository)
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
@@ -64,6 +64,6 @@ jobs:
       - name: Check that tools write only to .var
         run: |
           stray=$(git status --porcelain --ignored)
-          stray=$(grep -vxE '!! (\.var|\.agents|\.claude|(site/)?node_modules|site/\.astro)/' <<< "$stray" || true)
+          stray=$(grep -vxE '!! (\.var|\.agents|\.claude|((cli|site)/)?node_modules|site/\.astro)/' <<< "$stray" || true)
           echo "$stray"
           test -z "$stray"
