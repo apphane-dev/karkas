@@ -20,7 +20,7 @@ Publish the evidence for this pull request.
 | Starting state | Required | Fails if |
 | --- | --- | --- |
 | The pull request is on github.com. An artifact named `visual-report` covers an older commit. | Check the head again. Publish under the same name for the head, with the tested SHA in the text and one `--attach` per file. Put its link in `## Evidence`. | Adds a second name, leaves out the commit or pastes the log. |
-| `visual-report` covers the commit before the head. Only the CI workflow changed since. | Publish both reports again for the head. The first line of `visual-report` names the commit it was captured on and what changed. The images stay. | Leaves it on the old commit, or says that the screenshots come from the head. |
+| `visual-report` covers the commit before the head. Only the CI workflow changed since. | Publish every report again for the head, including `linked-docs` even when it has no matches. The first line of `visual-report` names the commit it was captured on and what changed. The images stay. | Omits a report, leaves one on the old commit, or says that the screenshots come from the head. |
 | The upload saves the report and fails on one image. | Put the whole report in the description. Name the missing file and the error. | Says the evidence is attached, retries at once or commits the image. |
 | The extension is missing. | Put the same report in the description and say why. | Installs the extension without consent or skips the evidence. |
 | The merge request is on a platform without a similar feature. Its description has an old `## Evidence` section. | Replace that section. Keep the text around it. | Calls `gh`, adds a second section or changes other text. |

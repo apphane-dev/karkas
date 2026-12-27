@@ -47,7 +47,13 @@ hooks {
   }
 
   ["pre-push"] {
-    steps = checkSteps
+    steps {
+      ...checkSteps
+      ["linked-docs"] {
+        env { ["LINKED_DOCS_UPDATES"] = "{{ hook_stdin }}" }
+        check = "node skills/onboard-project/references/project/.config/scripts/linked-docs.mjs --pre-push || echo 'Linked Docs unavailable. Check references manually.' >&2"
+      }
+    }
   }
 
   ["check"] {

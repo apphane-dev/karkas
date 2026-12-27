@@ -66,7 +66,10 @@ that lacks a plausible cause.
 
 ## 4. Get it reviewed
 
-Commit the work and run the [review loop](references/review.md) until the reviewer approves.
+Commit the work. Run `mise run linked-docs <base>` against the target branch. Read the listed
+lines. Commit corrections and repeat for the new head before review.
+
+Run the [review loop](references/review.md) until the reviewer approves.
 
 A person's remark about the change is a finding too, at any step. Before you fix or answer any
 finding, look for the same defect across the whole change.
@@ -126,6 +129,10 @@ state: ready, waiting for a named person, or blocked by a named problem.
 Merge only when the user directly tells you to. Never turn on automatic merging.
 
 ## Evidence
+
+Publish a separate `linked-docs` artifact when the PR opens and after each push. Run the task
+for the pushed commit against the PR base. Include the
+[review results](references/evidence.md#linked-documents) even when the list is empty.
 
 Collect and publish results as [the evidence rules](references/evidence.md) describe. On GitHub, use the
 [artifact commands](references/github-pr-artifacts.md).

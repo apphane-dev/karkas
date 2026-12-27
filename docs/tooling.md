@@ -81,6 +81,28 @@ publishes it. The workflow can also be started by hand.
 The root overrides `vite` with the Vite+ core package so that plugins do not install a second
 Vite engine.
 
+## Linked documents
+
+After committing, run `mise run linked-docs origin/main` with the target branch of your change.
+For each file changed since the merge base, the report lists the Markdown files and line numbers
+to reread in `HEAD`. It includes changed documents, both paths of a move and paths of deleted files.
+
+The script looks for single-line Markdown links, link definitions and repository paths in backticks.
+It handles escaped punctuation, numeric character references and common names such as `&amp;`.
+Check multiline links and other named references by hand. Examples can also match.
+Matches leave the exit status at zero.
+
+The `hk` pre-push hook prints a local report for each distinct commit that Git pushes as a branch or tag tip.
+It skips deletions and tries
+`origin/HEAD`, `origin/main`, then `main`. For another target, run
+`LINKED_DOCS_BASE=origin/release git push`. A report failure prints a warning and lets
+the push continue. The other checks can still block it.
+
+For a new Git app, copy `.config/hk.pkl`, `.config/mise/conf.d/linked-docs.toml` and
+`.config/scripts/linked-docs.mjs` from the [project files](../skills/onboard-project/references/project).
+Run `mise install` and `mise deps`. In an existing app, merge the step with its hook configuration.
+The delivery agent publishes the reviewed lines in the PR's `linked-docs` artifact.
+
 ## Specs and backlog
 
 `mise run backlog` and `check:specs` run the

@@ -1,0 +1,12 @@
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+
+hooks {
+  ["pre-push"] {
+    steps {
+      ["linked-docs"] {
+        env { ["LINKED_DOCS_UPDATES"] = "{{ hook_stdin }}" }
+        check = "node .config/scripts/linked-docs.mjs --pre-push || echo 'Linked Docs unavailable. Check references manually.' >&2"
+      }
+    }
+  }
+}

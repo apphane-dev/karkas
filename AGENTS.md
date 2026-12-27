@@ -121,7 +121,8 @@ The site tests need Chromium once per machine: `nub exec --cwd site playwright i
 
 ## Shared rules
 
-Follow the [Writing](skills/onboard-project/references/project/AGENTS.md#writing),
+Follow the [Required mise tasks](skills/onboard-project/references/project/AGENTS.md#required-mise-tasks),
+[Writing](skills/onboard-project/references/project/AGENTS.md#writing),
 [Tests](skills/onboard-project/references/project/AGENTS.md#tests) and
 [Generated files](skills/onboard-project/references/project/AGENTS.md#generated-files) sections that we ship. The glossary they
 mention is [ours](specs/product.md#glossary). The structure of `docs/` has

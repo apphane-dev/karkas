@@ -1,0 +1,18 @@
+[tools]
+node = "lts"
+hk = "2.18.0"
+
+[env]
+HK_PKL_BACKEND = "pklr"
+HK_MISE = 1
+
+[deps.git-hooks]
+auto = true
+sources = [".config/hk.pkl", ".git/HEAD"]
+run = "if test -e .git; then hk install --mise; fi"
+
+[tasks.linked-docs]
+description = "List Markdown references to files changed since the merge base with <base>"
+usage = 'arg "<base>"'
+run = 'node .config/scripts/linked-docs.mjs "${usage_base?}"'
+tools = { node = "24" }
