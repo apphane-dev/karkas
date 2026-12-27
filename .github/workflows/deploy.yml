@@ -1,6 +1,8 @@
 name: Deploy to Cloudflare Pages
 
 on:
+  # The job verifies the push SHA and builds from main without downloading artifacts from the run.
+  # arbitre ignore=dangerous-triggers
   workflow_run:
     workflows: [Test]
     types: [completed]

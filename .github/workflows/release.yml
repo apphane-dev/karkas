@@ -40,8 +40,10 @@ jobs:
           install_args: node
           experimental: true
           monorepo: false
+          cache: false
 
       - name: Check the release version and publish
+        shell: bash
         env:
           EXPECTED_VERSION: ${{ inputs.version }}
         run: |
