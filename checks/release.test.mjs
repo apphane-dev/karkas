@@ -36,6 +36,7 @@ test('a skill change needs its own release decision and the release PR stages th
 		'pnpm-workspace.yaml',
 		'package.json',
 		'site/package.json',
+		'skills/onboard-project/references/project/.oxfmtrc.json',
 	])
 		cpSync(path, file(path))
 	write('.gitignore', 'node_modules\n.var\n')
@@ -52,10 +53,23 @@ test('a skill change needs its own release decision and the release PR stages th
 	const missing = check()
 	assert.equal(missing.status, 1)
 	assert.match(missing.stderr, /changeset add/)
-	write('.changeset/new.md', '---\n"create-karkas": minor\n---\n\nCheck the destination.\n')
+	write(
+		'.changeset/new.md',
+		'---\n"create-karkas": minor\n---\n\nCheck the destination.\n\nChoose an empty directory.\n',
+	)
 	const merged = commit()
 	assert.equal(check().status, 0)
-	run('nub', 'exec', 'changeset', 'version')
+	run('nub', 'run', 'version-packages')
+	run(
+		'nub',
+		'exec',
+		'vp',
+		'fmt',
+		'--check',
+		'-c',
+		'skills/onboard-project/references/project/.oxfmtrc.json',
+		'cli/CHANGELOG.md',
+	)
 	const release = commit()
 	assert.match(
 		readFileSync(file('cli/CHANGELOG.md'), 'utf8'),

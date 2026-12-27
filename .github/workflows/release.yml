@@ -86,10 +86,7 @@ jobs:
           VERSION: ${{ needs.plan.outputs.version }}
         run: |
           archive="$(node cli/pack.mjs --release)"
-          tar -xOf "$archive" package/package.json |
-            jq -e --arg v "$VERSION" '.name == "create-karkas" and .version == $v and .private == false'
-          tar -xOf "$archive" package/dependency.json |
-            jq -e --arg v "$VERSION" '.["create-karkas"] == $v'
+          node checks/check-archive.mjs "$archive" "$VERSION"
           echo "integrity=sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)" >> "$GITHUB_OUTPUT"
           npm stage publish "$archive" --access public --tag latest --provenance
 
@@ -117,8 +114,6 @@ jobs:
           exit 1
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
 
       - name: Tag the tested commit and publish the release notes
         shell: bash
@@ -126,5 +121,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="create-karkas@$VERSION"
+          if ! git push origin "$GITHUB_SHA:refs/tags/$tag"; then
+            git fetch --no-tags origin "refs/tags/$tag"
+            test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
+          fi
           awk '/^## / { if (seen) exit; seen=1; next } seen' cli/CHANGELOG.md |
-            gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file -
+            gh release create "$tag" --verify-tag --title "$tag" --notes-file -
