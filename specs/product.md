@@ -83,5 +83,7 @@ package manifest and mise configuration. The person reviews the configuration be
 The project has one development dependency for the commands and process skills.
 Before `mise run` or `mise exec`, mise runs Nub when dependencies change and syncs the skill links.
 `mise run backlog` lists tasks.
-`mise run check:specs` checks the documents and the backlog. The project owns the task
+`mise run check:specs` checks the documents and the backlog.
+In a Git repository, `mise run linked-docs <base>` lists references to changed files.
+The project owns the task
 definitions. The person chooses an application stack with `onboard-project`.

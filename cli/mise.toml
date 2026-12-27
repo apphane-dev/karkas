@@ -48,3 +48,8 @@ run = "karkas check specs"
 [tasks.validate]
 alias = "init"
 run = [{ task = "check:specs" }]
+
+[tasks.linked-docs]
+description = "List Markdown references to files changed since the merge base with <base>"
+usage = 'arg "<base>"'
+run = 'node node_modules/create-karkas/skills/onboard-project/references/project/.config/scripts/linked-docs.mjs "${usage_base?}"'
