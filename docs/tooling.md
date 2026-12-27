@@ -88,9 +88,12 @@ For each file changed since the merge base, the report lists the Markdown files 
 to reread in `HEAD`. It includes changed documents, both paths of a move and paths of deleted files.
 
 The script looks for single-line Markdown links, link definitions and repository paths in backticks.
-It can also match examples. Check the passages yourself. Matches leave the exit status at zero.
+It handles escaped punctuation, numeric character references and common names such as `&amp;`.
+Check multiline links and other named references by hand. Examples can also match.
+Matches leave the exit status at zero.
 
-The `hk` pre-push hook prints a local report for the commit that Git sends. It tries
+The `hk` pre-push hook prints a local report for each distinct commit that Git pushes as a branch or tag tip.
+It skips deletions and tries
 `origin/HEAD`, `origin/main`, then `main`. For another target, run
 `LINKED_DOCS_BASE=origin/release git push`. A report failure prints a warning and lets
 the push continue. The other checks can still block it.

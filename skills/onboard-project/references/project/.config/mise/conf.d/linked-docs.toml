@@ -1,4 +1,5 @@
 [tools]
+node = "lts"
 hk = "2.18.0"
 
 [env]

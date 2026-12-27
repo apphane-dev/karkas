@@ -27,7 +27,9 @@ records one commit, so it can compare the result with the base.
 
 Check that `HEAD` matches the PR head. Use the current target branch for `mise run linked-docs <base>`.
 The local push hook can guess a different base. Record both commit IDs and the number of matching
-lines. Distinguish an empty result from a failed run.
+lines. Distinguish an empty result from a failed run. Search the docs and specs for references
+the script can miss, including multiline links and named character references. Include any
+additional passages you or the reviewer found, even when the script returned no matches.
 
 Group the document paths and line numbers by changed file. Say which passages still hold, which
 you corrected and which you could not check. A match alone proves nothing about the text.
