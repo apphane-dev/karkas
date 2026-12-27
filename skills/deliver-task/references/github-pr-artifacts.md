@@ -29,6 +29,7 @@ Use one Markdown artifact for each kind of content that you have.
 | Name                | Content                                          |
 | ------------------- | ------------------------------------------------ |
 | `verification`      | Check results, scenarios and gaps                |
+| `linked-docs`       | Linked passages and the outcome of each check    |
 | `visual-report`     | Screenshots before and after, recordings         |
 | `review-list`       | Review findings that do not fit the description  |
 

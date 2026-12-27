@@ -23,6 +23,16 @@ records one commit, so it can compare the result with the base.
   captured on and what changed since. After each push to the pull request, publish every report again
   for the new head, or a reader of that head may not see it.
 
+## Linked documents
+
+Check that `HEAD` matches the PR head. Use the current target branch for `mise run linked-docs <base>`.
+The local push hook can guess a different base. Record both commit IDs and the number of matching
+lines. Distinguish an empty result from a failed run.
+
+Group the document paths and line numbers by changed file. Say which passages still hold, which
+you corrected and which you could not check. A match alone proves nothing about the text.
+Keep the list in `linked-docs` and link it under Evidence beside `verification`.
+
 ## Where to publish
 
 Publishing needs the same permission as pushing and opening the pull request.
