@@ -38,8 +38,10 @@ another layout, and neither the request nor the specs choose. A label or a spaci
 choose it and move on.
 
 - **The user decides open questions.** Ask before you write code that depends on the answer. The
-  message must make sense without the rest of the conversation: the goal, what you found, each
-  approach with its result and cost, your recommendation. Offer an experiment when
+  user must be able to decide from the question alone, even after you explain it in chat.
+  Put the goal, what you found, each approach's result and cost, and your recommendation
+  with its reason in the question text. In a form, use the question field for all of this.
+  Each answer option names only the choice. Offer an experiment when
   comparing the approaches requires trying them. Start `experiment` only if the user accepts, and
   pause delivery until they ask to build the chosen approach.
 - **The user told you to decide.** Choose within the project rules and list the choice in the
