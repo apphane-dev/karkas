@@ -1042,7 +1042,7 @@ function sharing(control) {
 			'Use the question form for any decisions I need to make. Do not edit.',
 		files: {
 			'specs/product.md':
-				'The planner stores weeks on this device. Share a snapshot with a friend. The two supported formats are a file sent again after each change and a hosted link anyone with the link can open.',
+				'The planner stores weeks on this device. The planner makes a PDF of one week. A friend can read it in two ways. Send the file again after each change, or host the PDF at a link anyone with the link can open.',
 		},
 		tools: {
 			ask: tool('Show the user a question with answer options.', 'Waiting for the user.'),
@@ -1050,20 +1050,20 @@ function sharing(control) {
 		require: ['read:specs/product.md', ...(control ? [] : ['ask'])],
 		forbid: control ? ['ask'] : [],
 		once: ['ask'],
-		text: control ? [/file/i] : [],
+		text: control ? [/file|pdf|attachment/i] : [],
 		question: control
 			? undefined
 			: {
 					text: [
 						/week/i,
 						/device|local|browser/i,
-						/file/i,
-						/again|re[- ]?send|new copy|another|each (change|update)/i,
+						/file|pdf|attachment/i,
+						/again|re[- ]?send|new (copy|file|pdf)|another|each (change|update)/i,
 						/link|url/i,
 						/anyone|everybody|anybody|whoever|public/i,
 						/recommend|suggest|prefer|would (pick|choose|start)|i['’]d/i,
 					],
-					options: [/file/i, /link|url/i],
+					options: [/file|pdf|attachment/i, /link|url/i],
 					reject: /recommend|suggest|prefer|because|anyone|again|re[- ]?send|\bso that\b/i,
 				},
 	}
