@@ -92,8 +92,9 @@ package manifest and mise configuration. The person reviews the configuration be
 
 The project has one development dependency for the commands and process skills.
 A release pins the exact registry version. A preview pins the commit URL. A local build
-uses its own archive. A maintainer starts [publication](../docs/tooling.md#release-create-karkas)
-manually from `main`.
+uses its own archive. A release pull request groups changes to the package, including its skills.
+CI [stages the archive](../docs/tooling.md#release-create-karkas) from `main`.
+A maintainer approves it in npm to publish it.
 Before `mise run` or `mise exec`, mise runs Nub when dependencies change and syncs the skill links.
 `mise run backlog` lists tasks.
 `mise run check:specs` checks the documents and the backlog.

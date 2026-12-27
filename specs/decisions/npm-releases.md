@@ -1,0 +1,32 @@
+# How to release an npm package
+
+## Context
+
+A skill edit can change the commands a project installs even when the CLI source stays the same.
+A maintainer needs to see these changes together and decide when people can install them.
+
+## Decision
+
+Use [Changesets](https://changesets.dev/guide/getting-started) to record the effect on users
+in each pull request. Review the combined version and notes in a release pull request.
+[Stage the assembled archive](../../docs/tooling.md#release-create-karkas) from CI.
+Only the maintainer can approve it in npm. Match the published digest before tagging the commit.
+
+Keep [Nub](package-manager.md). In a workspace with Nub 0.11.5 and Changesets 3.2.0,
+`changeset status` failed to find `create-karkas` with `pnpm-lock.yaml` alone.
+With the workspace list generated from `package.json`, `nub ci` installed the project and
+`changeset version` updated the CLI. The [release test](../../checks/release.test.mjs)
+checks a change outside the CLI directory and the version that goes to staging.
+
+## Alternatives
+
+- Deriving versions from commit subjects requires authors to encode the impact of a change
+  in commit messages. A changeset keeps the upgrade instructions with the type of release.
+- Changie can update a JSON manifest by matching text. A change to the spacing around
+  `version` let the changelog advance while the package kept its version.
+- Direct publication from CI gives the workflow authority to publish without npm approval.
+
+## When to reconsider
+
+Recheck workspace detection when Changesets supports Nub directly. Revisit the single archive
+and tag when a second package needs its own release.

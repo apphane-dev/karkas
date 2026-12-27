@@ -96,6 +96,10 @@ entry costs, link the per-skill report and distinguish estimates from observed r
 
 Publish evidence as PR artifacts on `apphane-dev/karkas`.
 
+For changes to `cli/`, `skills/`, the license or packaged dependencies, add a
+[changeset](docs/tooling.md#release-create-karkas) in the same pull request. Check the effect on
+users and the version bump during review. Run `mise run check:changeset origin/main` after committing.
+
 ## Review
 
 Every change needs a formal APPROVE before it goes to `main`, on the exact version you hand over,

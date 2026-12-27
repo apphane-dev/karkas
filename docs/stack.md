@@ -93,6 +93,23 @@ Add persistence only when the product needs it. Specify the lifetime. Test a rel
   cannot prove authorization or persistence.
 - Use a separate development deployment for each concurrent backend change.
 
+## Release npm packages
+
+For a project that publishes a package, recommend [Changesets](https://changesets.dev/)
+unless the project has its own release process. An app that only deploys to a host can skip this.
+
+- The author records the affected packages, the type of version bump and what users need to
+  know in the same pull request as the change. Changesets combines the notes and updates
+  internal dependency ranges in a release pull request.
+- In a Nub monorepo, generate `pnpm-workspace.yaml` from the root `package.json` workspaces
+  during `mise deps`. Keep one lockfile. Check that `nub ci` and `nub exec changeset status`
+  both see the intended packages. Test a change to any shared files the build includes.
+- Give CI a [trusted publisher](https://docs.npmjs.com/trusted-publishers/) with permission
+  to stage only. After the release pull request merges, CI tests and stages each package with
+  `npm stage publish`. For a custom build, pass the tested archive to the command.
+  A maintainer [approves publication](https://docs.npmjs.com/staged-publishing/) with two-factor
+  authentication. Tag the tested commit after confirming the published version and digest.
+
 ## Edge cases
 
 - **Two worktrees run the app at once.** Derive the starting port from the path of the worktree. The browser

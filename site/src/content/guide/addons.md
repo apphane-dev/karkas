@@ -41,3 +41,11 @@ Choose specialists according to risk. A public summary may need a privacy review
 ## Contribution process
 
 The agent adds the sections you need to the active PR template. For a new template it uses the path your platform reads, such as `.github/pull_request_template.md`. Release policy stays in the contribution guide. The Evidence section links to the report or contains it, depending on [your platform](/docs/verification/#where-the-agent-publishes-evidence).
+
+## Publish an npm package
+
+If your project ships a library or a command, ask the agent to set up npm releases. It keeps your release process. If you have none, we recommend [Changesets](https://changesets.dev/).
+
+The agent records the effect on users in each change to the package. Changesets collects these notes in a release pull request. Check the version and upgrade instructions before you merge it.
+
+Give CI permission to [stage packages](https://docs.npmjs.com/staged-publishing/) for review. After the merge, CI tests the package and sends it to npm. Check the version and source in npm. Approve with two-factor authentication to publish.

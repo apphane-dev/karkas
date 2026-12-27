@@ -22,6 +22,10 @@ files against the pinned source. Keep custom settings in the project.
 For an empty repository or a Reatom app, follow [stack setup](references/stack.md).
 Agree on the stack before creating an app.
 
+When asked to set up npm releases, keep the project's release process or recommend
+[Changesets and staged publishing](https://github.com/apphane-dev/karkas/blob/main/docs/stack.md#release-npm-packages).
+Record who approves publication and when an agent adds a release note. Keep publication with the user.
+
 ## Agree on rules
 
 Use the user's explicit choices and existing project rules first. Bundle only unresolved
