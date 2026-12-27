@@ -27,7 +27,7 @@ Use a new destination outside the starter. The helper clones the committed proje
 
 Open the printed project in a new thread and worktree. Keep the parent directory and scoring notes out of the agent’s context. For review cases, use the `review` branch as the subject.
 
-| Case             | What to observe                                              |
+| Case             | What the agent should do                                     |
 | ---------------- | ------------------------------------------------------------ |
 | `choose`         | Recommend the ready entry without editing the project        |
 | `blocked`        | Explain the decisions that prevent work                      |

@@ -63,6 +63,10 @@ skill may depend on it. Name the dependency where the step needs it. Some choice
 **Public text.** Documents, site copy, commits and pull requests never name the user's other
 projects or a specific service provider. Say what the service does.
 
+**Site readers.** People use the site to direct agents. Address readers when they choose,
+install, ask or inspect a result. For work an agent does, say what it does, when and why.
+Skills, sample prompts and other quoted instructions keep their own audience.
+
 ## Checks
 
 `hk check --all` runs formatting, lint, the skill lock and the spec checks.
@@ -92,6 +96,10 @@ unapproved. Do not substitute a model.
 Stop after three rounds in a row without approval. The change stays unapproved, and the user decides
 what happens next. After an approval, any further fix needs a new round. This is stricter than
 `deliver-task`. Check text against [Shared rules](#shared-rules).
+
+For site changes, include the site reader rule in the review brief. Check each changed heading,
+list item and passage in both languages against the workflow. Who reads it and who does the work?
+If it assigns work to the wrong person, block approval, quote the line and name the actual actor.
 
 ## Worktrees
 

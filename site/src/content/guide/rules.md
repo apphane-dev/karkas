@@ -3,24 +3,24 @@ description: For maintainers setting permissions and workflow rules.
 title: Set project rules
 order: 5
 part: shape
-summary: Keep setup, engineering rules and agent instructions close to the code they govern.
+summary: You set permissions and requirements. The agent records them alongside the code.
 ---
 
-## Document a clean install
+## What the README covers
 
-In the README, name the required tools, environment variables, code generation, sample data, startup, checks and cleanup. Document how to reset test data safely. Use a secret store for values. Check ignore rules before putting machine settings in `mise.local.toml`.
+The agent documents tools, environment variables, code generation, sample data, startup, checks, cleanup and safe test data resets. Secret values belong in a secret store. Before using `mise.local.toml` for machine settings, the agent checks that Git ignores it.
 
-## Set boundaries in AGENTS.md
+## Who sets the rules in AGENTS.md
 
-State the supported platforms, code boundaries, language, accessibility requirements and review policy. Say when an agent may delegate work. Keep publishing, merging and deleting stored data under explicit user control.
+Tell the agent which platforms, code boundaries, language, accessibility requirements and review policy apply. You decide when agents may delegate. Publishing, merging and deleting stored data need your explicit permission.
 
 Say whether agents may push their own branches, open and update pull requests and publish evidence there. With permission, the agent stays with its pull request until CI finishes. Without a rule, it stops at a reviewed local branch and asks.
 
-Decide compatibility for each affected contract. For example, an importer might read a single date as a one-day range and write only ranges. State which versions can read and write, how to migrate and how to recover. If no rule settles a choice that affects the implementation, the agent must ask before it makes that change.
+Decide compatibility for each affected contract. For example, an importer might read a single date as a one-day range and write only ranges. The agent documents which versions can read and write, how to migrate and how to recover. If no rule settles a choice that affects the implementation, the agent must ask before it makes that change.
 
-## Point the skills at your documents
+## Where agents look for rules
 
-The rules in `AGENTS.md` take precedence over a skill. Link to the document that owns each rule and write down only the decisions you want to change. This example assumes a custom queue and a [local verification skill](/docs/addons/).
+The rules in `AGENTS.md` take precedence over a skill. The agent links to the source of each rule and records your exceptions. This example assumes a custom queue and a [local verification skill](/docs/addons/).
 
 ```md
 ## Process
@@ -36,6 +36,6 @@ Show that a saved note reopens in a second tab.
 [The review rules](handbook/review.md) set severity and specialists.
 ```
 
-Agents publish evidence in [the usual place for your platform](/docs/verification/#publish-the-evidence). For another place, add a line here.
+Agents publish evidence in [the usual place for your platform](/docs/verification/#where-the-agent-publishes-evidence). If you choose another location, the agent records it here.
 
 If a tool, a skill or access is missing, the agent does what it can without it and says what was missing. No rule in a skill gives permission to publish, merge, delegate or delete data.
