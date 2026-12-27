@@ -156,11 +156,11 @@ when the lockfile is stale. It runs in `hk check`, before a push and in CI.
 
 ## Test the project initializer
 
-Run `mise run build:package`. The archive contains both executables, the process skills and
-their project files. Use an empty directory outside this checkout.
+Each local build prints a unique archive path. The archive contains both executables, the
+process skills and their project files. Use an empty directory outside this checkout.
 
 ```bash
-archive="$PWD/.var/dist/create-karkas.tgz"
+archive="$(mise run build:package)"
 cd "$(mktemp -d)"
 npx --yes --package "$archive" create-karkas .
 ```
@@ -168,7 +168,10 @@ npx --yes --package "$archive" create-karkas .
 Review `mise.toml` before you trust it. Run `mise install` and then `mise run validate`.
 The first task runs `nub install` and links the skills. Run `mise deps` to prepare the project
 without running a task.
-The local project depends on the archive at its build path. Keep it there for reinstalls.
+
+Keep the archive in place for reinstalls. `mise run clean` removes local builds.
+If a write fails during setup, inspect the files in the destination. Fix the cause and retry
+in an empty directory. The initializer leaves partial files in place.
 
 The [package preview workflow](../.github/workflows/preview.yml) runs in parallel with the tests.
 Give the [package preview app](https://github.com/apps/pkg-pr-new) access to this repository

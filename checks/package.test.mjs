@@ -13,15 +13,16 @@ import { join } from 'node:path'
 import test from 'node:test'
 
 const dist = mkdtempSync(join(tmpdir(), 'karkas-dist-'))
-const archive = join(dist, 'create-karkas.tgz')
 const pack = (sha) =>
 	execFileSync(process.execPath, ['cli/pack.mjs', dist], {
 		env: { ...process.env, KARKAS_PREVIEW_SHA: sha },
-	})
+		encoding: 'utf8',
+	}).trim()
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 
 test('the preview installs the same revision that created the project', () => {
 	pack('1234567890abcdef1234567890abcdef12345678')
+	const archive = join(dist, 'create-karkas.tgz')
 	const source = execFileSync('tar', ['-xOf', archive, 'package/dependency.json'])
 	assert.deepEqual(JSON.parse(source), {
 		'create-karkas':
@@ -30,7 +31,7 @@ test('the preview installs the same revision that created the project', () => {
 })
 
 test('the packed initializer and project CLI work outside the checkout', () => {
-	pack('')
+	const archive = pack('')
 	const cwd = mkdtempSync(join(tmpdir(), 'karkas-'))
 	const env = {
 		...process.env,
@@ -46,6 +47,7 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 	assert.deepEqual(read(join(cwd, 'package.json')).devDependencies, {
 		'create-karkas': `file:${archive}`,
 	})
+	assert.notEqual(pack(''), archive)
 	assert.equal(
 		run('mise', 'run', 'validate'),
 		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',

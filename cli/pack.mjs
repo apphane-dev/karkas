@@ -9,7 +9,7 @@ const version = sha ? `0.0.0-preview-${sha}` : '0.0.0-local'
 const dist = resolve(process.argv[2] ?? '.var/dist')
 mkdirSync(dist, { recursive: true })
 const stage = mkdtempSync(`${dist}/package-`)
-const archive = `${dist}/create-karkas.tgz`
+const archive = `${sha ? dist : stage}/create-karkas.tgz`
 const source = sha
 	? `https://pkg.pr.new/apphane-dev/karkas/create-karkas@${sha}`
 	: `file:${archive}`
