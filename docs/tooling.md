@@ -66,12 +66,16 @@ mise run clean              # delete .var/ with builds, reports and caches
 - **Vite+** runs Vite, formatting and linting. The site declares it.
 - **The Node test runner** runs `checks/` and the site tests.
 - **hk** calls mise-backed format and lint steps plus the skill and spec checks.
+- **Arbitre** checks workflows and calls ShellCheck for shell steps. The Git hooks check changed
+  workflows. Run `mise run lint` to check the whole repository. Use `arbitre --diff` to preview
+  the workflow fixes that `mise run lint:fix` applies.
 
 ## CI and deployment
 
 `.github/workflows/test.yml` runs `mise run ci` on pushes and pull requests to `main`.
-Then it fails if anything outside `.var/` changed, except the paths listed in the step. A cache inside `node_modules`
-escapes this check. It runs only in CI, because a local checkout also holds personal files.
+Arbitre marks workflow errors on the lines that caused them.
+The last step fails if tools write outside `.var/`, except for the paths it lists. A cache inside
+`node_modules` escapes this check. The step runs only in CI because a local checkout also holds personal files.
 
 When that run passes on the newest commit of `main`, `.github/workflows/deploy.yml` builds the site and
 publishes it. The workflow can also be started by hand.
@@ -183,6 +187,7 @@ If a write fails during setup, inspect the files in the destination. Fix the cau
 in an empty directory. The initializer leaves partial files in place.
 
 The [package preview workflow](../.github/workflows/preview.yml) runs in parallel with the tests.
+A new push to the pull request cancels its pending and running tests and previews.
 Give the [package preview app](https://github.com/apps/pkg-pr-new) access to this repository
 before opening the pull request. If you grant access later, push the next change so the app
 receives the pull request number. A rerun alone can publish a commit without a pull request alias.
