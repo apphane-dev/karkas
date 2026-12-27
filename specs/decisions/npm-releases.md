@@ -7,8 +7,10 @@ A maintainer needs to see these changes together and decide when people can inst
 
 ## Decision
 
-Use [Changesets](https://changesets.dev/guide/getting-started) to record the effect on users
-in each pull request. Review the combined version and notes in a release pull request.
+For changes to `cli/`, `skills/`, the license or packaged dependencies, use
+[Changesets](https://changesets.dev/guide/getting-started) to record the effect on users.
+Use an empty entry if the change needs no release. Site-only changes need no entry.
+Review the combined version and notes in a release pull request.
 [Stage the assembled archive](../../docs/tooling.md#release-create-karkas) from CI.
 Only the maintainer can approve it in npm. Match the published digest before tagging the commit.
 
