@@ -175,9 +175,9 @@ process skills and their project files. Use an empty directory outside this chec
 archive="$(mise run build:package)"
 cd "$(mktemp -d)"
 npx --yes --package "$archive" create-karkas .
+mise run init
 ```
 
-Review the files in `.config/mise/`. If you trust them, run `mise run init` in the project directory.
 By default, mise trusts the configuration when you run the task. It installs missing tools,
 runs `nub install`, links the skills and checks the specs. `init` is an alias for `validate`.
 
@@ -203,8 +203,7 @@ cancels its previous preview. The app updates one PR comment with an `npx` comma
 When **Package preview** passes, run the command from the comment in an empty directory.
 You need Node.js 24 or later and mise 2026.12.17 or later. To create a directory instead,
 use the command under **Try it** in the run summary. It includes the full commit SHA
-and creates `preview-project`. In the project, review `.config/mise/config.toml`.
-If you trust it, run `mise run init`.
+and creates `preview-project`. Run `mise run init` in the project directory.
 
 CI checks that the short SHA in the install command resolves to the full SHA of the preview commit.
 It runs `mise run init` and compares the installed package version and skills with the checkout.
@@ -240,8 +239,7 @@ To rebuild the copy shipped to new projects, run the same command from
 
 To use a private installation on macOS or Linux, replace `<sha>` with the full commit SHA
 from the run summary.
-You need Node.js 24 or later, Bash and curl. Review `bin/mise` and `.config/mise/config.toml`
-before the first run. The launcher trusts the project directory.
+You need Node.js 24 or later, Bash and curl. The launcher trusts the project directory.
 
 ```bash
 npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" --local-mise my-project

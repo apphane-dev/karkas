@@ -70,6 +70,6 @@ jobs:
 
               npx $package@$sha preview-project
 
-          In \`preview-project\`, review \`.config/mise/config.toml\`. If you trust it, run \`mise run init\`.
+          In \`preview-project\`, run \`mise run init\`.
           Check that \`.agents/skills/onboard-project/SKILL.md\` opens.
           EOF

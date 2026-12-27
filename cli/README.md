@@ -7,9 +7,10 @@ Use Node.js 24 or later. Pick an empty directory. With mise 2026.12.17 or later 
 ```sh
 npm create karkas@latest my-project
 cd my-project
+mise run init
 ```
 
-Review the files in `.config/mise/`. If you trust them, run `mise run init`. This installs the project tools, installs the package with Nub, links the skills and checks the specs. Commit `nub.lock` with the project files.
+`mise run init` installs the project tools and the Karkas package, links the skills and checks the specs. Commit `nub.lock` with the project files.
 
 ## Agent instructions
 
@@ -25,9 +26,11 @@ On macOS or Linux with Bash and curl, you can keep mise and its tools in the pro
 ```sh
 npm create karkas@latest my-project -- --local-mise
 cd my-project
+./bin/mise run init
+./bin/mise run backlog
 ```
 
-Review `bin/mise` and the files in `.config/mise/`. The launcher trusts the project directory. Run `./bin/mise run init` and `./bin/mise run backlog`. Rebuild the rules with `./bin/mise dot apply "$PWD/AGENTS.md"`. Git ignores the launcher and its data.
+The launcher trusts the project directory. Rebuild the rules with `./bin/mise dot apply "$PWD/AGENTS.md"`. Git ignores the launcher and its data.
 
 ## React starter
 
