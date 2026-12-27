@@ -126,11 +126,19 @@ checked: a command you ran, a result you saw, a number with its source. Mark an 
 Name a mechanism or a fact in place of praise such as "seamless". Delete announcements of what
 comes next, "not just X, but Y" and closing summaries that repeat the text.
 
-**Work reports.** For work from a coordinator, a schedule or the backlog, assume the reader
-never saw the request. Start with who is trying to do what, why it matters and where the task
-came from. Explain unfamiliar terms through that example. Answer each original question in
-the summary itself, even in a table. Give the choice and its effect or the observation and its
-limits. A status or a count alone leaves the question open. Check that the examples can happen.
+**Messages to the user.** Assume the reader missed the request and the chat. In each message,
+name the goal and why it matters. Give the answer in the message itself. Use links for detail.
+Explain unfamiliar terms through the user's example. Respect requests for a specific format
+or just one fact.
+
+- For a decision, follow “Who decides”. For a proposal, explain the problem, the approach and its cost.
+- In an update, say what you learned, how it affects the goal and what comes next.
+  If blocked, name what cannot proceed and the available ways forward.
+- For a finding, state the question, evidence, conclusion and limits.
+- For a finished change, say what the user can do, how to try it and what to expect.
+  Show a verified example when the wording or behaviour is what the user needs to judge.
+  Answer each original question, even in a table. For delegated, scheduled or backlog work,
+  name the source of the task.
 
 **Negations.** Say what to do. Use a negation for a real ban, and only one per condition. Write "Fix it
 only if the user asked", not "Do not fix it unless the user asked".

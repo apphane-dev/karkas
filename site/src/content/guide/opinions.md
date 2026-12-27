@@ -42,6 +42,7 @@ The [stack](/docs/stack/) determines which rules apply.
 
 These rules apply to every stack. They live in the Writing section of `AGENTS.md`.
 
+- **Each message stands on its own.** You can return after a week and see what the work is for. In an update the agent explains what it learned and what comes next. In the final reply it shows how to check the result. If you asked for a change to the wording, you can read an example right there.
 - **No comment by default.** The agent comments only on a fact a reader needs and cannot infer from the code, its history, an error message or a document.
 - **Prose states checked facts.** The agent starts with what the reader needs, cites sources for numbers and marks assumptions. It cuts generic praise and repetitive summaries.
 - **Each text has a reader.** UI copy tells people what they can do or what happened. Contributor documents name files and commands. The agent writes each version for its readers.
