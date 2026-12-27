@@ -177,7 +177,7 @@ cd "$(mktemp -d)"
 npx --yes --package "$archive" create-karkas .
 ```
 
-Review `.config/mise/config.toml`. If you trust it, run `mise run init` in the project directory.
+Review the files in `.config/mise/`. If you trust them, run `mise run init` in the project directory.
 By default, mise trusts the configuration when you run the task. It installs missing tools,
 runs `nub install`, links the skills and checks the specs. `init` is an alias for `validate`.
 
@@ -214,6 +214,27 @@ that version. Customize tasks in the project's `.config/mise/config.toml`.
 Give the [package preview app](https://github.com/apps/pkg-pr-new) access to this repository
 before opening the pull request. If you grant access later, push the next change so the app
 receives the pull request number. A rerun alone can publish a commit without a pull request alias.
+
+### Agent instructions
+
+Karkas uses the [template it ships](../skills/onboard-project/references/project/.config/mise/AGENTS.md.tera).
+Edit project decisions in `.config/agents/project.md`. Write links in all the Markdown sources
+relative to the project root, where agents read `AGENTS.md`.
+
+For example, write storage rules in `.config/agents/storage.md`. Register the module in
+`.config/mise/conf.d/agents-storage.toml` with this entry.
+
+```toml
+[vars]
+karkas_agents_storage = "{{ config_root }}/.config/agents/storage.md"
+```
+
+The template sorts active `karkas_agents_` variables by name and reads files from this project's
+rules directory. To disable a module, move its TOML file out of `conf.d`. Keep `agents.toml`,
+which defines the output. From the project root run `mise dot apply "$PWD/AGENTS.md"`.
+It replaces the whole file. Check the diff and commit the result with its sources.
+To rebuild the copy shipped to new projects, run the same command from
+`skills/onboard-project/references/project/`.
 
 ### Use a local mise
 

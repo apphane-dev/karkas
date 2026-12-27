@@ -37,12 +37,14 @@ choices. Omit optional additions until requested.
 
 - Document custom prerequisites, install, code generation, test data, environment
   variable names, build, preview and cleanup in the README or its linked setup guide.
-- In `AGENTS.md`, record project boundaries, language, supported platforms, delegation
+- For the Karkas `AGENTS.md` template, edit the sources named in its comments. Put project
+  decisions in `.config/agents/project.md`. Edit handwritten instructions in place.
+- Record project boundaries, language, supported platforms, delegation
   and publication permissions, and how to decide compatibility.
 - Ask once whether agents may push their own branches, open and update pull requests and publish
-  evidence there. Write the answer under "How a change lands" in `AGENTS.md`. Say that review repeats
+  evidence there. Write the answer under "How a change lands". Say that review repeats
   until approval, up to three rounds in a row, and that each round is at least one more model run.
-- In `AGENTS.md`, link the project's backlog format and reader, spec map, checks and review rules.
+- Link the project's backlog format and reader, spec map, checks and review rules.
   Keep its severity, specialists and review loop triggers.
 - If the project has its own backlog guide, check that it says when an agent adds an entry and when it
   only proposes one. If it does not, propose [Adding an entry](references/project/specs/backlog/README.md#adding-an-entry).
@@ -82,6 +84,8 @@ link to the entry. If local access also fails, say why.
 Use the [file and optional tool checklist](references/installation.md) for the agreed setup.
 Copy missing files from `references/project/`. Never overwrite project files. Merge settings,
 adapt links to installed skills and verify every named command.
+For the Karkas template, run `mise dot apply "$PWD/AGENTS.md"` from the project root after editing
+the rules. Check the diff and commit the generated file with its sources.
 
 If the user requests a local verification skill, automate each check whose inputs and
 rules determine the expected result. Reuse existing tests or add the missing ones. Tell the agent

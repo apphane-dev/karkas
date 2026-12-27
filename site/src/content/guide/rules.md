@@ -42,6 +42,16 @@ Once configured, CI should build each affected product when a pull request opens
 
 If the agent cannot automate a preview, it should record the reason and what would unblock setup in the backlog. Look for a link to the entry and, when possible, a tested local command.
 
+## How project rules change
+
+In projects created with `create-karkas`, the agent records your decisions in `.config/agents/project.md`.
+Each section of `AGENTS.md` names its source. For example, if your app has no interface, the agent
+moves `.config/mise/conf.d/agents-frontend.toml` out of `conf.d` and runs `mise dot apply "$PWD/AGENTS.md"`.
+The interface section disappears. The agent commits the result with its sources so a new session can
+read the rules before setup.
+
+If your project already has a handwritten `AGENTS.md`, the agent edits it in place.
+
 ## Where agents look for rules
 
 The rules in `AGENTS.md` take precedence over a skill. Check the links to the sources of the rules and any exceptions you agreed to. This example assumes a custom queue and a [local verification skill](/docs/addons/).

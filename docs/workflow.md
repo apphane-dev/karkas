@@ -18,7 +18,7 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 
 | File | Why it matters |
 | --- | --- |
-| `AGENTS.md` | Which skill applies when, who decides, who reviews, which rules win over a skill |
+| [`AGENTS.md` and its sources](tooling.md#agent-instructions) | Which skill applies when, who decides, who reviews, which rules win over a skill |
 | `specs/README.md` | Which document owns what |
 | `specs/backlog/README.md` | What the backlog holds and the entry format |
 | `.config/scripts/glossary.mjs` | Which glossary errors fail `mise run check:specs` |

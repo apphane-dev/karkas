@@ -109,6 +109,12 @@ The initializer creates missing directories and refuses a nonempty destination, 
 one with only hidden files. It writes the agent rules, spec map, backlog guide, ignore rules,
 package manifest and mise configuration. The person reviews the configuration before running it.
 
+Karkas and the projects it creates use the same [template](../skills/onboard-project/references/project/.config/mise/AGENTS.md.tera).
+Each active mise fragment selects a section of `AGENTS.md`. The project owns the sources,
+including its decisions in `.config/agents/project.md`. From the project root,
+`mise dot apply "$PWD/AGENTS.md"` rebuilds the file with only the active sections.
+Git tracks the result so agents can read it before setup.
+
 The project has one development dependency for the commands and process skills.
 A release pins the exact registry version. A preview pins the commit URL. A local build
 uses its own archive. A release pull request groups changes to the package, including its skills.

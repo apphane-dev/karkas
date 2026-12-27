@@ -10,7 +10,7 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 
 | Files | Add them when |
 | --- | --- |
-| `AGENTS.md` | The project has no agent instructions |
+| `AGENTS.md`, `.config/agents/`, `.config/mise/AGENTS.md.tera` and `.config/mise/conf.d/agents*.toml` | The project has no agent instructions. Copy the sources and the generated file together |
 | `CLAUDE.md`, which imports `AGENTS.md` | The project has none, and the user's harness reads that name |
 | `specs/backlog/README.md`, `.config/scripts/backlog.mts`, task `backlog` | The project has no task format |
 | `specs/README.md` | The project has no place for product rules |
@@ -22,15 +22,20 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
 | Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors. `modern-web-guidance` also needs its tool, the task `web-guidance` and `.config/mise/modern-web-guidance.patch` |
 
-- Never replace a file that the project has. In an existing `AGENTS.md`, add the missing parts of
+- Keep existing instructions and their source files. Add the missing parts of
   [Karkas values](project/AGENTS.md#karkas-values) and [Process](project/AGENTS.md#process).
   Keep the project's rules where they differ. Add other rules only with the user's agreement.
+- For a handwritten `AGENTS.md`, merge the rules in place. Omit the template and its mise
+  fragments because applying them replaces the entire file.
+- In the Karkas template, `agents.toml` defines the output. Each `agents-<name>.toml` selects
+  one source in `.config/agents/`. For a project without an interface, leave
+  `agents-frontend.toml` outside `conf.d`. Write links relative to the project root.
 - Merge tasks and settings into the project's mise configuration. Do not copy `mise.toml` over it.
   Then run `mise install` and commit `mise.lock`, or the next clone starts with a changed lockfile.
 - Installed files are read-only, and so is a plain copy. Make each copy writable.
 - The copied documents name commands, files and skills. Change or remove each mention of one that the
   project does not have. Every task they name must appear in `mise tasks`. If the project has its own
-  `prepare` task, write `mise run prepare` in place of `mise deps` in the copied `AGENTS.md` and `t3.json`.
+  `prepare` task, write `mise run prepare` in place of `mise deps` in the instructions source and `t3.json`.
 - In a new app, initialize Git in the project root before `mise deps`. Run `hk validate` and
   `hk run pre-push --plan --why linked-docs`. Check that the plan includes the report.
 - The task `backlog` supplies its own Node.
