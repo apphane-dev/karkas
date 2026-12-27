@@ -52,7 +52,10 @@ waiting for approval. For a planning or design request, return to the plan or en
 
 Update the owning documents with the code. Keep their identifiers and evidence links intact.
 Change `specs/product.md` when a rule, a scenario or a term changes, and
-`specs/design.md` when a screen, the look or stored data changes. A choice that would be
-expensive to reverse and looks strange without its reason goes to `specs/decisions/<slug>.md`.
+`specs/design.md` when a screen, the look or stored data changes.
+
+Save a reason if it could affect a future choice and a reader cannot infer it from the project.
+Keep a short reason next to the rule. Use `specs/decisions/<slug>.md` if reversing the choice is costly
+or explaining it requires comparing alternatives and their evidence.
 Use four sections for context, the decision and its reasons, alternatives and when to reconsider.
 Update the same record if the choice changes.

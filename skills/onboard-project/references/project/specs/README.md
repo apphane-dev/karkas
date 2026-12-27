@@ -18,7 +18,7 @@ spec says something else.
 | `product.md`                    | purpose, glossary, rules, scenarios, assumptions                           |
 | `design.md`                     | the look, the screens, the stored data                                     |
 | `changes/<slug>.md`             | the outcome, order and combined acceptance scenario of a multi-PR change   |
-| `decisions/<slug>.md`           | a choice that is expensive to reverse and looks strange without its reason |
+| `decisions/<slug>.md`           | a choice that is costly to reverse or needs a comparison of alternatives  |
 | [`backlog/`](backlog/README.md) | deferred work, including future plans                                      |
 
 A document exists once there is something to say in it. A change starts the document it needs.
@@ -31,6 +31,10 @@ A document exists once there is something to say in it. A change starts the docu
 - When `product.md` grows too long to read before a change, move one area to `product/<area>.md`.
 
 ## Decision records
+
+Save a reason if it could affect a future choice and a reader cannot infer it from the project.
+Keep a short reason next to the rule. Use a separate file if reversing the choice is costly
+or explaining it requires comparing alternatives and their evidence.
 
 Use one file per decision in `specs/decisions/`. Name it for the question so the path stays useful
 if the answer changes. For example, use `note-storage.md`. Link to it from the rule it explains.

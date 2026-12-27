@@ -32,14 +32,16 @@ Plans and backlog entries are temporary. The change that does the work deletes t
 | `product.md` or `product/*.md` | Purpose, glossary, product rules, assumptions and scenarios |
 | `design.md`                    | Screens, states and stored data                             |
 | `changes/<slug>.md`            | Outcome, order and combined acceptance for several PRs      |
-| `decisions/<slug>.md`          | Hard-to-reverse choices and their reasons                   |
+| `decisions/<slug>.md`          | Choices that are costly to reverse or need a comparison     |
 | `backlog/<slug>.md`            | Work left for later, or a "no" with its reason              |
 
 Give each Markdown document one top-level title. Define each scenario once, under a positive ID in a product heading such as `## S1 Save a note`. Mention the ID in prose. Put literal examples in inline code. Use relative links and heading fragments for related documents.
 
 ## Record a decision
 
-If a choice is hard to reverse and its reason is easy to miss, keep one record in `specs/decisions/<slug>.md`. Name it for the question. For example, a notes app might have `note-storage.md` with four sections.
+The agent records a reason if it could affect a future choice and a reader cannot infer it from the project. A short explanation goes next to the rule.
+
+If a choice is costly to reverse or needs a comparison of alternatives and evidence, the agent writes a separate record in `specs/decisions/<slug>.md`. The filename identifies the question. In a notes app, `note-storage.md` might contain four sections.
 
 - **Context.** People write on trains and often lose their connection.
 - **Decision.** Save notes on the device so people can write offline.
