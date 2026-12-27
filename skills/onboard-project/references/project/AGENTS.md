@@ -54,6 +54,9 @@ the project configuration. mise links the skills from its `[skills]` entries int
 
 ### Required mise tasks
 
+Define and run project tasks with mise. If you add an npm shortcut for people who prefer
+`npm run`, put only `mise run <task>` in the `package.json` script.
+
 Skills assume the project defines the mise tasks they require. If a task is missing, confirm
 with `mise tasks`. Name the command and the step it prevents. During delivery, add the task
 and any script it needs, then run it. In a read-only review, flag the gap as a finding.
