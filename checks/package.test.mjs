@@ -25,7 +25,10 @@ const pack = (sha, ...flags) =>
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 
 test('the checked-in Karkas instructions match the active modules', () => {
-	assert.equal(execFileSync('mise', ['dot', 'diff', './AGENTS.md'], { encoding: 'utf8' }), '')
+	assert.equal(
+		execFileSync('mise', ['dot', 'diff', join(process.cwd(), 'AGENTS.md')], { encoding: 'utf8' }),
+		'',
+	)
 })
 
 test('the release pins the generated project to the published package version', () => {
@@ -61,7 +64,7 @@ test('the initializer ships the active rules and mise rebuilds them from project
 	const instructions = () => readFileSync(join(cwd, 'AGENTS.md'), 'utf8')
 	const initial = instructions()
 	assert.match(initial, /^## Interface$/m)
-	run('./bin/mise', 'dot', 'apply', './AGENTS.md')
+	run('./bin/mise', 'dot', 'apply', join(cwd, 'AGENTS.md'))
 	assert.equal(instructions(), initial)
 
 	const frontend = join(cwd, '.config/mise/conf.d/agents-frontend.toml')
@@ -70,12 +73,12 @@ test('the initializer ships the active rules and mise rebuilds them from project
 		join(cwd, '.config/agents/project.md'),
 		'## Project rules\n\nUse the staging database.\n',
 	)
-	run('./bin/mise', 'dot', 'apply', './AGENTS.md')
+	run('./bin/mise', 'dot', 'apply', join(cwd, 'AGENTS.md'))
 	assert.doesNotMatch(instructions(), /## Interface|agents\/frontend\.md/)
 	assert.match(instructions(), /^## Process$/m)
 	assert.match(instructions(), /^Use the staging database\.$/m)
 	renameSync(join(cwd, 'disabled.toml'), frontend)
-	run('./bin/mise', 'dot', 'apply', './AGENTS.md')
+	run('./bin/mise', 'dot', 'apply', join(cwd, 'AGENTS.md'))
 	assert.match(instructions(), /## Process[\s\S]+## Interface[\s\S]+Use the staging database\./)
 })
 
