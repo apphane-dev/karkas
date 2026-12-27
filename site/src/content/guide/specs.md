@@ -41,7 +41,7 @@ Each Markdown document has one top-level title. The agent defines each scenario 
 
 The agent records a reason if it could affect a future choice and a reader cannot infer it from the project. A short explanation goes next to the rule.
 
-If a choice is costly to reverse or needs a comparison of alternatives and evidence, the agent writes a separate record in `specs/decisions/<slug>.md`. The filename identifies the question. In a notes app, `note-storage.md` might contain four sections.
+If a choice is costly to reverse or needs a comparison of alternatives and evidence, the agent writes a separate record in `specs/decisions/<slug>.md`. The filename identifies the question. In a notes app, the agent can refer to `specs/decisions/note-storage.md` as `dec:note-storage`. The record might read as follows.
 
 - **Context.** People write on trains and often lose their connection.
 - **Decision.** The app saves notes on the device so people can write offline.

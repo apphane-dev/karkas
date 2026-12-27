@@ -39,6 +39,9 @@ or explaining it requires comparing alternatives and their evidence.
 Use one file per decision in `specs/decisions/`. Name it for the question so the path stays useful
 if the answer changes. For example, use `note-storage.md`. Link to it from the rule it explains.
 
+Use `dec:<slug>` for short references. For example, `dec:note-storage` means
+`specs/decisions/note-storage.md`. In Markdown, link the reference to the file with a relative path.
+
 Give the file a title and four sections in the language of the specs.
 
 - **Context.** What problem do people face? Which constraints matter?

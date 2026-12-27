@@ -18,11 +18,17 @@ constraints. The decision links to evidence. Alternatives explain what ruled out
 Conditions for reconsideration tell the [agent](../../skills/design-change/SKILL.md) when to
 repeat the comparison. Git keeps the history.
 
+The directory identifies a decision when the full path is visible. In a short reference such as
+`dec:note-storage`, the prefix identifies the kind of document and the rest names the question.
+The filename supplies the name, so authors have no separate ID to maintain.
+
 ## Alternatives
 
 - **Git history alone.** A reader has to locate the relevant change. The commit can omit the reason.
 - **A file for every choice.** Readers have to search more files to find the few decisions that
   affect their task.
+- **Sequential IDs.** Two authors working in parallel can both pick `DEC-0012`. They must coordinate
+  or renumber one record and update its references. The number alone gives no clue about the topic.
 - **A numbered record for each change of answer.** Readers have to follow links between records to
   find the current answer.
 - **Markdown frontmatter.** The [spec checker](../../docs/tooling.md#specs-and-backlog) needs no
@@ -32,4 +38,5 @@ repeat the comparison. Git keeps the history.
 
 - Agents miss relevant records or repeat comparisons while the recorded reasons still hold.
 - Readers need to distinguish proposals, accepted decisions and retired decisions outside review.
+- People need references that survive file renames, or other systems need a permanent decision ID.
 - A tool needs structured fields to index, check or retrieve decisions.
