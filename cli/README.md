@@ -27,7 +27,7 @@ npm create karkas@latest my-project -- --local-mise
 cd my-project
 ```
 
-Review `bin/mise` and the files in `.config/mise/`. The launcher trusts the project directory. Run `./bin/mise run init` and `./bin/mise run backlog`. Git ignores the launcher and its data.
+Review `bin/mise` and the files in `.config/mise/`. The launcher trusts the project directory. Run `./bin/mise run init` and `./bin/mise run backlog`. Rebuild the rules with `./bin/mise dot apply "$PWD/AGENTS.md"`. Git ignores the launcher and its data.
 
 ## React starter
 

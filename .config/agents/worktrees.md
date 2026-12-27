@@ -15,15 +15,3 @@ When an agent runs `mise run dev:site`, Astro detaches the server. Stop yours wi
 `nub exec --cwd site astro dev stop`.
 
 The site tests need Chromium once per machine: `nub exec --cwd site playwright install chromium`.
-
-## Shared rules
-
-Follow the [Karkas values](skills/onboard-project/references/project/AGENTS.md#karkas-values),
-[Deterministic work](skills/onboard-project/references/project/AGENTS.md#deterministic-work),
-[Independent changes](skills/onboard-project/references/project/AGENTS.md#independent-changes),
-[Required mise tasks](skills/onboard-project/references/project/AGENTS.md#required-mise-tasks),
-[Writing](skills/onboard-project/references/project/AGENTS.md#writing),
-[Tests](skills/onboard-project/references/project/AGENTS.md#tests) and
-[Generated files](skills/onboard-project/references/project/AGENTS.md#generated-files) sections that we ship. The glossary they
-mention is [ours](specs/product.md#glossary). The structure of `docs/` has
-[its own rules](docs/README.md). Write documents, comments and commits in English.

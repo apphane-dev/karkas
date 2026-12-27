@@ -85,7 +85,8 @@ Use the [file and optional tool checklist](references/installation.md) for the a
 Copy missing files from `references/project/`. Never overwrite project files. Merge settings,
 adapt links to installed skills and verify every named command.
 For the Karkas template, run `mise dot apply "$PWD/AGENTS.md"` from the project root after editing
-the rules. Check the diff and commit the generated file with its sources.
+the rules. With a local launcher, use `./bin/mise` in place of `mise`. Check the diff and
+commit the generated file with its sources.
 
 If the user requests a local verification skill, automate each check whose inputs and
 rules determine the expected result. Reuse existing tests or add the missing ones. Tell the agent

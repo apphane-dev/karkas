@@ -248,6 +248,7 @@ npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" --local-mise my-
 cd my-project
 ./bin/mise run init
 ./bin/mise run backlog
+./bin/mise dot apply "$PWD/AGENTS.md"
 ```
 
 The launcher downloads mise 2026.12.19 on first use. It stops the search for tasks and

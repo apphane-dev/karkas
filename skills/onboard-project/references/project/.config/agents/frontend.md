@@ -10,7 +10,7 @@ covers focus and keyboard access. Check the result in the running app. A checkli
 a consequence for someone using this app before it becomes a review finding.
 
 - Every action works from the keyboard and on a phone.
-- All text comes from the catalogs, in every locale. It follows [Writing](#writing).
+- All text comes from the catalogs, in every locale. Follow the project's writing rules.
 - Keep the scroll position and nearby controls stable unless the action calls for movement.
   Check `micro-interactions` for control bounds and `scroll-areas` for viewport movement.
 - Content that arrives late does not move what a person may be about to press.

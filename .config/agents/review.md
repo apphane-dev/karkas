@@ -7,7 +7,7 @@ unapproved. Do not substitute a model.
 
 Stop after three rounds in a row without approval. The change stays unapproved, and the user decides
 what happens next. After an approval, any further fix needs a new round. This is stricter than
-`deliver-task`. Check text against [Shared rules](#shared-rules).
+`deliver-task`. Check text against the project's writing rules.
 
 For prose changes, include the reader rule in the review brief. Check each changed heading,
 list item, table row and passage in every language against the workflow. Who reads it and who does the work?

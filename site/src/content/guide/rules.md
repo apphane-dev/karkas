@@ -47,6 +47,7 @@ If the agent cannot automate a preview, it should record the reason and what wou
 In projects created with `create-karkas`, the agent records your decisions in `.config/agents/project.md`.
 Each section of `AGENTS.md` names its source. For example, if your app has no interface, the agent
 moves `.config/mise/conf.d/agents-frontend.toml` out of `conf.d` and runs `mise dot apply "$PWD/AGENTS.md"`.
+With a local installation, the agent uses `./bin/mise` in place of `mise`.
 The interface section disappears. The agent commits the result with its sources so a new session can
 read the rules before setup.
 
