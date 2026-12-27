@@ -31,7 +31,13 @@ auto = true
 depends = ["nub"]
 sources = ["package.json"]
 outputs = ["pnpm-workspace.yaml"]
-run = """node -e 'const {workspaces} = require("./package.json"); require("node:fs").writeFileSync("pnpm-workspace.yaml", require("yaml").stringify({packages: workspaces}))'"""
+run = """
+node -e '
+  const { workspaces } = require("./package.json")
+  const yaml = require("yaml").stringify({ packages: workspaces })
+  require("node:fs").writeFileSync("pnpm-workspace.yaml", yaml)
+'
+"""
 
 [deps.git-hooks]
 auto = true
