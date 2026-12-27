@@ -182,6 +182,6 @@ Replace `<sha>` in the command below and choose an empty destination.
 npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" my-project
 ```
 
-The generated project pins the preview URL to the pull request head. Commit `pnpm-lock.yaml`
+The generated project pins the preview URL to the pull request head. Commit `nub.lock`
 to share that version of the commands and skills. To customize a command, edit its task in
 the project's `mise.toml`.

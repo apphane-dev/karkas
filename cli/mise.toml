@@ -17,7 +17,7 @@ path = "skills/*"
 
 [deps.packages]
 auto = true
-sources = ["package.json", "pnpm-lock.yaml"]
+sources = ["package.json", "nub.lock"]
 outputs = ["node_modules/create-karkas/package.json"]
 run = "nub install >&2"
 
