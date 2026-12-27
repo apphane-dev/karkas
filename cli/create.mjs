@@ -15,7 +15,7 @@ function create(directory) {
 			errorOnExist: true,
 		})
 	}
-	cpSync(new URL('./mise.toml', import.meta.url), `${directory}/mise.toml`, {
+	cpSync(new URL('./mise.toml', import.meta.url), `${directory}/.config/mise/config.toml`, {
 		force: false,
 		errorOnExist: true,
 	})
@@ -25,10 +25,19 @@ function create(directory) {
 	})
 	writeFileSync(
 		`${directory}/.gitignore`,
-		'node_modules/\n.agents/skills/\n.claude/skills/\n.var/\n',
+		`# Builds, reports, caches and scratch files
+.var/
+
+# Node resolves dependencies here
+node_modules/
+
+# Agent tools discover skills here
+.agents/skills/
+.claude/skills/
+`,
 		{ flag: 'wx' },
 	)
-	console.log(`In ${directory}, review mise.toml and run:
+	console.log(`In ${directory}, review .config/mise/config.toml and run:
   mise trust
   mise install
   mise run validate`)

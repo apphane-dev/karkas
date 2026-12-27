@@ -32,6 +32,13 @@ dir = "{{ config_root }}"
 [env]
 _.path = "{{ config_root }}/node_modules/.bin"
 
+[shell_alias]
+mr = "mise run --no-global"
+
+[tasks.clean]
+description = "Delete generated files in .var/"
+run = "node -e \"require('node:fs').rmSync('.var', { recursive: true, force: true })\""
+
 [tasks.backlog]
 run = "karkas backlog"
 

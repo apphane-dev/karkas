@@ -165,9 +165,15 @@ cd "$(mktemp -d)"
 npx --yes --package "$archive" create-karkas .
 ```
 
-Review `mise.toml` before you trust it. Run `mise install` and then `mise run validate`.
+Review `.config/mise/config.toml` before you trust it. Run `mise install` and then `mise run validate`.
 The first task runs `nub install` and links the skills. Run `mise deps` to prepare the project
 without running a task.
+
+With mise active in your shell, use `mr` to list project tasks or `mr validate` to run one.
+The alias runs `mise run --no-global`. Use `mise run` to include global tasks.
+
+Put builds in `.var/dist/` and other generated files in `.var/<tool>/` as needed.
+Run `mr clean` in the generated project to delete its `.var/` directory.
 
 Keep the archive in place for reinstalls. `mise run clean` removes local builds.
 If a write fails during setup, inspect the files in the destination. Fix the cause and retry
@@ -187,4 +193,4 @@ npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" my-project
 
 The generated project pins the preview URL to the pull request head. Commit `nub.lock`
 to share that version of the commands and skills. To customize a command, edit its task in
-the project's `mise.toml`.
+the project's `.config/mise/config.toml`.

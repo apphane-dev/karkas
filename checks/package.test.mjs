@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
+	existsSync,
+	mkdirSync,
 	mkdtempSync,
 	readFileSync,
 	readdirSync,
@@ -48,10 +50,16 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 		'create-karkas': `file:${archive}`,
 	})
 	assert.notEqual(pack(''), archive)
+	assert.match(run('mise', 'config', 'ls'), /\.config\/mise\/config\.toml/)
+	assert.match(run('mise', 'shell-alias', '--no-header'), /^mr +mise run --no-global$/m)
 	assert.equal(
 		run('mise', 'run', 'validate'),
 		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',
 	)
+	mkdirSync(join(cwd, '.var/dist'), { recursive: true })
+	writeFileSync(join(cwd, '.var/dist/output'), 'build')
+	run('mise', 'run', 'clean')
+	assert.equal(existsSync(join(cwd, '.var')), false)
 	assert.equal(read(join(cwd, 'package.json')).name, 'app')
 	assert.match(readFileSync(join(cwd, 'nub.lock'), 'utf8'), /create-karkas/)
 	for (const dir of ['.agents', '.claude']) {

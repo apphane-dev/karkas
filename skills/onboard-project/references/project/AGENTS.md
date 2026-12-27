@@ -43,7 +43,8 @@ Start additional tasks only when the user asks for parallel work.
 **Worktrees.** Run project commands only on revisions the user trusts. In a trusted worktree
 without `.agents/skills`, run `mise install && mise deps` and read the skill there.
 
-mise installs the skills from the `[skills]` entries in `mise.toml` and links them into
+Keep shared tool settings in `.config/` when the tool supports it. Use `mise config ls` to locate
+the project configuration. mise links the skills from its `[skills]` entries into
 `.agents/skills` and `.claude/skills`. Do not edit the links. To add a skill of this project, write
 `skills/<name>/SKILL.md`, add `[skills.<name>]` with `source = "path:skills/<name>"`, and run
 `mise install && mise deps`.

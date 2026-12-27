@@ -165,7 +165,7 @@ outputs = [".agents/skills", ".claude/skills"]
 run = "mise skills sync"
 
 [shell_alias]
-mr = "mise run"
+mr = "mise run --no-global"
 
 [tasks.clean]
 description = "Delete everything that tools and agents generated in .var/"
