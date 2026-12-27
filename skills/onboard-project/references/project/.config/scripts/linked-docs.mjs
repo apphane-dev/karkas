@@ -156,10 +156,12 @@ function report(head) {
 }
 
 for (const ref of push ? pushedRefs() : ['HEAD']) {
-	const head = resolveCommit(ref)
-	if (head) report(head)
-	else {
-		console.error(`Linked Docs cannot read commit ${ref}.`)
+	try {
+		const head = resolveCommit(ref)
+		if (!head) throw new Error('Unknown commit')
+		report(head)
+	} catch (error) {
+		console.error(`Linked Docs failed for ${ref}: ${error.message}`)
 		process.exitCode = 1
 	}
 }
