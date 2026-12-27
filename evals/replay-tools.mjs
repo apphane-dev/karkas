@@ -11,7 +11,13 @@ const catalog = {
 function invoke({ name, arguments: args }) {
 	const tool = catalog[name]
 	const input = args?.value
-	const valid = Object.hasOwn(catalog, name) && (!tool.choices || tool.choices.includes(input))
+	const valid =
+		Object.hasOwn(catalog, name) &&
+		(!tool.choices || tool.choices.includes(input)) &&
+		(name !== 'ask' ||
+			(typeof args?.question === 'string' &&
+				Array.isArray(args.options) &&
+				args.options.every((label) => typeof label === 'string')))
 
 	let reply = 'Unavailable action or argument.'
 	if (valid) {

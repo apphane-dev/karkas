@@ -112,6 +112,14 @@ test('only the question field can explain the decision', () => {
 	])
 })
 
+test('a malformed question fails the trial without stopping the run', () => {
+	const form = { question: 'How should I share a week?', options: 'File or link' }
+	const { calls } = simulate('sharing-question', [['ask', form]])
+	assert.deepEqual(gradeSession(cases['sharing-question'](), calls, '', []), [
+		'rejected call to ask',
+	])
+})
+
 test('a trial reads only its fixtures and sees its own edits', () => {
 	const { replies, fixture } = simulate('import-missing', [
 		['read', 'AGENTS.md'],
