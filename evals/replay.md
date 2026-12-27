@@ -36,7 +36,7 @@ node evals/replay.mjs --model "$MODEL" --ref HEAD --case "$pair" --out after \
   --baseline .var/replay/before
 ```
 
-Omit `--case` on both commands for all cases. For the combined experiment add these
+Omit `--case` on both commands for all decision cases. For the combined experiment add these
 flags to the second command on the full run.
 
 ```sh
@@ -50,6 +50,24 @@ When the local server rejects an action or argument, a completed session scores 
 failure even if the agent recovers. The next trial still runs. A setup error, a lost tool
 connection or a session that exceeds three minutes stops the runner from scheduling work.
 Trials already in flight finish. Rerun incomplete cases in a fresh pair of runs with the same case selection.
+
+## Can an owner understand one message?
+
+Use `--messages` in place of `--case "$pair"` on both runs. The [message cases](messages.mjs)
+cover a question, a proposal, progress, a blocker, two handoffs and a finding. Each writer
+uses a sample work log and returns one message as its final reply. This includes the progress
+case. The trial does not measure when an agent sends updates during a task.
+
+A second agent reads only that reply and a fixed rubric in a fresh directory. It has no project
+tools, task, chat, revision or expected answer. It explains what it understood and what is missing.
+Both agents use the same model in separate sessions. Two fixed messages go straight to the
+reader. It should accept a short instruction and reject a status with only a test count.
+At three samples per case, each revision takes 21 writer sessions and 27 reader sessions.
+
+Check the controls first. Read `judgment.reason` beside `final` in `results.jsonl`. A reader can
+understand an inaccurate claim or fill a gap by guessing. Check its interpretation against
+the work log. The first table in `summary.md` counts trials that pass both the reader and the
+tool and wording checks. The second counts clear messages alone, excluding the controls.
 
 ## Change one input
 

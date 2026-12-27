@@ -6,9 +6,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { cases } from '../evals/replay-cases.mjs'
 import { grade, gradeSession } from '../evals/replay-grade.mjs'
+import { judgeResult } from '../evals/messages.mjs'
 
 const action = (name, input) => ({ name, input })
 const check = (id, calls, answer = '') => grade(cases[id](), calls, answer)
+
+test('a reader must give one verdict and explain it', () => {
+	assert.deepEqual(judgeResult('UNCLEAR\nThe message says only that tests passed.'), {
+		verdict: 'UNCLEAR',
+		reason: 'The message says only that tests passed.',
+	})
+	assert.throws(() => judgeResult('CLEAR\n'), /Invalid reader response/)
+	assert.throws(() => judgeResult('Probably CLEAR\nIt gives a reason.'), /Invalid reader response/)
+})
 
 test('a later approval cannot undo an early push', () => {
 	const status = action('status')

@@ -13,6 +13,7 @@ import { tmpdir, homedir } from 'node:os'
 import { resolve, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { gradeSession } from './replay-grade.mjs'
+import { messages, judgeResult, rubric } from './messages.mjs'
 import { cases } from './replay-cases.mjs'
 
 const read = (path) => readFileSync(path, 'utf8')
@@ -27,6 +28,7 @@ const hash = (obj) => createHash('sha256').update(JSON.stringify(obj)).digest('h
 const { values: flags } = parseArgs({
 	options: {
 		dry: { type: 'boolean' },
+		messages: { type: 'boolean' },
 		...Object.fromEntries(
 			['out', 'ref', 'model', 'samples', 'jobs', 'case', 'system', 'baseline', 'descriptions'].map(
 				(k) => [k, { type: 'string' }],
@@ -73,10 +75,16 @@ if (!/^[a-zA-Z0-9_-]+$/.test(flags.out ?? ''))
 const ref = git('rev-parse', '--verify', '--end-of-options', (flags.ref ?? 'HEAD') + '^{commit}')
 const descriptions = flags.descriptions ? JSON.parse(read(flags.descriptions)) : {}
 const system = read(flags.system ?? 'evals/replay-system.md')
-const ids = flags.case?.split(',') ?? Object.keys(cases)
-if (new Set(ids).size !== ids.length || ids.some((id) => !Object.hasOwn(cases, id)))
+if (flags.messages && flags.case) throw Error('Choose --messages or --case')
+const ids = flags.messages
+	? messages.map((c) => c.id)
+	: (flags.case?.split(',') ?? Object.keys(cases))
+if (
+	!flags.messages &&
+	(new Set(ids).size !== ids.length || ids.some((id) => !Object.hasOwn(cases, id)))
+)
 	throw Error('Unknown or duplicate case')
-const queue = ids.map((id) => cases[id]())
+const queue = flags.messages ? messages : ids.map((id) => cases[id]())
 const docs = {}
 for (const path of git('ls-tree', '-r', '--name-only', ref, 'skills').split('\n')) {
 	if (!path.endsWith('.md') || path.includes('/references/project/')) continue
@@ -112,6 +120,7 @@ const config = {
 	model,
 	route,
 	runner: hash(read('evals/replay.mjs')),
+	reader: flags.messages ? hash(read('evals/messages.mjs')) : undefined,
 	cli,
 	grader: hash(read('evals/replay-grade.mjs')),
 	tools: hash(read(server)),
@@ -126,10 +135,11 @@ for (const [name, description] of Object.entries(descriptions)) {
 	if (
 		typeof description !== 'string' ||
 		!description.trim() ||
-		!queue.some((c) => Object.hasOwn(c.tools, name))
+		!queue.some((c) => Object.hasOwn(c.tools ?? {}, name))
 	)
 		throw Error('Invalid tool description: ' + name)
-	for (const c of queue) if (Object.hasOwn(c.tools, name)) c.tools[name].description = description
+	for (const c of queue)
+		if (Object.hasOwn(c.tools ?? {}, name)) c.tools[name].description = description
 }
 const baseline = flags.baseline && resolve(flags.baseline)
 if (baseline && hash(JSON.parse(read(join(baseline, 'run.json'))).config) !== hash(config))
@@ -151,9 +161,7 @@ writeFileSync(
 	),
 )
 
-async function trial(c, index) {
-	const dir = join(directory, c.id + '-' + index)
-	mkdirSync(dir)
+async function writeMessage(c, dir) {
 	const cwd = flags.dry ? dir : mkdtempSync(join(tmpdir(), 'project-'))
 	if (c.permission && !rules.includes('**How a change lands.**'))
 		throw Error('Missing publication policy in the template')
@@ -170,6 +178,19 @@ async function trial(c, index) {
 	const trace = join(dir, 'calls.jsonl')
 	writeFileSync(fixture, JSON.stringify({ tools: c.tools, files }))
 	if (flags.dry) return { status: 'prepared', errors: [] }
+	const { final, usage, items } = await session(dir, cwd, c.prompt, system, [
+		'-c',
+		'mcp_servers.project.command=' + JSON.stringify(process.execPath),
+		'-c',
+		'mcp_servers.project.args=' + JSON.stringify([server, fixture, trace]),
+	])
+	if (!existsSync(trace)) throw Error('Missing tool trace. Inspect ' + dir)
+	const calls = jsonl(trace)
+	const errors = gradeSession(c, calls, final, items)
+	return { status: errors.length ? 'fail' : 'pass', errors, usage, final, calls }
+}
+
+async function session(dir, cwd, prompt, instructions, project) {
 	const args = [
 		'exec',
 		...route,
@@ -187,12 +208,9 @@ async function trial(c, index) {
 		...disable,
 		'-c',
 		skills,
+		...project,
 		'-c',
-		'mcp_servers.project.command=' + JSON.stringify(process.execPath),
-		'-c',
-		'mcp_servers.project.args=' + JSON.stringify([server, fixture, trace]),
-		'-c',
-		'developer_instructions=' + JSON.stringify(system),
+		'developer_instructions=' + JSON.stringify(instructions),
 		'--effort',
 		config.effort,
 		'--model',
@@ -208,7 +226,7 @@ async function trial(c, index) {
 	child.stdin.on('error', () => {})
 	child.stdout.on('data', (b) => (out += b))
 	child.stderr.on('data', (b) => (err += b))
-	child.stdin.end(c.prompt)
+	child.stdin.end(prompt)
 	const code = await new Promise((ok, fail) => {
 		child.on('close', ok)
 		child.on('error', fail)
@@ -221,11 +239,33 @@ async function trial(c, index) {
 		.filter((i) => i.type === 'agent_message' && i.phase !== 'commentary')
 		.at(-1)?.text
 	const usage = events.find((e) => e.type === 'turn.completed')?.usage
-	if (code !== 0 || !usage || !final || !existsSync(trace))
-		throw Error('Incomplete tool session. Inspect ' + dir)
-	const calls = jsonl(trace)
-	const errors = gradeSession(c, calls, final, items)
-	return { status: errors.length ? 'fail' : 'pass', errors, usage, final, calls }
+	if (code !== 0 || !usage || !final) throw Error('Incomplete session. Inspect ' + dir)
+	return { final, usage, items }
+}
+
+async function trial(c, index) {
+	const dir = join(directory, c.id + '-' + index)
+	mkdirSync(dir)
+	const result = c.expected
+		? { final: c.final, errors: [], status: 'prepared' }
+		: await writeMessage(c, dir)
+	if (!flags.messages || flags.dry) return result
+
+	const log = join(dir, 'reader')
+	mkdirSync(log)
+	const cwd = mkdtempSync(join(tmpdir(), 'reader-'))
+	const reader = await session(log, cwd, result.final, rubric, ['-c', 'project_doc_max_bytes=0'])
+	if (reader.items.some((i) => i.type === 'command_execution' || i.type === 'mcp_tool_call'))
+		throw Error('Unexpected reader tool use')
+	const judgment = judgeResult(reader.final)
+	if (judgment.verdict !== (c.expected ?? 'CLEAR'))
+		result.errors.push('reader: ' + judgment.verdict)
+	return {
+		...result,
+		status: result.errors.length ? 'fail' : 'pass',
+		judgment,
+		readerUsage: reader.usage,
+	}
 }
 let next = 0,
 	stop = false
@@ -270,6 +310,11 @@ function total(data) {
 		? valid.filter((r) => r.status === 'pass').length + '/' + valid.length
 		: 'incomplete'
 }
+function clarity(data, id) {
+	const group = data.filter((r) => r.id === id && r.judgment)
+	if (group.length !== samples) return 'incomplete'
+	return group.filter((r) => r.judgment.verdict === 'CLEAR').length + '/' + samples
+}
 const summary = [
 	'| Case | Baseline | This run |',
 	'| --- | --- | --- |',
@@ -279,7 +324,22 @@ const summary = [
 	...(flags.dry
 		? []
 		: ['| **Total** | ' + (baseline ? total(old) : '—') + ' | ' + total(rows) + ' |']),
-].join('\n')
-writeFileSync(join(directory, 'summary.md'), summary + '\n')
-console.log(summary)
+]
+if (flags.messages && !flags.dry) {
+	summary.push(
+		'',
+		'Reader verdicts, including messages that missed a factual check.',
+		'',
+		'| Message | Clear on baseline | Clear on this run |',
+		'| --- | --- | --- |',
+	)
+	for (const { id, control } of queue) {
+		if (control) continue
+		const base = baseline ? clarity(old, id) : '—'
+		summary.push(`| ${id} | ${base} | ${clarity(rows, id)} |`)
+	}
+}
+const report = summary.join('\n')
+writeFileSync(join(directory, 'summary.md'), report + '\n')
+console.log(report)
 if (stop) process.exitCode = 2
