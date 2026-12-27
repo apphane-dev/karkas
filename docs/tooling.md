@@ -90,6 +90,16 @@ to reread in `HEAD`. It includes changed documents, both paths of a move and pat
 The script looks for single-line Markdown links, link definitions and repository paths in backticks.
 It can also match examples. Check the passages yourself. Matches leave the exit status at zero.
 
+The `hk` pre-push hook prints a local report for the commit that Git sends. It tries
+`origin/HEAD`, `origin/main`, then `main`. For another target, run
+`LINKED_DOCS_BASE=origin/release git push`. A report failure prints a warning and lets
+the push continue. The other checks can still block it.
+
+For a new Git app, copy `.config/hk.pkl`, `.config/mise/conf.d/linked-docs.toml` and
+`.config/scripts/linked-docs.mjs` from the [project files](../skills/onboard-project/references/project).
+Run `mise install` and `mise deps`. In an existing app, merge the step with its hook configuration.
+The delivery agent publishes the reviewed lines in the PR's `linked-docs` artifact.
+
 ## Specs and backlog
 
 `mise run backlog` and `check:specs` run the

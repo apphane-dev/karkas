@@ -15,7 +15,8 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `specs/backlog/README.md`, `.config/scripts/backlog.mts`, task `backlog` | The project has no task format |
 | `specs/README.md` | The project has no place for product rules |
 | `.config/scripts/specs.mjs` and `glossary.mjs`, task `check:specs` | The project has `specs/README.md`, our backlog format and a `package.json`. The scripts need the development packages `marked` and `github-slugger` |
-| `.config/scripts/linked-docs.mjs`, task `linked-docs` | The project uses Git and has no command to list documents that refer to changed files. The task supplies Node |
+| `.config/scripts/linked-docs.mjs` and task `linked-docs` from `.config/mise/conf.d/linked-docs.toml` | A Git project has no command to list documents that refer to changed files |
+| The full `.config/mise/conf.d/linked-docs.toml` and `.config/hk.pkl` | A new Git project uses the report. For an existing project, add the hook only on request. Keep its hook manager and merge the step into its configuration |
 | Task `clean` | The project follows "Generated files", has no task `clean`, and the project's commands can recreate every file in `.var/` |
 | `t3.json` | The user asks for worktree actions in T3 Code |
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
@@ -29,6 +30,8 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 - The copied documents name commands, files and skills. Change or remove each mention of one that the
   project does not have. Every task they name must appear in `mise tasks`. If the project has its own
   `prepare` task, write `mise run prepare` in place of `mise deps` in the copied `AGENTS.md` and `t3.json`.
+- In a new app, initialize Git in the project root before `mise deps`. Run `hk validate` and
+  `hk run pre-push --plan --why linked-docs`. Check that the plan includes the report.
 - The task `backlog` supplies its own Node.
 - Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. They hold links to paths on one machine,
   and Git shows them after a first sync in a linked worktree. If the project keeps its own skills

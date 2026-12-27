@@ -1,8 +1,8 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { posix } from 'node:path'
 
-const base = process.argv[2]
-if (!base || process.argv.length !== 3) {
+const argument = process.argv[2]
+if (!argument || process.argv.length !== 3) {
 	console.error('Usage: mise run linked-docs <base>')
 	process.exit(2)
 }
@@ -10,8 +10,29 @@ if (!base || process.argv.length !== 3) {
 const options = { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
 const git = (...args) => execFileSync('git', args, options)
 process.chdir(git('rev-parse', '--show-toplevel').slice(0, -1))
-const commit = git('rev-parse', '--verify', '--end-of-options', base + '^{commit}').trim()
-const paths = git('diff', '--name-only', '--no-renames', '-z', commit + '...HEAD', '--')
+
+function resolveCommit(ref) {
+	const result = spawnSync(
+		'git',
+		['rev-parse', '--verify', '--quiet', '--end-of-options', ref + '^{commit}'],
+		options,
+	)
+	if (result.error) throw result.error
+	if (result.status === 0) return result.stdout.trim()
+}
+
+const push = argument === '--pre-push'
+const requested = push ? process.env.LINKED_DOCS_BASE : argument
+const bases = requested ? [requested] : ['origin/HEAD', 'origin/main', 'main']
+const head = resolveCommit((push && process.env.HK_TO_REF) || 'HEAD')
+const base = bases.map(resolveCommit).find(Boolean)
+if (!head || !base) {
+	console.error(`Linked Docs cannot compare revisions. Check the target (${bases.join(', ')}).`)
+	process.exit(1)
+}
+const range = base + '...' + head
+if (push) console.log(`Linked Docs for ${base.slice(0, 12)}...${head.slice(0, 12)}`)
+const paths = git('diff', '--name-only', '--no-renames', '-z', range, '--')
 const changed = new Set(paths.split('\0').filter(Boolean))
 const matches = new Map()
 
@@ -73,7 +94,7 @@ if (changed.size) {
 			']',
 			'-e',
 			'`',
-			'HEAD',
+			head,
 			'--',
 			':(icase)*.md',
 			':(icase)*.markdown',
@@ -82,7 +103,9 @@ if (changed.size) {
 	)
 	if (result.error) throw result.error
 	if (result.status !== 0 && result.status !== 1) throw new Error(result.stderr)
-	for (const [, file, line, text] of result.stdout.matchAll(/HEAD:([^\0]+)\0(\d+)\0([^\n]*)/g)) {
+	for (const [, file, line, text] of result.stdout.matchAll(
+		/[a-f0-9]+:([^\0]+)\0(\d+)\0([^\n]*)/g,
+	)) {
 		scan(file, line, text)
 	}
 }
