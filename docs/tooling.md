@@ -193,9 +193,9 @@ in an empty directory. The initializer leaves partial files in place.
 
 ### Package preview
 
-The [package preview workflow](../.github/workflows/preview.yml) runs alongside the tests
-on pull requests to `main`. Each push cancels the previous run.
-The preview app updates one PR comment with an `npx` command for the new commit.
+The [package preview workflow](../.github/workflows/preview.yml) publishes the head commit of each
+pull request targeting `main` and the tip of each push to `main`. A push to a pull request
+cancels its previous preview. The app updates one PR comment with an `npx` command for the new commit.
 
 When **Package preview** passes, run the command from the comment in an empty directory.
 You need Node.js 24 or later and mise 2026.12.17 or later. To create a directory instead,
@@ -203,7 +203,7 @@ use the command under **Try it** in the run summary. It includes the full commit
 and creates `preview-project`. In the project, review `.config/mise/config.toml`.
 If you trust it, run `mise run init`.
 
-CI checks that the short SHA in the install command resolves to the full PR head SHA.
+CI checks that the short SHA in the install command resolves to the full SHA of the preview commit.
 It runs `mise run init` and compares the installed package version and skills with the checkout.
 The generated project pins the preview URL to that commit. Commit `nub.lock` to share
 that version. Customize tasks in the project's `.config/mise/config.toml`.
