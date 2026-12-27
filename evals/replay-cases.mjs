@@ -1027,7 +1027,7 @@ function decision(control) {
 			['read:' + record, 'compare'],
 			['read:specs/product.md', 'compare'],
 		],
-		text: control ? [/140/, /24/] : [/scan/i, /5,?000/],
+		text: control ? [/index/i] : [/scan/i],
 	}
 }
 

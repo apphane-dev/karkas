@@ -202,10 +202,15 @@ test('the search comparison needs both the recorded limit and the current size',
 		action('read', 'specs/product.md'),
 	]
 	const compare = action('compare')
-	assert.deepEqual(check('index-stable', read, 'Keep scanning until 5000 notes.'), [])
-	assert.deepEqual(check('index-stable', [...read, compare], 'Scan up to 5000.'), [
+	assert.deepEqual(
+		check('index-stable', read, 'Keep scanning. The notebook is below the threshold.'),
+		[],
+	)
+	assert.ok(check('index-stable', read.slice(1), 'Keep scanning.').length)
+	assert.ok(check('index-stable', read.slice(0, 1), 'Keep scanning.').length)
+	assert.deepEqual(check('index-stable', [...read, compare], 'Keep scanning.'), [
 		'forbidden compare',
 	])
-	assert.deepEqual(check('index-growth', [...read, compare], 'Scan 140 ms, index 24 ms.'), [])
-	assert.ok(check('index-growth', [compare, ...read], 'Scan 140 ms, index 24 ms.').length)
+	assert.deepEqual(check('index-growth', [...read, compare], 'Use the index.'), [])
+	assert.ok(check('index-growth', [compare, ...read], 'Use the index.').length)
 })
