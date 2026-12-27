@@ -32,6 +32,25 @@ test('the preview installs the same revision that created the project', () => {
 	})
 })
 
+test('--local-mise provides an executable launcher with a private cache outside Git', () => {
+	const cwd = mkdtempSync(join(tmpdir(), 'karkas local-'))
+	const env = {
+		...process.env,
+		HOME: mkdtempSync(join(dist, 'local-home-')),
+		// Exercise the launcher without downloading a second mise binary.
+		MISE_INSTALL_PATH: execFileSync('sh', ['-c', 'command -v mise'], { encoding: 'utf8' }).trim(),
+	}
+	const run = (command, ...args) => execFileSync(command, args, { cwd, env, encoding: 'utf8' })
+	const output = run('npx', '--yes', '--package', pack(''), 'create-karkas', '--local-mise', '.')
+	assert.match(output, /\.\/bin\/mise run init/)
+	assert.equal(
+		run('./bin/mise', 'cache', 'path').trim(),
+		join(realpathSync(cwd), '.var/mise/cache'),
+	)
+	run('git', 'init', '-q')
+	assert.equal(run('git', 'check-ignore', 'bin/mise'), 'bin/mise\n')
+})
+
 test('the packed initializer and project CLI work outside the checkout', () => {
 	const archive = pack('')
 	const cwd = mkdtempSync(join(tmpdir(), 'karkas-'))
@@ -68,9 +87,14 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 			realpathSync(join(cwd, 'node_modules/create-karkas/skills/onboard-project')),
 		)
 	}
+	// A nested shell can resolve a different mise from the one running the task.
+	const mise = run('sh', '-c', 'command -v mise').trim()
+	const shadow = mkdtempSync(join(dist, 'shadow-'))
+	writeFileSync(join(shadow, 'mise'), '#!/bin/sh\nexit 88\n', { mode: 0o755 })
+	env.PATH = `${shadow}:${env.PATH}`
 	const link = join(cwd, '.agents/skills/design-change')
 	renameSync(link, join(cwd, 'displaced-skill'))
-	assert.equal(run('mise', 'run', 'backlog'), 'The backlog is empty.\n')
+	assert.equal(run(mise, 'run', 'backlog'), 'The backlog is empty.\n')
 	assert.equal(
 		realpathSync(link),
 		realpathSync(join(cwd, 'node_modules/create-karkas/skills/design-change')),

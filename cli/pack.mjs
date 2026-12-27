@@ -30,6 +30,16 @@ writeFileSync(`${stage}/package.json`, JSON.stringify(manifest, null, 2))
 for (const path of ['LICENSE', 'skills']) cpSync(path, `${stage}/${path}`, { recursive: true })
 for (const file of ['create.mjs', 'karkas.mjs', 'mise.toml'])
 	cpSync(`cli/${file}`, `${stage}/${file}`)
+const launcher = execFileSync('mise', [
+	'generate',
+	'install-script',
+	'--localize',
+	'--localized-dir',
+	'.var/mise',
+	'--version',
+	'2026.12.19',
+])
+writeFileSync(`${stage}/mise-launcher`, launcher)
 writeFileSync(`${stage}/dependency.json`, JSON.stringify({ 'create-karkas': source }))
 
 // Node cannot strip types under node_modules.

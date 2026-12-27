@@ -24,7 +24,7 @@ run = "nub install >&2"
 [deps.skills]
 auto = true
 depends = ["packages"]
-run = "mise skills sync >&2"
+run = "{{ mise_bin | quote }} skills sync >&2"
 
 [task_config]
 dir = "{{ config_root }}"

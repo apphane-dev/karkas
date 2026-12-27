@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-import { cpSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { parseArgs } from 'node:util'
 import devDependencies from './dependency.json' with { type: 'json' }
 
-function create(directory) {
+function create(directory, localMise) {
 	mkdirSync(directory, { recursive: true })
 	if (readdirSync(directory).length) throw new Error(`Directory is not empty: ${directory}`)
 
@@ -28,6 +29,9 @@ function create(directory) {
 		`# Builds, reports, caches and scratch files
 .var/
 
+# Optional local mise launcher
+/bin/mise
+
 # Node resolves dependencies here
 node_modules/
 
@@ -37,19 +41,33 @@ node_modules/
 `,
 		{ flag: 'wx' },
 	)
-	console.log(`In ${directory}, review .config/mise/config.toml. If you trust it, run:
-  mise run init`)
+	if (localMise) {
+		mkdirSync(`${directory}/bin`)
+		writeFileSync(
+			`${directory}/bin/mise`,
+			readFileSync(new URL('./mise-launcher', import.meta.url)),
+			{
+				flag: 'wx',
+				mode: 0o755,
+			},
+		)
+	}
+	const mise = localMise ? './bin/mise' : 'mise'
+	const files = localMise ? 'bin/mise and .config/mise/config.toml' : '.config/mise/config.toml'
+	console.log(`In ${directory}, review ${files} before running:
+  ${mise} run init`)
 }
 
-const [target = '.', ...extra] = process.argv.slice(2)
-if (target.startsWith('-') || extra.length) {
-	console.log('Usage: create-karkas [empty-directory]')
-	if (target !== '--help') process.exitCode = 1
-} else {
-	try {
-		create(resolve(target))
-	} catch (error) {
-		console.error(error.message)
-		process.exitCode = 1
-	}
+const usage = 'Usage: create-karkas [--local-mise] [empty-directory]'
+try {
+	const { values, positionals } = parseArgs({
+		options: { 'local-mise': { type: 'boolean' }, help: { type: 'boolean' } },
+		allowPositionals: true,
+	})
+	if (positionals.length > 1) throw new Error(usage)
+	if (values.help) console.log(usage)
+	else create(resolve(positionals[0] ?? '.'), values['local-mise'])
+} catch (error) {
+	console.error(error.message)
+	process.exitCode = 1
 }

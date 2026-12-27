@@ -194,6 +194,29 @@ Replace `<sha>` in the command below and choose an empty destination.
 npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" my-project
 ```
 
+### Use a local mise
+
+Add `--local-mise` to the initializer command to use a private installation on macOS or Linux.
+You need Node.js 24 or later, Bash and curl. Review `bin/mise` and `.config/mise/config.toml`
+before the first run. The launcher trusts the project directory.
+
+```bash
+npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" --local-mise my-project
+cd my-project
+./bin/mise run init
+./bin/mise run backlog
+```
+
+The launcher downloads mise 2026.12.19 on first use. It keeps tools, settings and caches under
+`.var/mise/`. Git ignores the launcher and its data. After `./bin/mise run clean`, the next run
+downloads the tools again.
+
+For interactive use, run `eval "$(./bin/mise activate zsh)"` in Zsh,
+`eval "$(./bin/mise activate bash)"` in Bash or `./bin/mise activate fish | source` in Fish.
+Use `mr backlog` to check the setup. Run `mise deactivate` to end the session.
+
+### Share the preview
+
 The generated project pins the preview URL to the pull request head. Commit `nub.lock`
 to share that version of the commands and skills. To customize a command, edit its task in
 the project's `.config/mise/config.toml`.
