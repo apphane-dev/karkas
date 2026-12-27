@@ -16,20 +16,12 @@ test('review shows committed references on the topic branch, including both name
 	const write = (file, content) => writeFileSync(join(cwd, file), content)
 	function commit(message) {
 		git('add', '.')
-		git(
-			'-c',
-			'user.name=Tester',
-			'-c',
-			'user.email=test@example.org',
-			'-c',
-			'commit.gpgsign=false',
-			'commit',
-			'-qm',
-			message,
-		)
+		git('commit', '--no-gpg-sign', '-qm', message)
 	}
 
 	git('init', '-q', '-b', 'main')
+	git('config', 'user.name', 'Tester')
+	git('config', 'user.email', 'test@example.org')
 	git('config', 'grep.column', 'true')
 	mkdirSync(join(cwd, 'docs'))
 	write('old.md', '# Rules')
@@ -75,10 +67,10 @@ test('review shows committed references on the topic branch, including both name
 	git('switch', '-q', 'main')
 	cpSync(join(config, 'hk.pkl'), join(cwd, '.config/hk.pkl'))
 	cpSync(script, join(cwd, '.config/scripts/linked-docs.mjs'))
-	const updates = ['topic', 'second']
+	git('tag', '--no-sign', '-a', 'release', '-m', 'Release', 'topic')
+	const updates = ['refs/heads/topic', 'refs/heads/second', 'refs/tags/release']
 		.map(
-			(ref) =>
-				`refs/heads/${ref} ${git('rev-parse', ref).trim()} refs/heads/${ref} ${git('rev-parse', 'main').trim()}\n`,
+			(ref) => `${ref} ${git('rev-parse', ref).trim()} ${ref} ${git('rev-parse', 'main').trim()}\n`,
 		)
 		.join('')
 	function hook(base) {
@@ -92,7 +84,7 @@ test('review shows committed references on the topic branch, including both name
 		return output
 	}
 	const output = hook('main')
-	assert.match(output, /docs\/index.md:3/)
+	assert.equal(output.match(/docs\/index.md:3/g)?.length, 1, output)
 	assert.match(output, /extra.md:1/)
 	assert.match(hook('missing'), /cannot compare revisions/)
 })

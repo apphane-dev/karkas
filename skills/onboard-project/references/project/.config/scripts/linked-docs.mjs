@@ -155,10 +155,13 @@ function report(head) {
 	}
 }
 
+const seen = new Set()
 for (const ref of push ? pushedRefs() : ['HEAD']) {
 	try {
 		const head = resolveCommit(ref)
 		if (!head) throw new Error('Unknown commit')
+		if (seen.has(head)) continue
+		seen.add(head)
 		report(head)
 	} catch (error) {
 		console.error(`Linked Docs failed for ${ref}: ${error.message}`)
