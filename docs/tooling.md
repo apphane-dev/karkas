@@ -5,8 +5,9 @@ description: For contributors installing tools or changing checks and build task
 
 # Tooling
 
-This repository uses Nub for dependency installation, mise for project workflows, Vite+ for
-frontend tooling, and hk for fast file-scoped quality checks.
+Define and run project tasks with mise. Keep the commands and their order in the mise task.
+For people who prefer `npm run`, a script in `package.json` can call that task.
+For example, `npm run dev` at the root runs `mise run dev:site`.
 
 ## Source map
 
@@ -17,7 +18,7 @@ frontend tooling, and hk for fast file-scoped quality checks.
 | `.config/mise/conf.d/tasks-*.toml`        | Root orchestration                                                    |
 | `site/mise.toml`                          | Astro site tasks                                                      |
 | `.config/hk.pkl`                          | hk check/fix and Git-hook orchestration                               |
-| `package.json`                            | Nub workspace and root scripts                                        |
+| `package.json`                            | Nub workspace and npm shortcuts                                       |
 | `pnpm-lock.yaml`                          | Workspace lockfile that Nub reads and writes                          |
 
 mise discovers `site` as a namespaced config root. Use names such as `//site:test` to run its tasks
