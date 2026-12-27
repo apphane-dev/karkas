@@ -66,7 +66,8 @@ mise run clean              # delete .var/ with builds, reports and caches
 
 ## Responsibility split
 
-- **Nub** installs all workspaces from `pnpm-lock.yaml`. See [why we use Nub](../specs/decisions/package-manager.md).
+- **Nub** installs all workspaces from `pnpm-lock.yaml`. We [keep that name](../specs/decisions/package-manager.md#decision)
+  so dependency update tools can recognize the lockfile.
 - **mise** owns checkout setup, named workflows, code generation, builds, tests, and cross-project ordering.
 - **Vite+** runs Vite, formatting and linting. The site declares it.
 - **The Node test runner** runs `checks/` and the site tests.
@@ -264,8 +265,9 @@ Enable two-factor authentication on the maintainer account.
 
 ### Review and approve
 
-On a push to `main`, [Prepare release PR](../.github/workflows/version.yml) collects nonempty
-entries into a pull request. Review the [CLI version](../cli/package.json) and
+On a push to `main` with nonempty changesets, [Prepare release PR](../.github/workflows/version.yml)
+runs `mise run --no-deps --skip-tools release:version` after `nub ci`. The task applies the
+changesets and formats the changelog. In the release PR, review the [CLI version](../cli/package.json) and
 [changelog](../cli/CHANGELOG.md). Approve any pending workflow runs and check the results before
 merging. The source workspace is private. Only the assembled archive contains the skills,
 commands and project files.

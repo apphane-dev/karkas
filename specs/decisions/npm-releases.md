@@ -14,10 +14,11 @@ Review the combined version and notes in a release pull request.
 [Stage the assembled archive](../../docs/tooling.md#release-create-karkas) from CI.
 Only the maintainer can approve it in npm. Match the published digest before tagging the commit.
 
-Keep [Nub](package-manager.md). In a workspace with Nub 0.11.5 and Changesets 3.2.0,
-`changeset status` failed to find `create-karkas` with `pnpm-lock.yaml` alone.
-With the workspace list generated from `package.json`, `nub ci` installed the project and
-`changeset version` updated the CLI. The [release test](../../checks/release.test.mjs)
+Generate `pnpm-workspace.yaml` from the workspace list in `package.json` for Changesets.
+With Nub 0.11.5 and Changesets 3.2.0, `changeset status` failed to find `create-karkas`
+with `pnpm-lock.yaml` alone. With the generated workspace file, `changeset version` updated
+the CLI with either [lockfile name](package-manager.md#decision).
+The [release test](../../checks/release.test.mjs)
 checks a change outside the CLI directory and the version that goes to staging.
 
 ## Alternatives
