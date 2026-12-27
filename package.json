@@ -11,8 +11,7 @@
 		"format": "mise run format",
 		"lint": "mise run lint",
 		"test": "mise run test",
-		"validate": "mise run validate",
-		"version-packages": "changeset version && vp fmt -c skills/onboard-project/references/project/.oxfmtrc.json cli/CHANGELOG.md"
+		"validate": "mise run validate"
 	},
 	"workspaces": [
 		"cli",

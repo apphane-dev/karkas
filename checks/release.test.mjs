@@ -32,6 +32,8 @@ test('a skill change needs its own release decision and the release PR stages th
 	for (const dir of ['cli', 'skills', 'site', '.changeset']) mkdirSync(file(dir))
 	for (const path of [
 		'.changeset/config.json',
+		'.config/mise/conf.d/_config.toml',
+		'.config/mise/conf.d/tasks-build.toml',
 		'cli/check-changeset.mjs',
 		'pnpm-workspace.yaml',
 		'package.json',
@@ -59,7 +61,7 @@ test('a skill change needs its own release decision and the release PR stages th
 	)
 	const merged = commit()
 	assert.equal(check().status, 0)
-	run('nub', 'run', 'version-packages')
+	run('mise', 'run', '--no-deps', '--skip-tools', 'release:version')
 	run(
 		'nub',
 		'exec',
