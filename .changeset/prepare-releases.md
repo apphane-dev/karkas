@@ -1,4 +1,5 @@
 ---
+"create-karkas": patch
 ---
 
-Include the setup advice in 0.2.0. No separate version is needed.
+`onboard-project` recommends Changesets and staged npm publishing for packages without a release process.
