@@ -32,7 +32,7 @@ test('the preview installs the same revision that created the project', () => {
 	})
 })
 
-test('--local-mise keeps the launcher private and bootstraps without a working zstd', () => {
+test('--local-mise isolates project tasks and requests gzip when a zstd shim is present', () => {
 	const home = mkdtempSync(join(dist, 'local-home-'))
 	const cwd = mkdtempSync(join(home, 'karkas local-'))
 	const env = {

@@ -6,7 +6,10 @@ import devDependencies from './dependency.json' with { type: 'json' }
 
 function create(directory, localMise) {
 	mkdirSync(directory, { recursive: true })
-	if (readdirSync(directory).length) throw new Error(`Directory is not empty: ${directory}`)
+	if (readdirSync(directory).length)
+		throw new Error(
+			`Directory is not empty: ${directory}. Check the files and retry in an empty directory.`,
+		)
 
 	const project = new URL('./skills/onboard-project/references/project/', import.meta.url)
 	for (const path of ['AGENTS.md', 'CLAUDE.md', 'specs']) {

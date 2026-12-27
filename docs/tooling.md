@@ -212,7 +212,7 @@ configuration at the project root. It keeps tools, settings and caches under
 `.var/mise/`. Git ignores the launcher and its data. After `./bin/mise run clean`, the next run
 downloads the tools again.
 
-For interactive use, run `eval "$(./bin/mise activate zsh)"` in Zsh,
+For an interactive shell on Linux, run `eval "$(./bin/mise activate zsh)"` in Zsh,
 `eval "$(./bin/mise activate bash)"` in Bash or `./bin/mise activate fish | source` in Fish.
 Use `mr backlog` to check the setup. Run `mise deactivate` to end the session.
 
