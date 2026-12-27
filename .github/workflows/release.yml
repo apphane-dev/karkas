@@ -1,0 +1,54 @@
+name: Release create-karkas
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version in cli/manifest.json to publish as latest
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-create-karkas
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/test.yml
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout the tested commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          min_version: 2026.12.17
+          install_args: node
+          experimental: true
+          monorepo: false
+
+      - name: Check the release version and publish
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          archive="$(node cli/pack.mjs --release)"
+          actual="$(tar -xOf "$archive" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0)).version")"
+          if [ "$actual" != "$EXPECTED_VERSION" ]; then
+            echo "The archive contains create-karkas@$actual. Check the requested version." >&2
+            exit 1
+          fi
+          npm publish "$archive" --access public --tag latest --provenance

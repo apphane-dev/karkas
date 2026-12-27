@@ -73,14 +73,17 @@ not promise that every step works there.
 - **Application templates.** An agent sets up the app until a demo app
   [proves a template](backlog/command-creates-an-app-from-a-template.md).
 
-## Project initializer preview
+## Project initializer
 
-A person runs the preview command in an empty directory or supplies a destination path.
+A person runs the initializer in an empty directory or supplies a destination path.
 The initializer creates missing directories and refuses a nonempty destination, including
 one with only hidden files. It writes the agent rules, spec map, backlog guide, ignore rules,
 package manifest and mise configuration. The person reviews the configuration before running it.
 
 The project has one development dependency for the commands and process skills.
+A release pins the exact registry version. A preview pins the commit URL. A local build
+uses its own archive. A maintainer starts [publication](../docs/tooling.md#release-create-karkas)
+manually from `main`.
 Before `mise run` or `mise exec`, mise runs Nub when dependencies change and syncs the skill links.
 `mise run backlog` lists tasks.
 `mise run check:specs` checks the documents and the backlog.

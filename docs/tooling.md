@@ -221,3 +221,28 @@ Use `mr backlog` to check the setup. Run `mise deactivate` to end the session.
 The generated project pins the preview URL to the pull request head. Commit `nub.lock`
 to share that version of the commands and skills. To customize a command, edit its task in
 the project's `.config/mise/config.toml`.
+
+## Release create-karkas
+
+Set the release version in [cli/manifest.json](../cli/manifest.json) in a pull request.
+The initializer pins that exact version in each new project. Build and inspect the archive locally.
+
+```bash
+archive="$(mise run build:release)"
+tar -xOf "$archive" package/package.json
+tar -xOf "$archive" package/dependency.json
+```
+
+Before the first release, check the trusted publisher for `create-karkas` in npm.
+It must allow the repository `apphane-dev/karkas` and workflow filename `release.yml`.
+The publish job uses OIDC and needs no npm token.
+
+After merge, open [Release create-karkas](../.github/workflows/release.yml) in Actions.
+Choose **Run workflow** on `main`. Enter the version from the manifest without a leading `v`.
+The workflow runs the test suite. It compares the version in the archive with your input
+before publishing the package with provenance and the `latest` tag.
+Each version can be published only once.
+
+Check `npm view create-karkas version` after publication. In an empty parent directory,
+run `npm create karkas@latest my-project`. Check the generated dependency and follow the
+[package instructions](../cli/README.md) to initialize the project.

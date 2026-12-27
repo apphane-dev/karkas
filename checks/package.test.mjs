@@ -15,12 +15,24 @@ import { join } from 'node:path'
 import test from 'node:test'
 
 const dist = mkdtempSync(join(tmpdir(), 'karkas-dist-'))
-const pack = (sha) =>
-	execFileSync(process.execPath, ['cli/pack.mjs', dist], {
+const pack = (sha, ...flags) =>
+	execFileSync(process.execPath, ['cli/pack.mjs', ...flags, dist], {
 		env: { ...process.env, KARKAS_PREVIEW_SHA: sha },
 		encoding: 'utf8',
 	}).trim()
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
+
+test('the release pins the generated project to the published package version', () => {
+	const archive = pack('', '--release')
+	const manifest = JSON.parse(execFileSync('tar', ['-xOf', archive, 'package/package.json']))
+	assert.equal(manifest.name, 'create-karkas')
+	assert.match(manifest.version, /^\d+\.\d+\.\d+$/)
+	const cwd = mkdtempSync(join(tmpdir(), 'karkas-release-'))
+	execFileSync('npx', ['--yes', '--package', archive, 'create-karkas', '.'], { cwd })
+	assert.deepEqual(read(join(cwd, 'package.json')).devDependencies, {
+		'create-karkas': manifest.version,
+	})
+})
 
 test('the preview installs the same revision that created the project', () => {
 	pack('1234567890abcdef1234567890abcdef12345678')
