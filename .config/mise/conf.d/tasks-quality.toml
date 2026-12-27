@@ -25,14 +25,25 @@ run = [
 ]
 
 [tasks.lint]
-description = "Lint all monorepo projects"
+description = "Lint workflows and code"
+run = [
+	'arbitre{% if env.GITHUB_ACTIONS == "true" %} --format github{% endif %}',
+	{ task = "lint:code" },
+]
+
+[tasks."lint:fix"]
+description = "Apply safe fixes to workflows and code"
+run = ["arbitre --fix", { task = "lint:code:fix" }]
+
+[tasks."lint:code"]
+description = "Lint scripts and site code"
 run = [
 	"nub exec vp lint -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts cli checks evals/*.mjs",
 	"mise run //site:lint",
 ]
 
-[tasks."lint:fix"]
-description = "Lint and fix all monorepo projects"
+[tasks."lint:code:fix"]
+description = "Lint and fix scripts and site code"
 run = [
 	"nub exec vp lint --fix -c {{ vars.project }}/.oxlintrc.json {{ vars.project }}/.config/scripts cli checks evals/*.mjs",
 	"mise run //site:lint:fix",

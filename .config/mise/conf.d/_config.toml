@@ -5,6 +5,8 @@ min_version = "2026.12.17"
 node = "lts"
 vp = "latest"
 hk = "latest"
+arbitre = "latest"
+shellcheck = "latest"
 
 [task_config]
 dir = "{{ config_root }}"

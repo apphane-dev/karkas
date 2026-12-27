@@ -7,8 +7,8 @@ local format = new Step {
 }
 
 local lint = new Step {
-  check = "mise run lint"
-  fix = "mise run lint:fix"
+  check = "mise run lint:code"
+  fix = "mise run lint:code:fix"
 }
 
 local hygieneSteps = new Mapping<String, Step> {
@@ -23,6 +23,7 @@ local fastSteps = new Mapping<String, Step> {
   ...hygieneSteps
   ["format"] = format
   ["lint"] = lint
+  ["arbitre"] = Builtins.arbitre
 }
 
 local skills = new Step {
