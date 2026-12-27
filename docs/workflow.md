@@ -52,7 +52,7 @@ differently and can tell which case it is in.
 
 | Decision | Owner |
 | --- | --- |
-| Permissions, routing and overrides | Project AGENTS.md |
+| Permissions, routing, overrides and [missing mise tasks](../skills/onboard-project/references/project/AGENTS.md#required-mise-tasks) | Project AGENTS.md |
 | One interaction, disposable variants | `design-change`, `experiment` respectively |
 | Entry format, when to add an entry, unproven failures | Project backlog README and reader |
 | Splitting a request, closing a plan | `deliver-task` |

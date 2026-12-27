@@ -50,8 +50,8 @@ For a specialist brief, apply only the requested checks and say which area you c
    - Quote the text and propose the shorter or corrected version.
 9. **Documents.** Search the specs and docs for links to changed paths, including names before
    moves and deletions. If the reviewed range ends at `HEAD`, run `mise run linked-docs <base>`.
-   Flag a missing task. Use the target branch for a PR or the parent of the first
-   reviewed commit for a series. Check references the report can miss, such as multiline links.
+   Use the target branch for a PR or the parent of the first reviewed commit for a series.
+   Check references the report can miss, such as multiline links.
    Read the passages even in edited documents. Are they still true? Would a link avoid repetition?
 
 ## Tests and evidence

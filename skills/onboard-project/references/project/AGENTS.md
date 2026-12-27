@@ -48,6 +48,12 @@ mise installs the skills from the `[skills]` entries in `mise.toml` and links th
 `skills/<name>/SKILL.md`, add `[skills.<name>]` with `source = "path:skills/<name>"`, and run
 `mise install`.
 
+### Required mise tasks
+
+Skills assume the project defines the mise tasks they require. If a task is missing, confirm
+with `mise tasks`. Name the command and the step it prevents. During delivery, add the task
+and any script it needs, then run it. In a read-only review, flag the gap as a finding.
+
 ## Generated files
 
 What tools and agents produce and Git does not track goes to `.var/` in the project root: builds,

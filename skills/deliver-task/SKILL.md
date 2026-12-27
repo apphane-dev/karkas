@@ -60,8 +60,7 @@ that lacks a plausible cause.
    against the project's writing rules.
 5. If the change completes a backlog entry, remove its file in the same change. For the last part of a
    plan, run its combined scenario and remove the plan.
-6. If `mise tasks` lacks `linked-docs`, use `onboard-project` to add the task and its script.
-7. Run `mise run validate` and fix the failures that this change caused. For any other failure, show
+6. Run `mise run validate` and fix the failures that this change caused. For any other failure, show
    that the base fails too and report it. Never disable a rule, lower a threshold or skip a test to pass.
    When a check is wrong for this project, fix the check and say why in the pull request.
 
