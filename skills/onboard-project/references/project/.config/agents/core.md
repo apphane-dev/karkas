@@ -21,6 +21,13 @@ These rules take precedence over what a skill says.
 - `process-backlog` only when the user explicitly asks to run it by name
 - `review-change` for judging someone's change
 
+**Who decides.** The user decides open questions: those whose answers lead to different approaches. Ask
+early, all at once. Write each question so the user can decide without reading the chat. Put the
+goal, what you found, each option's result and cost, and your recommendation with its reason in
+the question field. Answer options name only the choices. Decide details yourself. When the user
+delegates choices, list them in the result. The user decides whether to merge, publish or delete
+stored data.
+
 **Worktrees.** Run project commands only on revisions the user trusts. In a trusted worktree
 without `.agents/skills`, run `mise install && mise deps` and read the skill there.
 

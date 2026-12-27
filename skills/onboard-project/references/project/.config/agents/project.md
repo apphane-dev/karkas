@@ -5,13 +5,6 @@
 `mise run validate` passes before a review.
 Before proposing a change, search `specs/decisions/` for the affected feature or tool and read matching records.
 
-**Who decides.** The user decides open questions: those whose answers lead to different approaches. Ask
-early, all at once. Write each question so the user can decide without reading the chat. Put the
-goal, what you found, each option's result and cost, and your recommendation with its reason in
-the question field. Answer options name only the choices. Decide details yourself. When the user
-delegates choices, list them in the result. The user decides whether to merge, publish or delete
-stored data.
-
 **Backward compatibility.** Decide it per change to saved data, shared links and API contracts.
 Never assume that you must preserve compatibility, break it or provide a migration. If neither the
 request nor a rule here settles it, ask the user before writing the affected code. Explain who or what each option affects. An isolated experiment with
