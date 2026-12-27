@@ -5,9 +5,12 @@ description: For contributors installing tools or changing checks and build task
 
 # Tooling
 
-Define and run project tasks with mise. Keep the commands and their order in the mise task.
-For people who prefer `npm run`, a script in `package.json` can call that task.
-For example, `npm run dev` at the root runs `mise run dev:site`.
+Define and run project tasks with mise. The mise configuration is the source of truth for
+which tasks exist and what they run. Use `mise tasks --all` to list tasks across the monorepo.
+
+The `scripts` in `package.json` are optional shortcuts for people who prefer `npm run`.
+They need not cover every task. For example, `npm run dev` at the root calls
+`mise run dev:site`, while `mise run backlog` has no npm shortcut.
 
 ## Source map
 
