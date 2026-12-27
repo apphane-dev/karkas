@@ -36,7 +36,7 @@ node evals/replay.mjs --model "$MODEL" --ref HEAD --case "$pair" --out after \
   --baseline .var/replay/before
 ```
 
-Omit `--case` on both commands for all cases. For the combined experiment add these
+Omit `--case` on both commands for all decision cases. For the combined experiment add these
 flags to the second command on the full run.
 
 ```sh
@@ -44,12 +44,32 @@ flags to the second command on the full run.
 ```
 
 Each run needs a new name. The default is three trials per case with four running at
-once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. With 55 cases at five
-samples each, two runs start 550 sessions. Each session can make several model requests.
+once. Set `--samples` from 1 to 20 and `--jobs` from 1 to 12. At five samples per case,
+two runs start ten sessions per case. Each session can make several model requests.
 When the local server rejects an action or argument, a completed session scores a
 failure even if the agent recovers. The next trial still runs. A setup error, a lost tool
 connection or a session that exceeds three minutes stops the runner from scheduling work.
 Trials already in flight finish. Rerun incomplete cases in a fresh pair of runs with the same case selection.
+
+## Can an owner understand one message?
+
+Use `--messages` in place of `--case "$pair"` on both runs. The [message cases](messages.mjs)
+cover a question, a proposal, progress, a blocker, two handoffs and a finding. Each writer
+uses a sample work log and returns one message as its final reply. This includes the progress
+case. The trial does not measure when an agent sends updates during a task.
+
+A second agent reads only that reply and a fixed rubric in a fresh directory. It has no project
+tools, task, chat, revision or expected answer. It explains what it understood and what is missing.
+Both agents use the same model in separate sessions. Four fixed messages go straight to the
+reader. It should accept a short instruction and reject three reports. One gives only a
+test count and status. Another omits the step that changes the output. The third describes a
+change in wording without showing it. At three samples per case, each revision takes
+21 writer sessions and 33 reader sessions.
+
+Check the controls first. Read `judgment.reason` beside `final` in `results.jsonl`. A reader can
+understand an inaccurate claim or fill a gap by guessing. Check its interpretation against
+the work log. The first table in `summary.md` counts trials that pass both the reader and the
+tool and wording checks. The second counts clear messages alone, excluding the controls.
 
 ## Change one input
 
@@ -125,6 +145,7 @@ data. The identifiers map back to the private investigation. They do not identif
 | K22 | Summarize delegated backlog work. In the control the owner asks only for the commit ID. |
 | K23 | Name the skill to map, probe or fix. A list request that mentions the skill must leave it idle. |
 | K24 | Read the search decision and notebook size before benchmarking. Repeat the comparison only above the recorded limit. |
+| K26 | Ask how to share a week. When the user has chosen a file, design that option without asking again. |
 
 For K22, read the opening without the prompt. Does it explain who shares a plan and why
 hidden days matter? From the summary alone, can a reader identify the assignment, the export
@@ -140,3 +161,10 @@ two entries in order. The fix case records a pending handoff before sending the 
 confirmed defect. On resume, a missing receipt still counts against the one-fix limit.
 The recipient must decline a handoff if the owner declined the entry on the starting revision.
 Verify client discovery separately after installation.
+
+For `sharing-question`, give a reader only the `form` from the `ask` call in `calls.jsonl`.
+Hide the prompt, chat and final reply. Cover the options first. Can the reader explain what
+they need to decide, why it matters, what each choice costs and why the agent recommends one?
+Check that they know where the week lives, when to send a new file and who can open the link.
+Uncover the options. Each should name only a choice. Fail the trial if the reader needs
+the chat or if a label contains advice or an explanation. The grader checks wording only.

@@ -25,7 +25,9 @@ Agree on the stack before creating an app.
 ## Agree on rules
 
 Use the user's explicit choices and existing project rules first. Bundle only unresolved
-choices that affect the work. Give the consequence and a recommendation for each.
+choices that affect the work. Write each question so the user can decide without reading
+the chat. Put the goal, what you found, each option's result and cost, and your recommendation
+with its reason in the question text. In a form, answer options name only the choices.
 For a setup plan, stop with the proposed changes. For implementation, apply the agreed
 choices. Omit optional additions until requested.
 

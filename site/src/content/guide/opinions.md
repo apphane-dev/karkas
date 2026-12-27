@@ -12,7 +12,7 @@ summary: Karkas gives agents defaults for design, delivery and review. Your repo
 - **Let the request drive, not the spec.** This is [not spec-driven development](/docs/specs/#this-is-not-spec-driven-development). Ask for the change you want. No spec or backlog entry has to exist first. The agent updates the spec in the same pull request as the code.
 - **Work in T3 Code.** Karkas is built for it and may depend on its threads, worktrees and reviews. In another tool some steps may not work.
 - **Start each task in a fresh thread and worktree.** Ask for parallel tasks when you need them.
-- **You decide what changes the result.** The agent explains the consequences and recommends an option. It handles routine details and lists the choices you delegated.
+- **You decide what changes the result.** You can answer each question without reading the chat. The question explains the goal, what the agent found, what each option gives you and what it costs. The agent says which option it recommends and why. The buttons name only the choices. The agent handles routine details and lists the choices you delegated.
 - **Compatibility needs a decision.** For saved data, shared links and APIs, the agent follows the project rule. If the choice affects the code and the rule leaves it open, the agent asks you first.
 - **Experiments stay separate.** The agent compares alternatives on the same sample data. You choose a result before the agent changes the product contract.
 
@@ -42,6 +42,7 @@ The [stack](/docs/stack/) determines which rules apply.
 
 These rules apply to every stack. They live in the Writing section of `AGENTS.md`.
 
+- **Each message stands on its own.** You can return after a week and see what the work is for. In an update the agent explains what it learned and what comes next. In the final reply it shows how to check the result. If you asked for a change to the wording, you can read an example right there.
 - **No comment by default.** The agent comments only on a fact a reader needs and cannot infer from the code, its history, an error message or a document.
 - **Prose states checked facts.** The agent starts with what the reader needs, cites sources for numbers and marks assumptions. It cuts generic praise and repetitive summaries.
 - **Each text has a reader.** UI copy tells people what they can do or what happened. Contributor documents name files and commands. The agent writes each version for its readers.

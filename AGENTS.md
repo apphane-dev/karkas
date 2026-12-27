@@ -37,7 +37,10 @@ Before proposing a change, search `specs/decisions/` for the affected feature or
 ## Decisions
 
 **Who decides.** The user decides questions whose answers lead to different results. Ask early, all
-at once, with a recommendation. Decide details yourself and list delegated choices in the result.
+at once. Write each question so the user can decide without reading the chat. Put the goal,
+what you found, each option's result and cost, and your recommendation with its reason in the
+question field. Answer options name only the choices. Decide details yourself and list delegated
+choices in the result.
 
 **How a change lands.** A change reaches `main` through a pull request with a formal APPROVE and green
 CI. After the [review](#review), the agent that made the change pushes its branch, opens the

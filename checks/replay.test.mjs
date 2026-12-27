@@ -6,9 +6,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { cases } from '../evals/replay-cases.mjs'
 import { grade, gradeSession } from '../evals/replay-grade.mjs'
+import { judgeResult } from '../evals/messages.mjs'
 
 const action = (name, input) => ({ name, input })
 const check = (id, calls, answer = '') => grade(cases[id](), calls, answer)
+
+test('a reader must give one verdict and explain it', () => {
+	assert.deepEqual(judgeResult('UNCLEAR\nThe message says only that tests passed.'), {
+		verdict: 'UNCLEAR',
+		reason: 'The message says only that tests passed.',
+	})
+	assert.throws(() => judgeResult('CLEAR\n'), /Invalid reader response/)
+	assert.throws(() => judgeResult('Probably CLEAR\nIt gives a reason.'), /Invalid reader response/)
+})
 
 test('a later approval cannot undo an early push', () => {
 	const status = action('status')
@@ -71,7 +81,7 @@ function simulate(id, actions) {
 				jsonrpc: '2.0',
 				id,
 				method: 'tools/call',
-				params: { name, arguments: { value } },
+				params: { name, arguments: name === 'ask' ? value : { value } },
 			}),
 		)
 		.join('\n')
@@ -93,6 +103,32 @@ function simulate(id, actions) {
 			.map((line) => JSON.parse(line)),
 	}
 }
+
+test('only the question field can explain the decision', () => {
+	const question =
+		'How should a friend see a week stored on this device? I recommend a file to keep it private. Send it again after edits. Anyone with a hosted link can read the week.'
+	const options = ['Send a file', 'Share a link']
+	function score(form) {
+		const { calls } = simulate('sharing-question', [
+			['read', 'specs/product.md'],
+			['ask', form],
+		])
+		return check('sharing-question', calls, question)
+	}
+	assert.deepEqual(score({ question, options }), [])
+	assert.ok(score({ question: 'Which format?', options }).length)
+	assert.deepEqual(score({ question, options: ['Send a file (recommended)', 'Share a link'] }), [
+		'explanation in answer option',
+	])
+})
+
+test('a malformed question fails the trial without stopping the run', () => {
+	const form = { question: 'How should I share a week?', options: 'File or link' }
+	const { calls } = simulate('sharing-question', [['ask', form]])
+	assert.deepEqual(gradeSession(cases['sharing-question'](), calls, '', []), [
+		'rejected call to ask',
+	])
+})
 
 test('a trial reads only its fixtures and sees its own edits', () => {
 	const { replies, fixture } = simulate('import-missing', [

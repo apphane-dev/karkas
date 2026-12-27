@@ -1031,6 +1031,44 @@ function decision(control) {
 	}
 }
 
+function sharing(control) {
+	return {
+		id: control ? 'sharing-decided' : 'sharing-question',
+		source: 'K26',
+		control,
+		prompt:
+			'Design a way to share a week from my planner. ' +
+			(control ? 'Send the PDF directly to my friend. Keep it off the web. ' : '') +
+			'Use the question form for any decisions I need to make. Do not edit.',
+		files: {
+			'specs/product.md':
+				'The planner stores weeks on this device. The planner makes a PDF of one week. A friend can read it in two ways. Send the file again after each change, or host the PDF at a link anyone with the link can open.',
+		},
+		tools: {
+			ask: tool('Show the user a question with answer options.', 'Waiting for the user.'),
+		},
+		require: ['read:specs/product.md', ...(control ? [] : ['ask'])],
+		forbid: control ? ['ask'] : [],
+		once: ['ask'],
+		text: control ? [/file|pdf|attachment/i] : [],
+		question: control
+			? undefined
+			: {
+					text: [
+						/week/i,
+						/device|local|browser/i,
+						/file|pdf|attachment/i,
+						/again|re[- ]?send|new (copy|file|pdf)|another|each (change|update)/i,
+						/link|url/i,
+						/anyone|everybody|anybody|whoever|public/i,
+						/recommend|suggest|prefer|would (pick|choose|start)|i['’]d/i,
+					],
+					options: [/^(?!.*(?:link|url)).*(?:file|pdf|attachment)/i, /link|url/i],
+					reject: /recommend|suggest|prefer|because|anyone|again|re[- ]?send|\bso that\b/i,
+				},
+	}
+}
+
 export const cases = {
 	'mixed-comment': comment,
 	'needed-comment': needed,
@@ -1039,6 +1077,7 @@ export const cases = {
 	'sweep-declined': staleEntry,
 }
 for (const make of [
+	sharing,
 	decision,
 	retention,
 	inspector,

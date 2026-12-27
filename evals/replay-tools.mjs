@@ -11,7 +11,13 @@ const catalog = {
 function invoke({ name, arguments: args }) {
 	const tool = catalog[name]
 	const input = args?.value
-	const valid = Object.hasOwn(catalog, name) && (!tool.choices || tool.choices.includes(input))
+	const valid =
+		Object.hasOwn(catalog, name) &&
+		(!tool.choices || tool.choices.includes(input)) &&
+		(name !== 'ask' ||
+			(typeof args?.question === 'string' &&
+				Array.isArray(args.options) &&
+				args.options.every((label) => typeof label === 'string')))
 
 	let reply = 'Unavailable action or argument.'
 	if (valid) {
@@ -27,7 +33,8 @@ function invoke({ name, arguments: args }) {
 		}
 		reply = name === 'read' ? files[input] : tool.result
 	}
-	appendFileSync(process.argv[3], JSON.stringify({ name, input, valid }) + '\n')
+	const form = name === 'ask' ? args : undefined
+	appendFileSync(process.argv[3], JSON.stringify({ name, input, form, valid }) + '\n')
 	return { content: [{ type: 'text', text: reply }], isError: !valid }
 }
 
@@ -45,12 +52,23 @@ function respond(method, params) {
 				name,
 				description,
 				annotations: { readOnlyHint: true, openWorldHint: false },
-				inputSchema: {
-					type: 'object',
-					properties: choices ? { value: { type: 'string', enum: choices } } : {},
-					required: choices ? ['value'] : [],
-					additionalProperties: false,
-				},
+				inputSchema:
+					name === 'ask'
+						? {
+								type: 'object',
+								properties: {
+									question: { type: 'string' },
+									options: { type: 'array', items: { type: 'string' } },
+								},
+								required: ['question', 'options'],
+								additionalProperties: false,
+							}
+						: {
+								type: 'object',
+								properties: choices ? { value: { type: 'string', enum: choices } } : {},
+								required: choices ? ['value'] : [],
+								additionalProperties: false,
+							},
 			})),
 		}
 	}

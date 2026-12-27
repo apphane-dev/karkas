@@ -86,12 +86,15 @@ forces the defect shows that it is possible, not that anyone gets there.
 
 ## 5. Hand it over
 
-Write the final reply for someone who missed the assignment. For delegated, scheduled or
-backlog work, open with the user's goal, why it matters and the source of the task.
-Answer each question in the summary itself. Separate changes from investigations.
-For a change, explain the choice, reason and effect. Point to the decision to review and its
-commit or file, even for local work. For a probe, give the result, its limits and what would
-settle any open question. Check that each example matches the behaviour you verified.
+Write for someone who missed the request and the chat. Open with the user's goal and why it
+matters. For delegated, scheduled or backlog work, name the source too. Answer each question
+in the reply itself. Use links for details. Respect a request for just one fact.
+
+For each change, explain the choice, reason and effect. Show how to try it and what to expect.
+If the user needs to judge wording or behaviour, include a verified example in the reply.
+Point to the decision to review and its commit or file, even for local work.
+Report investigations separately. Give the question, evidence, conclusion, limits and
+what would settle any open question.
 
 Update the branch from main. If that changed code, repeat the affected checks and the review.
 
