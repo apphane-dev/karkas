@@ -46,9 +46,9 @@ Give the file a title and four sections in the language of the specs.
 - **Alternatives.** Which other options did we consider? What ruled each one out?
 - **When to reconsider.** What observable change would justify another look?
 
-Before repeating a comparison, check those conditions. If the reasons still hold, use the decision.
-A new user request can change it. Update the same file with the change, keep its links valid and
-let Git track the history.
+If the user asks to reconsider a choice, compare the options again. Otherwise, check the conditions
+before repeating a comparison. Reuse the decision while its reasons hold unless the user asks for
+a change. If the choice changes, update the same file, keep its links valid and let Git track the history.
 
 ## Glossary
 

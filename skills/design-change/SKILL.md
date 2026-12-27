@@ -24,7 +24,8 @@ Use the [design questions](references/questions.md) for product, interface and c
 Identify the user, states, owners and compatibility decision before implementation.
 
 Read relevant records in `specs/decisions/` before proposing alternatives. Reuse the choice
-unless its assumptions change, a condition for reconsideration holds or the user asks for a change.
+unless its assumptions change, a condition for reconsideration holds or the user asks to
+reconsider or change the choice.
 
 Specs describe earlier choices and tell you what else to update. When the request differs from one,
 follow the request, update the spec in the same change and say which choice it replaces. You can
@@ -57,5 +58,5 @@ Change `specs/product.md` when a rule, a scenario or a term changes, and
 Save a reason if it could affect a future choice and a reader cannot infer it from the project.
 Keep a short reason next to the rule. Use `specs/decisions/<slug>.md` if reversing the choice is costly
 or explaining it requires comparing alternatives and their evidence.
-Use four sections for context, the decision and its reasons, alternatives and when to reconsider.
+Name the file for the question. Follow the decision record format in the project's `specs/README.md`.
 Update the same record if the choice changes.
