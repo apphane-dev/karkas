@@ -60,9 +60,11 @@ case. The trial does not measure when an agent sends updates during a task.
 
 A second agent reads only that reply and a fixed rubric in a fresh directory. It has no project
 tools, task, chat, revision or expected answer. It explains what it understood and what is missing.
-Both agents use the same model in separate sessions. Two fixed messages go straight to the
-reader. It should accept a short instruction and reject a status with only a test count.
-At three samples per case, each revision takes 21 writer sessions and 27 reader sessions.
+Both agents use the same model in separate sessions. Four fixed messages go straight to the
+reader. It should accept a short instruction and reject three reports. One gives only a
+test count and status. Another omits the step that changes the output. The third describes a
+change in wording without showing it. At three samples per case, each revision takes
+21 writer sessions and 33 reader sessions.
 
 Check the controls first. Read `judgment.reason` beside `final` in `results.jsonl`. A reader can
 understand an inaccurate claim or fill a gap by guessing. Check its interpretation against

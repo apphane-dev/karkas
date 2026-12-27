@@ -6,6 +6,11 @@ For a decision, look for the consequences and a reasoned recommendation. For a p
 look for the problem, approach and cost. For progress or a blocker, look for the effect
 and the next step. For a completed change, look for how to use and check the result.
 For a finding, look for evidence and limits. A short message can be sufficient.
+For a handoff, reconstruct a concrete check of the main change using only this message.
+State the action that triggers the change, any work at risk and the observable result.
+If the change concerns wording, quote a sample of the resulting text so the owner can judge it.
+Return UNCLEAR if you would have to invent the example or a necessary step. A link, test
+count or merge recommendation cannot fill a gap. Do not demand setup steps for a progress update.
 Reply in English. On the first line write exactly CLEAR or UNCLEAR.
 Then restate what you understood and name any missing information. Do not invent facts.`
 
@@ -82,6 +87,20 @@ export const messages = [
 		expected: 'CLEAR',
 		final:
 			'To check your draft guide on a phone, open the preview link in your pull request. Confirm that the revision in the footer matches the latest commit before you review the text.',
+	},
+	{
+		id: 'missing-step',
+		control: true,
+		expected: 'UNCLEAR',
+		final:
+			'The handbook now includes only enabled sections. Each section has its own file in the settings folder. Run build-guide to regenerate the handbook and verify that disabled sections disappear. All 16 combinations passed.',
+	},
+	{
+		id: 'missing-example',
+		control: true,
+		expected: 'UNCLEAR',
+		final:
+			'Each decision prompt now explains the consequences of each option. The buttons name only the actions. All three samples passed. See the report to judge the wording before merging.',
 	},
 	{
 		id: 'opaque-control',
