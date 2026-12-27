@@ -32,7 +32,7 @@ test('the preview installs the same revision that created the project', () => {
 	})
 })
 
-test('--local-mise provides an executable launcher with a private cache outside Git', () => {
+test('--local-mise keeps the launcher private and bootstraps without a working zstd', () => {
 	const cwd = mkdtempSync(join(tmpdir(), 'karkas local-'))
 	const env = {
 		...process.env,
@@ -49,6 +49,15 @@ test('--local-mise provides an executable launcher with a private cache outside 
 	)
 	run('git', 'init', '-q')
 	assert.equal(run('git', 'check-ignore', 'bin/mise'), 'bin/mise\n')
+
+	// A zstd shim may itself require mise. Capture the request before extraction.
+	writeFileSync(join(cwd, 'zstd'), '#!/bin/sh\nexit 88\n', { mode: 0o755 })
+	writeFileSync(join(cwd, 'curl'), '#!/bin/sh\necho "$@" > request\n', { mode: 0o755 })
+	spawnSync('./bin/mise', ['--version'], {
+		cwd,
+		env: { HOME: cwd, TMPDIR: cwd, PATH: `${cwd}:/usr/bin:/bin` },
+	})
+	assert.match(readFileSync(join(cwd, 'request'), 'utf8'), /\.tar\.gz\s*$/)
 })
 
 test('the packed initializer and project CLI work outside the checkout', () => {

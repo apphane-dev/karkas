@@ -39,7 +39,9 @@ const launcher = execFileSync('mise', [
 	'--version',
 	'2026.12.19',
 ])
-writeFileSync(`${stage}/mise-launcher`, launcher)
+// A zstd shim can depend on the very mise installation we are bootstrapping.
+const script = launcher.toString().replace(/^#!.*$/m, '$&\n: "${MISE_INSTALL_EXT:=tar.gz}"')
+writeFileSync(`${stage}/mise-launcher`, script)
 writeFileSync(`${stage}/dependency.json`, JSON.stringify({ 'create-karkas': source }))
 
 // Node cannot strip types under node_modules.
