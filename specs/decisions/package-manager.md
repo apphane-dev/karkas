@@ -1,16 +1,33 @@
 # Keep Nub as the default package manager
 
+## Context
+
+The package manager sets the lockfile format and workspace layout for Karkas and its project
+template. CI must flag [unreviewed install scripts](../../docs/tooling.md#dependency-build-scripts).
+Installation time matters when it delays CI or an agent starting work in a new worktree.
+
+## Decision
+
 Use Nub in Karkas and recommend it for [new projects](../../skills/onboard-project/references/stack.md#choose-a-stack)
 unless the user chooses another manager. Keep Node for scripts and tests.
 
-## Why Nub
+Nub [fails the install](#install-script-review) when a dependency adds a script that needs review.
+Bun installed packages faster, but we saw no consistent gain in
+[full CI runs](#what-installation-speed-buys-us) or [worktree setup](#what-delays-worktree-preparation).
 
-Nub makes CI fail when a dependency introduces an install script that needs a
-[decision](../../docs/tooling.md#dependency-build-scripts). In a test registry, both Nub and Bun ran
-the allowed script and blocked the denied and unknown scripts. Bun counted two blocked scripts and
-returned success. With Bun we would need a separate check to require review.
+## Alternatives
 
-## What installation speed buys us
+We tested Bun as the package manager with Node still running scripts and tests.
+Bun would need a separate CI check to distinguish scripts we denied from those awaiting review.
+
+### Install script review
+
+In a test registry, both managers ran the allowed script and blocked the denied and unknown scripts.
+Nub named the unknown package and exited with code 1 (`ERR_NUB_IGNORED_BUILDS`).
+Bun reported two blocked scripts and exited with code 0. Its output pointed to
+`bun pm untrusted` for the package names.
+
+### What installation speed buys us
 
 On a two-vCPU Linux VM, Nub 0.11.5 and Bun 1.4.4 installed the same 253 package versions from
 Karkas at `49f1666`. Both used Node 26.15.1 for the checks. Each tool ran first in half the pairs.
@@ -24,7 +41,7 @@ Karkas at `49f1666`. Both used Node 26.15.1 for the checks. Each tool ran first 
 Each tool finished first in two of the four CI pairs. The cached install saved 0.352 seconds with Bun.
 Browser test times alone varied by about four seconds.
 
-## What delays worktree preparation
+### What delays worktree preparation
 
 On a Linux workstation with warm caches, we timed Git worktree creation and
 [`mise install && mise deps`](../../t3.json) until the last worktree was ready. Each cell gives
@@ -45,3 +62,13 @@ during `mise deps`.
 With the required tools already installed, Git and `mise deps` alone prepared eight worktrees
 in 13.5 and 8.3 seconds with Nub, and 9.6 and 7.0 seconds with Bun. This control covers only a
 machine with the required versions. It leaves open how to detect missing or changed tools.
+
+## When to reconsider
+
+Revisit the choice if any of these conditions holds.
+
+- Bun can fail CI on unreviewed scripts while accepting explicit denials without a separate check.
+- Repeated timings show that package installation is the slowest step in CI or worktree setup.
+  Measure `mise install` separately from package installation.
+- A change to the workspace layout, dependency graph or script policy makes the comparison
+  unrepresentative of Karkas.
