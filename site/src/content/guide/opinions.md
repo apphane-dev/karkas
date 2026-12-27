@@ -8,55 +8,55 @@ summary: Karkas gives agents defaults for design, delivery and review. Your repo
 
 ## How work starts
 
-- **Keep decisions in the repository.** The brief preserves the original request. Product specs own the rules and scenarios. Design owns screens, states and storage. Link to the document that owns each fact.
+- **Decisions stay in the repository.** The agent links to the original request in the brief, rules and scenarios in the product specs, and screens, states and storage in the design.
 - **Let the request drive, not the spec.** This is [not spec-driven development](/docs/specs/#this-is-not-spec-driven-development). Ask for the change you want. No spec or backlog entry has to exist first. The agent updates the spec in the same pull request as the code.
 - **Work in T3 Code.** Karkas is built for it and may depend on its threads, worktrees and reviews. In another tool some steps may not work.
-- **Start each task in a fresh thread and worktree.** T3 Code runs the work. Ask for parallel tasks when you need them.
-- **Ask about decisions that change the implementation.** Explain the consequences and recommend an option. Handle routine details independently. Report choices the user delegated.
-- **Decide compatibility explicitly.** For saved data, shared links and APIs, follow the project rule or the user's decision. If the choice affects the code and remains open, ask before implementing that part.
-- **Keep experiments disposable.** Compare alternatives with the same sample data. Agree on the result before changing the product contract.
+- **Start each task in a fresh thread and worktree.** Ask for parallel tasks when you need them.
+- **You decide what changes the result.** The agent explains the consequences and recommends an option. It handles routine details and lists the choices you delegated.
+- **Compatibility needs a decision.** For saved data, shared links and APIs, the agent follows the project rule. If the choice affects the code and the rule leaves it open, the agent asks you first.
+- **Experiments stay separate.** The agent compares alternatives on the same sample data. You choose a result before the agent changes the product contract.
 
-- **Finish what was asked.** A request for a change covers checks, review and, when permitted, the pull request and CI. The agent asks about open questions and continues work that does not depend on the answers. It stops earlier for a missing permission, or for a review or check that it cannot settle.
+- **The agent sees the work through.** A request for a change covers checks, review and, when permitted, the pull request and CI. The agent asks about open questions and continues work that does not depend on the answers. It stops earlier for a missing permission, or for a review or check that it cannot settle.
 
 ## What ships together
 
-- **Deliver one usable outcome per pull request.** For several PRs, record dependencies and a combined acceptance scenario. For backup and restore, check that the restored notes have the same dates, order and text.
-- **Keep specs and code in the same change.** If the work was waiting in the backlog, remove its entry too. Close a plan after its final acceptance check. Git preserves the history.
-- **Keep generated files in `.var/`.** Builds, reports, screenshots and caches go to one folder that Git ignores and anyone may delete. Whoever adds a tool points its output there in the same change. [The rule](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/AGENTS.md#generated-files) names the exceptions, such as `node_modules`.
-- **Design failure and recovery before coding.** Specify the empty, loading and failed states. Keep controls steady as data arrives. Give people an undo action or ask before an action loses data.
-- **Make every action work on a phone and with a keyboard.** Use native controls where possible. Check browser support and fallbacks. Choose the component library for the interaction.
+- **One usable outcome per pull request.** For several PRs, the agent records dependencies and a combined acceptance scenario. For backup and restore, it checks that the restored notes have the same dates, order and text.
+- **Specs change with the code.** The agent removes the backlog entry when it delivers the work and closes the plan after the final acceptance check. Git keeps the history.
+- **Generated files go in `.var/`.** Builds, reports, screenshots and caches go to one folder that Git ignores and anyone may delete. Whoever adds a tool points its output there in the same change. [The rule](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/AGENTS.md#generated-files) names the exceptions, such as `node_modules`.
+- **Recovery is part of the design.** Before coding, the agent describes what people see with no data, during loading and on failure. Controls stay in place as data arrives. People can undo a destructive action or must confirm it first.
+- **Every action works on a phone and with a keyboard.** The agent checks browser support and fallback options. It prefers native controls and picks a component library to suit the interaction.
 
-## How we write application code
+## How agents write application code
 
 The [stack](/docs/stack/) determines which rules apply.
 
-- **Static sites deliver readable HTML.** Build content and navigation for each locale. Check the main path with scripts off. Add client code only where an interaction needs it.
-- **Start in the page.** In Reatom apps, the page owns route state, forms and filters. Move a block to a widget when several pages use it. Entities own domain rules and data. Shared code stays independent of the domain.
-- **Derive state once.** Use a computed value for a derived fact and a named action for an intent. An effect needs a trigger, an owner and a cleanup point. Keep reactive objects stable across renders.
-- **Give views a narrow job.** React renders the Reatom model. Native JSX binds it to DOM nodes. Keep focus and node identity during edits. For SSR, give each request its own frame and send only public state to the browser.
-- **Validate data where it enters the system.** Parse files, URLs and responses once. Use types that exclude invalid combinations. Exercise REST fixtures through the real client. Enforce access rules on the server.
-- **Check [Reatom Reusables](/docs/stack/#reatom-reusables) before writing a helper.** Read the source and tests for a matching pattern. Check the installed core version and cleanup requirements. Adopt only the code your scenario needs.
-- **Justify new abstractions.** Name the requirement and check the existing code and library API before adding a helper, dependency or option.
+- **Static sites deliver readable HTML.** The agent builds content and navigation for each language, checks the main path with scripts off and adds client code only for interactions that need it.
+- **Pages own local state.** In Reatom apps, routes, forms and filters belong to the page. The agent extracts a widget when several pages use it. Entities own domain rules and data. Shared code stays independent of the domain.
+- **Each derived value has one definition.** The agent uses a computed value for a derived fact and a named action for an intent. Reactive objects survive renders. Each effect has a trigger, an owner and a cleanup point.
+- **Views display the model.** React renders the Reatom model. Native JSX binds it to DOM nodes. The agent checks that edits preserve focus and node identity. For SSR, each request gets a separate frame and only public state reaches the browser.
+- **Validation happens at entry.** The agent parses files, URLs and responses once, uses types that exclude invalid combinations and tests REST fixtures through the real client. The server enforces access rules.
+- **Existing helpers come first.** Before writing a helper, the agent checks [Reatom Reusables](/docs/stack/#reatom-reusables), reads the source and tests, and checks the core version and cleanup requirements. It takes only what the scenario needs.
+- **New abstractions need a reason.** Before adding a helper, dependency or option, the agent names the requirement and checks the project code and library API.
 
 ## How we write
 
 These rules apply to every stack. They live in the Writing section of `AGENTS.md`.
 
-- **No comment by default.** Write one only for a fact that a reader needs and cannot work out from the code, its history, an error message or a document. A needless comment does more harm than a missing one.
-- **Prose states checked facts.** Start with what the reader needs. Give a number its source and mark an assumption. Cut praise that would fit any product and closing summaries that repeat the text.
-- **Each text has a reader.** UI copy tells people what they can do or what happened. Contributor documents name files and commands. Write each language directly.
-- **One word has one meaning.** The project owns a [glossary](/docs/specs/#keep-a-glossary) with definitions, preferred translations and synonyms to avoid. Specs, UI copy and code use its terms.
+- **No comment by default.** The agent comments only on a fact a reader needs and cannot infer from the code, its history, an error message or a document.
+- **Prose states checked facts.** The agent starts with what the reader needs, cites sources for numbers and marks assumptions. It cuts generic praise and repetitive summaries.
+- **Each text has a reader.** UI copy tells people what they can do or what happened. Contributor documents name files and commands. The agent writes each version for its readers.
+- **One word has one meaning.** The project owns a [glossary](/docs/specs/#how-the-agent-maintains-the-glossary) with definitions, preferred translations and synonyms to avoid. Specs, UI copy and code use its terms.
 
 A command checks the structure of the glossary. A reviewer judges the writing. See [who checks what](/docs/verification/#writing-rules).
 
 ## What reviewers block
 
-- **Reproduce the defect.** Record the input, expected result and actual result. Repeat the same steps after the fix. Diagnose a broken selector or failed setup separately.
-- **Every assertion must catch a current regression.** Verify a requested deletion once. An assertion that only proves a retired export is gone blocks approval by default. For a privacy rule, give the export a private record and check the exact public result.
-- **Check the transition.** Locate the item before deleting it. Check which items remain and what undo restores. Wait for a visible result.
-- **Follow the behaviour beyond the diff.** If drag and drop preserves order on undo, try the keyboard path too. A reachable blocker keeps its severity in unchanged code.
-- **Use an independent reviewer when permitted.** Give each finding a location and a consequence. Recheck open findings on the current revision. Report gaps in review and evidence. The user controls publication and merging.
+- **A fix needs a reproduction.** The agent records the input, expected and actual results, then repeats the steps after the fix. It diagnoses broken selectors and setup failures separately.
+- **Each assertion protects a current requirement.** The agent verifies a requested deletion once. A permanent check for a removed export alone blocks approval by default. For privacy, the agent tests the exact public result with a record that contains private data.
+- **Transitions matter.** A deletion test finds the item first, waits for a visible change and checks what remains and what undo restores.
+- **Review extends beyond the diff.** If undo restores order after a drag, the reviewer checks the keyboard path too. A reachable blocker keeps its severity in unchanged code.
+- **Review is independent.** When permitted, the agent asks another agent for review. The reviewer names the location and consequence of each issue, rechecks open findings on the current revision and reports gaps. You control publication and merging.
 
 ## Set your own rules
 
-Put engineering boundaries in [AGENTS.md](/docs/rules/), with links to your task reader, specs, checks and review policy. Change the corresponding task or configuration when you change a [CI check](/docs/verification/). Editing an instruction alone leaves the automated check in place.
+You set the engineering rules. The agent records them in [AGENTS.md](/docs/rules/) with links to the task reader, specs, checks and review policy. For a [CI check](/docs/verification/) to change, the agent also updates the task or configuration that runs it.
