@@ -1,0 +1,2 @@
+[vars]
+karkas_agents_frontend = "{{ config_root }}/.config/agents/frontend.md"
