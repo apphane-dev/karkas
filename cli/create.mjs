@@ -37,8 +37,7 @@ node_modules/
 `,
 		{ flag: 'wx' },
 	)
-	console.log(`In ${directory}, review .config/mise/config.toml and run:
-  mise trust
+	console.log(`In ${directory}, review .config/mise/config.toml. If you trust it, run:
   mise run init`)
 }
 

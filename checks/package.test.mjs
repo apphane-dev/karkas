@@ -41,7 +41,7 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 		MISE_DATA_DIR:
 			process.env.MISE_DATA_DIR ??
 			join(process.env.XDG_DATA_HOME ?? join(homedir(), '.local/share'), 'mise'),
-		MISE_TRUSTED_CONFIG_PATHS: cwd,
+		MISE_STATE_DIR: join(dist, 'state'),
 		MISE_CONFIG_DIR: join(dist, 'config'),
 	}
 	const run = (command, ...args) => execFileSync(command, args, { cwd, env, encoding: 'utf8' })
@@ -50,12 +50,12 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 		'create-karkas': `file:${archive}`,
 	})
 	assert.notEqual(pack(''), archive)
-	assert.match(run('mise', 'config', 'ls'), /\.config\/mise\/config\.toml/)
-	assert.match(run('mise', 'shell-alias', '--no-header'), /^mr +mise run --no-global$/m)
 	assert.equal(
 		run('mise', 'run', 'init'),
 		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',
 	)
+	assert.match(run('mise', 'config', 'ls'), /\.config\/mise\/config\.toml/)
+	assert.match(run('mise', 'shell-alias', '--no-header'), /^mr +mise run --no-global$/m)
 	mkdirSync(join(cwd, '.var/dist'), { recursive: true })
 	writeFileSync(join(cwd, '.var/dist/output'), 'build')
 	run('mise', 'run', 'clean')
