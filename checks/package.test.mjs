@@ -53,7 +53,7 @@ test('the packed initializer and project CLI work outside the checkout', () => {
 	assert.match(run('mise', 'config', 'ls'), /\.config\/mise\/config\.toml/)
 	assert.match(run('mise', 'shell-alias', '--no-header'), /^mr +mise run --no-global$/m)
 	assert.equal(
-		run('mise', 'run', 'validate'),
+		run('mise', 'run', 'init'),
 		'Checked 2 specs. Scenarios: 0. Glossary terms: 0.\nThe backlog is empty.\n',
 	)
 	mkdirSync(join(cwd, '.var/dist'), { recursive: true })

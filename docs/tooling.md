@@ -165,9 +165,9 @@ cd "$(mktemp -d)"
 npx --yes --package "$archive" create-karkas .
 ```
 
-Review `.config/mise/config.toml` before you trust it. Run `mise install` and then `mise run validate`.
-The first task runs `nub install` and links the skills. Run `mise deps` to prepare the project
-without running a task.
+Review `.config/mise/config.toml`. If you trust it, run `mise trust` and then `mise run init`.
+The first run installs missing tools, runs `nub install`, links the skills and checks the specs.
+`init` is an alias for `validate`. If you disabled automatic tool installation, run `mise install` first.
 
 With mise active in your shell, use `mr` to list project tasks or `mr validate` to run one.
 The alias runs `mise run --no-global`. Use `mise run` to include global tasks.

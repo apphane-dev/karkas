@@ -39,8 +39,7 @@ node_modules/
 	)
 	console.log(`In ${directory}, review .config/mise/config.toml and run:
   mise trust
-  mise install
-  mise run validate`)
+  mise run init`)
 }
 
 const [target = '.', ...extra] = process.argv.slice(2)
