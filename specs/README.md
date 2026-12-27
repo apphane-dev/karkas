@@ -15,6 +15,9 @@ in the same change. A request starts without a spec: see
 | [`backlog/`](backlog/README.md) | deferred work |
 | [`docs/`](../docs/README.md) | how this repository works, and our opinions on stacks |
 
-A plan goes in `changes/<slug>.md` and a costly decision in `decisions/<slug>.md`. Create either only
-when there is something to say. The [spec map we ship](../skills/onboard-project/references/project/specs/README.md)
-owns the format of documents, scenarios and the glossary. `mise run check:specs` checks it.
+A plan goes in `changes/<slug>.md`. See [how we record decisions](decisions/decision-records.md)
+for when to explain a rule in place and when to use the
+[decision format](../skills/onboard-project/references/project/specs/README.md#decision-records).
+Create either file only when there is something to say. The
+[spec map we ship](../skills/onboard-project/references/project/specs/README.md) owns the format of
+documents, scenarios and the glossary. `mise run check:specs` checks links and structure.

@@ -32,10 +32,23 @@ Plans and backlog entries are temporary. The agent removes them in the change th
 | `product.md` or `product/*.md` | Purpose, glossary, product rules, assumptions and scenarios |
 | `design.md`                    | Screens, states and stored data                             |
 | `changes/<slug>.md`            | Outcome, order and combined acceptance for several PRs      |
-| `decisions/<slug>.md`          | Hard-to-reverse choices and their reasons                   |
+| `decisions/<slug>.md`          | Choices that are costly to reverse or need a comparison     |
 | `backlog/<slug>.md`            | Work left for later, or a "no" with its reason              |
 
 Each Markdown document has one top-level title. The agent defines each scenario once, in a product heading with a positive number such as `## S1 Save a note`. It refers to the scenario by ID, formats literal examples as code and uses relative links to documents and headings.
+
+## How the agent records a decision
+
+The agent records a reason if it could affect a future choice and a reader cannot infer it from the project. A short explanation goes next to the rule.
+
+If a choice is costly to reverse or needs a comparison of alternatives and evidence, the agent writes a separate record in `specs/decisions/<slug>.md`. The filename identifies the question. In a notes app, the agent can refer to `specs/decisions/note-storage.md` as `dec:note-storage`. The record might read as follows.
+
+- **Context.** People write on trains and often lose their connection.
+- **Decision.** The app saves notes on the device so people can write offline.
+- **Alternatives.** Saving only on the server requires a connection. Syncing copies adds conflicts that people must resolve.
+- **When to reconsider.** People need to edit the same note on two devices.
+
+Before proposing another approach, the agent looks up the record and checks what changed. You can ask for a different choice at any time. The agent updates the same file and links to the evidence. Git keeps the history.
 
 ## How the agent maintains the glossary
 

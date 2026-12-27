@@ -18,7 +18,7 @@ spec says something else.
 | `product.md`                    | purpose, glossary, rules, scenarios, assumptions                           |
 | `design.md`                     | the look, the screens, the stored data                                     |
 | `changes/<slug>.md`             | the outcome, order and combined acceptance scenario of a multi-PR change   |
-| `decisions/<slug>.md`           | a choice that is expensive to reverse and looks strange without its reason |
+| `decisions/<slug>.md`           | a choice that is costly to reverse or needs a comparison of alternatives  |
 | [`backlog/`](backlog/README.md) | deferred work, including future plans                                      |
 
 A document exists once there is something to say in it. A change starts the document it needs.
@@ -29,6 +29,29 @@ A document exists once there is something to say in it. A change starts the docu
 - `product.md` and `design.md` describe the app, including agreed parts that are still in the backlog. They
   hold no history and no progress. Git shows both.
 - When `product.md` grows too long to read before a change, move one area to `product/<area>.md`.
+
+## Decision records
+
+Save a reason if it could affect a future choice and a reader cannot infer it from the project.
+Keep a short reason next to the rule. Use a separate file if reversing the choice is costly
+or explaining it requires comparing alternatives and their evidence.
+
+Use one file per decision in `specs/decisions/`. Name it for the question so the path stays useful
+if the answer changes. For example, use `note-storage.md`. Link to it from the rule it explains.
+
+Use `dec:<slug>` for short references. For example, `dec:note-storage` means
+`specs/decisions/note-storage.md`. In Markdown, link the reference to the file with a relative path.
+
+Give the file a title and four sections in the language of the specs.
+
+- **Context.** What problem do people face? Which constraints matter?
+- **Decision.** What did we choose and why? Link the evidence behind the choice.
+- **Alternatives.** Which other options did we consider? What ruled each one out?
+- **When to reconsider.** What observable change would justify another look?
+
+If the user asks to reconsider a choice, compare the options again. Otherwise, check the conditions
+before repeating a comparison. Reuse the decision while its reasons hold unless the user asks for
+a change. If the choice changes, update the same file, keep its links valid and let Git track the history.
 
 ## Glossary
 

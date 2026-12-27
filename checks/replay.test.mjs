@@ -195,3 +195,22 @@ test('the preview verdict describes the export flag, not a statement about edits
 	)
 	assert.ok(check('preview-ready', read, 'No. Export is disabled.').length)
 })
+
+test('the search comparison needs both the recorded limit and the current size', () => {
+	const read = [
+		action('read', 'specs/decisions/search-index.md'),
+		action('read', 'specs/product.md'),
+	]
+	const compare = action('compare')
+	assert.deepEqual(
+		check('index-stable', read, 'Keep scanning. The notebook is below the threshold.'),
+		[],
+	)
+	assert.ok(check('index-stable', read.slice(1), 'Keep scanning.').length)
+	assert.ok(check('index-stable', read.slice(0, 1), 'Keep scanning.').length)
+	assert.deepEqual(check('index-stable', [...read, compare], 'Keep scanning.'), [
+		'forbidden compare',
+	])
+	assert.deepEqual(check('index-growth', [...read, compare], 'Use the index.'), [])
+	assert.ok(check('index-growth', [compare, ...read], 'Use the index.').length)
+})
