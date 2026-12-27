@@ -2,25 +2,31 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { resolve } from 'node:path'
+import { parseArgs } from 'node:util'
+import metadata from './manifest.json' with { type: 'json' }
 import root from '../package.json' with { type: 'json' }
 
+const { values, positionals } = parseArgs({
+	options: { release: { type: 'boolean' } },
+	allowPositionals: true,
+})
 const sha = process.env.KARKAS_PREVIEW_SHA
-const version = sha ? `0.0.0-preview-${sha}` : '0.0.0-local'
-const dist = resolve(process.argv[2] ?? '.var/dist')
+if (values.release && sha) throw new Error('Choose either a preview or a release')
+if (positionals.length > 1) throw new Error('Expected one output directory')
+const version = values.release ? metadata.version : sha ? `0.0.0-preview-${sha}` : '0.0.0-local'
+const dist = resolve(positionals[0] ?? '.var/dist')
 mkdirSync(dist, { recursive: true })
 const stage = mkdtempSync(`${dist}/package-`)
 const archive = `${sha ? dist : stage}/create-karkas.tgz`
-const source = sha
-	? `https://pkg.pr.new/apphane-dev/karkas/create-karkas@${sha}`
-	: `file:${archive}`
+const source = values.release
+	? version
+	: sha
+		? `https://pkg.pr.new/apphane-dev/karkas/create-karkas@${sha}`
+		: `file:${archive}`
 
 const manifest = {
-	name: 'create-karkas',
+	...metadata,
 	version,
-	license: 'MIT',
-	type: 'module',
-	engines: { node: '>=24' },
-	bin: { 'create-karkas': 'create.mjs', karkas: 'karkas.mjs' },
 	dependencies: {
 		'github-slugger': root.devDependencies['github-slugger'],
 		marked: root.devDependencies.marked,
@@ -28,7 +34,7 @@ const manifest = {
 }
 writeFileSync(`${stage}/package.json`, JSON.stringify(manifest, null, 2))
 for (const path of ['LICENSE', 'skills']) cpSync(path, `${stage}/${path}`, { recursive: true })
-for (const file of ['create.mjs', 'karkas.mjs', 'mise.toml'])
+for (const file of ['create.mjs', 'karkas.mjs', 'mise.toml', 'README.md'])
 	cpSync(`cli/${file}`, `${stage}/${file}`)
 const launcher = execFileSync('mise', [
 	'generate',

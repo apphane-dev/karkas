@@ -1,0 +1,27 @@
+# create-karkas
+
+Create a project with agent instructions, six process skills and commands for checking specs and reading the backlog. The project starts without an application. Choose the stack with the `onboard-project` skill.
+
+Use Node.js 24 or later. Pick an empty directory. With mise 2026.12.17 or later installed, run
+
+```sh
+npm create karkas@latest my-project
+cd my-project
+```
+
+Review `.config/mise/config.toml`. If you trust it, run `mise run init`. This installs the project tools, installs the package with Nub, links the skills and checks the specs. Commit `nub.lock` with the project files.
+
+## Local mise
+
+On macOS or Linux with Bash and curl, you can keep mise and its tools in the project.
+
+```sh
+npm create karkas@latest my-project -- --local-mise
+cd my-project
+```
+
+Review `bin/mise` and `.config/mise/config.toml`. The launcher trusts the project directory. Run `./bin/mise run init` and `./bin/mise run backlog`. Git ignores the launcher and its data.
+
+## React starter
+
+Use `npm create karkas@0.1.0` for the React starter with a demo app.

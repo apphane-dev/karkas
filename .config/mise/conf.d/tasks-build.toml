@@ -9,3 +9,7 @@ run = [{ task = "build:package" }, { task = "build:site" }]
 [tasks."build:package"]
 description = "Pack the project initializer, CLI and skills"
 run = "node cli/pack.mjs"
+
+[tasks."build:release"]
+description = "Pack the npm release and print the archive path"
+run = "node cli/pack.mjs --release"
