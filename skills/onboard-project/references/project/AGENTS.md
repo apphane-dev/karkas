@@ -147,9 +147,13 @@ or just one fact.
 **Negations.** Say what to do. Use a negation for a real ban, and only one per condition. Write "Fix it
 only if the user asked", not "Do not fix it unless the user asked".
 
-**Readers.** UI copy tells people what they can do or what happened, and says nothing about the
-implementation. Contributor documents name files and commands. Write each language directly for
-its readers.
+**Readers.** Before writing or adapting a passage, identify its reader and who does each step.
+Give the reader instructions only for their own steps. Name who does the rest. For example,
+if a person decides and an agent records the decision, write "Choose a location. The agent
+records your choice." Quoted requests address their own recipient.
+
+UI copy tells people what they can do or what happened, and says nothing about the implementation.
+Contributor documents name files and commands. Write each language directly for its readers.
 
 **Glossary.** Use the terms and translations of the [glossary](specs/README.md#glossary) in specs,
 UI copy and names in code. Avoid the synonyms it lists. Add a new domain term in the change that
