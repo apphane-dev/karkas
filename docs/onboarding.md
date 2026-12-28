@@ -21,7 +21,7 @@ It becomes part of Git history, so remove private data first.
 
 ## Set the rules
 
-Ask the [onboarding skill](../skills/onboard-project/SKILL.md) to inspect the checkout.
+Ask the agent to inspect the checkout with [onboard-project](../skills/onboard-project/SKILL.md).
 For example, “Set up this project. Keep the current build. Add a PR template and a
 verification skill for saving and reopening a document.”
 
@@ -46,10 +46,11 @@ so in `AGENTS.md`.
 
 ## Select optional additions
 
-- Adapt the [PR template](../skills/onboard-project/references/pull-request-template.md)
-  to your forge and review process. Check existing templates first.
-- Add a local verification skill for real services, authentication or persistent data.
-  Register it with mise and link it from `AGENTS.md`. Use sample accounts and isolated storage.
+- If you want a [PR template](../skills/onboard-project/references/pull-request-template.md),
+  the agent checks existing templates and adapts the sections to your forge and review process.
+- Ask for a local verification skill for real services, authentication or persistent data.
+  The agent registers it with mise and links it from `AGENTS.md`. The skill uses sample accounts
+  and isolated storage.
 - Choose specialist reviews for the parts of the app that need them. A review request alone grants
   no permission to publish or merge.
 - By default, review repeats until approval, up to three rounds in a row. Each round is at least one
@@ -59,8 +60,12 @@ so in `AGENTS.md`.
 
 ## Verify the setup
 
-After you review the checkout, run its install, preparation and CI commands. Commit the package and mise
-lockfiles. For an existing app, compare the backlog with the original and try a read-only review
+Review the checkout before you let the agent run project commands. The agent runs the install,
+preparation and CI commands. It checks the backlog and reports changes to lockfiles.
+Check the report for failed or skipped checks. Make sure the setup commit includes any changes
+to the package and mise lockfiles.
+
+For an existing app, compare the backlog with the original and ask for a read-only review
 before you start a change. For a new app, ask for the first part of the brief that someone can use.
 
 The skill `onboard-project` [copies files into the project](../skills/onboard-project/references/installation.md)
@@ -73,5 +78,6 @@ compare them with the installed skill.
   packages `marked` and `github-slugger`, so the skill adds it only to a project with a `package.json`.
 
 The project supplies `dev`, `test:run` and `validate` for its stack. The carried `AGENTS.md`
-and `t3.json` call them by these names. Define the ones you use or change the names there.
-Put setup steps such as generated types and Git hooks in `[deps]`, where `mise deps` runs them.
+and `t3.json` call them by these names. The agent defines the tasks the project needs or adapts
+the names to existing tasks. In a new app, it puts setup steps such as generated types and Git hooks in
+`[deps]`, where `mise deps` runs them.
