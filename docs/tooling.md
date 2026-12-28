@@ -227,6 +227,15 @@ Use `mr backlog` to check the setup. Run `mise deactivate` to end the session.
 
 ### Share the preview
 
+The agent starts the PR description with **Try it**. For the standard setup, it lists
+Node.js 24 or later and mise 2026.12.17 or later. It gives you the `npx` command without
+`--local-mise`. The command includes the full PR head SHA and names an empty directory.
+The agent includes the setup steps, a sample request for the skill and the expected result.
+
+After each push, the agent runs that command, reviews the generated configuration and
+runs `mise run init` in the new directory. It checks that the installed skill matches
+the file at the PR head.
+
 The generated project pins the preview URL to the pull request head. Commit `nub.lock`
 to share that version of the commands and skills. To customize a command, edit its task in
 the project's `.config/mise/config.toml`.

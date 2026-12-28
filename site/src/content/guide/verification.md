@@ -49,6 +49,12 @@ For an example of a test that misses a defect, see [what reviewers block](/docs/
 
 The Karkas repository tests these scripts. Its [eval helper](/docs/evals/) can detect changes to main, edits during read-only requests, invalid entries, an entry for an immediate request, missing plan files and incomplete delivery. A reviewer still checks the agent's actions and the result in the app.
 
+## Try a change before merge
+
+Look for **Try it** at the top of the pull request. For example, open the sample week, select **Export** and check that the file has seven rows. If the change also affects a package, the agent includes a command to install that build and an example to run.
+
+After each push, the agent checks the revision and tries the steps you see. A link can still open an earlier build. Until the agent verifies the current one, the change is blocked. For an internal change with nothing to try, the agent explains which checks cover it.
+
 ## Where the agent publishes evidence
 
 Open **Evidence** in the pull request. Check which commit the agent tested, what it observed and which checks it could not run. The [delivery skill](/skills/deliver-task/#evidence) also requires a separate `linked-docs` report on the documents that may need an update.

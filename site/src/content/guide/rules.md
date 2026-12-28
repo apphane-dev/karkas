@@ -18,6 +18,22 @@ Say whether agents may push their own branches, open and update pull requests an
 
 Decide compatibility for each affected contract. For example, an importer might read a single date as a one-day range and write only ranges. The agent documents which versions can read and write, how to migrate and how to recover. If no rule settles a choice that affects the implementation, the agent must ask before it makes that change.
 
+## Choose who can try a change
+
+You decide which builds the agent may publish, who can open them, how much they may cost and when to remove them. The agent records your choices in `AGENTS.md`. It configures the project to build a preview for each affected product when a pull request opens and on each push.
+
+You can [try the change](/docs/verification/#try-a-change-before-merge) from the pull request with one link or command. If you already use Karkas, ask the agent to set up previews for the products you ship.
+
+| Product           | What you get in the pull request                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| Web app           | A link to the changed page with sample data. The agent isolates the backend if the change requires it. |
+| Component library | A link to the changed component in the story that shows the new behaviour.                             |
+| Package or CLI    | An install or run command for the exact commit and a sample input.                                     |
+| API               | A request you can run against a test endpoint and the expected response.                               |
+| Mobile app        | A link to install the test build and steps to reach the changed screen.                                |
+
+If the agent cannot automate a preview, it records the constraint and what would unblock setup in the backlog. You get a link to the entry and a tested local command when possible.
+
 ## Where agents look for rules
 
 The rules in `AGENTS.md` take precedence over a skill. The agent links to the source of each rule and records your exceptions. This example assumes a custom queue and a [local verification skill](/docs/addons/).
