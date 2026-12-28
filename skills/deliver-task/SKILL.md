@@ -64,6 +64,11 @@ that lacks a plausible cause.
    that the base fails too and report it. Never disable a rule, lower a threshold or skip a test to pass.
    When a check is wrong for this project, fix the check and say why in the pull request.
 
+For each product with an observable change, check that PR open and push events trigger
+automatic previews. Set up missing previews within the project's permissions. If blocked,
+add or update a backlog entry with the constraint and what would unblock setup. Link it in **Try it**.
+Test the simplest available path with sample data and give the steps to the reviewer.
+
 ## 4. Get it reviewed
 
 Commit the work. Run `mise run linked-docs <base>` against the target branch. Read the listed
@@ -98,6 +103,7 @@ what would settle any open question.
 
 Update the branch from main. If that changed code, repeat the affected checks and the review.
 
+Check what a push or pull request publishes. Get permission for any automatic publication.
 Push and open a pull request when the user's request or `AGENTS.md` allows it. That covers later pushes
 to the same pull request. Otherwise hand over the local branch. If `AGENTS.md` records no answer, ask
 whether agents may push, open pull requests and publish evidence there, and offer to record it.
@@ -107,6 +113,19 @@ where, what you could not check, and the backlog entries you added. For data cha
 affected version can read and write, whether migration is needed and how to recover if the change
 fails. Include or link the review list with fixes, deferrals and reasons for declining findings.
 Add the [evidence](#evidence).
+
+### Let the user try it
+
+Put **Try it** at the top of the description and include it in the handoff. For each observable
+change, give a direct link or one copyable command, access requirements, steps and expected
+result. For a local handoff
+or a project that forbids publication, give the local command and where to go after startup.
+For an internal change with nothing to try, explain why the checks suffice.
+
+On opening the PR and after each push, mark pending previews as such. Wait for each build.
+Check the served revision, installed package or local checkout against the current head.
+Follow the steps yourself and update **Try it** with the verified revision. A working URL can
+still serve an earlier build. Report a missing, stale or unverified required preview as blocked.
 
 ### Stay with the pull request
 
@@ -123,8 +142,8 @@ mechanism](#weigh-a-fix-that-adds-a-mechanism) here too.
 - After three follow-up pushes that still need another fix, stop and explain why.
 
 Then read the live pull request. It is ready when it is open, up to date with its base and mergeable,
-its required checks pass, an independent reviewer approved it and every review that the host requires is
-in. Do not wait for a person's review.
+its required checks pass, each required preview is verified, an independent reviewer approved it
+and every review that the host requires is in. Do not wait for a person's review.
 
 Stop there. Report the link, the head commit, any changes since the last reviewed commit and one
 state: ready, waiting for a named person, or blocked by a named problem.

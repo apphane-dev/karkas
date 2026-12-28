@@ -40,6 +40,11 @@ this paragraph with the user's answer, for example "Agents may push their own br
 update pull requests and publish evidence there." Until then, agents push nothing, finish at a
 reviewed local branch and ask in the handoff.
 
+**Previews.** Configure automatic previews on PR open and each push. Give one link or command
+per affected product. Record access, revision checks and expiry here. Publish only with the
+user's permission. If setup is blocked, record the constraint and what would unblock it in
+the backlog. Give a tested local command when possible.
+
 **Parallel work.** Start each new task in its own thread and worktree.
 Start additional tasks only when the user asks for parallel work.
 

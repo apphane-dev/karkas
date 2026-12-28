@@ -50,6 +50,24 @@ choices. Omit optional additions until requested.
 - For a custom stack, identify the real commands for each step. Point verification at
   the existing checks. Confirm the reader understands the project's task format.
 
+## Set up previews
+
+Check what the project builds when a PR opens and on each push. Reuse working previews.
+Confirm publication, access, cost and cleanup before enabling any new publication.
+Permission to push or attach evidence alone does not authorize publishing a build.
+
+Configure the project to build a preview for each affected product automatically on both
+events. Put it within one click or command from the PR. Link to the changed screen with
+sample data or give one package install or CLI command pinned to the commit. Expose the
+revision. Keep writes away from production, isolate incompatible backend changes and
+retire temporary resources as agreed.
+
+Record how to try each product and check its revision under "Previews" in `AGENTS.md`.
+If automatic setup is blocked, add or update a backlog entry for that product. Name the
+constraint and what would unblock setup. Test the simplest available local command.
+Save the command and what to open in `AGENTS.md`. Include both in the handoff with a
+link to the entry. If local access also fails, say why.
+
 ## Add the project files
 
 Use the [file and optional tool checklist](references/installation.md) for the agreed setup.
@@ -57,6 +75,8 @@ Copy missing files from `references/project/`. Never overwrite project files. Me
 adapt links to installed skills and verify every named command.
 
 ## Verify the setup
+
+Try the user's path on a known revision. Report any step that needs a live PR or missing access.
 
 Run the trusted project's install, preparation and CI commands. For preparation, use
 `mise run prepare` if the project has that task and `mise deps` otherwise. Install

@@ -1,5 +1,11 @@
 <!-- For authors drafting a pull request description. -->
 
+## Try it
+
+Link the changed screen or give the command for this build. Which commit does it run?
+What access and sample data do I need? What should I do and see?
+If there is nothing to try, explain why the checks suffice.
+
 ## Outcome
 
 What can a person do now? Link the backlog entry or spec if there is one. Note any choices made
