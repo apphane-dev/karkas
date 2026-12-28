@@ -5,7 +5,8 @@ description: For maintainers configuring project rules and checks during setup.
 
 # Set up a project
 
-Karkas requires mise 2026.12.9 or newer.
+Installing skills from the repository requires mise 2026.12.9 or newer.
+The [dependency guide](dependencies.md) separates what you need in advance from what setup provides.
 
 ## Choose a starting point
 

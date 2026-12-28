@@ -36,7 +36,9 @@ decision (1)
 
 ## Getting started
 
-You need Git, an agent tool and [mise](https://mise.jdx.dev/getting-started.html) 2026.12.9 or newer.
+To install the skills in a repository, you need Git and
+[mise](https://mise.jdx.dev/getting-started.html) 2026.12.9 or newer.
+The [dependency guide](docs/dependencies.md) also lists what you need to create a project with npm.
 
 **1. Add the settings.** Merge them into `mise.toml` in the root of your repository. For a new app, run
 `git init -b main` in an empty folder and create the file.
