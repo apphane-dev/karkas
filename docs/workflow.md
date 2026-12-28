@@ -93,7 +93,7 @@ Record the decision here and in the [skill checks](../checks/skills.test.mjs). A
 request such as “list the backlog”. Verify which skill the client exposes and which actions
 the agent takes. A client that ignores the metadata relies on the written instruction.
 
-## Maintain process skillss
+## Workflows
 
 ### Try a change to the skills
 
