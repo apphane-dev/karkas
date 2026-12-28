@@ -38,14 +38,16 @@ This option requires mise 2026.12.17 or later for everyone on the project and in
 
 Choose specialists according to risk. A public summary may need a privacy review. A dialog needs keyboard and focus checks. The agent records the scope, severity and triggers for review and follow-up in `AGENTS.md`. It checks permission before involving another agent.
 
-## Contribution process
-
-The agent adds the sections you need to the active PR template. For a new template it uses the path your platform reads, such as `.github/pull_request_template.md`. Release policy stays in the contribution guide. The Evidence section links to the report or contains it, depending on [your platform](/docs/verification/#where-the-agent-publishes-evidence).
-
 ## Publish an npm package
 
-If your project ships a library or a command, ask the agent to set up npm releases. The agent keeps your release process. For projects without one, we recommend [Changesets](https://github.com/apphane-dev/karkas/blob/main/docs/stack.md#release-npm-packages).
+If you already publish to npm, the agent keeps your release process and CI permissions. For a first release, we recommend [Changesets](https://github.com/apphane-dev/karkas/blob/main/docs/stack.md#release-npm-packages) and [staged publishing](https://docs.npmjs.com/staged-publishing/).
+
+If you choose this process, ask the agent to set up Changesets. Give CI permission only to stage packages for your approval.
 
 In each pull request that affects the package, the agent describes what changes for users. Changesets collects these notes in a release pull request. Check the version and upgrade instructions before you merge it.
 
-Give CI permission only to [stage packages](https://docs.npmjs.com/staged-publishing/) for review. After the merge, CI tests the package and sends it to npm. Check the version and source in npm. Approve with two-factor authentication to publish.
+After the merge, CI tests the package and sends it to npm for review. Check the version and source in npm. Approve with two-factor authentication to publish.
+
+## Contribution process
+
+The agent adds the sections you need to the active PR template. For a new template it uses the path your platform reads, such as `.github/pull_request_template.md`. Release policy stays in the contribution guide. The Evidence section links to the report or contains it, depending on [your platform](/docs/verification/#where-the-agent-publishes-evidence).
