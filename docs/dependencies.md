@@ -7,7 +7,10 @@ description: For teams checking what they need to install Karkas and run each pa
 
 ## Overview
 
-Both setup paths use mise. You can create the project files and run the checks outside T3 Code.
+You can add Karkas skills to a Git repository or use the npm initializer to create a project
+in an empty directory. In either case, mise links the skills so your agent can read them.
+
+You can create the project files and run the checks outside T3 Code.
 The [agent workflow](../specs/product.md#who-it-is-for) assumes T3 Code for threads, worktrees
 and review. The specs, backlog entries and skills are Markdown files.
 
@@ -24,29 +27,29 @@ and review. The specs, backlog entries and skills are Markdown files.
 | Setup path | What you need | What mise does |
 | --- | --- | --- |
 | [Add skills to a repository](workflow.md#add-the-skills-to-a-repository) | Git, mise 2026.12.9 or later and access to the skill source | Fetches the skills, records their revisions in `mise.lock` and links them. An existing app keeps its package manager. |
-| [Create a project with npm](../cli/README.md) | Node.js 24 or later, npm, an empty directory and access to the package registry. For `init`, use mise 2026.12.17 or later. | Installs Node and Nub, runs `nub install` and links the skills from `node_modules`. Commit `nub.lock`. |
+| [Create a project with npm](../cli/README.md) | Node.js 24 or later, npm, an empty directory and access to the package registry. The generated project's setup command, `mise run init`, needs mise 2026.12.17 or later. | Installs Node and the Nub package manager, runs `nub install` and links the skills from `node_modules`. Commit `nub.lock`. |
 
-Review the checkout before trusting its configuration. On first setup, use either path above
-to link the skills. Both use the experimental mise skills feature. The agent needs to read the
-project rules and follow the links in `.agents/skills/` or `.claude/skills/`. Keep those links
-out of Git.
+Review the checkout before trusting its configuration. The experimental skills feature in mise
+creates links in `.agents/skills/` and `.claude/skills/`. Keep those links out of Git.
+Your agent needs to read the project rules and follow the links in at least one of these directories.
 
 In a new clone or worktree that you trust, the agent follows the project's setup instructions.
 If `.agents/skills/` is missing, the [default rules](../skills/onboard-project/references/project/AGENTS.md#process)
 tell the agent to run `mise install && mise deps` and then read the skill.
 
 The [project rules](../skills/onboard-project/references/project/AGENTS.md#required-mise-tasks)
-use mise for tasks. The initializer makes `init` an alias for `validate`. At that point it checks
-only the specs and backlog. When the agent [adds an app](../skills/onboard-project/references/stack.md),
+use mise for tasks. In a project created with npm, `init` is an alias for `validate`.
+Before the project has an app, `validate` checks only the specs and backlog.
+When the agent [adds an app](../skills/onboard-project/references/stack.md),
 it defines `dev`, `test:run`, `validate` and `ci` for the chosen stack.
 
 ## Workflows
 
 | Step | What it depends on |
 | --- | --- |
-| Start a task | The agent works in a separate thread and Git worktree. The optional [T3 Code actions](onboarding.md#select-optional-additions) let you start Prepare manually. The agent can run the same project commands in another tool. |
-| Read the backlog | The [backlog task](../skills/onboard-project/references/project/mise.toml) supplies Node 24 for the copied script, even in a project that uses another runtime. The reader consults Git for missing prerequisites. |
-| Check specs | The [checker](../skills/onboard-project/references/project/.config/scripts/specs.mjs) imports `marked` and `github-slugger`. The [package](../cli/pack.mjs) includes them as dependencies. A project that copies the checker installs them as development dependencies. |
+| Start a task | The agent works in a separate thread and Git worktree. In T3 Code, you can use the optional [Prepare action](onboarding.md#select-optional-additions) to install tools and link skills. The agent can run the same project commands in another tool. |
+| Read the backlog | When the agent copies the backlog script into a project, the [backlog task](../skills/onboard-project/references/project/mise.toml) supplies Node 24 to run it. The script consults Git for missing prerequisites. |
+| Check specs | The [checker](../skills/onboard-project/references/project/.config/scripts/specs.mjs) imports `marked` and `github-slugger`. The [npm initializer package](../cli/pack.mjs) includes them as dependencies. A project that copies the checker installs them as development dependencies. |
 | Check document references | The [linked-docs task](tooling.md#linked-documents) needs Node, Git and enough history to find the merge base. The bundled pre-push hook uses hk. The task runs without the hook. |
 | Review a change | The [reviewer](../skills/onboard-project/references/project/AGENTS.md#process) must be independent. In T3 Code the agent selects a model through `orchestrator_capabilities` and calls `delegate_task`. Elsewhere it needs a subagent with a fresh context. |
 | Check a visible change | The agent needs a running app and a browser at phone and laptop widths. [Evidence](../skills/deliver-task/references/evidence.md) requires screenshots and, for motion or several steps, a recording. |
