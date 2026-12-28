@@ -257,19 +257,23 @@ See the [release decision](../specs/decisions/npm-releases.md).
 
 ### Configure publication
 
-Allow workflows to create pull requests in the repository settings. In npm, configure a
-[trusted publisher](https://docs.npmjs.com/trusted-publishers/) for `create-karkas`, repository
-`apphane-dev/karkas`, workflow `release.yml`. Allow staging only. Leave direct publishing
-and dist-tag management disabled. The job uses OIDC. Staging requires npm 11.15 or later.
-Enable two-factor authentication on the maintainer account.
+- The repository administrator allows workflows to create pull requests in the repository settings.
+- The npm package owner configures a [trusted publisher](https://docs.npmjs.com/trusted-publishers/)
+  for `create-karkas`, repository `apphane-dev/karkas`, workflow `release.yml`. The owner enables
+  staging only and leaves direct publishing and dist-tag management disabled.
+- Each maintainer who approves releases enables two-factor authentication on their npm account.
+
+The staging job uses OIDC and requires npm 11.15 or later.
 
 ### Review and approve
 
 On a push to `main` with nonempty changesets, [Prepare release PR](../.github/workflows/version.yml)
 runs `mise run --no-deps --skip-tools release:version` after `nub ci`. The task applies the
-changesets and formats the changelog. In the release PR, review the [CLI version](../cli/package.json) and
-[changelog](../cli/CHANGELOG.md). Approve any pending workflow runs and check the results before
-merging. The source workspace is private. Only the assembled archive contains the skills,
+changesets and formats the changelog.
+
+As the release maintainer, review the [CLI version](../cli/package.json) and
+[changelog](../cli/CHANGELOG.md) in the release PR. Approve any pending workflow runs and
+check the results before merging. The source workspace is private. Only the assembled archive contains the skills,
 commands and project files.
 
 ```bash
@@ -283,12 +287,13 @@ tests the commit, checks both versions in the archive and stages it with provena
 For a prepared version such as `0.2.0`, you can start that workflow on `main` and enter the
 exact version without a leading `v`. Check for a pending upload before starting another run.
 
-Review the version and source in [Staged Packages](https://docs.npmjs.com/staged-publishing/).
-Approve with two-factor authentication to publish, or reject the upload. The release job
+The npm maintainer checks the version and source in [Staged Packages](https://docs.npmjs.com/staged-publishing/)
+and approves publication with two-factor authentication or rejects the upload. The release job
 checks npm once a minute for 15 attempts. After approval, it checks the archive digest and
 creates the tag and release `create-karkas@<version>` on the tested commit. If the wait expires,
-approve in npm and **re-run failed jobs** on the same run. Repeating the stage job would upload
-the package again. If the digest differs, inspect the published package before creating any tag.
+the release maintainer selects **Re-run failed jobs** on the same run after npm approval.
+Repeating the stage job would upload the package again. If the digest differs, CI stops before
+tagging so the maintainer can inspect the published package.
 
 Check `npm view create-karkas version`. In an empty parent directory, run
 `npm create karkas@latest my-project`. Check the generated dependency and follow the

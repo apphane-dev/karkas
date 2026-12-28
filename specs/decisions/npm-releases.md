@@ -10,11 +10,12 @@ A maintainer needs to see these changes together and decide when people can inst
 For changes to `cli/`, `skills/`, the license or packaged dependencies, use
 [Changesets](https://changesets.dev/guide/getting-started) to record the effect on users.
 Use an empty entry if the change needs no release. Site-only changes need no entry.
-Review the combined version and notes in a release pull request.
-[Stage the assembled archive](../../docs/tooling.md#release-create-karkas) from CI.
-Only the maintainer can approve it in npm. Match the published digest before tagging the commit.
+A maintainer reviews the version and notes in a release pull request. After the merge,
+CI [stages the assembled archive](../../docs/tooling.md#release-create-karkas).
+A maintainer approves publication in npm. CI checks the published digest before tagging
+the tested commit.
 
-Generate `pnpm-workspace.yaml` from the workspace list in `package.json` for Changesets.
+`mise deps` generates `pnpm-workspace.yaml` from the workspace list in `package.json` for Changesets.
 With Nub 0.11.5 and Changesets 3.2.0, `changeset status` failed to find `create-karkas`
 with `pnpm-lock.yaml` alone. With the generated workspace file, `changeset version` updated
 the CLI with either [lockfile name](package-manager.md#decision).
