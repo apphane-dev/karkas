@@ -36,7 +36,7 @@ decision (1)
 
 ## Getting started
 
-To install the skills in a repository, you need Git, an agent tool and
+To install the skills in a repository, you need Git and
 [mise](https://mise.jdx.dev/getting-started.html) 2026.12.9 or newer.
 The [dependency guide](docs/dependencies.md) also lists what you need to create a project with npm.
 
