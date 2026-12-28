@@ -10,6 +10,12 @@ summary: We want agents to work more independently. You set the direction, check
 
 We count on an agent's engineering judgment. An agent can question how we framed a problem, propose another approach and explain why it disagrees with us. Agreement alone tells us nothing about the quality of a solution.
 
+## Code does the deterministic work
+
+Whenever the inputs and rules fully determine the result, the agent uses a program to produce it. That way, each run follows the same rules.
+
+Suppose your project allows site previews. The agent chooses how to build them and configures CI once. CI builds a preview when a pull request opens and updates it after each push. You open the link and judge the result.
+
 ## Complexity needs a reason
 
 Writing code has become cheap. Maintaining it is still expensive.
