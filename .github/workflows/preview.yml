@@ -12,6 +12,8 @@ jobs:
   preview:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      KARKAS_PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
     permissions:
       contents: read
 
@@ -40,9 +42,32 @@ jobs:
         run: nub ci
 
       - name: Pack the pull request head
-        env:
-          KARKAS_PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
         run: node cli/pack.mjs
 
       - name: Publish the package preview
-        run: nub exec pkg-pr-new publish --no-compact --commentWithSha --bin --no-template .var/dist/create-karkas.tgz
+        run: nub exec pkg-pr-new publish --comment=update --no-compact --commentWithSha --bin --no-template .var/dist/create-karkas.tgz
+
+      - name: Verify the PR command and show the full revision
+        shell: bash
+        run: |
+          sha=$KARKAS_PREVIEW_SHA
+          package=https://pkg.pr.new/apphane-dev/karkas/create-karkas
+          cd "$(mktemp -d)"
+          npx --yes "$package@${sha:0:7}"
+          test "$(jq -r '.devDependencies["create-karkas"]' package.json)" = "$package@$sha"
+          cmp "$GITHUB_WORKSPACE/cli/mise.toml" .config/mise/config.toml
+          mise run init
+          test "$(jq -r .version node_modules/create-karkas/package.json)" = "0.0.0-preview-$sha"
+          for skill in "$GITHUB_WORKSPACE"/skills/*/SKILL.md; do
+            cmp "$skill" ".agents/${skill#"$GITHUB_WORKSPACE"/}"
+          done
+          cat >> "$GITHUB_STEP_SUMMARY" <<EOF
+          ## Try it
+
+          Use Node.js 24 or later and mise 2026.12.17 or later. Choose an empty destination.
+
+              npx $package@$sha preview-project
+
+          In \`preview-project\`, review \`.config/mise/config.toml\`. If you trust it, run \`mise run init\`.
+          Check that \`.agents/skills/onboard-project/SKILL.md\` opens.
+          EOF
