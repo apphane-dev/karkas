@@ -1,61 +1,41 @@
 ---
 type: Reference
-description: For contributors writing or reviewing Karkas documentation.
+description: For contributors deciding where to document a change to Karkas.
 ---
 
-# Documentation Approach
+# Where to write
 
-## Goal
+## Overview
 
-Keep docs source-first and easy to scan.
+Give each rule one home. Link to it when another reader needs the details.
 
-Docs should explain:
+## Read source first
 
-- Where the source of truth lives
-- Which rules to follow
-- Which workflows to run
+| Reader and question | Source |
+| --- | --- |
+| A project owner wants to try Karkas | [Repository introduction](../README.md) and [setup page](../site/src/content/guide/setup.md) |
+| A person directing agents needs to make a choice or check a result | [English guide](../site/src/content/guide/) and [Russian guide](../site/src/content/ru/guide/) |
+| An agent needs to perform a task | [Process skills](../skills/) and the [rules a project installs](../skills/onboard-project/references/project/AGENTS.md) |
+| A contributor needs the scope, terms or reasons for a product decision | [Spec map](../specs/README.md) |
+| A contributor needs to run checks or change a skill | [Tooling](tooling.md) and [skill maintenance](workflow.md) |
+| A developer needs implementation details for a new app | [Stacks](stack.md) and [Reatom](reatom.md) |
 
-Project maintenance split:
+## Rules
 
-- `mise` owns named project workflows and low-level tool commands (tests, builds, codegen, deployment artifacts, etc.).
-- `hk` owns file-scoped quality orchestration for hooks and fast local format and lint (`hk check`, `hk fix`).
-- Project quality docs should point agents and contributors to `hk check` for validation and `hk fix` for auto-fixable issues. Use lower-level `mise`, `nub`, `vp`, or tool-specific commands only when a doc is about that specific subsystem or a narrower task.
+Keep the README short. In the guide, show what the reader chooses, what to ask and
+what to expect. Link to the skill for the procedure. Keep a reason next to the rule
+it explains. See [how to record decisions](../specs/decisions/decision-records.md).
 
-Docs should avoid duplicating large code blocks that are already clear in source files.
+Write contributor documents in English. Start with the problem and scope. Link the
+sources, state the rules and give the steps for common changes. Include edge cases
+only where they affect the work. Prefer exact paths to excerpts.
 
-## Project Tooling
+## Workflows
 
-See `docs/tooling.md` for the Nub / Vite+ / mise / hk split and namespaced project tasks.
-
-## Sources of ideas
-
-[Sources to revisit](sources.md) lists similar projects, when we last read each one and how to check them again.
-
-## Standard Structure
-
-Use this structure for new docs and refactors:
-
-1. `Overview`: short problem and scope.
-2. `Read Source First`: table of key files and why each one matters.
-3. `Rules`: concise policy bullets.
-4. `Workflows`: step-by-step tasks for common changes.
-5. `Edge Cases`: rare exceptions and anti-patterns.
-
-## Writing Rules
-
-- Prefer file pointers over long snippets.
-- Keep snippets short and only for API shape or tricky details.
-- If a snippet exceeds ~10 lines, replace it with source references.
-- Use exact paths so contributors can open files quickly.
-- Keep guidance actionable and tied to existing project conventions.
-- Docs reflect current state only. No version history, migration narratives, "not yet wired in," or speculative "could replace…" remarks. If code changed, rewrite the doc to match — don't annotate the delta.
-
-## Update Policy
-
-When code changes, update docs by:
-
-1. Updating file pointers first.
-2. Updating rules second.
-3. Adding examples only when source files are not enough.
-
-If a doc drifts from source, source wins. Update the doc to match code.
+- For a rule change, edit its source. Check the passages that link to it with
+  [linked documents](tooling.md#linked-documents). Update examples if the outcome changes.
+- For a file people copy, use one source in both languages when its contents are the same.
+  The [setup component](../site/src/components/Setup.astro) supplies the install settings
+  and imports the PR template. Each translation has its own wording.
+- For research on related projects, record the source and how to repeat the check in
+  [Sources to revisit](sources.md).
