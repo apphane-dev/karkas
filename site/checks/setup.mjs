@@ -37,6 +37,8 @@ export async function setup(page, origin, prefix) {
 		assert.ok((await prompt.textContent()).includes(value));
 	}
 	assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+	await page.goto(origin + prefix + "/docs/addons/#pr-template");
+	await download(page, prefix);
 }
 
 export async function clipboard(page, origin) {

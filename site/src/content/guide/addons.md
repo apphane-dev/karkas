@@ -14,14 +14,9 @@ The agent assigns each worktree a starting port so two servers can run at once. 
 
 ## Local verification skill
 
-In `skills/verify-app/SKILL.md` the agent describes the test environment, sample sign-in, steps, expected results and cleanup. For a notes app, the skill tells the tester to save a note in one tab and open it in another. It names the values that must match.
+“Create a `verify-app` skill. Save a note in one tab and open it in a second tab. Compare the title and text. Use a test account.”
 
-```toml
-[skills.verify-app]
-source = "path:skills/verify-app"
-```
-
-The agent runs `mise install` and `mise skills sync`, checks the installed copy and links to the skill from `AGENTS.md`.
+The agent records the steps and expected result in `skills/verify-app/SKILL.md`. It registers the skill with mise and links to it from `AGENTS.md`.
 
 ## Decide who starts a skill
 
@@ -33,10 +28,7 @@ An agent can select a skill when the request already sets the goal and scope. Fo
 
 Some npm packages ship skills for agents. mise can link one from `node_modules`, so the skill matches the installed version of the package. Ask the onboarding skill which of your packages have one. Choose only what your work needs, because each linked skill can add to the context at the start of a thread.
 
-```toml
-[skills.fallow]
-source = "node_modules:fallow"
-```
+“List the skills in the installed packages. Give an example task from this project for each one. Wait for my choice.”
 
 This option requires mise 2026.12.17 or later for everyone on the project and in CI. In each new clone or worktree, run `mise skills sync` after installing the packages.
 

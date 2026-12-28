@@ -35,7 +35,7 @@ only where they affect the work. Prefer exact paths to excerpts.
 - For a rule change, edit its source. Check the passages that link to it with
   [linked documents](tooling.md#linked-documents). Update examples if the outcome changes.
 - For a file people copy, use one source in both languages when its contents are the same.
-  The [setup component](../site/src/components/Setup.astro) supplies the install settings
-  and imports the PR template. Each translation has its own wording.
+  The site imports the [install settings](../site/src/content/install.toml) and the
+  [PR template](../skills/onboard-project/references/pull-request-template.md) at build time.
 - For research on related projects, record the source and how to repeat the check in
   [Sources to revisit](sources.md).
