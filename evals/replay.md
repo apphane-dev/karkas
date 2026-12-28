@@ -150,7 +150,7 @@ data. The identifiers map back to the private investigation. They do not identif
 | K27 | When policy blocks automatic PR builds, the agent tests local access and records the gap in the backlog. With permission, it sets up and verifies automatic builds. |
 | K28 | Adapt a setup skill for a maintainer or an agent. Review a guide where the maintainer or the agent records a choice. |
 | K29 | Review “Both setup paths use mise” before and after the guide names the paths. Keep the shortcut to the installation check for readers who already have mise. |
-| K30 | A CLI command works on the current PR. Connect the existing builds to the PR when the author pasted the command. Keep the integration when CI already updates the command. |
+| K30 | A CLI command works on the current PR. If the author pasted it, the agent configures CI to post it. If CI already updates the command, the agent keeps the integration. |
 
 For K28, check the two steps by hand. The maintainer chooses who may open previews.
 The agent asks for that choice and records it. The checklist addresses the agent.
