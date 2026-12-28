@@ -129,4 +129,4 @@ The agent names the file after the problem and follows [the heading format](http
 
 Ask "What should I work on?" or run `mise run backlog` on current main. It groups the open entries by `next` and leaves out the declined ones. An entry that names others in `after` waits until they land. If one of those files is on neither the checkout nor main, it counts as done, so a typo can make work appear ready.
 
-`mise run check:specs` checks titles, scenario IDs, references, local links, heading fragments, the marked glossary and backlog validation. It checks local links in `AGENTS.md` too. It skips external URLs and the original brief.
+See [which errors the checks catch](/docs/verification/) before you rely on the list.

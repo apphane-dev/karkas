@@ -12,6 +12,7 @@ const { entry, before, after } = Astro.props;
 const { t, prefix } = locale(Astro.params.lang);
 const { Content, headings } = await render(entry);
 const template = t(english, russian);
+const templateUrl = "data:text/markdown;charset=utf-8," + encodeURIComponent(template);
 const page = (item?: typeof entry) =>
 	item && { title: item.data.title, href: `${prefix}/docs/${item.id}/` };
 ---
@@ -30,7 +31,7 @@ const page = (item?: typeof entry) =>
 	before={page(before)}
 	after={page(after)}
 >
-	{entry.id === "setup" && <Setup slot="wide" />}
+	{entry.id === "setup" && <Setup slot="wide" templateUrl={templateUrl} />}
 	<Content />
 	{entry.id === "addons" && (
 		<>
@@ -41,7 +42,7 @@ const page = (item?: typeof entry) =>
 					"Агент адаптирует шаблон под правила вашего проекта. ",
 				)}
 				<a
-					href={"data:text/markdown;charset=utf-8," + encodeURIComponent(template)}
+					href={templateUrl}
 					download="pull_request_template.md"
 				>
 					{t("Download Markdown", "Скачать Markdown")}

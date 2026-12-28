@@ -1,0 +1,11 @@
+[settings]
+experimental = true
+lockfile = true
+
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]
+
+[skills.karkas]
+source = "github:apphane-dev/karkas"
+path = "skills/*"
+ref = "main"

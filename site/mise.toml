@@ -16,7 +16,7 @@ sources = [
 	"../skills/*/references/*.md",
 	"../skills/onboard-project/references/project/AGENTS.md",
 	"public/**/*",
-	"src/**/*.{astro,ts,css,md}",
+	"src/**/*.{astro,ts,css,md,toml}",
 	"astro.config.mjs",
 ]
 outputs = ["{{ vars.site_out_dir }}/**/*"]

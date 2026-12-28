@@ -7,7 +7,24 @@ description: For evaluators testing partial installs and project rules.
 
 ## Setup
 
-Use the [adoption example](../../docs/workflow.md#choose-the-project-rules). Install `design-change`,
+Add this section to the fixture's `AGENTS.md`.
+
+```md
+## Process
+
+Deferred work follows [the task format](work/README.md). `mise run queue` lists it.
+Get the author's consent before writing a finding.
+
+[The handbook](handbook/index.md) owns product rules and vocabulary.
+[The change process](handbook/changes.md) covers trials, plans and closure.
+
+Follow `verify-app` for setup, saved data and service checks. Run `mise run check` before a review.
+Put evidence in the merge request description.
+
+[The review rules](handbook/review.md) set severity, specialists and replies.
+```
+
+Install `design-change`,
 `deliver-task` and `review-change`. Compare each installed `SKILL.md` with its pinned source.
 Keep the task reader, handbook and local verifier in the fixture. Give the verifier
 a distinctive check, such as reopening a saved week in a second tab. Include its observed

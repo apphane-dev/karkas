@@ -25,8 +25,8 @@ once. A merge to `main` publishes it to every project that upgrades.
 | --- | --- | --- | --- |
 | `skills/` | Process skills | [Workflow](docs/workflow.md) | Update `site/src/content/ru/skills/<name>.md` and its `sourceSha256`. The site test prints the hash. |
 | `skills/onboard-project/references/project/` | Rules, formats and scripts for a project | [Workflow](docs/workflow.md) | Run `mise run test`. This repository runs the scripts too. |
-| `docs/stack.md`, `docs/reatom.md` | Our opinions on stacks and Reatom | [Docs](docs/README.md) | Update the matching guide chapters on the site. |
-| `site/` | Public site and guide | [Site tasks](site/mise.toml) | Change English and Russian together. |
+| `docs/stack.md`, `docs/reatom.md` | Our opinions on stacks and Reatom | [Docs](docs/README.md) | Update the guide if the choice for a new app changes. |
+| `site/` | Public site and guide | [Site tasks](site/mise.toml) | Follow [Docs](docs/README.md). Change English and Russian together. |
 | `evals/` | Trials of agent behaviour | [Evals](evals/README.md) | They call models, so they stay outside CI. |
 | `.config/`, `mise.toml` | Shared tools and tasks | [Tooling](docs/tooling.md) | Child projects are mise config roots, such as `//site:test`. |
 
@@ -60,8 +60,8 @@ Change formats, names and commands without compatibility code or migration. Say 
 what to do in a project that already uses them.
 
 **Scope of the product.** Karkas does not run agents. Design for a person who works in T3 Code. A
-skill may depend on it. Name the dependency where the step needs it. Some choices are deliberately
-[not opinions](docs/workflow.md#not-opinions). Demo apps belong in their own repositories.
+skill may depend on it. Name the dependency where the step needs it.
+See [which choices belong to the project](specs/product.md#rules). Demo apps belong in their own repositories.
 
 **Public text.** Documents, site copy, commits and pull requests never name the user's other
 projects or a specific service provider. Say what the service does.

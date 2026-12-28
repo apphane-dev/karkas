@@ -3,25 +3,22 @@ description: For project owners selecting optional integrations.
 title: Choose optional tools
 order: 7
 part: shape
-summary: Add only the steps your team will use. Ask the onboarding skill to integrate them with the current contribution process.
+summary: Add only the steps your team will use. Ask the agent to fit them into your contribution process.
 ---
 
 ## Worktree actions
 
-The agent maps **Prepare**, **App**, **Test** and **Validate** to project tasks in `t3.json` and sets `defaultThreadEnvMode` to `worktree`. Import the actions in T3 Code. Start Prepare manually after you review each checkout.
+Import the actions in T3 Code. Review each checkout before you run **Prepare**. The agent connects the actions in [`t3.json`](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/t3.json) to your commands. Tell it if your project uses other names for `dev`, `test:run` or `validate`. For preparation steps such as generating types, the agent can use `[deps]` in mise.
 
 The agent assigns each worktree a starting port so two servers can run at once. Open the URL the server prints. For tests with independent accounts, the agent uses separate browser profiles.
 
 ## Local verification skill
 
-In `skills/verify-app/SKILL.md` the agent describes the test environment, sample sign-in, steps, expected results and cleanup. For a notes app, the skill tells the tester to save a note in one tab and open it in another. It names the values that must match.
+This example is for a notes app. Replace the steps in the request with the steps for a task in your app.
 
-```toml
-[skills.verify-app]
-source = "path:skills/verify-app"
-```
+“Create a `verify-app` skill. Save a note in one tab and open it in a second tab. Compare the title and text. Use a test account and isolated storage.”
 
-The agent runs `mise install` and `mise skills sync`, checks the installed copy and links to the skill from `AGENTS.md`.
+The agent records the steps and expected result in `skills/verify-app/SKILL.md`. It registers the skill with mise and links to it from `AGENTS.md`.
 
 ## Decide who starts a skill
 
@@ -31,14 +28,11 @@ An agent can select a skill when the request already sets the goal and scope. Fo
 
 ## Skills from npm packages
 
-Some npm packages ship skills for agents. mise can link one from `node_modules`, so the skill matches the installed version of the package. Ask the onboarding skill which of your packages have one. Choose only what your work needs, because each linked skill can add to the context at the start of a thread.
+Some npm packages ship skills for agents. mise can link one from `node_modules`, so the skill matches the installed version of the package. Choose only what your work needs, because each linked skill can add to the context at the start of a thread.
 
-```toml
-[skills.fallow]
-source = "node_modules:fallow"
-```
+“List the skills in the installed packages. Give an example task from this project for each one. Wait for my choice.”
 
-In each new clone or worktree, run `mise skills sync` after you install the packages.
+This option requires mise 2026.12.17 or later for everyone on the project and in CI. The agent configures mise to run `mise skills sync` after package installation or documents that order in the project setup instructions. It checks the skill links in a fresh clone.
 
 ## Specialist reviews
 

@@ -1,10 +1,13 @@
 ---
-import english from "../../../skills/onboard-project/references/pull-request-template.md?raw";
-import russian from "../content/ru/pull-request-template.md?raw";
+import settings from "../content/install.toml?raw";
 import { locale } from "../lib/i18n";
 
+interface Props {
+	templateUrl: string;
+}
+
 const { t, prefix } = locale(Astro.params.lang);
-const template = "data:text/markdown;charset=utf-8," + encodeURIComponent(t(english, russian));
+const install = settings.trimEnd();
 const extras = [
 	{
 		name: t("PR template", "Шаблон PR"),
@@ -16,7 +19,7 @@ const extras = [
 			"Adapt the PR template to the contribution guide.",
 			"Адаптируй шаблон PR под правила проекта.",
 		),
-		download: template,
+		download: Astro.props.templateUrl,
 	},
 	{
 		name: t("Verification skill", "Навык проверки"),
@@ -52,17 +55,6 @@ const extras = [
 		),
 	},
 ];
-const install = `[settings]
-experimental = true
-lockfile = true
-
-[settings.skills]
-dirs = [".agents/skills", ".claude/skills"]
-
-[skills.karkas]
-source = "github:apphane-dev/karkas"
-path = "skills/*"
-ref = "main"`;
 const start = t(
 	"Use onboard-project to set up this repository.",
 	"Настрой репозиторий с помощью навыка onboard-project.",
@@ -85,8 +77,8 @@ const finish = t(
 );
 const merge = t("Merge into mise.toml", "Добавьте в mise.toml");
 const sync = t(
-	"Keep your current settings. Review the checkout, then run mise trust, mise install and mise skills sync.",
-	"Сохраните свои настройки. Проверьте файлы проекта. Выполните mise trust, mise install и mise skills sync.",
+	"Follow the installation steps below before sending the request.",
+	"Перед отправкой запроса выполните шаги установки ниже.",
 );
 const ask = t("Ask your agent", "Запрос для агента");
 const download = t("Download the PR template", "Скачать шаблон PR");

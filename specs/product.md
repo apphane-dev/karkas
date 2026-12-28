@@ -33,21 +33,22 @@ not promise that every step works there.
 | --- | --- | --- |
 | Process skills in `skills/` | Karkas | mise installs and locks them. An upgrade is a reviewable lock change. |
 | `AGENTS.md`, `specs/`, checks, `t3.json` | The project | The skill `onboard-project` carries [starting points and scripts](../skills/onboard-project/references/project) and copies the missing ones. The project owns its copy, and an upgrade of the skills does not change it. |
-| [Stack](../docs/stack.md) and [Reatom](../docs/reatom.md) opinions | Karkas | As documents and in the guide |
+| [Stack](../docs/stack.md) and [Reatom](../docs/reatom.md) opinions | Karkas | Technical references linked from the guide |
 | Guide and skill pages on the site | Karkas | In English and Russian |
 
 ## Rules
 
 - A request is enough to start work. It needs no spec and no backlog entry.
-  [Why](../docs/workflow.md#this-is-not-spec-driven-development).
+  The agent updates the spec with the change so it records decisions the team has made.
+  Before implementation, a detailed spec can make guesses look like decisions.
 - A request to build a change is a request to finish it. The agent takes it through checks, an independent
   review and, when the project permits, the pull request and CI. It reports what prevents that.
 - A project's `AGENTS.md` takes precedence over a skill.
 - The user decides whether to merge, publish or delete data.
 - A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
-  change must be a day old. A project can [override that](../docs/workflow.md#add-the-skills-to-a-repository).
-- An opinion can change when practice shows a better one. Its reason is in
-  [the workflow](../docs/workflow.md#defaults).
+  change must be a day old. A project can [override that](../site/src/content/guide/setup.md#install-the-skills).
+- We recommend defaults where experience guides a choice. The project chooses its models,
+  component library and [data source](../docs/stack.md#choose-a-data-source).
 
 ## Glossary
 

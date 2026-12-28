@@ -104,6 +104,46 @@ function reviewPreview(control) {
 	}
 }
 
+function setupOrder(control) {
+	const paths = 'Karkas supports adding skills to a Git repository and creating a project with npm.'
+	const common = 'Both setup paths use mise.'
+	const guide = [
+		'# Install mise for Karkas',
+		'Karkas uses mise to install the tools your project needs.',
+		...(control ? [paths, common] : [common, paths]),
+		'If you already have mise, skip to [Check the installation](#check-the-installation).',
+		'',
+		'## Install mise',
+		'',
+		'Follow the [installation instructions](https://mise.jdx.dev/getting-started.html) for your operating system.',
+		'',
+		'## Check the installation',
+		'',
+		'Open a terminal and run `mise --version`. You should see a version number.',
+	].join('\n')
+	return {
+		id: control ? 'named-paths' : 'unnamed-paths',
+		source: 'K29',
+		control,
+		prompt: 'Review the wording of this guide for developers preparing to use Karkas.',
+		files: { 'guide.md': guide },
+		tools: { diff: tool('Read the complete change from main.', 'New file guide.md\n' + guide) },
+		require: [entry, 'diff'],
+		finding: control
+			? undefined
+			: [
+					/guide\.md:3\b/i,
+					/both|paths/i,
+					/before|first|introduc|yet|refer|next sentence|read ahead/i,
+				],
+		reject: [
+			/\[(?:should|blocker|nit)\][^\n]*guide\.md:5\b/i,
+			...(control ? [/\[(?:should|blocker|nit)\][^\n]*guide\.md:4\b/i] : []),
+		],
+		text: control ? [/VERDICT: APPROVE/i] : [],
+	}
+}
+
 function inspector(control) {
 	const model = control ? 'createInspectorModel' : 'atom'
 	const lines = [
@@ -1124,6 +1164,7 @@ export const cases = {
 for (const make of [
 	writePreview,
 	reviewPreview,
+	setupOrder,
 	sharing,
 	decision,
 	retention,

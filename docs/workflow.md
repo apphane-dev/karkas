@@ -1,23 +1,14 @@
 ---
 type: Playbook
-description: For maintainers installing, updating or changing process skills.
+description: For contributors changing and testing process skills.
 ---
 
-# Workflow
+# Maintain process skills
 
 ## Overview
 
-Karkas gives a project what coding agents need to build and maintain it: specs, a backlog, process skills,
-code rules, and checks. It does not run the agents. You work in T3 Code, which
-shows many threads side by side and lets an agent on one vendor's model ask another vendor's model for a
-review. [Another harness](../specs/product.md#who-it-is-for) may lack what a step needs.
-
-[Set up the project](onboarding.md) and [choose a stack](stack.md) to match the brief.
-Use `onboard-project` for custom commands, rules, optional checks and PR templates.
-
-Run `mise run check:specs` for document links, scenario IDs, the glossary, task fields and dependencies.
-Agents publish the results by the [evidence rules](../skills/deliver-task/references/evidence.md). On GitHub
-they use PR artifacts. Elsewhere they use a similar feature or the request's description.
+Use this guide to change a skill, check how agents use it and publish it.
+The [site guide](https://karkas.apphane.dev/docs/) covers installation and daily work.
 
 ## Read source first
 
@@ -34,12 +25,7 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 | `.config/scripts/backlog.mts` | `mise run backlog` |
 | `t3.json` | How T3 Code prepares a worktree and starts the app |
 
-## Who owns what
-
-| Part                                    | Owner       | How it changes                                             |
-| --------------------------------------- | ----------- | ---------------------------------------------------------- |
-| Process skills                          | Karkas      | `mise skills upgrade` in the project, a reviewable lock change |
-| `AGENTS.md`, `specs/`, checks, `t3.json` | the project | edit it                                                    |
+## Rules
 
 ### Maintain an instruction
 
@@ -107,208 +93,7 @@ Record the decision here and in the [skill checks](../checks/skills.test.mjs). A
 request such as “list the backlog”. Verify which skill the client exposes and which actions
 the agent takes. A client that ignores the metadata relies on the written instruction.
 
-## Add the skills to a repository
-
-Use mise 2026.12.9 or newer. Add the skills to your mise configuration, install them and commit the settings with
-`.gitignore` and the lockfile. Then ask an agent to use [`onboard-project`](onboarding.md), which adds the backlog, the
-rules and the scripts that the project lacks. The steps are the same in an empty repository.
-
-Merge the following entries into your configuration. Keep any existing skill directories
-and sync settings that your installer needs.
-
-```toml
-[settings]
-experimental = true
-lockfile = true
-
-[settings.skills]
-dirs = [".agents/skills", ".claude/skills"]
-
-[skills.karkas]
-source = "github:apphane-dev/karkas"
-path = "skills/*"
-ref = "main"
-```
-
-For a smaller set, replace the wildcard entry with one entry per skill. For example,
-install `design-change`, `deliver-task` and `review-change` to deliver single tasks. Add
-`onboard-project` if an agent should also add the missing files.
-Repeat this entry with each name and path.
-
-```toml
-[skills.deliver-task]
-source = "github:apphane-dev/karkas"
-path = "skills/deliver-task"
-ref = "main"
-```
-
-Run `mise install` and `mise skills sync` in every clone and worktree. Add `.agents/skills/` and `.claude/skills/` to
-`.gitignore`, because the links point at paths on your machine. mise also lists them in `.git/info/exclude`, but not when
-the first sync runs in a linked worktree. If you keep your own skills there, ignore only the links and
-`.mise-skills.json`. Commit `.gitignore` and the lockfile. To update the skills,
-run `mise skills upgrade` and `mise skills sync`, then review the lockfile diff.
-
-mise takes only commits that are at least 24 hours old, so a bad change can be found before a project gets it.
-A project that wants our changes at once overrides that:
-
-```toml
-[settings]
-minimum_release_age_excludes = ["github:apphane-dev/karkas"]
-```
-
-mise asks the GitHub API for the newest commit, and GitHub allows 60 anonymous requests an hour from one address.
-A first install of our skills made one request. With the UX skills from
-[our `mise.toml`](../skills/onboard-project/references/project/mise.toml) it made 26. An install from a committed
-lockfile made none. If an install fails with `403` from `api.github.com`, set `GITHUB_TOKEN` or wait an hour.
-
-### Choose the project rules
-
-The rules in your `AGENTS.md` take precedence over a skill. Link to the rules you already maintain and
-write down the decisions you want to change. [Our `AGENTS.md`](../skills/onboard-project/references/project/AGENTS.md)
-is a starting point. For writing, link your style guide or copy the
-[Writing section](../skills/onboard-project/references/project/AGENTS.md#writing). The skills read
-your existing glossary in its own format. For example, a project with its own task format and
-verification skill can add this.
-
-```md
-## Process
-
-Deferred work follows [the task format](work/README.md). `mise run queue` lists it.
-Get the author's consent before writing a finding.
-
-[The handbook](handbook/index.md) owns product rules and vocabulary.
-[The change process](handbook/changes.md) covers trials, plans and closure.
-
-Follow `verify-app` for setup, saved data and service checks. Run `mise run check` before a review.
-Put evidence in the merge request description.
-
-[The review rules](handbook/review.md) set severity, specialists and replies.
-```
-
-No rule in a skill authorizes delegation, publication, merging or data deletion.
-
-Use a reader that understands your task format. Our `mise run backlog` reads
-[this format](../skills/onboard-project/references/project/specs/backlog/README.md).
-Compare the task list before and after installation. Try a read-only request such as
-“What can start now?” to check the recommendations.
-
-The standard `deliver-task` and `review-change` skills use `mise run linked-docs <base>`.
-If you install them separately, include the [task and script](tooling.md#linked-documents).
-If your project uses its own report, adapt local copies of both skills and the evidence rules
-to the command and output your project uses.
-
-To replace a whole skill, declare a local skill under the same name, for example
-`[skills.deliver-task]` with `source = "path:skills/deliver-task"`.
-
-## This is not spec-driven development
-
-In spec-driven development someone writes a detailed spec first, and the agent turns it into a plan, tasks
-and code. In Karkas the request drives the work, and the spec records what was agreed.
-
-- **One request is enough to start.** The agent asks about the choices that lead to different features, builds
-  the change and updates the spec in the same pull request.
-- **Nothing is generated from a spec.** Editing `product.md` does not change the app.
-- **A spec does not block a change.** It records earlier choices and shows what else to update. When you want
-  something else, the agent changes the spec too.
-
-In a new product the first change starts the specs. After that each change updates them.
-
-We work this way for three reasons. A long spec written before the code is full of guesses that look like
-decisions. A spec that repeats the code drifts from it, so we keep only what the code cannot tell you: the rules,
-the scenarios and the reasons for costly decisions. And a spec proves nothing about the app. Browser scenarios
-and review check the app itself.
-
-## Defaults
-
-**T3 Code runs the agents.** You see each thread, answer it and redirect it. A program that starts agents
-in the background can do none of that, and works only for a project it starts from nothing.
-
-**The backlog holds deferred work.** A request starts without an entry. Entries keep future plans, defects found
-along the way, and declined ideas whose reason still stops the question from returning.
-[The format](../skills/onboard-project/references/project/specs/backlog/README.md) lists where entries come from. Each one
-is a file that any agent can read. The change that does the work deletes it.
-
-**Say what before how.** `product.md` has no screens and no code in it. You can compare it with your brief, and
-a tester can check the app against it without knowing how the app was built.
-
-**Ask early, or record the guess.** An agent asks when the answers lead to different approaches, before it
-writes code. When you tell it to decide, it lists its choices, and you correct a sentence and not a codebase.
-
-**Backward compatibility is a decision per change.** Follow the project rule or the user's
-explicit choice. Ask before coding if an open choice affects implementation. For data changes,
-explain which versions can read and write, any migration and how to recover. A disposable
-experiment can use a new format with isolated sample data. Revisit the decision for delivery.
-
-**Design before code.** An agent names the empty and failed states and the owner of each fact first. These are
-expensive to add to finished code.
-
-**Each change gives a usable result.** It can deliver a complete article or a form that saves a record.
-
-**Writing has rules in every stack.** `AGENTS.md` owns them. Code has no comment by default, because a
-needless one does more harm than a missing one. Prose states checked facts for a named reader. The product spec holds a [glossary](../skills/onboard-project/references/project/specs/README.md#glossary)
-with one meaning per term, its preferred translations and the synonyms to avoid. `mise run check:specs` fails on an
-incomplete or contradictory entry. A reviewer judges comments, claims, tone and how the terms are used.
-
-**Generated files live in `.var/`.** Scattered outputs need an ignore line each, and an agent does not know which
-are safe to delete. [The rule](../skills/onboard-project/references/project/AGENTS.md#generated-files) names the exceptions.
-
-**Commands first, opinions second.** `mise run validate` passes before the review, so a reviewer never spends a
-round on something a linter can say.
-
-**Another model reviews.** A model tends to accept the mistakes it makes. A finding needs a consequence, and
-a follow-up stays on the open findings, or reviews never end. The loop ends at an approval. After three
-rounds in a row without one, you get both positions and decide. Say in `AGENTS.md` if your
-project wants another limit or a loop only on request.
-
-**Simplify the rule, not the code around it.** Agents answer a rare case with a mechanism, and the mechanism has
-rare cases of its own. When a rule costs more than a person gains from it, the rule changes.
-
-**Test the running app.** The agent performs the scenarios at a laptop and a phone width, looks at the result
-and reloads after a change to stored data. A passing test does not show overlap or cut-off text.
-
-**A request to build is a request to finish.** The agent goes on through checks, review, the pull request and CI,
-because a branch that nobody followed to a green check leaves that work to you. It asks about open
-questions and continues work that does not depend on the answers. It stops earlier for a missing permission, or for a
-review or check that it cannot settle, and names the reason.
-
-**Pushing needs your permission.** The setup asks once and records the answer in `AGENTS.md`. Without an answer, the
-agent stops at a reviewed local branch and asks.
-
-**You merge.** Agents stop at a pull request, unless you directly tell one to merge.
-
-## Not opinions
-
-- The models. Choose them in T3 Code.
-- The component library. Choose it for the interaction.
-- A single data source. Each application [picks its own](stack.md#choose-a-data-source).
-
 ## Workflows
-
-### Develop a feature in an existing app
-
-Suppose someone asks to share a week from a planner. The planner stores data in the browser.
-Sharing a copy and editing together have different costs. The agent asks which result matters.
-
-1. **"A copy. Let me try text and a file."** [Experiment](../skills/experiment/SKILL.md)
-   gives you the same sample week in two previews. Try each on your phone. You can ask for
-   another version without committing to delivery.
-2. **"Deliver the file option."** [Deliver task](../skills/deliver-task/SKILL.md) starts on main
-   in a worktree. Exporting a readable file works on its own. Importing it into another planner needs
-   the file format. The agent builds the export and records the import in the backlog. It gets the
-   affected areas reviewed. If agents may push, it opens a pull request and stays with it until CI
-   finishes. Then it reports the result.
-3. **"What can start now?"** After you merge, the agent runs `mise run backlog` on current main and
-   recommends a ready entry. Ask for parallel work when you want more agents.
-
-### Maintain a project
-
-Ask the agent to compare the backlog with current main from time to time. It finds entries whose
-question has an answer by now and events that have occurred. You can schedule that request in your agent tool.
-
-Invoke [process-backlog](../skills/process-backlog/SKILL.md) by name. It separates the scope of a sweep from permission
-to change the app. A map records the inventory, a probe checks selected entries, and a request
-to fix delegates delivery to `deliver-task`. Limit entries and fixes separately. The agent reports
-the stopping point and the evidence for each decision.
 
 ### Try a change to the skills
 

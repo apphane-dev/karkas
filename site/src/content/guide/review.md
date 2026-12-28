@@ -39,4 +39,6 @@ The agent verifies a requested deletion once. A permanent assertion that a remov
 
 For a public summary, the agent supplies a record with a private note and checks the exact public result. A test of undo finds the item by role and name, deletes it, checks what remains and verifies the original order after undo.
 
-The reviewer applies the project’s severity rules and rechecks open findings on the current revision. The author reports any missing review or service check. Review repeats until the reviewer approves. After three rounds in a row without approval, the agent stops before it pushes and gives you both positions. After an approval, a fix that leaves behaviour unchanged needs no new round, unless your project requires one. See the [review instructions](/skills/review-change/) for verdicts and follow-ups.
+## When review stops
+
+Each round takes at least one model run. By default, after three rounds in a row without approval, the agent stops before pushing and shows you both positions. You can set a different limit or require review loops only on request in [your project rules](/docs/rules/). See [review-change](/skills/review-change/) for verdicts and follow-ups.
