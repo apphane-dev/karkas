@@ -8,7 +8,7 @@ summary: See which mistakes a command finds and what still needs a reviewer.
 
 ## Commands
 
-The skill `onboard-project` carries [the scripts and the linter settings](https://github.com/apphane-dev/karkas/tree/main/skills/onboard-project/references/project) behind this table. Each check has a pass condition in code. `check:specs` needs the packages `marked` and `github-slugger`. Your project defines `mise run ci`. The agent can add these checks alongside formatting, type checks, the build and browser scenarios.
+The [project files](https://github.com/apphane-dev/karkas/tree/main/skills/onboard-project/references/project) include the checks below. The agent adds `check:specs` to projects with a spec map, the Karkas backlog format and a `package.json` for `marked` and `github-slugger`. The `backlog` task supplies its own Node. Ask the agent which checks run in your CI.
 
 | Task          | What fails the check                                                                                                                  |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -21,7 +21,7 @@ The skill `onboard-project` carries [the scripts and the linter settings](https:
 
 `check:specs` also runs `backlog`. The checker reads local links in `AGENTS.md`. It skips external URLs and the original brief. A prerequisite missing from both the checkout and main counts as complete. See the [task format](/docs/specs/) for details.
 
-The linter settings restrict named imports of `useState`, `useEffect`, `useLayoutEffect`, `useMemo`, `useCallback`, `useRef`, `useContext`, `useReducer`, `useImperativeHandle`, `useDebugValue` and `memo`. Reviewers check whether the model actually owns the state.
+For the exact list of restricted React imports, see the [linter settings](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/.oxlintrc.json). The reviewer checks whether the model owns the state.
 
 ## Writing rules
 
@@ -43,7 +43,7 @@ specs/product.md:14: ru "Неделя" already translates "Week" on line 12. Giv
 
 The check compares words in any script and ignores case. Column headings can be in any language. On success it prints the number of glossary terms. A count of 0 can mean the marker is missing or the table is empty. The last column always holds the words to avoid, whatever its heading says.
 
-Mocked requests and in-memory queries leave live permissions and persistence unverified. The agent adds product scenarios. The reviewer checks [which requirement each assertion protects](/docs/opinions/).
+For an example of a test that misses a defect, see [what reviewers block](/docs/opinions/).
 
 ## Factory checks
 
@@ -51,19 +51,11 @@ The Karkas repository tests these scripts. Its [eval helper](/docs/evals/) can d
 
 ## Where the agent publishes evidence
 
-The [evidence rules](/skills/deliver-task/#evidence) are the same on every platform. The report names the tested commit, the scenarios and the gaps. A visible change needs screenshots before and after. Motion or a flow of several steps needs a recording. Before uploading, the agent checks each file for secrets and personal data.
+Open **Evidence** in the pull request. Check which commit the agent tested, what it observed and which checks it could not run. The [delivery skill](/skills/deliver-task/#evidence) also requires a separate `linked-docs` report on the documents that may need an update.
 
-| Where the project lives      | Where the evidence goes                                       |
-| ---------------------------- | ------------------------------------------------------------- |
-| GitHub                       | PR artifacts, in the Artifacts tab of the pull request        |
-| Another platform             | The description, with media as the platform's own attachments |
-| No remote or no pull request | Local files, with the same content in the agent's report      |
+For a new screen, expect a screenshot of the result. For a change to an existing screen, compare the same view before and after the change. Check both phone and laptop layouts. For motion or a sequence of actions, watch the recording.
 
-The description has one Evidence section. It gives the result and links the report, or contains the whole report if there is nothing to link. After each push, the agent publishes every report again for the new head and replaces that section. It repeats a check or a capture that the new commits can affect. For the others, the first line names the commit they come from and what changed since. A reviewer compares the tested commit with the current one.
-
-### Commands for GitHub
-
-On GitHub, the agent uses the `gh pr-artifact` extension, which is in preview. These documents are separate from GitHub Actions artifacts. Uploading media needs write access. If the extension or the access is missing, the agent uses the description and says why. See the [commands for GitHub](https://github.com/apphane-dev/karkas/blob/main/skills/deliver-task/references/github-pr-artifacts.md).
+On GitHub, look in the **Artifacts** tab of the pull request. The agent needs the [PR artifacts extension](https://github.com/github/gh-pr-artifact) and write access to upload media. If publication fails or your platform lacks this feature, look in the description. Without a pull request, the agent gives you the report and local file paths.
 
 ## How the agent tests the product
 

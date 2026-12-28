@@ -3,50 +3,25 @@ description: For maintainers adding skills to an existing app.
 title: Use an existing repository
 order: 4
 part: shape
-summary: Install the skills you need. The agent adapts them to your stack, package manager, specs and task format.
+summary: Keep your stack, package manager, commands and task format. Choose which skills to install.
 ---
 
-## What the agent checks before setup
+## Install individual skills
 
-When you ask for setup in a clean worktree, the agent saves the task list for comparison. It locates the contribution guide, test accounts, development servers and CI jobs. It checks whether setup needs generated code or sample data.
+Start with the [setup settings](/docs/setup/). For the full set, leave `[skills.karkas]` as it is. To install only [onboard-project](/skills/onboard-project/), rename that section to `[skills.onboard-project]` and change its `path` to `"skills/onboard-project"`. Keep `source` and `ref`.
 
-## Install the skills
+For each additional [skill](/skills/), copy that section and change the name in both places. For individual tasks, select `design-change`, `deliver-task` and `review-change`. Return to the [installation steps](/docs/setup/#install-the-skills).
 
-Use mise 2026.12.9 or later. Merge these keys into `mise.toml`. Keep your active skill directories and sync settings. For the full set, copy the settings from [the setup page](/docs/setup/).
+## Keep your commands
 
-```toml
-[settings]
-experimental = true
-lockfile = true
+Ask the agent to [set up the project](/docs/setup/#ask-for-the-setup). Point it to your contribution guide and task list. If tasks live in `work/`, for example, the agent can keep your reader and link to `work/README.md` from the [project rules](/docs/rules/).
 
-[settings.skills]
-dirs = [".agents/skills", ".claude/skills"]
+In a Git repository, the delivery and review skills use `mise run linked-docs <base>`. The onboarding agent adds the [task and script](https://github.com/apphane-dev/karkas/blob/main/docs/tooling.md#linked-documents) if missing. If you skip onboarding, include them when you install either skill. For a custom report, ask the agent to adapt local copies of the skills and evidence rules.
 
-[skills.onboard-project]
-source = "github:apphane-dev/karkas"
-path = "skills/onboard-project"
-ref = "main"
-```
-
-Add an entry per [skill](/skills/) you want. To deliver single tasks, try `design-change`, `deliver-task` and `review-change`. Use the same name in the table and the path.
-
-```sh
-mise install
-mise skills sync
-```
-
-mise links each skill to a path on your machine. Add `.agents/skills/` and `.claude/skills/` to `.gitignore`, or only the links and `.mise-skills.json` if you keep your own skills there. Run both commands again in every new clone and worktree. The setup page explains [the 24-hour wait and a `403` error](/docs/setup/#install-the-skills).
-
-Check the installed files against the pinned source. Commit `.gitignore`, `mise.toml` and `mise.lock`. Keep local paths and credentials out of Git.
-
-## How the agent connects your commands
-
-Ask the agent to [set up the project](/docs/setup/#ask-for-the-setup). It records the task reader and verification steps in the [project rules](/docs/rules/). For example, an app that uses `work/` can keep its own reader and link to `work/README.md`.
-
-If you have no task format, [onboard-project](/skills/onboard-project/) adds ours, together with the command `mise run backlog`. It works in a repository without Node too.
-
-The agent runs the reader again and compares the lists. Ask “What can start now?” Check the recommendation and the working tree. Try a read-only review before you request delivery.
+Ask “What can start now?” Check the recommendation against the task list. Try a read-only review before you request a change.
 
 ## Update or replace a skill
 
-Run `mise skills upgrade`, then `mise skills sync`. Review the lockfile diff and try an affected [eval](/docs/evals/). An upgrade leaves your `AGENTS.md` as it is, and its rules win over a skill. For example, if it allows a review loop only on request, the agent keeps to that. For a local replacement, declare the skill by name with `source = "path:skills/deliver-task"` under `[skills.deliver-task]`. The agent edits the project source. mise manages the installed links.
+Run `mise skills upgrade` and `mise skills sync`. Review the lockfile diff and try an affected [eval](/docs/evals/). Your project rules still take precedence.
+
+For a local replacement, set `source = "path:skills/deliver-task"` under `[skills.deliver-task]`. The agent edits the project source. mise manages the installed links.

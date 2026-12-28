@@ -1,14 +1,18 @@
 ---
 description: For teams installing Karkas for the first time.
 title: Set up a project
-summary: Copy two things, settings for mise and a request for your agent. This page runs nothing and saves nothing.
+summary: Copy the mise settings and the request for your agent. This page runs nothing and saves nothing.
 order: 1
 part: start
 ---
 
 ## Install the skills
 
-Use mise 2026.12.9 or later. Start in a repository with an app or in an empty one. For a new app, create the repository with `git init -b main`. Merge the settings into `mise.toml`. Review the checkout. If you trust it, run these commands from its root.
+You need Git and [mise](https://mise.jdx.dev/getting-started.html) 2026.12.9 or later. For a new app, start with `git init -b main` in an empty directory.
+
+Merge the settings above into `mise.toml` in the repository root. Keep any existing skill directories and sync settings. You can also [install individual skills](/docs/adopt/).
+
+Review the checkout. If you trust it, run these commands from the root in each new clone and worktree.
 
 ```sh
 mise trust
@@ -16,34 +20,26 @@ mise install
 mise skills sync
 ```
 
-mise links each skill to a path on your machine. Add `.agents/skills/` and `.claude/skills/` to `.gitignore`. The chapter on an [existing repository](/docs/adopt/) shows how to install single skills and keep your own commands.
+The links in `.agents/skills/` and `.claude/skills/` point to paths on your machine. Add those directories to `.gitignore`. If they contain your own skills, ignore only the links and `.mise-skills.json`.
 
-mise takes only commits that are at least 24 hours old, which leaves time to find a bad change. To get our changes at once, add `minimum_release_age_excludes = ["github:apphane-dev/karkas"]` under `[settings]`. If the install fails with `403` from `api.github.com`, the hourly limit for anonymous requests from your address is used up. Set `GITHUB_TOKEN` or wait an hour.
+By default, mise waits 24 hours before accepting a new commit. For immediate updates, add `minimum_release_age_excludes = ["github:apphane-dev/karkas"]` under `[settings]`. If you hit the hourly request limit with a `403` from `api.github.com`, set `GITHUB_TOKEN` or wait an hour.
 
 ## Ask for the setup
 
-For a new app, put a brief in `specs/brief.md` if you have one. Say who the app is for, what they do with it and what to leave out. Remove private data first. The agent recommends a [stack](/docs/stack/) and waits for your choice.
+For a new app, you can put a [brief](https://github.com/apphane-dev/karkas/blob/main/docs/briefs/weekly-planner.md) in `specs/brief.md`. Say who will use the app, what they need to do and what to leave out. Remove private data before you commit it.
 
-Commit `.gitignore`, `mise.toml`, `mise.lock` and the brief. A new worktree has only committed files.
+Commit `.gitignore`, `mise.toml`, `mise.lock` and any brief. A new worktree contains only committed files.
 
-Open the repository in T3 Code. Check that new threads use Worktree mode, and start a thread. The new worktree does not have the skills yet. Run the three commands above in it, then paste the request.
+Open the repository in T3 Code. Start a thread in Worktree mode. Repeat the installation commands in that worktree. Paste the request above with any [project rules](/docs/rules/) and [optional tools](/docs/addons/) you want.
 
-The request starts the [onboarding skill](/skills/onboard-project/). Include any local setup steps, platform requirements or [project rules](/docs/rules/). Check its report before starting product work.
+The agent uses [onboard-project](/skills/onboard-project/) to confirm permissions and add any missing files for agent instructions, specs and the backlog. For a new app it also recommends a [stack](/docs/stack/) and waits for your choice.
 
-The agent asks once whether agents may push their branches and open pull requests, and writes your answer in `AGENTS.md`. If you say no, finished work waits for you in a local branch.
+## Check the result
 
-The agent adds only what your repository lacks. The files are copies that you own and edit.
+Read the setup report before requesting a feature. Check which commands passed, what the agent could not verify and which lockfiles changed.
 
-| It adds                                             | Unless you already have                                                         |
-| --------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `AGENTS.md` with rules for agents                   | Agent instructions. Then it adds the list of skills and the rules you agreed to |
-| `specs/backlog/` and the command `mise run backlog` | A task format                                                                   |
-| `specs/README.md`, which says what goes where       | A place for product rules                                                       |
+- The agent keeps your existing files and adds the agreed rules. You own the copies. To take a fix after a skill upgrade, ask the agent to compare your files with the installed skill.
+- If you already track tasks, the agent compares the list before and after setup. Otherwise, run `mise run backlog` in the agent's worktree. A new backlog prints "The backlog is empty."
+- In a new app, Git ignores builds, reports and caches in `.var/`. In an existing app, you decide whether to move them.
 
-In a new app, builds, reports and caches go to `.var/`, a folder that Git ignores. In an existing one the agent proposes this and moves nothing until you agree.
-
-To check the result, go to the worktree where the agent worked. Run the command of your own task list, or `mise run backlog` if the agent added ours. A new backlog prints "The backlog is empty."
-
-## Start a feature
-
-Say what you want, for example “People should be able to share a note.” The agent starts from that. For a new product, put the brief in the repository and ask for the first part that someone can use. Keep each new task in a fresh thread and worktree. See [daily work](/docs/workflow/) for a complete example.
+For a new product, ask for the first part of the brief that someone can use. See [daily work](/docs/workflow/) for an example.
