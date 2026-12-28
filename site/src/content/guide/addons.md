@@ -14,6 +14,8 @@ The agent assigns each worktree a starting port so two servers can run at once. 
 
 ## Local verification skill
 
+This example is for a notes app. Replace the steps in the request with the steps for a task in your app.
+
 “Create a `verify-app` skill. Save a note in one tab and open it in a second tab. Compare the title and text. Use a test account and isolated storage.”
 
 The agent records the steps and expected result in `skills/verify-app/SKILL.md`. It registers the skill with mise and links to it from `AGENTS.md`.
