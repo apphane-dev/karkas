@@ -1,73 +1,61 @@
 ---
 type: Reference
-description: For teams checking what they need to install Karkas and run each part of the workflow.
+description: For teams checking what to install before setup, what Karkas supplies and what individual features need.
 ---
 
 # Karkas dependencies
 
-## Overview
+You can add Karkas skills to a Git repository or create a project in an empty directory with npm.
+Both options use mise to link the skills. You can install them and run the Karkas checks
+without T3 Code.
 
-You can add Karkas skills to a Git repository or use the npm initializer to create a project
-in an empty directory. In either case, mise links the skills so your agent can read them.
+## What you need before setup
 
-You can create the project files and run the checks outside T3 Code.
-The [agent workflow](../specs/product.md#who-it-is-for) assumes T3 Code for threads, worktrees
-and review. The specs, backlog entries and skills are Markdown files.
-
-## Read source first
-
-| What to check | Source |
+| Starting point | Prerequisites |
 | --- | --- |
-| Which files and tools the agent adds to an existing project | [Installation checklist](../skills/onboard-project/references/installation.md) and [mise settings](../skills/onboard-project/references/project/mise.toml) |
-| What an empty directory gets | [Initializer](../cli/create.mjs) and [generated tasks](../cli/mise.toml) |
-| What the agent expects in each checkout | [Project rules](../skills/onboard-project/references/project/AGENTS.md) and [T3 Code actions](../skills/onboard-project/references/project/t3.json) |
+| Add skills to a repository | Git, mise 2026.12.9 or later and access to the skill source. An existing app keeps its package manager. |
+| [Create a project with npm](../cli/README.md) | Node.js 24 or later, npm, an empty directory and access to the package registry. The initializer writes the files. To run the generated project's setup command, `mise run init`, you also need mise 2026.12.17 or later. |
 
-## Rules
+The first install needs network access to download any missing tools and packages.
+On macOS and Linux, the npm initializer offers [`--local-mise`](../cli/README.md#local-mise).
+With Bash and curl available, the launcher downloads mise on first use. Git ignores the
+launcher and its tools, so each clone needs its own copy or a system installation of mise.
 
-| Setup path | What you need | What mise does |
-| --- | --- | --- |
-| [Add skills to a repository](workflow.md#add-the-skills-to-a-repository) | Git, mise 2026.12.9 or later and access to the skill source | Fetches the skills, records their revisions in `mise.lock` and links them. An existing app keeps its package manager. |
-| [Create a project with npm](../cli/README.md) | Node.js 24 or later, npm, an empty directory and access to the package registry. The generated project's setup command, `mise run init`, needs mise 2026.12.17 or later. | Installs Node and the Nub package manager, runs `nub install` and links the skills from `node_modules`. Commit `nub.lock`. |
+## What Karkas and mise supply
 
-Review the checkout before trusting its configuration. The experimental skills feature in mise
-creates links in `.agents/skills/` and `.claude/skills/`. Keep those links out of Git.
-Your agent needs to read the project rules and follow the links in at least one of these directories.
-
-In a new clone or worktree that you trust, the agent follows the project's setup instructions.
-If `.agents/skills/` is missing, the [default rules](../skills/onboard-project/references/project/AGENTS.md#process)
-tell the agent to run `mise install && mise deps` and then read the skill.
-
-The [project rules](../skills/onboard-project/references/project/AGENTS.md#required-mise-tasks)
-use mise for tasks. In a project created with npm, `init` is an alias for `validate`.
-Before the project has an app, `validate` checks only the specs and backlog.
-When the agent [adds an app](../skills/onboard-project/references/stack.md),
-it defines `dev`, `test:run`, `validate` and `ci` for the chosen stack.
-
-## Workflows
-
-| Step | What it depends on |
+| Setup | What you get |
 | --- | --- |
-| Start a task | The agent works in a separate thread and Git worktree. In T3 Code, you can use the optional [Prepare action](onboarding.md#select-optional-additions) to install tools and link skills. The agent can run the same project commands in another tool. |
-| Read the backlog | When the agent copies the backlog script into a project, the [backlog task](../skills/onboard-project/references/project/mise.toml) supplies Node 24 to run it. The script consults Git for missing prerequisites. |
-| Check specs | The [checker](../skills/onboard-project/references/project/.config/scripts/specs.mjs) imports `marked` and `github-slugger`. The [npm initializer package](../cli/pack.mjs) includes them as dependencies. A project that copies the checker installs them as development dependencies. |
-| Check document references | The [linked-docs task](tooling.md#linked-documents) needs Node, Git and enough history to find the merge base. The bundled pre-push hook uses hk. The task runs without the hook. |
-| Review a change | The [reviewer](../skills/onboard-project/references/project/AGENTS.md#process) must be independent. In T3 Code the agent selects a model through `orchestrator_capabilities` and calls `delegate_task`. Elsewhere it needs a subagent with a fresh context. |
-| Check a visible change | The agent needs a running app and a browser at phone and laptop widths. [Evidence](../skills/deliver-task/references/evidence.md) requires screenshots and, for motion or several steps, a recording. |
-| Deliver a pull request | [Delivery](../skills/deliver-task/SKILL.md#stay-with-the-pull-request) needs push permission, access to the pull request and a CI watcher. Without permission the agent hands over a local branch. [Artifact uploads](onboarding.md#publish-evidence) need `gh pr-artifact` and write access. The report can go in the pull request description. |
-| Process a batch of fixes | [Batch processing](../skills/process-backlog/SKILL.md#track-each-fix) needs a persistent log or thread to match handoffs to replies and active runs. A hard token limit needs support from the agent tool. |
+| [Skills from the repository](../skills/onboard-project/references/project/mise.toml) | mise fetches the skills and records their revisions in `mise.lock`. |
+| [Project created with npm](../cli/create.mjs) | The initializer copies agent instructions, spec and backlog guides and a mise configuration. During [project setup](../cli/mise.toml), mise installs Node LTS and the Nub package manager by default. Nub installs the [Karkas package](../cli/pack.mjs) with the skills, check scripts and their dependencies. |
 
-For work on Karkas itself, use the [contributor setup](tooling.md#set-up-a-clone). This repository
-also uses Vite+, hk, Arbitre and ShellCheck. Site tests use Playwright and Chromium.
+The npm initializer runs on the Node installation you already have. The project uses
+the Node version that mise manages.
 
-## Edge cases
+The experimental skills feature in mise creates local links in `.agents/skills/` and
+`.claude/skills/`. Each checkout needs its own links. An agent needs to read the project
+instructions and follow links in at least one of these directories.
 
-- The initializer leaves Git setup to you. Create a repository and commit the project files
-  before starting a worktree.
-- The [backlog reader](../skills/onboard-project/references/project/.config/scripts/backlog.mts)
-  checks `origin/main`, then `main`. If neither exists, a prerequisite removed from the working
-  tree can appear complete even while it remains on the default branch.
-- [Local mise](../cli/README.md#local-mise) needs macOS or Linux, Bash and curl. The launcher
-  downloads mise on first use and trusts the project directory. Git ignores the launcher and
-  its tools, so a new clone needs its own mise installation.
-- By default, mise selects [skill revisions](workflow.md#add-the-skills-to-a-repository) at least
-  24 hours old. A limit on anonymous requests can also delay installation.
+## What individual features need
+
+| Feature | Technical dependency |
+| --- | --- |
+| [Backlog](../skills/onboard-project/references/project/.config/scripts/backlog.mts) | When the agent copies the backlog script into a project, its mise task supplies Node 24. The script checks missing prerequisites against `origin/main`, then `main` if needed. If neither branch exists, a task can appear ready too soon. |
+| [Spec checks](../skills/onboard-project/references/installation.md) | The npm package pulls in `marked` and `github-slugger`. Projects that copy the checker need Node and install these two packages as development dependencies. |
+| [Skills from installed packages](../skills/onboard-project/references/installation.md#optional-additions) | Linking skills from `node_modules` requires mise 2026.12.17 or later and the package on disk. |
+| [Document references](tooling.md#linked-documents) | The report needs Node, Git and enough history to find the merge base. The [optional pre-push hook](../skills/onboard-project/references/project/.config/mise/conf.d/linked-docs.toml) uses hk, which mise installs. |
+| [Agent workspaces](../specs/product.md#who-it-is-for) | The workflow assumes T3 Code threads and Git worktrees. The initializer leaves Git setup to you. The optional [worktree actions](../skills/onboard-project/references/project/t3.json) use T3 Code to run mise tasks. |
+| [Independent review](../skills/onboard-project/references/project/AGENTS.md#process) | T3 Code provides `orchestrator_capabilities` and `delegate_task`. Other agent tools need a subagent with a fresh context. |
+| [Interface checks](../skills/deliver-task/references/evidence.md) | A running app, a browser with adjustable viewport sizes and tools to capture screenshots and recordings. |
+| [Pull request checks](../skills/deliver-task/SKILL.md#stay-with-the-pull-request) | The agent tool needs access to the pull request and a watcher for continuous integration checks. |
+| [Pull request artifacts](../skills/deliver-task/references/github-pr-artifacts.md) | The `gh` CLI and its `pr-artifact` extension. Media uploads need an account with write access to the repository. |
+| [Batch processing](../skills/process-backlog/SKILL.md#track-each-fix) | A persistent log or thread for tracking fixes. Hard token limits need support from the agent tool. |
+
+The [project rules](../skills/onboard-project/references/project/AGENTS.md#process) and
+[delivery skill](../skills/deliver-task/SKILL.md#5-hand-it-over) define which actions the agent may take.
+
+## Developing Karkas itself
+
+The [repository tasks](../.config/mise/conf.d/tasks-quality.toml) use Vite+ for formatting
+and linting. The [site](../site/package.json) declares `vite-plus`. You do not need Vite+
+to install Karkas in your project. See the [contributor setup](tooling.md#set-up-a-clone)
+for the repository tools and browser tests.
