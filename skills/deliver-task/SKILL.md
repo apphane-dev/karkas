@@ -64,9 +64,10 @@ that lacks a plausible cause.
    that the base fails too and report it. Never disable a rule, lower a threshold or skip a test to pass.
    When a check is wrong for this project, fix the check and say why in the pull request.
 
-For each product with an observable change, check that PR open and push events trigger
-automatic previews. Set up missing previews within the project's permissions. If blocked,
-add or update a backlog entry with the constraint and what would unblock setup. Link it in **Try it**.
+For each product with an observable change, check that CI builds the preview and updates
+its link or command when the PR opens and on each push. Automate missing steps within
+the project's permissions. If blocked, add or update a backlog entry with the constraint
+and what would unblock setup. Link it in **Try it**.
 Test the simplest available path with sample data and give the steps to the reviewer.
 
 ## 4. Get it reviewed
@@ -116,16 +117,16 @@ Add the [evidence](#evidence).
 
 ### Let the user try it
 
-Put **Try it** at the top of the description and include it in the handoff. For each observable
-change, give a direct link or one copyable command, access requirements, steps and expected
-result. For a local handoff
-or a project that forbids publication, give the local command and where to go after startup.
+Use **Try it** to explain what to try, the access and data needed and what to expect.
+Point to the preview that CI maintains. Keep revision-specific commands out of the description.
+For local work or blocked automation, give the tested local command and what to open
+when available. Otherwise explain what prevented access.
 For an internal change with nothing to try, explain why the checks suffice.
 
-On opening the PR and after each push, mark pending previews as such. Wait for each build.
+On opening the PR and after each push, wait for CI. Follow its link or run its command.
 Check the served revision, installed package or local checkout against the current head.
-Follow the steps yourself and update **Try it** with the verified revision. A working URL can
-still serve an earlier build. Report a missing, stale or unverified required preview as blocked.
+Try the changed behaviour and report the result and verified revision in the handoff.
+Report a missing, stale or unverified required preview as blocked.
 
 ### Stay with the pull request
 

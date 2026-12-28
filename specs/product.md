@@ -43,10 +43,11 @@ not promise that every step works there.
   Before implementation, a detailed spec can make guesses look like decisions.
 - A request to build a change is a request to finish it. The agent takes it through checks, an independent
   review and, when the project permits, the pull request and CI. It reports what prevents that.
-- Opening a pull request and pushing to it automatically prepares a preview for each affected
-  product. The user can try it from the PR with one link or command. The agent verifies the
-  revision. If setup is blocked, the agent records the constraint and what would unblock it
-  in the project's backlog.
+- When a pull request opens and on each push, CI builds each affected product and updates
+  a link or command on the PR for that revision. This works even when a person opens the PR
+  without an agent. The agent verifies the result and explains what to try. If the project
+  cannot automate the build or the PR update, the agent records the constraint and what would
+  unblock it in the project's backlog.
 - A project's `AGENTS.md` takes precedence over a skill.
 - The user decides whether to merge, publish or delete data.
 - A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the

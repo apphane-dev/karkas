@@ -51,9 +51,9 @@ The Karkas repository tests these scripts. Its [eval helper](/docs/evals/) can d
 
 ## Try a change before merge
 
-Look for **Try it** at the top of the pull request. For example, open the sample week, select **Export** and check that the file has seven rows. If the change also affects a package, the agent includes a command to install that build and an example to run.
+Open the link or run the command that CI posts on the pull request. The author describes what to try under **Try it**. For example, open the sample week, select **Export** and check that the file has seven rows.
 
-After each push, the agent checks the revision and tries the steps you see. A link can still open an earlier build. Until the agent verifies the current one, the change is blocked. For an internal change with nothing to try, the agent explains which checks cover it.
+After each push, CI updates the preview. The agent checks the revision and tries the change. A working link can still open an earlier build. A stale preview blocks delivery. For an internal change with nothing to try, the agent explains which checks cover it.
 
 ## Where the agent publishes evidence
 

@@ -20,9 +20,9 @@ Decide compatibility for each affected contract. For example, an importer might 
 
 ## Choose who can try a change
 
-You decide which builds the agent may publish, who can open them, how much they may cost and when to remove them. The agent records your choices in `AGENTS.md`. It configures the project to build a preview for each affected product when a pull request opens and on each push.
+You decide which builds the agent may publish, who can open them, how much they may cost and when to remove them. The agent records these choices in `AGENTS.md` and configures continuous integration (CI) once.
 
-You can [try the change](/docs/verification/#try-a-change-before-merge) from the pull request with one link or command. If you already use Karkas, ask the agent to set up previews for the products you ship.
+When a pull request opens and on each push, CI builds each affected product and updates a link or command on the pull request. You can [try the change](/docs/verification/#try-a-change-before-merge) even when you open the pull request yourself without an agent. If you already use Karkas, ask the agent to check that CI handles both steps.
 
 | Product           | What you get in the pull request                                                                       |
 | ----------------- | ------------------------------------------------------------------------------------------------------ |

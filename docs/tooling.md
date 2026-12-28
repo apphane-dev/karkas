@@ -190,22 +190,31 @@ Keep the archive in place for reinstalls. `mise run clean` removes local builds.
 If a write fails during setup, inspect the files in the destination. Fix the cause and retry
 in an empty directory. The initializer leaves partial files in place.
 
-The [package preview workflow](../.github/workflows/preview.yml) runs in parallel with the tests.
-A new push to the pull request cancels its pending and running tests and previews.
+### Package preview
+
+The [package preview workflow](../.github/workflows/preview.yml) runs alongside the tests
+on pull requests to `main`. Each push cancels the previous run.
+The preview app updates one PR comment with an `npx` command for the new commit.
+
+When **Package preview** passes, run the command from the comment in an empty directory.
+You need Node.js 24 or later and mise 2026.12.17 or later. To create a directory instead,
+use the command under **Try it** in the run summary. It includes the full commit SHA
+and creates `preview-project`. In the project, review `.config/mise/config.toml`.
+If you trust it, run `mise run init`.
+
+CI checks that the short SHA in the install command resolves to the full PR head SHA.
+It runs `mise run init` and compares the installed package version and skills with the checkout.
+The generated project pins the preview URL to that commit. Commit `nub.lock` to share
+that version. Customize tasks in the project's `.config/mise/config.toml`.
+
 Give the [package preview app](https://github.com/apps/pkg-pr-new) access to this repository
 before opening the pull request. If you grant access later, push the next change so the app
 receives the pull request number. A rerun alone can publish a commit without a pull request alias.
 
-To test a specific build, copy the full commit SHA from the successful preview run.
-Replace `<sha>` in the command below and choose an empty destination.
-
-```bash
-npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" my-project
-```
-
 ### Use a local mise
 
-Add `--local-mise` to the initializer command to use a private installation on macOS or Linux.
+To use a private installation on macOS or Linux, replace `<sha>` with the full commit SHA
+from the run summary.
 You need Node.js 24 or later, Bash and curl. Review `bin/mise` and `.config/mise/config.toml`
 before the first run. The launcher trusts the project directory.
 
@@ -224,21 +233,6 @@ downloads the tools again.
 For an interactive shell on Linux, run `eval "$(./bin/mise activate zsh)"` in Zsh,
 `eval "$(./bin/mise activate bash)"` in Bash or `./bin/mise activate fish | source` in Fish.
 Use `mr backlog` to check the setup. Run `mise deactivate` to end the session.
-
-### Share the preview
-
-The agent starts the PR description with **Try it**. For the standard setup, it lists
-Node.js 24 or later and mise 2026.12.17 or later. It gives you the `npx` command without
-`--local-mise`. The command includes the full PR head SHA and names an empty directory.
-The agent includes the setup steps, a sample request for the skill and the expected result.
-
-After each push, the agent runs that command, reviews the generated configuration and
-runs `mise run init` in the new directory. It checks that the installed skill matches
-the file at the PR head.
-
-The generated project pins the preview URL to the pull request head. Commit `nub.lock`
-to share that version of the commands and skills. To customize a command, edit its task in
-the project's `.config/mise/config.toml`.
 
 ## Release create-karkas
 

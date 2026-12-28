@@ -55,10 +55,11 @@ agents only when the user asks for them.
 **Publication.** The site publishes itself from `main` after the tests pass, so a merge also publishes it.
 Publish by hand or from another branch only when the user explicitly asks for that publication.
 
-**Previews.** Start the PR description with **Try it**. For the site, give the Site action
-in T3 Code (`mise run dev:site`) and the changed routes in both languages. For skills and
-project files, give the [package preview command](docs/tooling.md#share-the-preview) with
-the full PR head SHA. Verify the steps on that revision after each push.
+**Previews.** CI posts and checks the [package command](docs/tooling.md#package-preview)
+on each PR. Use **Try it** to describe what to try and what to expect. Refer to the CI
+comment without copying the command into the description. For the local site, give the
+Site action in T3 Code (`mise run dev:site`) and the changed routes in both languages.
+Verify the scenario on the current revision after each push.
 
 **Backward compatibility.** Until the user says that others use Karkas, assume that only the user does.
 Change formats, names and commands without compatibility code or migration. Say in the pull request

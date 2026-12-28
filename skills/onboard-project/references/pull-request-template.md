@@ -2,8 +2,9 @@
 
 ## Try it
 
-Link the changed screen or give the command for this build. Which commit does it run?
-What access and sample data do I need? What should I do and see?
+Where does CI show the preview? What access and sample data do I need?
+What should I do and see? If automation is blocked, link the backlog entry
+and give the tested local steps when available.
 If there is nothing to try, explain why the checks suffice.
 
 ## Outcome

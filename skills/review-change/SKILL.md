@@ -59,8 +59,9 @@ For a specialist brief, apply only the requested checks and say which area you c
 
 ## Tests and evidence
 
-For each observable change, check that a link or one command reaches the changed behaviour
-with the stated access and data. Check the triggers on PR open and push. If automatic setup
+For each observable change, check that CI builds the preview and updates its link or command
+on PR open and push without the author editing the PR. Check that the link or command
+reaches the changed behaviour with the stated access and data. If automatic setup
 is blocked, look for the constraint in the backlog and check the local steps. Before a PR
 exists, judge the local scenario. On a live PR, flag a missing or stale required preview.
 
