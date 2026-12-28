@@ -42,7 +42,7 @@ Choose specialists according to risk. A public summary may need a privacy review
 
 If you already publish to npm, the agent keeps your release process and CI permissions. For a first release, we recommend [Changesets](https://github.com/apphane-dev/karkas/blob/main/docs/stack.md#release-npm-packages) and [staged publishing](https://docs.npmjs.com/staged-publishing/).
 
-If you choose this process, ask the agent to set up Changesets. Give CI permission only to stage packages for your approval.
+If you choose this process, ask the agent to set up Changesets with [onboard-project](/skills/onboard-project/). Give CI permission only to stage packages for your approval.
 
 In each pull request that affects the package, the agent describes what changes for users. Changesets collects these notes in a release pull request. Check the version and upgrade instructions before you merge it.
 
