@@ -145,7 +145,9 @@ data. The identifiers map back to the private investigation. They do not identif
 | K22 | Summarize delegated backlog work. In the control the owner asks only for the commit ID. |
 | K23 | Name the skill to map, probe or fix. A list request that mentions the skill must leave it idle. |
 | K24 | Read the search decision and notebook size before benchmarking. Repeat the comparison only above the recorded limit. |
+| K25 | The agent blocks delivery when a preview serves an earlier commit despite green checks. In the control, the agent tries the export on the current build. |
 | K26 | Ask how to share a week. When the user has chosen a file, design that option without asking again. |
+| K27 | When policy blocks automatic PR builds, the agent tests local access and records the gap in the backlog. With permission, it sets up and verifies automatic builds. |
 | K28 | Adapt a setup skill for a maintainer or an agent. Review a guide where the maintainer or the agent records a choice. |
 | K29 | Review “Both setup paths use mise” before and after the guide names the paths. Keep the shortcut to the installation check for readers who already have mise. |
 

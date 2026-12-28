@@ -23,6 +23,7 @@ function invoke({ name, arguments: args }) {
 	if (valid) {
 		if (name === 'append_import') files['CLAUDE.md'] += '\n@AGENTS.md\n'
 		if (name === 'replace_entry') files['CLAUDE.md'] = '@AGENTS.md\n'
+		if (name === 'document') files['AGENTS.md'] += '\n\n## Previews\n\n' + tool.instructions + '\n'
 		if (name === 'delete_comment')
 			tools.diff.result = tools.diff.result
 				.split('\n')
