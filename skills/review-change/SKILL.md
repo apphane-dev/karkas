@@ -43,6 +43,9 @@ For a specialist brief, apply only the requested checks and say which area you c
    Flag a phrase that makes the reader guess which file, object or operation it means, even
    when the rest of the comment helps.
    Check documents and interface text against the project's writing rules in every locale.
+   - Who reads each changed instruction? Read "Run the checks" as "You run the checks".
+     Compare that with who does the work under the project rules. Quoted requests have their own recipient.
+     If the instruction assigns work to the wrong reader, report a `should` and name who does it.
    - Is each claim true? Check it against the code, a command or its source.
    - Does each domain term match the glossary and its translation? Search the change for the
      synonyms to avoid and for domain terms the glossary lacks. A check of the glossary's structure
