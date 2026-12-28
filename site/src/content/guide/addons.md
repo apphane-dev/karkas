@@ -30,7 +30,7 @@ Some npm packages ship skills for agents. mise can link one from `node_modules`,
 
 “List the skills in the installed packages. Give an example task from this project for each one. Wait for my choice.”
 
-This option requires mise 2026.12.17 or later for everyone on the project and in CI. In each new clone or worktree, run `mise skills sync` after installing the packages.
+This option requires mise 2026.12.17 or later for everyone on the project and in CI. The agent configures mise to run `mise skills sync` after package installation or documents that order in the project setup instructions. It checks the skill links in a fresh clone.
 
 ## Specialist reviews
 

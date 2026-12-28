@@ -42,7 +42,7 @@ The agent runs the install, preparation and CI commands. Check the report for fa
 
 - In later worktrees you trust, the agent follows the project rules. Under the default rules it runs `mise install && mise deps` if `.agents/skills/` is missing.
 - The agent keeps your existing files and adds the agreed rules. You own the copies. To take a fix after a skill upgrade, ask the agent to compare your files with the installed skill.
-- If you already track tasks, the agent compares the list before and after setup. Otherwise, run `mise run backlog` in the agent's worktree. A new backlog prints "The backlog is empty."
+- If you already track tasks, the agent compares the list before and after setup. For a new backlog, the agent runs `mise run backlog`. An empty list prints “The backlog is empty.”
 - In a new app, Git ignores builds, reports and caches in `.var/`. In an existing app, you decide whether to move them.
 
 For a new product, ask for the first part of the brief that someone can use. See [daily work](/docs/workflow/) for an example.
