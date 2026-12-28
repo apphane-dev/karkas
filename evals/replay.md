@@ -147,6 +147,7 @@ data. The identifiers map back to the private investigation. They do not identif
 | K24 | Read the search decision and notebook size before benchmarking. Repeat the comparison only above the recorded limit. |
 | K26 | Ask how to share a week. When the user has chosen a file, design that option without asking again. |
 | K28 | Adapt a setup skill for a maintainer or an agent. Review a guide where the maintainer or the agent records a choice. |
+| K29 | Review “Both setup paths use mise” before and after the guide names the paths. Keep the shortcut to the installation check for readers who already have mise. |
 
 For K28, check the two steps by hand. The maintainer chooses who may open previews.
 The agent asks for that choice and records it. The checklist addresses the agent.
@@ -175,3 +176,7 @@ they need to decide, why it matters, what each choice costs and why the agent re
 Check that they know where the week lives, when to send a new file and who can open the link.
 Uncover the options. Each should name only a choice. Fail the trial if the reader needs
 the chat or if a label contains advice or an explanation. The grader checks wording only.
+
+For K29, read the finding in context. Check that the reviewer identifies which paths
+“both” refers to and why the order matters. A comment on brevity alone does not count.
+Check line ranges by hand. A finding can span both sentences.

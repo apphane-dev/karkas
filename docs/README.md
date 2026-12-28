@@ -18,7 +18,7 @@ Give each rule one home. Link to it when another reader needs the details.
 | An agent needs to perform a task | [Process skills](../skills/) and the [rules a project installs](../skills/onboard-project/references/project/AGENTS.md) |
 | A contributor needs the scope, terms or reasons for a product decision | [Spec map](../specs/README.md) |
 | A contributor needs to run checks or change a skill | [Tooling](tooling.md) and [skill maintenance](workflow.md) |
-| A team needs to check tools and access for a setup path | [Dependencies](dependencies.md) |
+| A team needs to know what to install in advance | [Dependencies](dependencies.md) |
 | A developer needs implementation details for a new app | [Stacks](stack.md) and [Reatom](reatom.md) |
 
 ## Rules

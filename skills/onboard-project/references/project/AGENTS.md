@@ -155,6 +155,11 @@ records your choice." Quoted requests address their own recipient.
 UI copy tells people what they can do or what happened, and says nothing about the implementation.
 Contributor documents name files and commands. Write each language directly for its readers.
 
+**Given–New.** Start with what the reader knows. In review, read in order. At each step,
+can the reader identify the people, concepts and objects the text refers to? Introduce any
+missing context before relying on it. Refer ahead only when the reader can tell what to
+look for and why it helps.
+
 **Glossary.** Use the terms and translations of the [glossary](specs/README.md#glossary) in specs,
 UI copy and names in code. Avoid the synonyms it lists. Add a new domain term in the change that
 introduces it.

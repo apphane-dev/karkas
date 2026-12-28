@@ -10,7 +10,7 @@ part: start
 
 These steps install skills from the repository. You need Git and [mise](https://mise.jdx.dev/getting-started.html) 2026.12.9 or later. For a new app, start with `git init -b main` in an empty directory.
 
-The [dependency reference](https://github.com/apphane-dev/karkas/blob/main/docs/dependencies.md) compares this path with the npm initializer. It lists the tools and permissions you need for each task. You can run the checks outside T3 Code. Karkas assumes T3 Code for threads, worktrees and review.
+You can also create a project with npm. The [dependency reference](https://github.com/apphane-dev/karkas/blob/main/docs/dependencies.md) lists what you need in advance, what Karkas and mise supply and which tools individual features need.
 
 Merge the settings above into `mise.toml` in the repository root. Keep any existing skill directories and sync settings. You can also [install individual skills](/docs/adopt/).
 
