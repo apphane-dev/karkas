@@ -29,6 +29,11 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 
 ### Maintain an instruction
 
+Separate [deterministic work](../skills/onboard-project/references/project/AGENTS.md#deterministic-work)
+from decisions. Put the procedure in a command. Tell the agent when to run it and what to
+decide from the output. For example, `mise run linked-docs <base>` lists references to changed
+files. The agent decides which passages need an update.
+
 Put triggers, required steps, stop conditions and handoffs in the owning `SKILL.md`.
 Keep mandatory rules in `SKILL.md`. A long command can cut off a reference before the agent sees the
 rule. Link a detailed procedure at the step that needs it. Keep the file in that skill's

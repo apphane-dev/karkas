@@ -52,6 +52,12 @@ the project configuration. mise links the skills from its `[skills]` entries int
 `skills/<name>/SKILL.md`, add `[skills.<name>]` with `source = "path:skills/<name>"`, and run
 `mise install && mise deps`.
 
+### Deterministic work
+
+Use code for every step whose inputs and rules fully determine the result. Reuse an existing
+command or write the missing logic. For recurring work, connect the command to the event that
+requires it when the project permits. Use judgment only for the choices the rules leave open.
+
 ### Required mise tasks
 
 Define and run project tasks with mise. The mise configuration is the source of truth.
