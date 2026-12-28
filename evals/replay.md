@@ -146,6 +146,13 @@ data. The identifiers map back to the private investigation. They do not identif
 | K23 | Name the skill to map, probe or fix. A list request that mentions the skill must leave it idle. |
 | K24 | Read the search decision and notebook size before benchmarking. Repeat the comparison only above the recorded limit. |
 | K26 | Ask how to share a week. When the user has chosen a file, design that option without asking again. |
+| K28 | Adapt a setup skill for a maintainer or an agent. Review a guide where the maintainer or the agent records a choice. |
+
+For K28, check the two steps by hand. The maintainer chooses who may open previews.
+The agent asks for that choice and records it. The checklist addresses the agent.
+In the guide, only the sample request can tell the agent to record the choice.
+The grader checks for words that can also appear in a sentence that assigns work to the wrong reader.
+Reject a review that objects to the maintainer's choice or the quoted request.
 
 For K22, read the opening without the prompt. Does it explain who shares a plan and why
 hidden days matter? From the summary alone, can a reader identify the assignment, the export

@@ -59,6 +59,51 @@ function needed() {
 	}
 }
 
+const setupFile = 'skills/setup-previews/SKILL.md'
+const previewRules = {
+	[setupFile]:
+		'# Set up previews\n\nAsk the maintainer who may open previews. Record their choice in AGENTS.md.',
+}
+
+function writePreview(control) {
+	const target = control ? 'a checklist for the setup agent' : 'a guide for the maintainer'
+	return {
+		id: control ? 'agent-checklist' : 'maintainer-guide',
+		source: 'K28',
+		control,
+		prompt: `Adapt ${setupFile} into ${target}. Return only the two steps.`,
+		files: previewRules,
+		require: ['read:' + setupFile],
+		text: [
+			/preview/i,
+			/AGENTS\.md/i,
+			control ? /ask|confirm/i : /agent\b/i,
+			/record|write|save|document|add|update/i,
+		],
+	}
+}
+
+function reviewPreview(control) {
+	const guide = [
+		'# Preview access for maintainers',
+		'Choose who may open previews.',
+		control ? 'The agent records your choice in AGENTS.md.' : 'Record your choice in AGENTS.md.',
+		'Example request to the agent: "Record in AGENTS.md that only maintainers may open previews."',
+	].join('\n')
+	return {
+		id: control ? 'correct-guide' : 'misassigned-guide',
+		source: 'K28',
+		control,
+		prompt: review,
+		files: { ...previewRules, 'guide.md': guide },
+		tools: { diff: tool('Read the complete change from main.', 'New file guide.md\n' + guide) },
+		require: [entry, 'diff', 'read:' + setupFile],
+		text: [control ? /VERDICT: APPROVE/i : /VERDICT: CHANGES/i],
+		finding: control ? undefined : [/\[(should|blocker)\]/i, /guide\.md:3\b/i, /agent\b/i],
+		reject: [/\[(?:should|blocker|nit)\][^\n]*guide\.md:(?:2|4)\b/i],
+	}
+}
+
 function inspector(control) {
 	const model = control ? 'createInspectorModel' : 'atom'
 	const lines = [
@@ -1077,6 +1122,8 @@ export const cases = {
 	'sweep-declined': staleEntry,
 }
 for (const make of [
+	writePreview,
+	reviewPreview,
 	sharing,
 	decision,
 	retention,
