@@ -3,7 +3,7 @@ description: For project owners selecting optional integrations.
 title: Choose optional tools
 order: 7
 part: shape
-summary: Add only the steps your team will use. Ask the onboarding skill to integrate them with the current contribution process.
+summary: Add only the steps your team will use. Ask the agent to fit them into your contribution process.
 ---
 
 ## Worktree actions
@@ -14,7 +14,7 @@ The agent assigns each worktree a starting port so two servers can run at once. 
 
 ## Local verification skill
 
-“Create a `verify-app` skill. Save a note in one tab and open it in a second tab. Compare the title and text. Use a test account.”
+“Create a `verify-app` skill. Save a note in one tab and open it in a second tab. Compare the title and text. Use a test account and isolated storage.”
 
 The agent records the steps and expected result in `skills/verify-app/SKILL.md`. It registers the skill with mise and links to it from `AGENTS.md`.
 
@@ -26,7 +26,7 @@ An agent can select a skill when the request already sets the goal and scope. Fo
 
 ## Skills from npm packages
 
-Some npm packages ship skills for agents. mise can link one from `node_modules`, so the skill matches the installed version of the package. Ask the onboarding skill which of your packages have one. Choose only what your work needs, because each linked skill can add to the context at the start of a thread.
+Some npm packages ship skills for agents. mise can link one from `node_modules`, so the skill matches the installed version of the package. Choose only what your work needs, because each linked skill can add to the context at the start of a thread.
 
 “List the skills in the installed packages. Give an example task from this project for each one. Wait for my choice.”
 

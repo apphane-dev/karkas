@@ -12,7 +12,7 @@ in the same change. See [how a request becomes a spec](product.md#rules).
 | --- | --- |
 | [`product.md`](product.md) | who Karkas is for, what it consists of, the glossary, what it is not |
 | [`backlog/`](backlog/README.md) | deferred work |
-| [`docs/`](../docs/README.md) | repository maintenance and technical references for stacks and Reatom |
+| [`docs/`](../docs/README.md) | repository maintenance and technical references for dependencies, stacks and Reatom |
 | [Site guide](../site/src/content/guide/) | installation, choices and examples for people directing agents |
 
 A plan goes in `changes/<slug>.md`. See [how we record decisions](decisions/decision-records.md)
