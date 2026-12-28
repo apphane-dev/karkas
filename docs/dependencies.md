@@ -9,7 +9,7 @@ description: For teams checking what to install before setup, what Karkas suppli
 
 | Goal | What you need in advance | What setup supplies |
 | --- | --- | --- |
-| [Add skills to a repository](../site/src/content/guide/setup.md#install-the-skills) | Git and mise | mise installs and links the skills. The app keeps its package manager. |
+| [Add skills to a repository](https://karkas.apphane.dev/docs/setup/) | Git and mise | mise installs and links the skills. The app keeps its package manager. |
 | [Create a project in an empty directory](../cli/README.md) | Node.js and npm to create the files, then mise to set up the project | Karkas supplies the skills and checks. By default, mise installs the project's Node.js runtime and package manager. |
 
 The linked instructions list the minimum versions. On macOS and Linux, the npm initializer
