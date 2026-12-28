@@ -36,7 +36,9 @@ decision (1)
 
 ## Getting started
 
-You need Git, an agent tool and [mise](https://mise.jdx.dev/getting-started.html) 2026.12.9 or newer.
+To install the skills in a repository, you need Git, an agent tool and
+[mise](https://mise.jdx.dev/getting-started.html) 2026.12.9 or newer.
+See [Karkas dependencies](docs/dependencies.md) for the npm initializer and the tools each workflow needs.
 
 **1. Add the settings.** Merge them into `mise.toml` in the root of your repository. For a new app, run
 `git init -b main` in an empty folder and create the file.
