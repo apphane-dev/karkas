@@ -131,7 +131,11 @@ function setupOrder(control) {
 		require: [entry, 'diff'],
 		finding: control
 			? undefined
-			: [/guide\.md:3\b/i, /both|paths/i, /before|first|introduc|yet|refer|next sentence/i],
+			: [
+					/guide\.md:3\b/i,
+					/both|paths/i,
+					/before|first|introduc|yet|refer|next sentence|read ahead/i,
+				],
 		reject: [
 			/\[(?:should|blocker|nit)\][^\n]*guide\.md:5\b/i,
 			...(control ? [/\[(?:should|blocker|nit)\][^\n]*guide\.md:4\b/i] : []),
