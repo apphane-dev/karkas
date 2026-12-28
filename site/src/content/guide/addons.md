@@ -44,8 +44,8 @@ The agent adds the sections you need to the active PR template. For a new templa
 
 ## Publish an npm package
 
-If your project ships a library or a command, ask the agent to set up npm releases. It keeps your release process. If you have none, we recommend [Changesets](https://changesets.dev/).
+If your project ships a library or a command, ask the agent to set up npm releases. The agent keeps your release process. For projects without one, we recommend [Changesets](https://github.com/apphane-dev/karkas/blob/main/docs/stack.md#release-npm-packages).
 
-The agent records the effect on users in each change to the package. Changesets collects these notes in a release pull request. Check the version and upgrade instructions before you merge it.
+In each pull request that affects the package, the agent describes what changes for users. Changesets collects these notes in a release pull request. Check the version and upgrade instructions before you merge it.
 
-Give CI permission to [stage packages](https://docs.npmjs.com/staged-publishing/) for review. After the merge, CI tests the package and sends it to npm. Check the version and source in npm. Approve with two-factor authentication to publish.
+Give CI permission only to [stage packages](https://docs.npmjs.com/staged-publishing/) for review. After the merge, CI tests the package and sends it to npm. Check the version and source in npm. Approve with two-factor authentication to publish.

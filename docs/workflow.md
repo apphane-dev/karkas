@@ -128,5 +128,8 @@ a deletion once. A reviewer can decide whether a negative assertion protects a c
 
 ### Publish a change to the skills
 
-Merge it to `main`. Projects take it when they run `mise skills upgrade`.
+Include a [changeset](tooling.md#record-the-change-in-the-pull-request) in the skill pull request.
+Once it merges into `main`, projects that install skills from Git can run `mise skills upgrade`.
+Projects that install skills from npm get the change when they upgrade `create-karkas` to a
+[release](tooling.md#review-and-approve) that includes it.
 When a change affects them, follow [Backward compatibility](../AGENTS.md#decisions).
