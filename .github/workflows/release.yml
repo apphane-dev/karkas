@@ -1,10 +1,13 @@
 name: Release create-karkas
 
 on:
+  push:
+    branches: [main]
+    paths: [cli/package.json]
   workflow_dispatch:
     inputs:
       version:
-        description: Version in cli/manifest.json to publish as latest
+        description: Version in cli/package.json to stage for npm approval
         required: true
         type: string
 
@@ -16,17 +19,51 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify:
+  plan:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: version
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          version=$(node -p "require('./cli/package.json').version")
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            if git diff --quiet --diff-filter=D "$BEFORE" HEAD -- '.changeset/*.md'; then exit 0; fi
+            previous=$(git show "$BEFORE:cli/package.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
+            if [[ "$previous" == "$version" ]]; then exit 0; fi
+          elif [[ "$REQUESTED" != "$version" ]]; then
+            echo "Expected create-karkas@$version. Check the requested version." >&2
+            exit 1
+          fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(grep -m1 '^## ' cli/CHANGELOG.md)" = "## $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: plan
+    if: needs.plan.outputs.version != ''
     uses: ./.github/workflows/test.yml
 
-  publish:
-    needs: verify
+  stage:
+    needs: [plan, verify]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
+    outputs:
+      integrity: ${{ steps.archive.outputs.integrity }}
     steps:
       - name: Checkout the tested commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,15 +79,51 @@ jobs:
           monorepo: false
           cache: false
 
-      - name: Check the release version and publish
+      - name: Stage the checked archive for approval
+        id: archive
         shell: bash
         env:
-          EXPECTED_VERSION: ${{ inputs.version }}
+          VERSION: ${{ needs.plan.outputs.version }}
         run: |
           archive="$(node cli/pack.mjs --release)"
-          actual="$(tar -xOf "$archive" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0)).version")"
-          if [ "$actual" != "$EXPECTED_VERSION" ]; then
-            echo "The archive contains create-karkas@$actual. Check the requested version." >&2
-            exit 1
+          node checks/check-archive.mjs "$archive" "$VERSION"
+          echo "integrity=sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)" >> "$GITHUB_OUTPUT"
+          npm stage publish "$archive" --access public --tag latest --provenance
+
+  release:
+    needs: [plan, stage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - name: Wait for the approved archive on npm
+        env:
+          INTEGRITY: ${{ needs.stage.outputs.integrity }}
+        run: |
+          for _ in {1..15}; do
+            if published=$(npm view "create-karkas@$VERSION" dist.integrity --prefer-online --fetch-retries=0); then
+              test -n "$published" && test "$published" = "$INTEGRITY" || exit 1
+              exit 0
+            fi
+            sleep 60
+          done
+          echo "After npm approval, re-run only the failed jobs." >&2
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Tag the tested commit and publish the release notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="create-karkas@$VERSION"
+          if ! git push origin "$GITHUB_SHA:refs/tags/$tag"; then
+            git fetch --no-tags origin "refs/tags/$tag"
+            test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
           fi
-          npm publish "$archive" --access public --tag latest --provenance
+          awk '/^## / { if (seen) exit; seen=1; next } seen' cli/CHANGELOG.md |
+            gh release create "$tag" --verify-tag --title "$tag" --notes-file -

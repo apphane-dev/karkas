@@ -1,11 +1,13 @@
 name: Package preview
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -13,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      KARKAS_PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
+      KARKAS_PREVIEW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     permissions:
       contents: read
 
@@ -21,7 +23,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ env.KARKAS_PREVIEW_SHA }}
           persist-credentials: false
 
       - name: Setup Nub
@@ -41,13 +43,13 @@ jobs:
       - name: Install dependencies
         run: nub ci
 
-      - name: Pack the pull request head
+      - name: Pack the preview commit
         run: node cli/pack.mjs
 
       - name: Publish the package preview
         run: nub exec pkg-pr-new publish --comment=update --no-compact --commentWithSha --bin --no-template .var/dist/create-karkas.tgz
 
-      - name: Verify the PR command and show the full revision
+      - name: Verify the preview command and show the full revision
         shell: bash
         run: |
           sha=$KARKAS_PREVIEW_SHA

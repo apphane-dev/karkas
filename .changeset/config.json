@@ -1,0 +1,6 @@
+{
+	"baseBranch": "main",
+	"privatePackages": { "version": true, "tag": false },
+	"ignore": ["@karkas/site"],
+	"format": false
+}

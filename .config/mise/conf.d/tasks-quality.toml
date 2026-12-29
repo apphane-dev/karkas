@@ -88,3 +88,8 @@ run = [
 	{ task = "test" },
 	{ task = "build" },
 ]
+
+[tasks."check:changeset"]
+description = "Check the release note for a pull request against its base"
+usage = 'arg "<base>"'
+run = 'node cli/check-changeset.mjs "${usage_base?}"'

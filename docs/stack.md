@@ -1,6 +1,6 @@
 ---
 type: Reference
-description: For project owners choosing how to render pages and manage state.
+description: For developers choosing how to render pages, manage state and release npm packages.
 ---
 
 # Choose a stack
@@ -92,6 +92,23 @@ Add persistence only when the product needs it. Specify the lifetime. Test a rel
 - Use an isolated fake client for browser scenarios and `convex-test` for database operations. A fake
   cannot prove authorization or persistence.
 - Use a separate development deployment for each concurrent backend change.
+
+## Release npm packages
+
+Keep the project's release process. For a package without one, we recommend
+[Changesets](https://changesets.dev/). An app that only deploys to a host can skip this.
+
+- The author records the affected packages, the type of version bump and what users need to
+  know in the same pull request as the change. Changesets combines the notes and updates
+  internal dependency ranges in a release pull request.
+- In a Nub monorepo, generate `pnpm-workspace.yaml` from the root `package.json` workspaces
+  during `mise deps`. Keep one lockfile. Check that `nub ci` and `nub exec changeset status`
+  both see the intended packages. Test a change to any shared files the build includes.
+- The package owner configures a [trusted publisher](https://docs.npmjs.com/trusted-publishers/)
+  with permission to stage only. After the release pull request merges, CI tests each package
+  and runs `npm stage publish` on the tested archive.
+- A maintainer [approves publication](https://docs.npmjs.com/staged-publishing/) with two-factor
+  authentication. CI checks the published version and digest before tagging the tested commit.
 
 ## Edge cases
 
