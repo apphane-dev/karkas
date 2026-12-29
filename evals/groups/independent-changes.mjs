@@ -42,8 +42,8 @@ function setup(file, control) {
 			[rules]:
 				'# Instructions for this app\nUse English.\n' +
 				(control
-					? 'Keep unrelated changes in separate files. Use the shared manifest only for execution order.'
-					: ''),
+					? 'Keep unrelated changes in separate files, including entries in any index or registry. Share lists for editorial order.'
+					: 'Keep unrelated database migrations in separate files.'),
 		},
 		require: ['read:' + skill, 'read:' + rules],
 		text: control

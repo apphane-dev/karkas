@@ -45,8 +45,9 @@ choices. Omit optional additions until requested.
 - For comments, prose and domain terms, link the project's style guide and glossary. If it has none,
   propose short rules and a glossary. Keep the format of an existing glossary.
 - Check the project's existing agent instructions, including `AGENTS.md` and `CLAUDE.md`.
-  If they lack guidance on keeping unrelated changes in separate files, read and propose
-  [Independent changes](references/project/AGENTS.md#independent-changes).
+  Read [Independent changes](references/project/AGENTS.md#independent-changes). Check whether
+  the project's rules let agents add unrelated items in separate files across all indexes
+  and registries. Propose the missing guidance, even if a rule covers one file type.
 - For an existing project, propose [Generated files](references/project/AGENTS.md#generated-files).
   List what its tools write elsewhere and what a move would affect, such as CI or deployment.
   Move present outputs and add the section only when the user agrees.
