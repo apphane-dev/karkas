@@ -29,7 +29,7 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 
 ### Maintain an instruction
 
-Separate [deterministic work](../skills/onboard-project/references/project/AGENTS.md#deterministic-work)
+Separate [deterministic work](../skills/onboard-project/references/project/AGENTS.md#code-does-the-deterministic-work)
 from decisions. Put the procedure in a command. Tell the agent when to run it and what to
 decide from the output. For example, `mise run linked-docs <base>` lists references to changed
 files. The agent decides which passages need an update.

@@ -136,7 +136,8 @@ The site tests need Chromium once per machine: `nub exec --cwd site playwright i
 
 ## Shared rules
 
-Follow the [Deterministic work](skills/onboard-project/references/project/AGENTS.md#deterministic-work),
+Follow the [Karkas values](skills/onboard-project/references/project/AGENTS.md#karkas-values),
+[Deterministic work](skills/onboard-project/references/project/AGENTS.md#deterministic-work),
 [Independent changes](skills/onboard-project/references/project/AGENTS.md#independent-changes),
 [Required mise tasks](skills/onboard-project/references/project/AGENTS.md#required-mise-tasks),
 [Writing](skills/onboard-project/references/project/AGENTS.md#writing),
