@@ -63,6 +63,10 @@ that lacks a plausible cause.
 6. Run `mise run validate` and fix the failures that this change caused. For any other failure, show
    that the base fails too and report it. Never disable a rule, lower a threshold or skip a test to pass.
    When a check is wrong for this project, fix the check and say why in the pull request.
+7. If project problems slowed you down, record up to two that cost you the most time in the
+   backlog, even if you found a workaround. Add evidence to a matching entry. Say what happened,
+   how to reproduce it and what it cost, such as three retries. Never guess elapsed time.
+   Keep reporting all unrelated defects. If you edit the backlog, rerun `mise run validate`.
 
 For each product with an observable change, check that CI builds the preview and updates
 its link or command when the PR opens and on each push. Automate missing steps within
