@@ -11,7 +11,7 @@ gives agents a short instruction for each value. The [English](../../site/src/co
 and [Russian](../../site/src/content/ru/guide/values.md) guides explain the values to people.
 A contributor can rename a value in the template and leave the site unchanged.
 
-The names and order match today. To see whether a site check would help, rename one value
+An automated check can wait because the names and order match. To test the gap, rename one value
 in a local copy of the template and run `mise run //site:test`. If it passes, try comparing
 the bold names in the template with the English headings in order. The check should name
 the mismatch and allow the explanations to differ. Reviewers can check that both languages

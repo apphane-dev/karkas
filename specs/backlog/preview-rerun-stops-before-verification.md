@@ -15,5 +15,6 @@ On [PR 113](https://github.com/apphane-dev/karkas/pull/113), the
 reported HTTP 500 and then 404. The [retry](https://github.com/apphane-dev/karkas/actions/runs/52493555902/job/162398499117)
 reported 409. The short commit ID still resolved to the full revision and `mise run init` passed.
 
-A new commit gets its own package. Before changing the workflow, check how to restore a missing
-PR command for the same commit and verify that it installs the exact build under review.
+Recovery can wait because reviewers can install the package by commit ID and the next push
+gets its own preview. Before changing the workflow, check how to restore a missing PR command
+for the same commit and verify that it installs the exact build under review.
