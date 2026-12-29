@@ -8,7 +8,7 @@ summary: A review should cover what people can do, what callers receive and what
 
 ## Which skills apply to an interface change?
 
-Before changing HTML, CSS or web APIs, the agent should consult `modern-web-guidance` and check support and fallbacks in the browsers your project targets.
+Before changing HTML, CSS or web APIs, the agent should check support and fallbacks in the browsers your project targets. If `modern-web-guidance` is installed, the agent should use it for this check. If it is missing, the agent should report that and run the checks it can.
 
 The [mise settings for a project](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/mise.toml) list this skill and the focused UX skills below. Install the ones that fit the interaction.
 

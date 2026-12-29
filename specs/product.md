@@ -68,10 +68,11 @@ a measurable goal for the product or one part. The project keeps both in its
 A request can start without them. The agent can propose a principle from earlier
 choices. Only the owner can make it a project rule.
 
-For Karkas, a person should be able to decide from the question alone. In the
-[sharing trial](../evals/groups/self-contained-question.mjs), the reader should understand who can
-open the plan and how updates reach them without opening the chat. The agent should
-ask once when the choice is open and skip the question when the owner has chosen.
+In Karkas, the agent should ask once when an open choice changes the outcome.
+The agent should skip the question if the owner has decided or the result is the same either way.
+Repeating the necessary context makes the question longer, but the owner can
+decide without opening the chat. In the [sharing trial](../evals/groups/self-contained-question.mjs),
+the question should explain who can open the plan and how updates reach them.
 [Trial evidence](https://github.com/apphane-dev/karkas/pull/100/artifacts/1).
 
 ## Glossary
