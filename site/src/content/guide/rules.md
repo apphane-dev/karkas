@@ -18,6 +18,12 @@ Say whether agents may push their own branches, open and update pull requests an
 
 Decide compatibility for each affected contract. For example, an importer might read a single date as a one-day range and write only ranges. The agent documents which versions can read and write, how to migrate and how to recover. If no rule settles a choice that affects the implementation, the agent must ask before it makes that change.
 
+## When agents work in parallel
+
+Two agents can each add a [backlog entry](/docs/specs/#what-goes-into-the-backlog) without picking the same number or editing a shared list. Each writes a separate file, such as `share-note.md` or `print-week.md`. Run `mise run backlog` to see both entries once the files are in the same checkout.
+
+The agent looks for the same opportunity when it designs or reviews a change. A shared file can still be useful. For example, a release team may need to set the order of all build steps in one place.
+
 ## Choose who can try a change
 
 You decide which builds the agent may publish, who can open them, how much they may cost and when to remove them. The agent records these choices in `AGENTS.md` and configures continuous integration (CI) once.

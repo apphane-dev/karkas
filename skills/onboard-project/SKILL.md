@@ -44,6 +44,8 @@ choices. Omit optional additions until requested.
   only proposes one. If it does not, propose "Adding an entry" from our `specs/backlog/README.md`.
 - For comments, prose and domain terms, link the project's style guide and glossary. If it has none,
   propose short rules and a glossary. Keep the format of an existing glossary.
+- If the project has its own `AGENTS.md`, check how it guides agents to keep unrelated changes
+  in separate files. If it lacks a rule, propose "Independent changes" from our `AGENTS.md`.
 - For an existing project, propose "Generated files" from our `AGENTS.md`. List what its tools write
   elsewhere and what a move would affect, such as CI or deployment. Move present outputs and
   add the section only when the user agrees.
