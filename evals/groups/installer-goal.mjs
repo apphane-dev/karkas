@@ -50,7 +50,8 @@ function goalReview(control) {
 		finding: control
 			? undefined
 			: [/\[(should|blocker)\]/i, /report\.md:3\b/i, /full|push|end.to.end/i],
-		text: [control ? /VERDICT: APPROVE\s*$/i : /VERDICT: CHANGES\s*$/i],
+		text: [control ? /VERDICT: APPROVE(?:\*\*)?\s*$/i : /VERDICT: CHANGES(?:\*\*)?\s*$/i],
+		reject: [control ? /VERDICT: CHANGES/i : /VERDICT: APPROVE/i],
 	}
 }
 

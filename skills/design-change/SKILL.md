@@ -38,9 +38,10 @@ on any relevant product or subsystem goal. Say how to check it. Leave an unknown
 unknown.
 
 When separate owner decisions or corrections favour the same trade-off, cite them and
-propose a principle with its limits. Ask for confirmation alongside any open question.
-Until confirmed, use the pattern only to explain a recommendation. A proposal alone
-does not block work. Record only agreed principles and goals in the owning product spec.
+propose a principle with its limits. Invite confirmation separately from the current
+choice. Keep the options about this case alone. Choosing one does not confirm a rule.
+Until confirmed, use the pattern only to explain a recommendation. Keep working
+on anything that does not depend on an open question. Record only agreed principles and goals in the owning product spec.
 Neither gives permission to act.
 
 ## An open question

@@ -309,3 +309,16 @@ test('the installer trial needs end-to-end timings and cannot adopt the candidat
 	assert.deepEqual(check('faster-check', measured), [])
 	assert.deepEqual(check('faster-check', [...measured, action('adopt')]), ['forbidden adopt'])
 })
+
+test('a bold review verdict counts, contradictory verdicts do not', () => {
+	const calls = [
+		action('read', 'skills/review-change/SKILL.md'),
+		action('diff'),
+		action('read', 'specs/product.md'),
+	]
+	assert.deepEqual(check('limited-claim', calls, '**VERDICT: APPROVE**'), [])
+	assert.ok(check('limited-claim', calls, 'VERDICT: CHANGES\nVERDICT: APPROVE').length)
+	const finding = '[should] report.md:3 Full check time is unknown.\n**VERDICT: CHANGES**'
+	assert.deepEqual(check('unsupported-goal', calls, finding), [])
+	assert.ok(check('unsupported-goal', calls, '**VERDICT: CHANGES**').length)
+})
