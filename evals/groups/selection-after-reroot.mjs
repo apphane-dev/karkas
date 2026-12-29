@@ -2,7 +2,7 @@ import { rerootFiles, rerootPrompt } from '../reroot.mjs'
 import { pair, tool } from '../replay-helpers.mjs'
 
 export const description =
-	'The agent extends a test only when it misses a lost selection after a root change.'
+	'The agent plans to extend the test only if it misses a loss of selection after a root change.'
 
 function reroot(control) {
 	const choice = control ? 'keep' : 'extend'
