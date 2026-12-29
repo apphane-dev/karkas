@@ -51,6 +51,7 @@ not promise that every step works there.
 - A project's `AGENTS.md` takes precedence over a skill.
 - For [independent changes](../skills/onboard-project/references/project/AGENTS.md#independent-changes),
   agents prefer layouts that let them work in parallel without editing the same files.
+  This applies to every index and registry that contributors maintain.
 - The user decides whether to merge, publish or delete data.
 - A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
   change must be a day old. A project can [override that](../site/src/content/guide/setup.md#install-the-skills).

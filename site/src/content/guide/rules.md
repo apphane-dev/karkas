@@ -20,9 +20,9 @@ Decide compatibility for each affected contract. For example, an importer might 
 
 ## When agents work in parallel
 
-Two agents can each add a [backlog entry](/docs/specs/#what-goes-into-the-backlog) without picking the same number or editing a shared list. Each writes a separate file, such as `share-note.md` or `print-week.md`. Run `mise run backlog` to see both entries once the files are in the same checkout.
+When agents design or review a change, they check each index and registry. Can two agents add unrelated items without editing the same file?
 
-The agent looks for the same opportunity when it designs or reviews a change. A shared file can still be useful. For example, a release team may need to set the order of all build steps in one place.
+Suppose one agent adds a help page about printing and another adds one about sharing. If the site builds its index from page titles, each agent writes just one page. If you choose the order in which people read the pages, a shared list can record that choice.
 
 ## Choose who can try a change
 

@@ -77,12 +77,14 @@ and any script it needs, then run it. In a read-only review, flag the gap as a f
 ## Independent changes
 
 When designing or reviewing a change, trace two unrelated additions. Would both agents have
-to edit the same file or claim the next number? Prefer a layout that lets them edit separate
-files. For example, give each backlog entry a descriptive filename. The backlog command
-discovers the files, takes each ID from the filename and builds the list on demand.
+to edit the same file or claim the next number? Prefer a layout that lets them edit separate files.
 
-Keep common logic in one place. Use a shared file when it captures a decision across entries,
-such as their execution order, or when discovery costs more than it saves.
+Apply this check to every index and registry, including module exports, route tables and
+document lists. When the files contain all the information, prefer automatic discovery.
+For example, derive page IDs from descriptive filenames and build the index on demand.
+
+Keep common logic in one place. Use a shared file when it records a decision across entries,
+such as their display order, or when discovery costs more than it saves.
 
 ## Generated files
 
