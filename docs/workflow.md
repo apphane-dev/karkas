@@ -132,4 +132,4 @@ Include a [changeset](tooling.md#record-the-change-in-the-pull-request) in the s
 Once it merges into `main`, projects that install skills from Git can run `mise skills upgrade`.
 Projects that install skills from npm get the change when they upgrade `create-karkas` to a
 [release](tooling.md#review-and-approve) that includes it.
-When a change affects them, follow [Backward compatibility](../AGENTS.md#decisions).
+When a change affects them, follow [Backward compatibility](../.config/agents/project.md#decisions).
