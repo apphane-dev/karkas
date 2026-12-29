@@ -44,7 +44,7 @@ differently and can tell which case it is in.
 | Decision | Owner |
 | --- | --- |
 | Permissions, routing, overrides and [missing mise tasks](../skills/onboard-project/references/project/AGENTS.md#required-mise-tasks) | Project AGENTS.md |
-| One interaction, disposable variants | `design-change`, `experiment` respectively |
+| One interaction, a hypothesis or disposable variants | `design-change`, `experiment` respectively |
 | Entry format, when to add an entry, unproven failures | Project backlog README and reader |
 | Splitting a request, closing a plan | `deliver-task` |
 | Report content and publication | [Evidence](../skills/deliver-task/references/evidence.md), [platform commands](../skills/deliver-task/references/github-pr-artifacts.md) |
@@ -81,7 +81,7 @@ permission to delegate, publish, merge or delete data.
 | `design-change` | Automatic | Resolve questions about the proposed change. |
 | `deliver-task` | Automatic | Deliver one requested change or take one ready task. |
 | `review-change` | Automatic | Assess the assigned material without changing it. |
-| `experiment` | Automatic | The user requests or accepts a trial for a specific choice. |
+| `experiment` | Automatic | “Test whether caching cuts startup time” starts a trial. “How does caching work?” leaves it idle. |
 | `onboard-project` | Automatic | Set up the named project and ask about unresolved options. |
 | `process-backlog` | Explicit | A sweep can turn one request into many checks and deliveries. |
 

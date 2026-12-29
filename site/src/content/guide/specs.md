@@ -37,6 +37,20 @@ Plans and backlog entries are temporary. The agent removes them in the change th
 
 Each Markdown document has one top-level title. The agent defines each scenario once, in a product heading with a positive number such as `## S1 Save a note`. It refers to the scenario by ID, formats literal examples as code and uses relative links to documents and headings.
 
+## When the same choice comes up again
+
+Suppose you chose private copies for drill sheets and match reports. For a season summary,
+the agent can suggest a principle. “Send player reports as files so the coach picks
+the recipients. Send a new copy after each edit.” You can confirm it, narrow it to one
+team or decide just this case.
+
+You can also set a goal. “On the team phone, open a 30-page report offline in under
+two seconds.” The agent records how to measure it and links the first measurement
+when available. A faster download alone cannot show that the report opens sooner.
+
+Both sections in the product spec are optional. The agent records what you agree to.
+A trial result alone cannot change a rule or give the agent new permissions.
+
 ## How the agent records a decision
 
 The agent records a reason if it could affect a future choice and a reader cannot infer it from the project. A short explanation goes next to the rule.

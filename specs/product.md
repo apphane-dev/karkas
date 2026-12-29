@@ -55,6 +55,20 @@ not promise that every step works there.
 - We recommend defaults where experience guides a choice. The project chooses its models,
   component library and [data source](../docs/stack.md#choose-a-data-source).
 
+## Principles and goals
+
+A project owner can confirm a principle that settles a recurring trade-off or set
+a measurable goal for the product or one part. The project keeps both in its
+[product spec](../skills/onboard-project/references/project/specs/README.md#principles-and-goals).
+A request can start without them. The agent can propose a principle from earlier
+choices. Only the owner can make it a project rule.
+
+For Karkas, a person should be able to decide from the question alone. In the
+[sharing trial](../evals/replay.md#origins), the reader should understand who can
+open the plan and how updates reach them without opening the chat. The agent should
+ask once when the choice is open and skip the question when the owner has chosen.
+[Trial evidence](https://github.com/apphane-dev/karkas/pull/100/artifacts/1).
+
 ## Glossary
 
 <!-- glossary -->

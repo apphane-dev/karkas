@@ -8,7 +8,7 @@ These rules take precedence over what a skill says.
 
 - `onboard-project` for setting up the project or choosing optional tools
 - `design-change` for a change to what the app shows or does
-- `experiment` for trying alternatives before choosing one
+- `experiment` for a requested or accepted test of a hypothesis or comparison of alternatives
 - `deliver-task` for building, fixing or finishing one change
 - `process-backlog` only when the user explicitly asks to run it by name
 - `review-change` for judging someone's change

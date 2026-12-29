@@ -12,6 +12,15 @@ summary: Follow one example, a weekly planner, from a request to a tested change
 
 [Experiment](/skills/experiment/) uses isolated sample data. Try text and a file with the same plan. Check how a recipient reads the result. A trial ends with observations and a recommendation. Choose a direction before requesting delivery.
 
+## Test an idea
+
+“Will caching the plan let me open it in under a second on my phone? Test it on a
+sample week. Keep the app unchanged.”
+
+The agent states what result would change its recommendation. It compares the time
+until you can read the week with and without caching under the same conditions.
+Check which device it used. A desktop result leaves the phone question open.
+
 ## Ask for one result
 
 “Deliver the export.”

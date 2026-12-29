@@ -30,6 +30,19 @@ A document exists once there is something to say in it. A change starts the docu
   hold no history and no progress. Git shows both.
 - When `product.md` grows too long to read before a change, move one area to `product/<area>.md`.
 
+## Principles and goals
+
+Both sections are optional in `product.md` or the file for one area. Add an entry when
+the owner agrees to it. A change can start without either section.
+
+- **Principle.** State when to prefer one option, what it costs and where it stops applying.
+  Link the decisions that explain it. For example, send private reports as copies so the
+  sender chooses who gets the file. The sender must send a new copy after an edit.
+- **Goal.** Name the outcome for the whole product or one part. Give the measure, target,
+  conditions and repeatable check. Link the baseline evidence or mark it unknown.
+  For example, offline search should show results within 100 ms on the reference phone
+  with 5,000 notes. A faster lookup alone cannot show when results appear.
+
 ## Decision records
 
 Save a reason if it could affect a future choice and a reader cannot infer it from the project.
