@@ -31,7 +31,7 @@ not promise that every step works there.
 
 | Part | Owner | How it reaches a project |
 | --- | --- | --- |
-| Process skills in `skills/` | Karkas | mise installs and locks them. An upgrade is a reviewable lock change. |
+| Process skills in `skills/` | Karkas | mise installs them from Git or links them from the installed `create-karkas` package. Review upgrades in the corresponding lockfile. |
 | `AGENTS.md`, `specs/`, checks, `t3.json` | The project | The skill `onboard-project` carries [starting points and scripts](../skills/onboard-project/references/project) and copies the missing ones. The project owns its copy, and an upgrade of the skills does not change it. |
 | [Stack](../docs/stack.md) and [Reatom](../docs/reatom.md) opinions | Karkas | Technical references linked from the guide |
 | Guide and skill pages on the site | Karkas | In English and Russian |
@@ -53,8 +53,10 @@ not promise that every step works there.
   favour separate files for independent changes. This applies to every index and registry.
   If a project has its own agent instructions, `onboard-project` proposes the rule when it is missing.
 - The user decides whether to merge, publish or delete data.
-- A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
-  change must be a day old. A project can [override that](../site/src/content/guide/setup.md#install-the-skills).
+- Projects that install skills from Git get changes on a fresh install without a lockfile or an upgrade.
+  By default, mise waits a day before it accepts a commit. A project can
+  [override that](../site/src/content/guide/setup.md#install-the-skills).
+  Projects that use npm get the skills in the [version of `create-karkas` they install](../docs/workflow.md#publish-a-change-to-the-skills).
 - We recommend defaults where experience guides a choice. The project chooses its models,
   component library and [data source](../docs/stack.md#choose-a-data-source).
 

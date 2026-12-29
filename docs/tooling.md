@@ -149,8 +149,8 @@ mise run web-guidance search "sign in form"
 mise run web-guidance retrieve autofill-sign-in-form
 ```
 
-`skills/` holds the Karkas process skills. Projects install them from this repository's `main`
-branch, so a merge publishes them. See [Workflow](workflow.md).
+`skills/` holds the Karkas process skills. Projects install them from `main` or from the
+`create-karkas` package. See [when each source gets an update](workflow.md#publish-a-change-to-the-skills).
 
 `.config/mise/conf.d/skills.toml` declares the skills for working on this repository:
 
