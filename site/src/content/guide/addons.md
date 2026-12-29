@@ -16,9 +16,9 @@ Ask for a different starting port in each worktree so two servers can run at onc
 
 This example is for a notes app. Replace the steps in the request with the steps for a task in your app.
 
-“Create a `verify-app` skill. Save a note in one tab and open it in a second tab. Compare the title and text. Use a test account and isolated storage.”
+“Create a `verify-app` skill. Use a browser test to save a note in one tab, open it in another and compare the title and text. Use a test account and isolated storage.”
 
-Look for the steps and expected result in `skills/verify-app/SKILL.md`. Check that the agent registered the skill with mise and linked it from `AGENTS.md`.
+The agent should reuse a test or add one. Look in `skills/verify-app/SKILL.md` for when to run the test, which mise command to use and what the agent still needs to judge. For example, can someone tell which version of the note they opened? Check that the agent registered the skill with mise and linked it from `AGENTS.md`.
 
 ## Decide who starts a skill
 

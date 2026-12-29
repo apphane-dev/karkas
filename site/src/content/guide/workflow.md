@@ -27,7 +27,9 @@ Check which device it used. A desktop result leaves the phone question open.
 
 You can start right here. No spec, plan or backlog entry has to exist first. Use a fresh thread and worktree from current main. If the request builds on specs or a plan that are not on main yet, start from their branch. [Design change](/skills/design-change/) asks the agent to identify who owns each fact, what people see while data loads and how they recover from errors. [Deliver task](/skills/deliver-task/) covers code, specs, checks and review. If the work was waiting in the backlog, the agent should remove its entry in the same change.
 
-Delivery includes fixing confirmed defects and requesting another review. With permission to push and open a pull request, the agent should wait for CI and fix failures caused by the change. Look for the PR link and its status. Is it ready, waiting for someone or blocked? Who or what is holding it up?
+The agent should check each finding and fix confirmed defects in the export. If it disagrees, look for evidence. It must request another review if a finding blocked approval or the behaviour changed.
+
+With permission to push and open a pull request, the agent should wait for CI and fix failures caused by the change. Look for the PR link and its status. Is it ready, waiting for someone or blocked? Who or what is holding it up?
 
 ## When a change needs several pull requests
 
