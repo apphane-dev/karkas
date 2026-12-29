@@ -17,7 +17,8 @@ projects. Your harness may load them when you open a file there. Here they are t
 Only the sections linked under [Shared rules](#shared-rules) also bind you.
 
 `skills/` is both. mise links the skills from this checkout, so an edit changes your own process at
-once. A merge to `main` publishes it to every project that upgrades.
+once. Projects can upgrade from Git after a merge to `main` and from npm after a
+[`create-karkas` release](docs/workflow.md#publish-a-change-to-the-skills).
 
 ## Boundaries
 
@@ -95,6 +96,10 @@ For changes to skills, templates, agent instructions or context measurement, inc
 entry costs, link the per-skill report and distinguish estimates from observed requests.
 
 Publish evidence as PR artifacts on `apphane-dev/karkas`.
+
+For changes to `cli/`, `skills/`, the license or packaged dependencies, add a
+[changeset](docs/tooling.md#release-create-karkas) in the same pull request. Check the effect on
+users and the version bump during review. Run `mise run check:changeset origin/main` after committing.
 
 ## Review
 

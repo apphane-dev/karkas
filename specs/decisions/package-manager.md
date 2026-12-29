@@ -11,6 +11,11 @@ Installation time matters when it delays CI or an agent starting work in a new w
 Use Nub in Karkas and recommend it for [new projects](../../skills/onboard-project/references/stack.md#choose-a-stack)
 unless the user chooses another manager. Keep Node for scripts and tests.
 
+Keep `pnpm-lock.yaml` in the Karkas workspace so dependency update tools can recognize the
+lockfile. Nub 0.11.5 uses the same pnpm v9 format under both names. Its migration command warns
+that automated updaters may not regenerate `nub.lock`. Renaming the file would also require
+changing the CI cache keys and the inputs to `mise deps`.
+
 Nub [fails the install](#install-script-review) when a dependency adds a script that needs review.
 Bun installed packages faster, but we saw no consistent gain in
 [full CI runs](#what-installation-speed-buys-us) or [worktree setup](#what-delays-worktree-preparation).

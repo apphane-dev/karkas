@@ -13,3 +13,10 @@ run = "node cli/pack.mjs"
 [tasks."build:release"]
 description = "Pack the npm release and print the archive path"
 run = "node cli/pack.mjs --release"
+
+[tasks."release:version"]
+description = "Apply changesets and format the CLI changelog"
+run = [
+	"nub exec changeset version",
+	"nub exec vp fmt -c {{ vars.project }}/.oxfmtrc.json cli/CHANGELOG.md",
+]

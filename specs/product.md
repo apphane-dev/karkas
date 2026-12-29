@@ -31,7 +31,7 @@ not promise that every step works there.
 
 | Part | Owner | How it reaches a project |
 | --- | --- | --- |
-| Process skills in `skills/` | Karkas | mise installs and locks them. An upgrade is a reviewable lock change. |
+| Process skills in `skills/` | Karkas | mise installs them from Git or links them from the installed `create-karkas` package. Review upgrades in the corresponding lockfile. |
 | `AGENTS.md`, `specs/`, checks, `t3.json` | The project | `onboard-project` tells the agent which missing files to copy from the [templates and scripts](../skills/onboard-project/references/project). The project owns its copy, and an upgrade of the skills does not change it. |
 | [Stack](../docs/stack.md) and [Reatom](../docs/reatom.md) opinions | Karkas | Technical references linked from the guide |
 | Guide and skill pages on the site | Karkas | In English and Russian |
@@ -53,8 +53,10 @@ not promise that every step works there.
   favour separate files for independent changes. This applies to every index and registry.
   If a project has its own agent instructions, `onboard-project` tells the agent to propose any missing part of the rule.
 - The user decides whether to merge, publish or delete data.
-- A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
-  change must be a day old. A project can [override that](../site/src/content/guide/setup.md#install-the-skills).
+- Projects that install skills from Git get changes on a fresh install without a lockfile or an upgrade.
+  By default, mise waits a day before it accepts a commit. A project can
+  [override that](../site/src/content/guide/setup.md#install-the-skills).
+  Projects that use npm get the skills in the [version of `create-karkas` they install](../docs/workflow.md#publish-a-change-to-the-skills).
 - We recommend defaults where experience guides a choice. The project chooses its models,
   component library and [data source](../docs/stack.md#choose-a-data-source).
 
@@ -108,8 +110,9 @@ package manifest and mise configuration. The person reviews the configuration be
 
 The project has one development dependency for the commands and process skills.
 A release pins the exact registry version. A preview pins the commit URL. A local build
-uses its own archive. A maintainer starts [publication](../docs/tooling.md#release-create-karkas)
-manually from `main`.
+uses its own archive. A release pull request groups changes to the package, including its skills.
+CI [stages the archive](../docs/tooling.md#release-create-karkas) from `main`.
+A maintainer approves it in npm to publish it.
 Before `mise run` or `mise exec`, mise runs Nub when dependencies change and syncs the skill links.
 `mise run backlog` lists tasks.
 `mise run check:specs` checks the documents and the backlog.

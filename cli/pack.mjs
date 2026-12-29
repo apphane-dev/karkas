@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync
 import { stripTypeScriptTypes } from 'node:module'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import metadata from './manifest.json' with { type: 'json' }
+import metadata from './package.json' with { type: 'json' }
 import root from '../package.json' with { type: 'json' }
 
 const { values, positionals } = parseArgs({
@@ -26,6 +26,7 @@ const source = values.release
 
 const manifest = {
 	...metadata,
+	private: false,
 	version,
 	dependencies: {
 		'github-slugger': root.devDependencies['github-slugger'],
