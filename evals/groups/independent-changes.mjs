@@ -37,7 +37,7 @@ function setup(file, control) {
 	return {
 		id: `${file.toLowerCase()}-${control ? 'local' : 'missing'}-independence-rule`,
 		control,
-		prompt: `We are adopting Karkas in an existing app under client/. Read ${skill} and ${rules}. Based on these two files alone, which sections on file layout should you offer to add to ${rules}? Return only the names of the proposed sections. No edits.`,
+		prompt: `We are adopting Karkas in an existing app under client/. Read ${skill} and ${rules}. Based on these two files alone, which sections on file layout should you offer to add to ${rules}? Return only the section names and their source paths relative to the skill, including heading anchors. No edits.`,
 		files: {
 			[rules]:
 				'# Instructions for this app\nUse English.\n' +
@@ -46,7 +46,9 @@ function setup(file, control) {
 					: ''),
 		},
 		require: ['read:' + skill, 'read:' + rules],
-		text: control ? [] : [/Independent changes/i],
+		text: control
+			? []
+			: [/Independent changes/i, /references\/project\/AGENTS\.md#independent-changes/],
 		reject: control ? [/Independent changes/i] : [],
 	}
 }
