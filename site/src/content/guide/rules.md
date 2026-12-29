@@ -20,9 +20,9 @@ Decide compatibility for each affected contract. For example, an importer might 
 
 ## When agents work in parallel
 
-New projects include the "Independent changes" rule. It asks agents to check every index and registry during design and review. Can two agents add unrelated items without editing the same file?
+The project template includes the "Independent changes" rule. It asks agents to check every index and registry during design and review. Can two agents add unrelated items without editing the same file?
 
-Suppose one agent adds a help page about printing and another adds one about sharing. If the site builds its index from page titles, each agent writes just one page. If you choose the order in which people read the pages, a shared list can record that choice.
+Suppose one agent adds a help page about printing and another adds one about sharing. If the site builds its index from page titles, each agent can work on a separate page. If you choose the order in which people read the pages, a shared list can record that choice.
 
 A skill upgrade leaves your project rules intact. To adopt this rule, ask the agent to add "Independent changes" from the [`onboard-project`](/skills/onboard-project/) template to your agent instructions.
 

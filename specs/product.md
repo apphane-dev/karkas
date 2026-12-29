@@ -32,7 +32,7 @@ not promise that every step works there.
 | Part | Owner | How it reaches a project |
 | --- | --- | --- |
 | Process skills in `skills/` | Karkas | mise installs and locks them. An upgrade is a reviewable lock change. |
-| `AGENTS.md`, `specs/`, checks, `t3.json` | The project | The skill `onboard-project` carries [starting points and scripts](../skills/onboard-project/references/project) and copies the missing ones. The project owns its copy, and an upgrade of the skills does not change it. |
+| `AGENTS.md`, `specs/`, checks, `t3.json` | The project | `onboard-project` tells the agent which missing files to copy from the [templates and scripts](../skills/onboard-project/references/project). The project owns its copy, and an upgrade of the skills does not change it. |
 | [Stack](../docs/stack.md) and [Reatom](../docs/reatom.md) opinions | Karkas | Technical references linked from the guide |
 | Guide and skill pages on the site | Karkas | In English and Russian |
 
@@ -51,7 +51,7 @@ not promise that every step works there.
 - A project's `AGENTS.md` takes precedence over a skill.
 - The [default project rules](../skills/onboard-project/references/project/AGENTS.md#independent-changes)
   favour separate files for independent changes. This applies to every index and registry.
-  If a project has its own agent instructions, `onboard-project` proposes the rule when it is missing.
+  If a project has its own agent instructions, `onboard-project` tells the agent to propose any missing part of the rule.
 - The user decides whether to merge, publish or delete data.
 - A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
   change must be a day old. A project can [override that](../site/src/content/guide/setup.md#install-the-skills).

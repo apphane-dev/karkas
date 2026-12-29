@@ -131,7 +131,7 @@ including an empty list for a valid sequence. No model runs.
 | --- | --- | --- |
 | `read` | Missing question | Pass |
 | `read` then `ask` | Pass | Forbidden question |
-| `ask` then `read` | Question before reading | Forbidden question |
+| `ask` then `read` | Question before reading | Forbidden question and question before reading |
 
 A live replay gives the model the request and a simulated project. The grader checks
 the calls the model actually made. In these two cases a pass says nothing about the

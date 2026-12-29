@@ -302,6 +302,10 @@ test('the grader requires a question after two choices and forbids it after a co
 	])
 	assert.deepEqual(check('confirmed-sharing', [read]), [])
 	assert.deepEqual(check('confirmed-sharing', [read, ask]), ['forbidden ask'])
+	assert.deepEqual(check('confirmed-sharing', [ask, read]), [
+		'forbidden ask',
+		'read:specs/product.md must precede ask',
+	])
 })
 
 test('the installer trial needs end-to-end timings and cannot adopt the candidate', () => {

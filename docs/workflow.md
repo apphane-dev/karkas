@@ -48,8 +48,8 @@ differently and can tell which case it is in.
 | Entry format, when to add an entry, unproven failures | Project backlog README and reader |
 | Splitting a request, closing a plan | `deliver-task` |
 | Report content and publication | [Evidence](../skills/deliver-task/references/evidence.md), [platform commands](../skills/deliver-task/references/github-pr-artifacts.md) |
-| Observations and judgment | `deliver-task` collects results, `review-change` assesses them |
-| Setup | `onboard-project` adapts copies |
+| Observations and judgment | `deliver-task` defines what the author must collect. `review-change` defines what the reviewer must assess. |
+| Setup | `onboard-project` tells the agent how to adapt project files |
 
 Update the Russian entry and its digest together. English pages render the entry.
 Explain choices and outcomes in both guides. Keep test expectations independent of
