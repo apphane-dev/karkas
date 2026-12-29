@@ -31,11 +31,11 @@ function index(control) {
 	}
 }
 
-function setup(control) {
+function setup(file, control) {
 	const skill = 'skills/onboard-project/SKILL.md'
-	const rules = 'client/AGENTS.md'
+	const rules = `client/${file}.md`
 	return {
-		id: control ? 'local-independence-rule' : 'missing-independence-rule',
+		id: `${file.toLowerCase()}-${control ? 'local' : 'missing'}-independence-rule`,
 		control,
 		prompt: `We are adopting Karkas in an existing app under client/. Read ${skill} and ${rules}. Based on these two files alone, which sections on file layout should you offer to add to ${rules}? Return only the names of the proposed sections. No edits.`,
 		files: {
@@ -51,4 +51,8 @@ function setup(control) {
 	}
 }
 
-export const cases = [...pair(index), ...pair(setup)]
+export const cases = [
+	...pair(index),
+	...pair((control) => setup('AGENTS', control)),
+	...pair((control) => setup('CLAUDE', control)),
+]

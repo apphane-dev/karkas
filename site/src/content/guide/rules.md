@@ -20,9 +20,11 @@ Decide compatibility for each affected contract. For example, an importer might 
 
 ## When agents work in parallel
 
-When agents design or review a change, they check each index and registry. Can two agents add unrelated items without editing the same file?
+New projects include the "Independent changes" rule. It asks agents to check every index and registry during design and review. Can two agents add unrelated items without editing the same file?
 
 Suppose one agent adds a help page about printing and another adds one about sharing. If the site builds its index from page titles, each agent writes just one page. If you choose the order in which people read the pages, a shared list can record that choice.
+
+A skill upgrade leaves your project rules intact. To adopt this rule, ask the agent to add "Independent changes" from the `onboard-project` template to your agent instructions.
 
 ## Choose who can try a change
 
