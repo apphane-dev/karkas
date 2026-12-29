@@ -10,8 +10,9 @@ what you can without it and say what was missing.
 
 ## What are we deciding?
 
-State one question and who needs the answer. Read the relevant principles, goals,
-decision records and code. Check whether existing evidence answers the question.
+State one question and who needs the answer. Read the relevant specs, including
+any principles and goals. Read the related decision records and code.
+Check whether existing evidence answers the question.
 Keep trials isolated from real records and services. Use sample data and leave the
 product specs and backlog alone. Ask before spending a separate budget. A trial
 ends with a recommendation. Adopt changes only on a delivery request.
