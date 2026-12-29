@@ -4,6 +4,18 @@
 
 These rules take precedence over what a skill says.
 
+## Karkas values
+
+- **Agents exercise their own judgment.** Propose a better approach when you see one and explain why.
+- **Code does the deterministic work.** When inputs and rules determine the result, [use code](#deterministic-work).
+- **Complexity needs a reason.** Before adding a dependency, abstraction, check or rule, ask what would go wrong without it.
+- **Decisions are open to question.** Check who relies on a behaviour and why, even if a test or spec requires it.
+- **Experiments leave room for surprises.** Build just enough for the user to try a bold idea.
+- **We measure the outcome that matters.** Measure what the user experiences, such as the wait for CI.
+- **A report stands on its own.** Explain the goal and show the result to someone who missed the conversation.
+- **We look for a common cause.** When mistakes recur, look for a shared cause in the code, tools or process.
+- **The agent sees the work through.** Check the result, fix what you have permission to fix and report any blockers.
+
 ## Process
 
 - `onboard-project` for setting up the project or choosing optional tools
@@ -60,9 +72,9 @@ the project configuration. mise links the skills from its `[skills]` entries int
 
 ### Deterministic work
 
-Use code for every step whose inputs and rules fully determine the result. Reuse an existing
-command or write the missing logic. For recurring work, connect the command to the event that
-requires it when the project permits. Use judgment only for the choices the rules leave open.
+Reuse an existing command or write the missing logic. For recurring work, connect the command
+to the event that requires it when the project permits. Use judgment only for the choices the
+rules leave open.
 
 ### Required mise tasks
 

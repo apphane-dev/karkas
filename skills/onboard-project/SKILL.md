@@ -83,6 +83,10 @@ Use the [file and optional tool checklist](references/installation.md) for the a
 Copy missing files from `references/project/`. Never overwrite project files. Merge settings,
 adapt links to installed skills and verify every named command.
 
+If the user requests a local verification skill, automate each check whose inputs and
+rules determine the expected result. Reuse existing tests or add the missing ones. Tell the agent
+when to run them and what still needs judgment.
+
 ## Verify the setup
 
 Follow the link or run the command that CI put on the PR. Check the revision against

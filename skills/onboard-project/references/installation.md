@@ -22,8 +22,9 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
 | Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors. `modern-web-guidance` also needs its tool, the task `web-guidance` and `.config/mise/modern-web-guidance.patch` |
 
-- Never replace a file that the project has. In an existing `AGENTS.md`, add
-  [Process](project/AGENTS.md#process) and the other rules that the user agreed to.
+- Never replace a file that the project has. In an existing `AGENTS.md`, add the missing parts of
+  [Karkas values](project/AGENTS.md#karkas-values) and [Process](project/AGENTS.md#process).
+  Keep the project's rules where they differ. Add other rules only with the user's agreement.
 - Merge tasks and settings into the project's mise configuration. Do not copy `mise.toml` over it.
   Then run `mise install` and commit `mise.lock`, or the next clone starts with a changed lockfile.
 - Installed files are read-only, and so is a plain copy. Make each copy writable.
@@ -47,9 +48,10 @@ Apply only the choices in the request. Explain any missing prerequisite.
   evidence. Merge requested sections into the active template. For a new GitHub template,
   use `.github/pull_request_template.md`. Keep release and review requirements in their
   owning documents.
-- **Local skill.** Put project verification steps in `skills/verify-app/SKILL.md`.
-  Include the environments, sign-in with sample data, storage and service checks, and
-  expected observations. Register it with mise using `source = "path:skills/verify-app"`
+- **Local skill.** Run the tests through a mise task. In `skills/verify-app/SKILL.md`, name the
+  command, when to run it and what to judge from the result. Describe the test environment, how to
+  sign in with a sample account, how to isolate storage and which services the tests check.
+  Register the skill with mise using `source = "path:skills/verify-app"`
   under `[skills.verify-app]`. Link it from "Process" in `AGENTS.md`. Check the installed copy.
 - **Skills in installed packages.** After the package install in "Verify the setup", look for
   `skills/*/SKILL.md` in the packages that the project lists as dependencies. In the setup report, offer the
