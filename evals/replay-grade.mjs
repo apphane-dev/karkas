@@ -1,3 +1,10 @@
+export function judgeResult(text) {
+	const [verdict, ...lines] = text.trim().split(/\r?\n/)
+	const reason = lines.join('\n').trim()
+	if (!['CLEAR', 'UNCLEAR'].includes(verdict) || !reason) throw Error('Invalid reader response')
+	return { verdict, reason }
+}
+
 export function gradeSession(c, calls, answer, items) {
 	if (calls.some((a) => typeof a.valid !== 'boolean')) throw Error('Incomplete tool trace')
 	const rejected = calls.filter((a) => a.valid === false)

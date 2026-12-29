@@ -12,9 +12,8 @@ import {
 import { tmpdir, homedir } from 'node:os'
 import { resolve, join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { gradeSession } from './replay-grade.mjs'
-import { messages, judgeResult, rubric } from './messages.mjs'
-import { cases } from './replay-cases.mjs'
+import { gradeSession, judgeResult } from './replay-grade.mjs'
+import { catalogue, discover, prepare, select } from './replay-cases.mjs'
 
 const read = (path) => readFileSync(path, 'utf8')
 const jsonl = (path) =>
@@ -28,6 +27,8 @@ const hash = (obj) => createHash('sha256').update(JSON.stringify(obj)).digest('h
 const { values: flags } = parseArgs({
 	options: {
 		dry: { type: 'boolean' },
+		list: { type: 'boolean' },
+		group: { type: 'string' },
 		messages: { type: 'boolean' },
 		...Object.fromEntries(
 			['out', 'ref', 'model', 'samples', 'jobs', 'case', 'system', 'baseline', 'descriptions'].map(
@@ -36,6 +37,17 @@ const { values: flags } = parseArgs({
 		),
 	},
 })
+const selected = select(await discover(), flags)
+if (flags.list) {
+	await new Promise((done) => process.stdout.write(catalogue(selected) + '\n', done))
+	process.exit(0)
+}
+if (!selected.length) throw Error('No decision groups found')
+const rubric = selected[0].rubric
+const cases = new Map(selected.flatMap((g) => g.cases.map((c) => [c.id, c])))
+const ids = flags.case?.split(',') ?? [...cases.keys()]
+if (new Set(ids).size !== ids.length || ids.some((id) => !cases.has(id)))
+	throw Error('Unknown or duplicate case')
 function count(key, n, max) {
 	const v = Number(flags[key] ?? n)
 	if (!Number.isInteger(v) || v < 1 || v > max) throw Error(key + ' must be from 1 to ' + max)
@@ -75,16 +87,7 @@ if (!/^[a-zA-Z0-9_-]+$/.test(flags.out ?? ''))
 const ref = git('rev-parse', '--verify', '--end-of-options', (flags.ref ?? 'HEAD') + '^{commit}')
 const descriptions = flags.descriptions ? JSON.parse(read(flags.descriptions)) : {}
 const system = read(flags.system ?? 'evals/replay-system.md')
-if (flags.messages && flags.case) throw Error('Choose --messages or --case')
-const ids = flags.messages
-	? messages.map((c) => c.id)
-	: (flags.case?.split(',') ?? Object.keys(cases))
-if (
-	!flags.messages &&
-	(new Set(ids).size !== ids.length || ids.some((id) => !Object.hasOwn(cases, id)))
-)
-	throw Error('Unknown or duplicate case')
-const queue = flags.messages ? messages : ids.map((id) => cases[id]())
+const queue = ids.map((id) => prepare(cases.get(id)))
 const docs = {}
 for (const path of git('ls-tree', '-r', '--name-only', ref, 'skills').split('\n')) {
 	if (!path.endsWith('.md') || path.includes('/references/project/')) continue
@@ -120,7 +123,7 @@ const config = {
 	model,
 	route,
 	runner: hash(read('evals/replay.mjs')),
-	reader: flags.messages ? hash(read('evals/messages.mjs')) : undefined,
+	reader: rubric && hash(rubric),
 	cli,
 	grader: hash(read('evals/replay-grade.mjs')),
 	tools: hash(read(server)),
@@ -249,7 +252,7 @@ async function trial(c, index) {
 	const result = c.expected
 		? { final: c.final, errors: [], status: 'prepared' }
 		: await writeMessage(c, dir)
-	if (!flags.messages || flags.dry) return result
+	if (!rubric || flags.dry) return result
 
 	const log = join(dir, 'reader')
 	mkdirSync(log)
@@ -325,7 +328,7 @@ const summary = [
 		? []
 		: ['| **Total** | ' + (baseline ? total(old) : '—') + ' | ' + total(rows) + ' |']),
 ]
-if (flags.messages && !flags.dry) {
+if (rubric && !flags.dry) {
 	summary.push(
 		'',
 		'Reader verdicts, including messages that missed a factual check.',
