@@ -118,7 +118,10 @@ catalogue and scoring without calling a model.
 ## Score
 
 The [grader](replay-grade.mjs) checks required and forbidden calls, order, repeated
-actions, readback and text. A required finding has to match on one line. A verdict
+actions, readback and text. For a single decision, ask for a short label and set
+`choice` to the exact expected answer. The grader ignores surrounding whitespace.
+Use a separate open request to test whether an agent finds the options or explains its choice.
+A required finding has to match on one line. A verdict
 about a different issue earns no credit. A later correction cannot erase a forbidden
 action. Inspect the trace and answer for each failure. Word matches can miss a valid
 paraphrase or accept a claim that the evidence does not support.

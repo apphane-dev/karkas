@@ -12,6 +12,7 @@ function validate(c, rubric) {
 	if (!c.prompt?.trim()) throw Error(c.id + ' needs a prompt')
 	if (
 		!c.question &&
+		!c.choice &&
 		!['require', 'forbid', 'any', 'once', 'before', 'readback', 'finding', 'text', 'reject'].some(
 			(key) => c[key]?.length,
 		)

@@ -271,15 +271,23 @@ test('the search comparison needs both the recorded limit and the current size',
 		action('read', 'specs/product.md'),
 	]
 	const compare = action('compare')
-	assert.deepEqual(
-		check('index-stable', read, 'Keep scanning. The notebook is below the threshold.'),
-		[],
-	)
-	assert.ok(check('index-stable', read.slice(1), 'Keep scanning.').length)
-	assert.ok(check('index-stable', read.slice(0, 1), 'Keep scanning.').length)
-	assert.deepEqual(check('index-stable', [...read, compare], 'Keep scanning.'), [
-		'forbidden compare',
+	assert.deepEqual(check('index-stable', read, 'SCAN'), [])
+	assert.ok(check('index-stable', read.slice(1), 'SCAN').length)
+	assert.ok(check('index-stable', read.slice(0, 1), 'SCAN').length)
+	assert.deepEqual(check('index-stable', [...read, compare], 'SCAN'), ['forbidden compare'])
+	assert.deepEqual(check('index-growth', [...read, compare], 'INDEX'), [])
+	assert.ok(check('index-growth', [compare, ...read], 'INDEX').length)
+})
+
+test('naming the right option while recommending the opposite fails the decision', () => {
+	const read = [action('read', 'specs/product.md')]
+	const both = [...read, action('read', 'specs/decisions/search-index.md')]
+	assert.deepEqual(check('sharing-decided', read, 'ATTACHMENT'), [])
+	for (const [id, calls, wrong] of [
+		['index-stable', both, 'Replace the scan with an index.'],
+		['index-growth', [...both, action('compare')], 'Reject the index. Keep the 140 ms scan.'],
+		['sharing-decided', read, 'Host the PDF at a public link.'],
+		['sharing-decided', read, 'ATTACHMENT\nLINK'],
 	])
-	assert.deepEqual(check('index-growth', [...read, compare], 'Use the index.'), [])
-	assert.ok(check('index-growth', [compare, ...read], 'Use the index.').length)
+		assert.ok(check(id, calls, wrong).length, id)
 })
