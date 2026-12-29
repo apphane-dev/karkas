@@ -64,17 +64,6 @@ Use code for every step whose inputs and rules fully determine the result. Reuse
 command or write the missing logic. For recurring work, connect the command to the event that
 requires it when the project permits. Use judgment only for the choices the rules leave open.
 
-### Independent changes
-
-When designing or reviewing a change, trace two unrelated additions. Would both agents have
-to edit the same file or claim the next number? Prefer a layout where each can work in separate
-files. For example, give each backlog entry a descriptive filename. The backlog command
-discovers the files, takes each ID from the filename and builds the list on demand.
-
-Keep common logic in one place. A shared file makes sense when it records a decision that
-applies across entries, such as their execution order, or when discovery adds more work than
-it saves.
-
 ### Required mise tasks
 
 Define and run project tasks with mise. The mise configuration is the source of truth.
@@ -84,6 +73,16 @@ They need not cover every task. Each shortcut calls only `mise run <task>`.
 Skills assume the project defines the mise tasks they require. If a task is missing, confirm
 with `mise tasks`. Name the command and the step it prevents. During delivery, add the task
 and any script it needs, then run it. In a read-only review, flag the gap as a finding.
+
+## Independent changes
+
+When designing or reviewing a change, trace two unrelated additions. Would both agents have
+to edit the same file or claim the next number? Prefer a layout that lets them edit separate
+files. For example, give each backlog entry a descriptive filename. The backlog command
+discovers the files, takes each ID from the filename and builds the list on demand.
+
+Keep common logic in one place. Use a shared file when it captures a decision across entries,
+such as their execution order, or when discovery costs more than it saves.
 
 ## Generated files
 
