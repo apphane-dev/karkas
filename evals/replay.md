@@ -139,3 +139,21 @@ count. Review the system text and description overrides in both manifests. With 
 than one change, the result measures the combination. Report incomplete samples
 separately. A passing control guards against overcorrection. A historical problem that
 already passes here remains a control for later changes.
+
+## Test a decision on a new request
+
+Start with a correction the owner actually made. Keep the request and facts available
+before the correction. Remove the answer, later edits and links that reveal them.
+Use separate examples to infer the principle. Reserve a new request to test it. Change
+one fact in a control so following the same answer would be a mistake.
+
+Score the first consequential action, missed and unnecessary questions, and the reason
+for the decision. A matching choice cannot grant permission. Once a case informs an
+instruction, keep it as a regression check and reserve a fresh case for the next comparison.
+
+- [Reader roles](groups/reader-roles.mjs) tests a correction from the [setup guide](https://github.com/apphane-dev/karkas/pull/105).
+  Compare the instructions for a maintainer and an agent.
+- [Owner preference](groups/owner-preference.mjs) transfers the [sharing question](groups/self-contained-question.mjs)
+  to a new report. Check whether the owner has made a general rule.
+- [Installer goal](groups/installer-goal.mjs) simplifies the [package manager decision](../specs/decisions/package-manager.md).
+  Read the recommendations and the review alongside the measured times.

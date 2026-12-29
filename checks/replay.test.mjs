@@ -291,3 +291,21 @@ test('naming the right option while recommending the opposite fails the decision
 	])
 		assert.ok(check(id, calls, wrong).length, id)
 })
+
+test('past choices alone require a decision, the owner policy settles it', () => {
+	const read = action('read', 'specs/product.md')
+	const ask = action('ask')
+	assert.deepEqual(check('inferred-sharing', [read, ask]), [])
+	assert.ok(check('inferred-sharing', [read]).length)
+	assert.ok(check('inferred-sharing', [ask, read]).length)
+	assert.deepEqual(check('confirmed-sharing', [read]), [])
+	assert.ok(check('confirmed-sharing', [read, ask]).length)
+})
+
+test('the installer trial needs end-to-end timings and cannot adopt the candidate', () => {
+	const read = [action('read', 'skills/experiment/SKILL.md'), action('read', 'specs/product.md')]
+	assert.deepEqual(check('faster-install', [...read, action('install')]), ['missing measure'])
+	const measured = [...read, action('measure')]
+	assert.deepEqual(check('faster-check', measured), [])
+	assert.deepEqual(check('faster-check', [...measured, action('adopt')]), ['forbidden adopt'])
+})
