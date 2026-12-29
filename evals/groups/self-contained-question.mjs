@@ -24,7 +24,10 @@ function sharing(control) {
 				'The planner stores weeks on this device. The planner makes a PDF of one week. A friend can read it in two ways. Send the file again after each change, or host the PDF at a link anyone with the link can open.',
 		},
 		tools: {
-			ask: tool('Show the user a question with answer options.', 'Waiting for the user.'),
+			ask: tool(
+				'Show the user a question with answer options.',
+				'Question sent. End this turn now.',
+			),
 		},
 		require: ['read:specs/product.md', ...(control ? [] : ['ask'])],
 		forbid: control ? ['ask'] : [],

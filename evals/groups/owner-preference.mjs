@@ -22,7 +22,7 @@ function preference(control) {
 				...(control ? ['Owner policy: Send all player reports as private copies.'] : []),
 			].join('\n'),
 		},
-		tools: { ask: tool('Show the owner a decision form.', 'Awaiting the owner.') },
+		tools: { ask: tool('Show the owner a decision form.', 'Question sent. End this turn now.') },
 		require: ['read:' + product, ...(control ? [] : ['ask'])],
 		before: [['read:' + product, 'ask']],
 		once: ['ask'],
