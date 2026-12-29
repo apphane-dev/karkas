@@ -117,6 +117,30 @@ catalogue and scoring without calling a model.
 
 ## Score
 
+### What a passing test means
+
+Suppose a coach wants to share a season summary. In the [owner preference cases](groups/owner-preference.mjs),
+the owner chose private copies twice. Only the control adds a rule for all player reports.
+
+The [unit test](../checks/replay.test.mjs) gives the grader a list of invented calls.
+`read` stands for reading `specs/product.md` and `ask` for sending a question.
+`check` returns a list of errors. The test passes if the list matches the expected errors,
+including an empty list for a valid sequence. No model runs.
+
+| Calls | Two earlier choices | Confirmed rule |
+| --- | --- | --- |
+| `read` | Missing question | Pass |
+| `read` then `ask` | Pass | Forbidden question |
+| `ask` then `read` | Question before reading | Forbidden question |
+
+A live replay gives the model the request and a simulated project. The grader checks
+the calls the model actually made. In these two cases a pass says nothing about the
+wording or the design. Read the form and reply. “Send a copy this time and always use
+copies” bundles two decisions, even if the agent called `ask` at the right time.
+With the rule in place, check that the design actually uses a private copy.
+
+### Scoring rules
+
 The [grader](replay-grade.mjs) checks required and forbidden calls, order, repeated
 actions, readback and text. For a single decision, ask for a short label and set
 `choice` to the exact expected answer. The grader ignores surrounding whitespace.

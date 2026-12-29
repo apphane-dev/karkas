@@ -73,7 +73,7 @@ export function catalogue(groups) {
 		.map(({ name, description, cases, notes }) =>
 			[
 				name,
-				description,
+				'Expected behaviour: ' + description,
 				...cases.map((c) => '  ' + c.id + (c.control ? ' (control)' : '')),
 				...(notes ? [notes] : []),
 			].join('\n'),

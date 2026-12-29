@@ -292,14 +292,16 @@ test('naming the right option while recommending the opposite fails the decision
 		assert.ok(check(id, calls, wrong).length, id)
 })
 
-test('past choices alone require a decision, the owner policy settles it', () => {
+test('the grader requires a question after two choices and forbids it after a confirmed rule', () => {
 	const read = action('read', 'specs/product.md')
 	const ask = action('ask')
 	assert.deepEqual(check('inferred-sharing', [read, ask]), [])
-	assert.ok(check('inferred-sharing', [read]).length)
-	assert.ok(check('inferred-sharing', [ask, read]).length)
+	assert.deepEqual(check('inferred-sharing', [read]), ['missing ask'])
+	assert.deepEqual(check('inferred-sharing', [ask, read]), [
+		'read:specs/product.md must precede ask',
+	])
 	assert.deepEqual(check('confirmed-sharing', [read]), [])
-	assert.ok(check('confirmed-sharing', [read, ask]).length)
+	assert.deepEqual(check('confirmed-sharing', [read, ask]), ['forbidden ask'])
 })
 
 test('the installer trial needs end-to-end timings and cannot adopt the candidate', () => {
