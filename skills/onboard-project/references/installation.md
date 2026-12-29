@@ -48,9 +48,10 @@ Apply only the choices in the request. Explain any missing prerequisite.
   evidence. Merge requested sections into the active template. For a new GitHub template,
   use `.github/pull_request_template.md`. Keep release and review requirements in their
   owning documents.
-- **Local skill.** Put project verification steps in `skills/verify-app/SKILL.md`.
-  Include the environments, sign-in with sample data, storage and service checks, and
-  expected observations. Register it with mise using `source = "path:skills/verify-app"`
+- **Local skill.** Run the tests through a mise task. In `skills/verify-app/SKILL.md`, name the
+  command, when to run it and what to judge from the result. Describe the test environment, how to
+  sign in with a sample account, how to isolate storage and which services the tests check.
+  Register the skill with mise using `source = "path:skills/verify-app"`
   under `[skills.verify-app]`. Link it from "Process" in `AGENTS.md`. Check the installed copy.
 - **Skills in installed packages.** After the package install in "Verify the setup", look for
   `skills/*/SKILL.md` in the packages that the project lists as dependencies. In the setup report, offer the

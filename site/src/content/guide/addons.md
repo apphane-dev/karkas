@@ -16,9 +16,9 @@ The agent assigns each worktree a starting port so two servers can run at once. 
 
 This example is for a notes app. Replace the steps in the request with the steps for a task in your app.
 
-“Create a `verify-app` skill. Save a note in one tab and open it in a second tab. Compare the title and text. Use a test account and isolated storage.”
+“Create a `verify-app` skill. Use a browser test to save a note in one tab, open it in another and compare the title and text. Use a test account and isolated storage.”
 
-The agent records the steps and expected result in `skills/verify-app/SKILL.md`. It registers the skill with mise and links to it from `AGENTS.md`.
+The agent reuses a test or adds one. In `skills/verify-app/SKILL.md`, it records when to run the test, which mise command to use and what still needs judgment. For example, can someone tell which version of the note they opened? The agent registers the skill with mise and links to it from `AGENTS.md`.
 
 ## Decide who starts a skill
 
