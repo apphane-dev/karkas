@@ -30,15 +30,15 @@ Never assume that you must preserve compatibility, break it or provide a migrati
 request nor a rule here settles it, ask the user before writing the affected code. Explain who or what each option affects. An isolated experiment with
 sample data can change formats, URLs and contracts freely.
 
-**Who reviews.** An agent that did not write the change reviews it. This project permits delegation for
+**Who reviews.** Get a review from an agent that did not write the change. This project permits delegation for
 that review. In T3 Code, use `delegate_task` with `role: "review"` and take the model from
 `orchestrator_capabilities`, from another vendor if there is one. Elsewhere, use a subagent with a fresh
 context.
 
-**How a change lands.** It is not recorded yet whether agents may push. `onboard-project` replaces
-this paragraph with the user's answer, for example "Agents may push their own branches, open and
-update pull requests and publish evidence there." Until then, agents push nothing, finish at a
-reviewed local branch and ask in the handoff.
+**How a change lands.** It is not recorded yet whether agents may push. During `onboard-project`,
+replace this paragraph with the user's answer, for example "Agents may push their own branches, open and
+update pull requests and publish evidence there." Until then, stop at a reviewed
+local branch and ask in the handoff. Do not push.
 
 **Previews.** Configure CI to build each affected product and update its link or command
 on the PR when it opens and on every push, even without an agent. Record access, revision
@@ -162,7 +162,11 @@ only if the user asked", not "Do not fix it unless the user asked".
 **Readers.** Before writing or adapting a passage, identify its reader and who does each step.
 Give the reader instructions only for their own steps. Name who does the rest. For example,
 if a person decides and an agent records the decision, write "Choose a location. The agent
-records your choice." Quoted requests address their own recipient.
+should record your choice." Quoted requests address their own recipient.
+
+**Claims.** Describe agent actions as instructions or expectations. Say what the reader
+can check. Reserve guarantees for results the code enforces and name the conditions.
+For a claim about observed agent behaviour, name the task, model and runs.
 
 UI copy tells people what they can do or what happened, and says nothing about the implementation.
 Contributor documents name files and commands. Write each language directly for its readers.
@@ -179,4 +183,4 @@ introduces it.
 **Documents.** Describe the app without history or comparison with earlier code. When code changes,
 correct the documents that describe it in the same change.
 
-`mise run check:specs` checks the structure of the glossary. Reviewers judge the rest.
+`mise run check:specs` checks the structure of the glossary. Reviewers must judge the rest.

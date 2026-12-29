@@ -109,7 +109,7 @@ the push continue. The other checks can still block it.
 For a new Git app, copy `.config/hk.pkl`, `.config/mise/conf.d/linked-docs.toml` and
 `.config/scripts/linked-docs.mjs` from the [project files](../skills/onboard-project/references/project).
 Run `mise install` and `mise deps`. In an existing app, merge the step with its hook configuration.
-The delivery agent publishes the reviewed lines in the PR's `linked-docs` artifact.
+The delivery skill requires a `linked-docs` artifact with the reviewed lines on the PR.
 
 ## Specs and backlog
 

@@ -5,8 +5,8 @@ description: For contributors deciding where to record an app requirement.
 
 # Specs
 
-What the app must do and why. Agents and people read this before they change the app, and change it in
-the same pull request as the code.
+What the app must do and why. Read the relevant specs before changing the app.
+Update them in the same pull request as the code.
 
 This is not spec-driven development. A request drives the work, and the specs record what was agreed.
 Nothing is generated from them. You can start a change before its spec exists, or when the

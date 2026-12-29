@@ -5,7 +5,7 @@ description: For authors requesting a review or resolving findings before handof
 
 # Run the review loop
 
-The reviewer did not write the change. Prefer a model from another vendor.
+Choose a reviewer who did not write the change. Prefer a model from another vendor.
 
 ## Choose reviewers
 
@@ -14,10 +14,10 @@ affected area:
 
 - Changes to reactive state, persistence or actions: use `reatom-review`.
 - Visible changes, interaction or text: give the interface reviewer the relevant scenarios
-  and UX skills. One reviewer covers the interaction across those skills.
+  and UX skills. Use one reviewer for the interaction across those skills.
 - Other areas: use specialists the project names for the affected code.
 
-A specialist checks only its area. Give reviewers the project rules, repository path, base and head
+Limit each specialist to its area. Give reviewers the project rules, repository path, base and head
 commits, intent, scope, check results and the path to the evidence.
 
 Keep one list across reviewers. Record the reviewed head, reviewer, severity, location and

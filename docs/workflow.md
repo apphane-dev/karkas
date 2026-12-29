@@ -32,7 +32,7 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 Separate [deterministic work](../skills/onboard-project/references/project/AGENTS.md#deterministic-work)
 from decisions. Put the procedure in a command. Tell the agent when to run it and what to
 decide from the output. For example, `mise run linked-docs <base>` lists references to changed
-files. The agent decides which passages need an update.
+files. The agent must decide which passages need an update.
 
 Put triggers, required steps, stop conditions and handoffs in the owning `SKILL.md`.
 Keep mandatory rules in `SKILL.md`. A long command can cut off a reference before the agent sees the
@@ -81,7 +81,7 @@ permission to delegate, publish, merge or delete data.
 | `design-change` | Automatic | Resolve questions about the proposed change. |
 | `deliver-task` | Automatic | Deliver one requested change or take one ready task. |
 | `review-change` | Automatic | Assess the assigned material without changing it. |
-| `experiment` | Automatic | “Test whether caching cuts startup time” starts a trial. “How does caching work?” leaves it idle. |
+| `experiment` | Automatic | “Test whether caching cuts startup time” requests a trial. “How does caching work?” asks for an explanation. |
 | `onboard-project` | Automatic | Set up the named project and ask about unresolved options. |
 | `process-backlog` | Explicit | A sweep can turn one request into many checks and deliveries. |
 

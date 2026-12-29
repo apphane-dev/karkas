@@ -16,11 +16,11 @@ setup. They start in one of two places:
 
 - **A repository with an app.** They keep the stack, commands and task format, install the skills they
   want and write in `AGENTS.md` where their rules differ.
-- **An empty repository.** The agent recommends a stack from the brief and waits for their choice. Then it
-  creates the smallest app that runs.
+- **An empty repository.** The owner can ask for a stack recommendation based on the brief.
+  The agent must wait for the owner's choice before building the smallest app that runs.
 
-In both, the agent adds the rules, specs guide, backlog format and scripts that the repository lacks. It never
-replaces a file.
+In both cases, [onboard-project](../skills/onboard-project/SKILL.md) tells the agent to add
+missing rules, a specs guide, a backlog format and scripts. It forbids replacing existing files.
 
 They work in T3 Code. It shows many threads side by side, gives each task a worktree and lets one
 vendor's model ask another's for a review. Karkas may depend on these features and on what T3 Code
@@ -39,14 +39,14 @@ not promise that every step works there.
 ## Rules
 
 - A request is enough to start work. It needs no spec and no backlog entry.
-  The agent updates the spec with the change so it records decisions the team has made.
+  The agent must update the spec with the change so it records decisions the team has made.
   Before implementation, a detailed spec can make guesses look like decisions.
-- A request to build a change is a request to finish it. The agent takes it through checks, an independent
-  review and, when the project permits, the pull request and CI. It reports what prevents that.
-- When a pull request opens and on each push, CI builds each affected product and updates
-  a link or command on the PR for that revision. This works even when a person opens the PR
-  without an agent. The agent verifies the result and explains what to try. If the project
-  cannot automate the build or the PR update, the agent records the constraint and what would
+- A request to build a change is a request to finish it. The agent must take it through checks, an independent
+  review and, when the project permits, the pull request and CI. It must report any blockers.
+- When a pull request opens and on each push, CI must build each affected product and update
+  a link or command on the PR for that revision. This must work even when a person opens the PR
+  without an agent. The agent must verify the result and explain what to try. If the project
+  cannot automate the build or the PR update, the agent must record the constraint and what would
   unblock it in the project's backlog.
 - A project's `AGENTS.md` takes precedence over a skill.
 - The user decides whether to merge, publish or delete data.
@@ -75,7 +75,7 @@ ask once when the choice is open and skip the question when the owner has chosen
 
 | Term | Meaning | ru | Avoid |
 | --- | --- | --- | --- |
-| Skill | Instructions for one kind of work that an agent loads when a request matches | Навык | |
+| Skill | Instructions for one kind of work and when to use them | Навык | |
 | Harness | The program where a person runs and answers agents | Среда для агентов | runner |
 | Request | What a person asks an agent to do. It starts the work | Запрос | ticket |
 | Brief | The description of a new app in the user's own words | Задание | |
@@ -93,7 +93,7 @@ ask once when the choice is open and skip the question when the owner has chosen
 - **Spec-driven development.** Nothing is generated from a spec, and a spec cannot block a change.
 - **A component library or a design system.**
 - **A demo app.** Demo apps belong in their own repositories.
-- **Application templates.** An agent sets up the app until a demo app
+- **Application templates.** Owners can ask an agent to set up the app until a demo app
   [proves a template](backlog/command-creates-an-app-from-a-template.md).
 
 ## Project initializer
