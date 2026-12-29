@@ -8,9 +8,9 @@ summary: Add only the steps your team will use. Ask the agent to fit them into y
 
 ## Worktree actions
 
-Import the actions in T3 Code. Review each checkout before you run **Prepare**. The agent connects the actions in [`t3.json`](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/t3.json) to your commands. Tell it if your project uses other names for `dev`, `test:run` or `validate`. For preparation steps such as generating types, the agent can use `[deps]` in mise.
+Import the actions in T3 Code. Review each checkout before you run **Prepare**. Ask the agent to connect the actions in [`t3.json`](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/t3.json) to your commands. Tell it if your project uses other names for `dev`, `test:run` or `validate`. For preparation steps such as generating types, the agent can use `[deps]` in mise.
 
-The agent assigns each worktree a starting port so two servers can run at once. Open the URL the server prints. For tests with independent accounts, the agent uses separate browser profiles.
+Ask for a different starting port in each worktree so two servers can run at once. Open the URL the server prints. Tests with independent accounts need separate browser profiles.
 
 ## Local verification skill
 
@@ -18,7 +18,7 @@ This example is for a notes app. Replace the steps in the request with the steps
 
 “Create a `verify-app` skill. Save a note in one tab and open it in a second tab. Compare the title and text. Use a test account and isolated storage.”
 
-The agent records the steps and expected result in `skills/verify-app/SKILL.md`. It registers the skill with mise and links to it from `AGENTS.md`.
+Look for the steps and expected result in `skills/verify-app/SKILL.md`. Check that the agent registered the skill with mise and linked it from `AGENTS.md`.
 
 ## Decide who starts a skill
 
@@ -32,12 +32,12 @@ Some npm packages ship skills for agents. mise can link one from `node_modules`,
 
 “List the skills in the installed packages. Give an example task from this project for each one. Wait for my choice.”
 
-This option requires mise 2026.12.17 or later for everyone on the project and in CI. The agent configures mise to run `mise skills sync` after package installation or documents that order in the project setup instructions. It checks the skill links in a fresh clone.
+This option requires mise 2026.12.17 or later for everyone on the project and in CI. Ask the agent to configure mise to run `mise skills sync` after package installation or document that order in the setup instructions. Ask for the results of checking the links in a fresh clone.
 
 ## Specialist reviews
 
-Choose specialists according to risk. A public summary may need a privacy review. A dialog needs keyboard and focus checks. The agent records the scope, severity and triggers for review and follow-up in `AGENTS.md`. It checks permission before involving another agent.
+Choose specialists according to risk. A public summary may need a privacy review. A dialog needs keyboard and focus checks. Ask the agent to record the scope, severity and triggers for review and follow-up in `AGENTS.md`. Delegation requires permission.
 
 ## Contribution process
 
-The agent adds the sections you need to the active PR template. For a new template it uses the path your platform reads, such as `.github/pull_request_template.md`. Release policy stays in the contribution guide. The Evidence section links to the report or contains it, depending on [your platform](/docs/verification/#where-the-agent-publishes-evidence).
+Ask the agent to add the sections you need to the active PR template. A new template belongs at the path your platform reads, such as `.github/pull_request_template.md`. Release policy stays in the contribution guide. The Evidence section should link to the report or contain it, depending on [your platform](/docs/verification/#where-the-agent-publishes-evidence).

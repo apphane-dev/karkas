@@ -34,15 +34,15 @@ Commit `.gitignore`, `mise.toml`, `mise.lock` and any brief. A new worktree cont
 
 Open the repository in T3 Code. Start a thread in Worktree mode. Review the worktree and repeat the installation commands there for this first setup. Paste the request above with any [project rules](/docs/rules/) and [optional tools](/docs/addons/) you want.
 
-The agent uses [onboard-project](/skills/onboard-project/) to confirm permissions and add any missing files for agent instructions, specs and the backlog. For a new app it also recommends a [stack](/docs/stack/) and waits for your choice.
+[onboard-project](/skills/onboard-project/) tells the agent to confirm permissions and add missing instructions, specs and backlog files. For a new app, it requires the agent to recommend a [stack](/docs/stack/) and wait for your choice.
 
 ## Check the result
 
-The agent runs the install, preparation and CI commands. Check the report for failed or skipped checks. Make sure the setup commit includes any changes to the package and mise lockfiles.
+Check the agent’s report for the install, preparation and CI commands. Which ran, which failed and which did it skip? Make sure the setup commit includes any changes to the package and mise lockfiles.
 
-- In later worktrees you trust, the agent follows the project rules. Under the default rules it runs `mise install && mise deps` if `.agents/skills/` is missing.
-- The agent keeps your existing files and adds the agreed rules. You own the copies. To take a fix after a skill upgrade, ask the agent to compare your files with the installed skill.
-- If you already track tasks, the agent compares the list before and after setup. For a new backlog, the agent runs `mise run backlog`. An empty list prints “The backlog is empty.”
-- In a new app, Git ignores builds, reports and caches in `.var/`. In an existing app, you decide whether to move them.
+- In later worktrees you trust, the default rules tell the agent to run `mise install && mise deps` if `.agents/skills/` is missing.
+- Check that the agent kept your files and added the agreed rules. You own the copies. To take a fix after a skill upgrade, ask the agent to compare your files with the installed skill.
+- If you already track tasks, look for a comparison of the list before and after setup. For a new backlog, check the output of `mise run backlog`. An empty list prints “The backlog is empty.”
+- For a new app, check that Git ignores builds, reports and caches in `.var/`. In an existing app, you decide whether to move them.
 
 For a new product, ask for the first part of the brief that someone can use. See [daily work](/docs/workflow/) for an example.

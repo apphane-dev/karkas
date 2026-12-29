@@ -6,15 +6,15 @@ part: start
 summary: We want agents to work more independently. You set the direction, check the result and can revisit any decision.
 ---
 
-## Agents exercise their own judgment
+## We value independent judgment
 
 We count on an agent's engineering judgment. An agent can question how we framed a problem, propose another approach and explain why it disagrees with us. Agreement alone tells us nothing about the quality of a solution.
 
 ## Code does the deterministic work
 
-Whenever the inputs and rules fully determine the result, the agent uses a program to produce it. That way, each run follows the same rules.
+Whenever the inputs and rules fully determine the result, the agent should use a program to produce it. That way, each run follows the same rules.
 
-Suppose your project allows site previews. The agent chooses how to build them and configures CI once. CI builds a preview when a pull request opens and updates it after each push. You open the link and judge the result.
+Suppose your project allows site previews. Ask the agent to configure CI once. With that workflow in place, CI builds a preview when a pull request opens and updates it after each push. You open the link and judge the result.
 
 ## Complexity needs a reason
 
@@ -50,7 +50,7 @@ When an agent makes a mistake, we want to know what about the project made that 
 
 Sometimes it helps to change the structure of the code. Sometimes the tools or the way we work need to change. Adding another prohibition to the instructions needs a reason too.
 
-## The agent sees the work through
+## We expect the agent to finish the task
 
 We expect the agent to [organize the work](/docs/workflow/), check the result, address review findings and resolve whatever it has the authority to fix.
 

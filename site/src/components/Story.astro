@@ -6,25 +6,25 @@ const steps = [
 	{
 		title: t("You say what you want", "Вы говорите, что нужно"),
 		text: t(
-			"Say you have a notes app. You write “People should be able to share a note.” One sentence is enough. The agent reads in the repository what a note is and where the app keeps it. Nothing has to be in the backlog first.",
-			"Допустим, у вас приложение для заметок. Вы пишете: «Хочу, чтобы заметкой можно было поделиться». Одной фразы хватит. Что такое заметка и где она хранится, агент прочитает в репозитории. Заводить запись в бэклоге не нужно.",
+			"Suppose you have a notes app. You write “People should be able to share a note.” The agent can look up how the app stores notes in the repository. You need no backlog entry.",
+			"Допустим, у вас приложение для заметок. Вы пишете «Хочу, чтобы заметкой можно было поделиться». Агент может выяснить по коду, где приложение хранит заметки. Запись в бэклоге не нужна.",
 		),
 		alt: t("A lump of yellow plasticine", "Комок жёлтого пластилина"),
 	},
 	{
-		title: t("The agent asks before it codes", "Агент спрашивает до того, как писать код"),
+		title: t("Which choice needs your answer?", "Что нужно решить до разработки?"),
 		text: t(
-			"“Send a copy, or edit the same note together?” Those are two different features. It recommends one and waits. Smaller choices it makes alone and lists for you.",
-			"«Отправить копию или править заметку вдвоём?» Это две разные функции. Агент советует одну и ждёт ответа. Мелочи решает сам и перечисляет их в результате.",
+			"“Send a copy, or edit the same note together?” Those are two different features. The agent should explain the options, recommend one and wait for your choice. Look for smaller decisions in the report.",
+			"«Отправить копию или править заметку вдвоём?» Это разные функции. Агент должен объяснить варианты, посоветовать один и дождаться вашего выбора. Мелкие решения ищите в отчёте.",
 		),
 		...skill("design-change"),
 		alt: t("Wire bent into the outline of a giraffe", "Из проволоки согнут жираф"),
 	},
 	{
-		title: t("It builds in its own worktree", "Пишет в отдельном рабочем дереве"),
+		title: t("One change in a separate worktree", "Одно изменение в отдельном рабочем дереве"),
 		text: t(
-			"The agent includes the code, browser scenario and updated spec in one change. If the task was in the backlog, the agent removes its entry too.",
-			"Агент включает код, сценарий для браузера и обновлённую спецификацию в одно изменение. Если задача ждала в бэклоге, агент удаляет и её запись.",
+			"Look for the code, browser scenario and updated spec in one change. If the task was in the backlog, the agent should remove its entry too.",
+			"Проверьте, что код, сценарий для браузера и обновлённая спецификация вошли в одно изменение. Если задача ждала в бэклоге, агент должен удалить и её запись.",
 		),
 		...skill("deliver-task"),
 		alt: t(
@@ -35,27 +35,27 @@ const steps = [
 	{
 		title: t("The commands find the short leg", "Команды находят короткую ногу"),
 		text: t(
-			"The browser scenario opens the shared note and finds an empty page. The agent fixes that before anyone reviews. It may not switch off the check.",
-			"Сценарий в браузере открывает отправленную заметку, а там пусто. Агент чинит код до ревью. Отключать проверку нельзя.",
+			"Suppose the browser test opens the shared note and finds an empty page. The agent must fix the defect before review. The rules forbid disabling the check.",
+			"Допустим, при проверке в браузере вместо заметки открылась пустая страница. Агент должен исправить ошибку до ревью. Отключать проверку нельзя.",
 		),
 		href: prefix + "/docs/verification/",
 		name: t("Deterministic checks", "Автоматические проверки"),
 		alt: t("The giraffe stands on four legs", "Жираф стоит на четырёх ногах"),
 	},
 	{
-		title: t("Another agent notices the tail", "Другой агент замечает, что нет хвоста"),
+		title: t("What could a reviewer catch?", "Что может заметить ревьюер?"),
 		text: t(
-			"It did not write the change, so it looks where the author did not. The shared note also shows the author’s private comments. No scenario mentioned them.",
-			"Он этот код не писал и смотрит туда, куда автор не заглянул. Вместе с заметкой ушли и личные комментарии автора. В сценариях про них не было ни слова.",
+			"What if the shared note includes private comments? The browser test missed that case. An independent reviewer should check what the recipient can read.",
+			"Что, если вместе с заметкой ушли личные комментарии автора? В сценарии про них нет ни слова. Независимому ревьюеру нужно проверить, что может прочитать получатель.",
 		),
 		...skill("review-change"),
 		alt: t("The giraffe now has a tail", "У жирафа появился хвост"),
 	},
 	{
-		title: t("You merge it", "Сливаете вы"),
+		title: t("You decide whether to merge", "Сливать ли изменения, решаете вы"),
 		text: t(
-			"If you let agents push, this one opens a pull request and waits for CI. Otherwise it leaves you a reviewed branch. The report names the tested commit, shows a visible change before and after, and says what nobody checked. The rest is your decision.",
-			"Если вы разрешили отправлять ветки, агент откроет PR и дождётся CI. Если нет, оставит ветку после ревью. В отчёте есть проверенный коммит, снимки до и после, если изменение видно, и список того, что не проверили. Дальше решаете вы.",
+			"With permission, the agent should open a pull request and wait for CI. Otherwise, expect a reviewed local branch. Check the commit, screenshots of visible changes and gaps in the report. You decide whether to merge.",
+			"С вашего разрешения агент должен открыть PR и дождаться CI. Без разрешения он должен остановиться на локальной ветке после ревью. Проверьте коммит, снимки видимых изменений и список пропущенных проверок в отчёте. Решение о слиянии за вами.",
 		),
 		href: prefix + "/docs/workflow/",
 		name: t("A day of work, in full", "Весь рабочий день целиком"),

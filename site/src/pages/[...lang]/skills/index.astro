@@ -7,8 +7,8 @@ export const getStaticPaths = indexPaths;
 const { t } = locale(Astro.params.lang);
 const title = t("Skills", "Навыки");
 const summary = t(
-	"A skill is a page of instructions that the agent opens when your request matches it. These are the files your project installs, word for word.",
-	"Навык — это страница инструкций. Агент открывает её, когда она подходит к вашему запросу. В проект ставятся английские оригиналы, здесь их перевод.",
+	"Each skill describes when it applies and what the agent should do. The examples below show what to ask and what to check. Your project installs the English instructions.",
+	"Навык описывает, когда его применять и что должен сделать агент. В примерах ниже показано, о чём попросить и что проверить. В проект ставятся английские инструкции. Здесь дан перевод.",
 );
 ---
 

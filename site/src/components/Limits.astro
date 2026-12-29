@@ -5,7 +5,7 @@ const fails = [
 	{
 		topic: t("Specs", "Спецификации"),
 		items: [
-			t("A link in the specs that leads nowhere", "Ссылка в спецификации, которая никуда не ведёт"),
+			t("A broken local link in the specs", "Битая локальная ссылка в спецификации"),
 			t("A glossary that defines a term twice", "Глоссарий, где у термина два определения"),
 		],
 	},
@@ -52,15 +52,15 @@ const stops = [
 			"Функция, которая уже есть в Reatom Reusables",
 		),
 		text: t(
-			"Before writing a helper, the agent checks the catalog, source, tests and cleanup requirements.",
-			"Прежде чем писать функцию, агент проверяет каталог, исходник, тесты и порядок освобождения ресурсов.",
+			"Before writing a helper, the agent should check the catalog, source, tests and cleanup requirements.",
+			"Прежде чем писать функцию, агент должен проверить каталог, исходник, тесты и порядок освобождения ресурсов.",
 		),
 	},
 	{
 		title: t("A comment that retells the code", "Комментарий, который пересказывает код"),
 		text: t(
-			"The reviewer asks why the comment is needed. A limit or decision the code cannot explain is worth keeping.",
-			"Ревьюер проверяет, нужен ли комментарий. Он полезен, если объясняет ограничение или решение, которое не видно из кода.",
+			"What does the comment add? A limit or decision the code cannot explain is worth keeping.",
+			"Что добавляет комментарий? Он полезен, если объясняет ограничение или решение, которое не видно из кода.",
 		),
 	},
 ];
@@ -96,7 +96,7 @@ const stops = [
 				</a>
 			</div>
 			<div>
-				<h3>{t("A reviewer stops this", "Это остановит ревьюер")}</h3>
+				<h3>{t("What needs review", "Что нужно проверить на ревью")}</h3>
 				<ul class="stops">
 					{stops.map(({ title, text }) => (
 						<li>
