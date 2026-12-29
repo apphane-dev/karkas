@@ -10,10 +10,11 @@ user's choice. [Our options](https://github.com/apphane-dev/karkas/blob/main/doc
 for static pages, a Reatom app for browser state, and server rendering for request-specific HTML.
 Then create the smallest app that runs: one page and one browser test of what a person sees there.
 Ignore `.var/` in the first commit, and point the build, test results, reports and caches there as
-"Generated files" in our `AGENTS.md` says.
+[Generated files](project/AGENTS.md#generated-files) describes.
 Define the tasks `dev`, `test:run`, `validate` and `ci` for it. Use the package manager
-that the user names, or Nub as in our `mise.toml`. Put its install and every other setup step, such as
-generated types or Git hooks, in `[deps]` with `auto = true`, so that `mise deps` prepares a checkout.
+that the user names, or Nub as in the template at `project/mise.toml`. Put its install and every
+other setup step, such as generated types or Git hooks, in `[deps]` with `auto = true`, so that
+`mise deps` prepares a checkout.
 Record the choices and their reasons in the project README. Keep development credentials out of Git.
 
 For a Reatom project, offer the skills `reatom`, `reatom-async` and `reatom-review` from

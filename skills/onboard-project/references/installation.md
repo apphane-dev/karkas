@@ -22,8 +22,8 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
 | Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors. `modern-web-guidance` also needs its tool, the task `web-guidance` and `.config/mise/modern-web-guidance.patch` |
 
-- Never replace a file that the project has. Add to an existing `AGENTS.md` our "Process" section and the
-  other rules that the user agreed to.
+- Never replace a file that the project has. In an existing `AGENTS.md`, add
+  [Process](project/AGENTS.md#process) and the other rules that the user agreed to.
 - Merge tasks and settings into the project's mise configuration. Do not copy `mise.toml` over it.
   Then run `mise install` and commit `mise.lock`, or the next clone starts with a changed lockfile.
 - Installed files are read-only, and so is a plain copy. Make each copy writable.
