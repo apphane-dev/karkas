@@ -41,12 +41,16 @@ choices. Omit optional additions until requested.
 - In `AGENTS.md`, link the project's backlog format and reader, spec map, checks and review rules.
   Keep its severity, specialists and review loop triggers.
 - If the project has its own backlog guide, check that it says when an agent adds an entry and when it
-  only proposes one. If it does not, propose "Adding an entry" from our `specs/backlog/README.md`.
+  only proposes one. If it does not, propose [Adding an entry](references/project/specs/backlog/README.md#adding-an-entry).
 - For comments, prose and domain terms, link the project's style guide and glossary. If it has none,
   propose short rules and a glossary. Keep the format of an existing glossary.
-- For an existing project, propose "Generated files" from our `AGENTS.md`. List what its tools write
-  elsewhere and what a move would affect, such as CI or deployment. Move present outputs and
-  add the section only when the user agrees.
+- Check the project's existing agent instructions, including `AGENTS.md` and `CLAUDE.md`.
+  Read [Independent changes](references/project/AGENTS.md#independent-changes). Check whether
+  the project's rules let agents add unrelated items in separate files across all indexes
+  and registries. Propose the missing guidance, even if a rule covers one file type.
+- For an existing project, propose [Generated files](references/project/AGENTS.md#generated-files).
+  List what its tools write elsewhere and what a move would affect, such as CI or deployment.
+  Move present outputs and add the section only when the user agrees.
 - For a custom stack, identify the real commands for each step. Point verification at
   the existing checks. Confirm the reader understands the project's task format.
 

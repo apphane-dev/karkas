@@ -74,6 +74,18 @@ Skills assume the project defines the mise tasks they require. If a task is miss
 with `mise tasks`. Name the command and the step it prevents. During delivery, add the task
 and any script it needs, then run it. In a read-only review, flag the gap as a finding.
 
+## Independent changes
+
+When designing or reviewing a change, trace two unrelated additions. Would both agents have
+to edit the same file or claim the next number? Prefer a layout that lets them edit separate files.
+
+Apply this check to every index and registry, including module exports, route tables and
+document lists. When the files contain all the information, prefer automatic discovery.
+For example, derive page IDs from descriptive filenames and build the index on demand.
+
+Keep common logic in one place. Use a shared file when it records a decision across entries,
+such as their display order, or when discovery costs more than it saves.
+
 ## Generated files
 
 What tools and agents produce and Git does not track goes to `.var/` in the project root: builds,

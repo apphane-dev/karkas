@@ -18,6 +18,14 @@ Say whether agents may push their own branches, open and update pull requests an
 
 Decide compatibility for each affected contract. For example, an importer might read a single date as a one-day range and write only ranges. The agent should document which versions can read and write, how to migrate and how to recover. If no rule settles a choice that affects the implementation, the agent must ask before it makes that change.
 
+## When agents work in parallel
+
+New projects include the "Independent changes" rule. It asks agents to check every index and registry during design and review. Can two agents add unrelated items without editing the same file?
+
+Suppose one agent adds a help page about printing and another adds one about sharing. If the site builds its index from page titles, each agent writes just one page. If you choose the order in which people read the pages, a shared list can record that choice.
+
+A skill upgrade leaves your project rules intact. To adopt this rule, ask the agent to add "Independent changes" from the [`onboard-project`](/skills/onboard-project/) template to your agent instructions.
+
 ## Choose who can try a change
 
 You decide which builds the agent may publish, who can open them, how much they may cost and when to remove them. Ask the agent to record those decisions in `AGENTS.md` and configure continuous integration (CI).
