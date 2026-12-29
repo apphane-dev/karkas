@@ -80,6 +80,8 @@ ask once when the choice is open and skip the question when the owner has chosen
 | Request | What a person asks an agent to do. It starts the work | Запрос | ticket |
 | Brief | The description of a new app in the user's own words | Задание | |
 | Spec | A record of what was agreed about an app | Спецификация | |
+| Principle | A trade-off the owner has agreed to apply in similar situations | Принцип | |
+| Goal | A measurable outcome for the product or one of its parts | Цель | |
 | Backlog | Work that was put off, with declined ideas whose reason still matters | Бэклог | queue, roadmap |
 | Entry | One file in the backlog | Запись | ticket, issue |
 | Preview | A build the user can try before merge through a link or command | Предпросмотр | |
