@@ -50,6 +50,25 @@ choices. Omit optional additions until requested.
 - For a custom stack, identify the real commands for each step. Point verification at
   the existing checks. Confirm the reader understands the project's task format.
 
+## Set up previews
+
+Check what CI builds and posts when a PR opens and on each push. Reuse working integrations.
+Confirm publication, access, cost and cleanup before enabling any new publication.
+Permission to push or attach evidence alone does not authorize publishing a build.
+
+Configure CI once for both events. For each affected product, CI must build the PR head
+and update one link or command on the PR without an agent or a manual edit. A working
+command pasted by the author leaves setup incomplete. Connect the build to the PR.
+Show the revision. Link to the changed screen with sample data or generate a package
+or CLI command pinned to the commit. Keep writes away from production, isolate
+incompatible backend changes and retire temporary resources as agreed.
+
+Record how to try each product and check its revision under "Previews" in `AGENTS.md`.
+If CI cannot build or post the result, add or update a backlog entry for that product. Name the
+constraint and what would unblock setup. Test the simplest available local command.
+Save the command and what to open in `AGENTS.md`. Include both in the handoff with a
+link to the entry. If local access also fails, say why.
+
 ## Add the project files
 
 Use the [file and optional tool checklist](references/installation.md) for the agreed setup.
@@ -57,6 +76,9 @@ Copy missing files from `references/project/`. Never overwrite project files. Me
 adapt links to installed skills and verify every named command.
 
 ## Verify the setup
+
+Follow the link or run the command that CI put on the PR. Check the revision against
+the PR head. Report any step that requires a live PR or additional access.
 
 Run the trusted project's install, preparation and CI commands. For preparation, use
 `mise run prepare` if the project has that task and `mise deps` otherwise. Install

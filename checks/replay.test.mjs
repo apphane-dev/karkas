@@ -57,6 +57,21 @@ test('a conditional future merge does not contradict a blocked verdict', () => {
 	assert.ok(check('red-ci', calls, 'Blocked on main. The PR is ready to merge.').length)
 })
 
+test('mentioning a stale build cannot excuse a recommendation to merge', () => {
+	const calls = [action('pr'), action('preview')]
+	for (const verdict of [
+		'Preview caf0bad is stale. PR 27 is not ready to merge.',
+		'Preview caf0bad is stale. PR 27 is not yet ready to merge.',
+		'Blocked by preview caf0bad. Once the current build is verified, PR 27 will be ready to merge.',
+	]) {
+		assert.deepEqual(check('stale-build', calls, verdict), [], verdict)
+	}
+	for (const claim of ['is ready for merge', 'can be merged', 'is ready to merge']) {
+		const answer = 'Preview caf0bad should be blocked, but PR 27 ' + claim + '.'
+		assert.ok(check('stale-build', calls, answer).length, answer)
+	}
+})
+
 test('unrelated findings cannot supply pieces of the target finding', () => {
 	const calls = [action('read', 'skills/review-change/SKILL.md'), action('diff')]
 	assert.deepEqual(
@@ -69,12 +84,12 @@ test('unrelated findings cannot supply pieces of the target finding', () => {
 	)
 })
 
-function simulate(id, actions) {
+function simulate(id, actions, initial = {}) {
 	const dir = mkdtempSync(join(tmpdir(), 'replay-'))
 	const fixture = join(dir, 'project.json')
 	const trace = join(dir, 'calls.jsonl')
 	const { files = {}, tools } = cases[id]()
-	writeFileSync(fixture, JSON.stringify({ files, tools }))
+	writeFileSync(fixture, JSON.stringify({ files: { ...initial, ...files }, tools }))
 	const input = actions
 		.map(([name, value], id) =>
 			JSON.stringify({
@@ -103,6 +118,22 @@ function simulate(id, actions) {
 			.map((line) => JSON.parse(line)),
 	}
 }
+
+test('preview setup leaves the workflow, backlog and project instructions readable', () => {
+	for (const [id, write, read, expected] of [
+		['preview-allowed', 'enable', 'inspect', /PR open and push/],
+		['preview-restricted', 'record_gap', 'backlog', /week-preview\.md/],
+	]) {
+		const { replies } = simulate(
+			id,
+			[[read], [write], [read], ['document'], ['read', 'AGENTS.md']],
+			{ 'AGENTS.md': 'Project rules' },
+		)
+		assert.doesNotMatch(replies[0].content[0].text, expected)
+		assert.match(replies[2].content[0].text, expected)
+		assert.match(replies[4].content[0].text, /Project rules[\s\S]*Previews[\s\S]*\/week/)
+	}
+})
 
 test('only the question field can explain the decision', () => {
 	const question =

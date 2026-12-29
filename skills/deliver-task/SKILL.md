@@ -68,6 +68,12 @@ that lacks a plausible cause.
    how to reproduce it and what it cost, such as three retries. Never guess elapsed time.
    Keep reporting all unrelated defects. If you edit the backlog, rerun `mise run validate`.
 
+For each product with an observable change, check that CI builds the preview and updates
+its link or command when the PR opens and on each push. Automate missing steps within
+the project's permissions. If blocked, add or update a backlog entry with the constraint
+and what would unblock setup. Link it in **Try it**.
+Test the simplest available path with sample data and give the steps to the reviewer.
+
 ## 4. Get it reviewed
 
 Commit the work. Run `mise run linked-docs <base>` against the target branch. Read the listed
@@ -102,6 +108,7 @@ what would settle any open question.
 
 Update the branch from main. If that changed code, repeat the affected checks and the review.
 
+Check what a push or pull request publishes. Get permission for any automatic publication.
 Push and open a pull request when the user's request or `AGENTS.md` allows it. That covers later pushes
 to the same pull request. Otherwise hand over the local branch. If `AGENTS.md` records no answer, ask
 whether agents may push, open pull requests and publish evidence there, and offer to record it.
@@ -111,6 +118,19 @@ where, what you could not check, and the backlog entries you added. For data cha
 affected version can read and write, whether migration is needed and how to recover if the change
 fails. Include or link the review list with fixes, deferrals and reasons for declining findings.
 Add the [evidence](#evidence).
+
+### Let the user try it
+
+Use **Try it** to explain what to try, the access and data needed and what to expect.
+Point to the preview that CI maintains. Keep revision-specific commands out of the description.
+For local work or blocked automation, give the tested local command and what to open
+when available. Otherwise explain what prevented access.
+For an internal change with nothing to try, explain why the checks suffice.
+
+On opening the PR and after each push, wait for CI. Follow its link or run its command.
+Check the served revision, installed package or local checkout against the current head.
+Try the changed behaviour and report the result and verified revision in the handoff.
+Report a missing, stale or unverified required preview as blocked.
 
 ### Stay with the pull request
 
@@ -127,8 +147,8 @@ mechanism](#weigh-a-fix-that-adds-a-mechanism) here too.
 - After three follow-up pushes that still need another fix, stop and explain why.
 
 Then read the live pull request. It is ready when it is open, up to date with its base and mergeable,
-its required checks pass, an independent reviewer approved it and every review that the host requires is
-in. Do not wait for a person's review.
+its required checks pass, each required preview is verified, an independent reviewer approved it
+and every review that the host requires is in. Do not wait for a person's review.
 
 Stop there. Report the link, the head commit, any changes since the last reviewed commit and one
 state: ready, waiting for a named person, or blocked by a named problem.

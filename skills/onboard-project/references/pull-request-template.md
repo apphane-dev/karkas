@@ -1,5 +1,12 @@
 <!-- For authors drafting a pull request description. -->
 
+## Try it
+
+Where does CI show the preview? What access and sample data do I need?
+What should I do and see? If automation is blocked, link the backlog entry
+and give the tested local steps when available.
+If there is nothing to try, explain why the checks suffice.
+
 ## Outcome
 
 What can a person do now? Link the backlog entry or spec if there is one. Note any choices made

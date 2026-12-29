@@ -43,6 +43,11 @@ not promise that every step works there.
   Before implementation, a detailed spec can make guesses look like decisions.
 - A request to build a change is a request to finish it. The agent takes it through checks, an independent
   review and, when the project permits, the pull request and CI. It reports what prevents that.
+- When a pull request opens and on each push, CI builds each affected product and updates
+  a link or command on the PR for that revision. This works even when a person opens the PR
+  without an agent. The agent verifies the result and explains what to try. If the project
+  cannot automate the build or the PR update, the agent records the constraint and what would
+  unblock it in the project's backlog.
 - A project's `AGENTS.md` takes precedence over a skill.
 - The user decides whether to merge, publish or delete data.
 - A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
@@ -63,6 +68,7 @@ not promise that every step works there.
 | Spec | A record of what was agreed about an app | Спецификация | |
 | Backlog | Work that was put off, with declined ideas whose reason still matters | Бэклог | queue, roadmap |
 | Entry | One file in the backlog | Запись | ticket, issue |
+| Preview | A build the user can try before merge through a link or command | Предпросмотр | |
 | Evidence | What shows that a change was tested: results, screenshots, recordings and gaps | Подтверждения | proof |
 
 ## Not included
