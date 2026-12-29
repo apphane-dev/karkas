@@ -1,0 +1,3 @@
+[tasks.eval]
+description = "List or run agent replays"
+run = "node evals/replay.mjs"

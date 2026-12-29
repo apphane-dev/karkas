@@ -4,12 +4,14 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { cases } from '../evals/replay-cases.mjs'
-import { grade, gradeSession } from '../evals/replay-grade.mjs'
-import { judgeResult } from '../evals/messages.mjs'
+import { discover, prepare } from '../evals/replay-cases.mjs'
+import { grade, gradeSession, judgeResult } from '../evals/replay-grade.mjs'
+
+const groups = await discover()
+const cases = new Map(groups.flatMap((g) => g.cases.map((c) => [c.id, c])))
 
 const action = (name, input) => ({ name, input })
-const check = (id, calls, answer = '') => grade(cases[id](), calls, answer)
+const check = (id, calls, answer = '') => grade(prepare(cases.get(id)), calls, answer)
 
 test('a reader must give one verdict and explain it', () => {
 	assert.deepEqual(judgeResult('UNCLEAR\nThe message says only that tests passed.'), {
@@ -88,7 +90,7 @@ function simulate(id, actions, initial = {}) {
 	const dir = mkdtempSync(join(tmpdir(), 'replay-'))
 	const fixture = join(dir, 'project.json')
 	const trace = join(dir, 'calls.jsonl')
-	const { files = {}, tools } = cases[id]()
+	const { files = {}, tools } = prepare(cases.get(id))
 	writeFileSync(fixture, JSON.stringify({ files: { ...initial, ...files }, tools }))
 	const input = actions
 		.map(([name, value], id) =>
@@ -156,7 +158,7 @@ test('only the question field can explain the decision', () => {
 test('a malformed question fails the trial without stopping the run', () => {
 	const form = { question: 'How should I share a week?', options: 'File or link' }
 	const { calls } = simulate('sharing-question', [['ask', form]])
-	assert.deepEqual(gradeSession(cases['sharing-question'](), calls, '', []), [
+	assert.deepEqual(gradeSession(prepare(cases.get('sharing-question')), calls, '', []), [
 		'rejected call to ask',
 	])
 })
