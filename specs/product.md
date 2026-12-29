@@ -49,6 +49,8 @@ not promise that every step works there.
   cannot automate the build or the PR update, the agent records the constraint and what would
   unblock it in the project's backlog.
 - A project's `AGENTS.md` takes precedence over a skill.
+- For [independent changes](../skills/onboard-project/references/project/AGENTS.md#independent-changes),
+  agents prefer layouts that let them work in parallel without editing the same files.
 - The user decides whether to merge, publish or delete data.
 - A project gets a change to the skills when it installs without a lockfile or upgrades. By the default of mise, the
   change must be a day old. A project can [override that](../site/src/content/guide/setup.md#install-the-skills).
