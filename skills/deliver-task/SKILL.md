@@ -66,7 +66,7 @@ that lacks a plausible cause.
 7. If project problems slowed you down, record up to two that cost you the most time in the
    backlog, even if you found a workaround. Add evidence to a matching entry. Say what happened,
    how to reproduce it and what it cost, such as three retries. Never guess elapsed time.
-   Keep reporting all unrelated defects.
+   Keep reporting all unrelated defects. If you edit the backlog, rerun `mise run validate`.
 
 ## 4. Get it reviewed
 
