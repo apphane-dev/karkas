@@ -220,20 +220,71 @@ Karkas uses the [template it ships](../skills/onboard-project/references/project
 Edit project decisions in `.config/agents/project.md`. Write links in all the Markdown sources
 relative to the project root, where agents read `AGENTS.md`.
 
-For example, write storage rules in `.config/agents/storage.md`. Register the module in
-`.config/mise/conf.d/agents-storage.toml` with this entry.
-
-```toml
-[vars]
-karkas_agents_storage = "{{ config_root }}/.config/agents/storage.md"
-```
-
 The template sorts active `karkas_agents_` variables by name and reads files from this project's
 rules directory. To disable a module, move its TOML file out of `conf.d`. Keep `agents.toml`,
 which defines the output. From the project root run `mise dot apply "$PWD/AGENTS.md"`.
 It replaces the whole file. Check the diff and commit the result with its sources.
 To rebuild the copy shipped to new projects, run the same command from
 `skills/onboard-project/references/project/`.
+
+#### Give the frontend module a test and a skill
+
+Suppose your project has a Node.js test in `tests/ui.test.mjs` and a local skill in
+`skills/verify-ui/SKILL.md`. Add this rule to `.config/agents/frontend.md`.
+
+> After changing a form, run `mise run test:ui`. Use `verify-ui` to check keyboard navigation
+> in the running app.
+
+Keep the existing `[vars]` entry in `.config/mise/conf.d/agents-frontend.toml` and append these tables.
+
+```toml
+[tasks."test:ui"]
+run = "node --test tests/ui.test.mjs"
+
+[skills.verify-ui]
+source = "path:skills/verify-ui"
+```
+
+#### Add an API module with a tool and a fixture
+
+Save `{"id":42}` in `tests/response.json`. Create `.config/agents/api.md` with this rule.
+
+> When the response format changes, update the sample response and run `mise run check:api`.
+
+Create `.config/mise/conf.d/agents-api.toml`. The task reads the sample path from the environment.
+
+```toml
+[vars]
+karkas_agents_api = "{{ config_root }}/.config/agents/api.md"
+
+[tools]
+jq = "1.8.2"
+
+[env]
+API_FIXTURE = "tests/response.json"
+
+[tasks."check:api"]
+run = '''jq -e '.id | type == "number"' "$API_FIXTURE"'''
+```
+
+#### Try either module
+
+From the project root, install the tools, link the skills and rebuild the instructions.
+`--no-hooks` skips global hooks during the rebuild.
+
+```sh
+mise install
+mise skills sync
+mise --no-hooks dot apply "$PWD/AGENTS.md"
+```
+
+For the frontend, run `mise run test:ui` and check the link at `.agents/skills/verify-ui`.
+For the API, run `mise run check:api`. It prints `true` for `{"id":42}` and fails for `{"id":"42"}`.
+
+Move one module's TOML file out of `conf.d`. Repeat the sync and apply commands.
+The module's task disappears from `mise tasks` and its rule disappears from `AGENTS.md`.
+In a new Karkas project, `mise skills sync` also removes the link to `verify-ui` when you
+disable the frontend module. The Markdown sources stay in place.
 
 ### Use a local mise
 
