@@ -73,10 +73,11 @@ Show the revision. Link to the changed screen with sample data or generate a pac
 or CLI command pinned to the commit. Keep writes away from production, isolate
 incompatible backend changes and retire temporary resources as agreed.
 
-Record how to try each product and check its revision under "Previews" in `AGENTS.md`.
+For the Karkas template, edit "Previews" in `.config/agents/project.md`. For handwritten
+instructions, edit "Previews" in `AGENTS.md`. Record how to try each product and check its revision.
 If CI cannot build or post the result, add or update a backlog entry for that product. Name the
 constraint and what would unblock setup. Test the simplest available local command.
-Save the command and what to open in `AGENTS.md`. Include both in the handoff with a
+Save the command and what to open under "Previews". Include both in the handoff with a
 link to the entry. If local access also fails, say why.
 
 ## Add the project files
