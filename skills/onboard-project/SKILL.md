@@ -32,8 +32,11 @@ Use the user's explicit choices and existing project rules first. Bundle only un
 choices that affect the work. Write each question so the user can decide without reading
 the chat. Put the goal, what you found, each option's result and cost, and your recommendation
 with its reason in the question text. In a form, answer options name only the choices.
-For a setup plan, stop with the proposed changes. For implementation, apply the agreed
-choices. Omit optional additions until requested.
+For a setup plan, stop with the proposed changes. Omit optional additions until requested.
+
+If the project has no agent instructions, copy `AGENTS.md`, its sources, template and mise
+fragments together as the [installation checklist](references/installation.md) describes.
+Make the copies writable. Keep existing project files. Then apply the agreed rules.
 
 - Document custom prerequisites, install, code generation, test data, environment
   variable names, build, preview and cleanup in the README or its linked setup guide.
