@@ -112,8 +112,9 @@ package manifest and mise configuration. It prints the command to run in the pro
 Karkas and the projects it creates use the same [template](../skills/onboard-project/references/project/.config/mise/AGENTS.md.tera).
 Each active `agents-<name>.toml` fragment selects one Markdown source. Its comment in
 `AGENTS.md` covers every heading up to the next source comment or the end of the file.
-The project owns the sources,
-including its decisions in `.config/agents/project.md`. From the project root,
+The project owns the sources. The default project module stores decisions in
+`.config/agents/project.md`. If that module is off, the setup agent must use an agreed
+active source or ask the owner where to record decisions. From the project root,
 `mise dot apply "$PWD/AGENTS.md"` rebuilds the file with only the active modules.
 The setup agent should commit the result with its sources so agents can read it before setup.
 
