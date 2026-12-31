@@ -107,7 +107,7 @@ the question should explain who can open the plan and how updates reach them.
 A person runs the initializer in an empty directory or supplies a destination path.
 The initializer creates missing directories and refuses a nonempty destination, including
 one with only hidden files. It writes the agent rules, spec map, backlog guide, ignore rules,
-package manifest and mise configuration. It prints the command to run in the project directory.
+package manifest and mise configuration. It names the files to review and prints the command to run if the owner trusts the setup.
 
 Karkas and the projects it creates use the same [template](../skills/onboard-project/references/project/.config/mise/AGENTS.md.tera).
 Each active `agents-<name>.toml` fragment selects one Markdown source. Its comment in

@@ -7,6 +7,11 @@ Use Node.js 24 or later. Pick an empty directory. With mise 2026.12.17 or later 
 ```sh
 npm create karkas@latest my-project
 cd my-project
+```
+
+Review `.config/mise/config.toml` and the fragments in `.config/mise/conf.d/`. If you trust them, run
+
+```sh
 mise run init
 ```
 
@@ -31,6 +36,12 @@ On macOS or Linux with Bash and curl, you can keep mise and its tools in the pro
 ```sh
 npm create karkas@latest my-project -- --local-mise
 cd my-project
+```
+
+Review `bin/mise`, `.config/mise/config.toml` and the fragments in `.config/mise/conf.d/`.
+If you trust them, run
+
+```sh
 ./bin/mise run init
 ./bin/mise run backlog
 ```

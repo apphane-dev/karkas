@@ -67,7 +67,8 @@ node_modules/
 		)
 	}
 	const mise = localMise ? './bin/mise' : 'mise'
-	console.log(`Run this command in ${directory}
+	const files = localMise ? 'bin/mise and .config/mise/' : '.config/mise/'
+	console.log(`In ${directory}, review ${files}. If you trust the setup, run
   ${mise} run init`)
 }
 

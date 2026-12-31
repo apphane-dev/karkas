@@ -175,6 +175,11 @@ process skills and their project files. Use an empty directory outside this chec
 archive="$(mise run build:package)"
 cd "$(mktemp -d)"
 npx --yes --package "$archive" create-karkas .
+```
+
+Review `.config/mise/config.toml` and the fragments in `.config/mise/conf.d/`. If you trust them, run
+
+```bash
 mise run init
 ```
 
@@ -200,10 +205,12 @@ The [package preview workflow](../.github/workflows/preview.yml) publishes the h
 pull request targeting `main` and the tip of each push to `main`. A push to a pull request
 cancels its previous preview. The app updates one PR comment with an `npx` command for the new commit.
 
-When **Package preview** passes, run the command from the comment in an empty directory.
+The preview runs code from the pull request. Review the revision first. If you trust it and
+**Package preview** passes, run the command from the comment in an empty directory.
 You need Node.js 24 or later and mise 2026.12.17 or later. To create a directory instead,
 use the command under **Try it** in the run summary. It includes the full commit SHA
-and creates `preview-project`. Run `mise run init` in the project directory.
+and creates `preview-project`. In the project directory, review `.config/mise/config.toml`
+and the fragments in `.config/mise/conf.d/`. If you trust them, run `mise run init`.
 
 CI checks that the short SHA in the install command resolves to the full SHA of the preview commit.
 It runs `mise run init` and compares the installed package version and skills with the checkout.
@@ -292,13 +299,18 @@ disable the frontend module. The Markdown sources stay in place.
 
 ### Use a local mise
 
-To use a private installation on macOS or Linux, replace `<sha>` with the full commit SHA
+To use a private installation on macOS or Linux, choose a revision you trust. Replace `<sha>` with the full commit SHA
 from the run summary.
 You need Node.js 24 or later, Bash and curl. The launcher trusts the project directory.
 
 ```bash
 npx "https://pkg.pr.new/apphane-dev/karkas/create-karkas@<sha>" --local-mise my-project
 cd my-project
+```
+
+Review `bin/mise` and the configuration under `.config/mise/`. If you trust them, run
+
+```bash
 ./bin/mise run init
 ./bin/mise run backlog
 ./bin/mise dot apply "$PWD/AGENTS.md"
