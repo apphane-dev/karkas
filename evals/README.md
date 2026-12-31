@@ -10,6 +10,10 @@ changes. These trials use model calls and stay outside mandatory CI.
 
 ## Cases
 
+Case descriptions and scoring notes state what the agent should do. For an observed
+result, give the case, model, revisions and pass counts. Separate what the checker
+verified from what you saw in the replies.
+
 - [Choosing and delivering work](cases/selection.md)
 - [Starting without an entry](cases/requests.md)
 - [Project workflow](cases/overrides.md)

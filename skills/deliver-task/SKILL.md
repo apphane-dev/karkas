@@ -42,6 +42,8 @@ actual result. A broken selector, setup or runner leaves the question open. Fix 
 retry. Repeat the same steps after the fix. Report any gaps in this evidence.
 
 Identify which calls reached real services, which used fixtures and what you could not verify.
+For an affected goal, compare the outcome with the baseline and target under the same
+conditions. Report the check and any missing evidence. Ask before spending a separate budget.
 
 Do not fix an unrelated defect here. Record it in the backlog on this branch, as
 `specs/backlog/README.md` describes. Real risks aside, do the same with a failure that you find and

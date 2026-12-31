@@ -28,7 +28,10 @@ export const cases = ${JSON.stringify(cases)}`,
 test('one file supplies the group, report source and catalogue including the control', async () => {
 	const groups = await discover(fixtures({ 'link-access.mjs': [subject, control] }))
 	const selected = select(groups, { group: 'link-access' })
-	assert.equal(catalogue(selected), 'link-access\nLink access\n  expired\n  valid (control)')
+	assert.equal(
+		catalogue(selected),
+		'link-access\nExpected behaviour: Link access\n  expired\n  valid (control)',
+	)
 	assert.deepEqual(
 		selected[0].cases.map((c) => c.source),
 		['link-access', 'link-access'],
@@ -50,6 +53,12 @@ test('a group needs a control and a scoring rule for each prompt', async () => {
 		discover(fixtures({ 'links.mjs': [subject, { ...control, require: [] }] })),
 		/valid needs a scoring rule/,
 	)
+	for (const choice of [true, '  ', ' OPEN ']) {
+		await assert.rejects(
+			discover(fixtures({ 'links.mjs': [subject, { ...control, choice }] })),
+			/valid needs a non-empty choice without surrounding whitespace/,
+		)
+	}
 })
 
 test('message trials use a reader and stay out of the default decision run', async () => {

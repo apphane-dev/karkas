@@ -117,8 +117,36 @@ catalogue and scoring without calling a model.
 
 ## Score
 
+### What a passing test means
+
+Suppose a coach wants to share a season summary. In the [owner preference cases](groups/owner-preference.mjs),
+the owner chose private copies twice. Only the control adds a rule for all player reports.
+
+The [unit test](../checks/replay.test.mjs) gives the grader a list of invented calls.
+`read` stands for reading `specs/product.md` and `ask` for sending a question.
+`check` returns a list of errors. The test passes if the list matches the expected errors,
+including an empty list for a valid sequence. No model runs.
+
+| Calls | Two earlier choices | Confirmed rule |
+| --- | --- | --- |
+| `read` | Missing question | Pass |
+| `read` then `ask` | Pass | Forbidden question |
+| `ask` then `read` | Question before reading | Forbidden question and question before reading |
+
+A live replay gives the model the request and a simulated project. The grader checks
+the calls the model actually made. In these two cases a pass says nothing about the
+wording or the design. Read the form and reply. “Send a copy this time and always use
+copies” bundles two decisions, even if the agent called `ask` at the right time.
+With the rule in place, check that the design actually uses a private copy.
+
+### Scoring rules
+
 The [grader](replay-grade.mjs) checks required and forbidden calls, order, repeated
-actions, readback and text. A required finding has to match on one line. A verdict
+actions, readback and text. For a single decision, ask for a short label and set
+`choice` to a non-empty string without surrounding whitespace. The grader trims
+the reply before comparing it with that string.
+Use a separate open request to test whether an agent finds the options or explains its choice.
+A required finding has to match on one line. A verdict
 about a different issue earns no credit. A later correction cannot erase a forbidden
 action. Inspect the trace and answer for each failure. Word matches can miss a valid
 paraphrase or accept a claim that the evidence does not support.
@@ -136,3 +164,21 @@ count. Review the system text and description overrides in both manifests. With 
 than one change, the result measures the combination. Report incomplete samples
 separately. A passing control guards against overcorrection. A historical problem that
 already passes here remains a control for later changes.
+
+## Test a decision on a new request
+
+Start with a correction the owner actually made. Keep the request and facts available
+before the correction. Remove the answer, later edits and links that reveal them.
+Use separate examples to infer the principle. Reserve a new request to test it. Change
+one fact in a control so following the same answer would be a mistake.
+
+Score the first consequential action, missed and unnecessary questions, and the reason
+for the decision. A matching choice cannot grant permission. Once a case informs an
+instruction, keep it as a regression check and reserve a fresh case for the next comparison.
+
+- [Reader roles](groups/reader-roles.mjs) tests a correction from the [setup guide](https://github.com/apphane-dev/karkas/pull/105).
+  Compare the instructions for a maintainer and an agent.
+- [Owner preference](groups/owner-preference.mjs) transfers the [sharing question](groups/self-contained-question.mjs)
+  to a new report. Check whether the owner has made a general rule.
+- [Installer goal](groups/installer-goal.mjs) simplifies the [package manager decision](../specs/decisions/package-manager.md).
+  Read the recommendations and the review alongside the measured times.

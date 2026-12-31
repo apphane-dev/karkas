@@ -7,8 +7,9 @@ added: 2026-12-24
 
 # One command should create an app from a template
 
-A person runs `npm create karkas@latest`, picks a stack from a short list and gets an app that runs, with the rules,
-specs and backlog in place. The command asks about the stack, because an app then exists at once.
+The [initializer](../product.md#project-initializer) creates project files. The owner can ask an agent to
+recommend a stack and build the app.
 
-Until then a person pastes a few settings and an agent does the setup. A template must first prove that an app grows
-well from it, so wait for a [demo app](demo-apps-built-with-the-factory.md) that has one worth copying.
+The proposed `npm create karkas@latest` flow would offer a short list of stacks and create a running app
+with rules, specs and a backlog. Wait for a [demo app](demo-apps-built-with-the-factory.md) that shows how
+an app can grow from the template.

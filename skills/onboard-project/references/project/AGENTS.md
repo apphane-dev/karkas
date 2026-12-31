@@ -6,7 +6,7 @@ These rules take precedence over what a skill says.
 
 ## Karkas values
 
-- **Agents exercise their own judgment.** Propose a better approach when you see one and explain why.
+- **We value independent judgment.** Propose a better approach when you see one and explain why.
 - **Code does the deterministic work.** When inputs and rules determine the result, [use code](#deterministic-work).
 - **Complexity needs a reason.** Before adding a dependency, abstraction, check or rule, ask what would go wrong without it.
 - **Decisions are open to question.** Check who relies on a behaviour and why, even if a test or spec requires it.
@@ -14,13 +14,13 @@ These rules take precedence over what a skill says.
 - **We measure the outcome that matters.** Measure what the user experiences, such as the wait for CI.
 - **A report stands on its own.** Explain the goal and show the result to someone who missed the conversation.
 - **We look for a common cause.** When mistakes recur, look for a shared cause in the code, tools or process.
-- **The agent sees the work through.** Check the result, fix what you have permission to fix and report any blockers.
+- **We expect the agent to finish the task.** Check the result, fix what you have permission to fix and report any blockers.
 
 ## Process
 
 - `onboard-project` for setting up the project or choosing optional tools
 - `design-change` for a change to what the app shows or does
-- `experiment` for trying alternatives before choosing one
+- `experiment` for a requested or accepted test of a hypothesis or comparison of alternatives
 - `deliver-task` for building, fixing or finishing one change
 - `process-backlog` only when the user explicitly asks to run it by name
 - `review-change` for judging someone's change
@@ -42,15 +42,15 @@ Never assume that you must preserve compatibility, break it or provide a migrati
 request nor a rule here settles it, ask the user before writing the affected code. Explain who or what each option affects. An isolated experiment with
 sample data can change formats, URLs and contracts freely.
 
-**Who reviews.** An agent that did not write the change reviews it. This project permits delegation for
+**Who reviews.** Get a review from an agent that did not write the change. This project permits delegation for
 that review. In T3 Code, use `delegate_task` with `role: "review"` and take the model from
 `orchestrator_capabilities`, from another vendor if there is one. Elsewhere, use a subagent with a fresh
 context.
 
-**How a change lands.** It is not recorded yet whether agents may push. `onboard-project` replaces
-this paragraph with the user's answer, for example "Agents may push their own branches, open and
-update pull requests and publish evidence there." Until then, agents push nothing, finish at a
-reviewed local branch and ask in the handoff.
+**How a change lands.** It is not recorded yet whether agents may push. During `onboard-project`,
+replace this paragraph with the user's answer, for example "Agents may push their own branches, open and
+update pull requests and publish evidence there." Until then, stop at a reviewed
+local branch and ask in the handoff. Do not push.
 
 **Previews.** Configure CI to build each affected product and update its link or command
 on the PR when it opens and on every push, even without an agent. Record access, revision
@@ -186,7 +186,11 @@ only if the user asked", not "Do not fix it unless the user asked".
 **Readers.** Before writing or adapting a passage, identify its reader and who does each step.
 Give the reader instructions only for their own steps. Name who does the rest. For example,
 if a person decides and an agent records the decision, write "Choose a location. The agent
-records your choice." Quoted requests address their own recipient.
+should record your choice." Quoted requests address their own recipient.
+
+**Claims.** Describe agent actions as instructions or expectations. Say what the reader
+can check. Reserve guarantees for results the code enforces and name the conditions.
+For a claim about observed agent behaviour, name the task, model and runs.
 
 UI copy tells people what they can do or what happened, and says nothing about the implementation.
 Contributor documents name files and commands. Write each language directly for its readers.
@@ -203,4 +207,4 @@ introduces it.
 **Documents.** Describe the app without history or comparison with earlier code. When code changes,
 correct the documents that describe it in the same change.
 
-`mise run check:specs` checks the structure of the glossary. Reviewers judge the rest.
+`mise run check:specs` checks the structure of the glossary. Reviewers must judge the rest.

@@ -3,12 +3,12 @@ description: For developers choosing a stack for a new app.
 title: Choose a stack
 order: 3
 part: start
-summary: The agent recommends a stack based on what the first HTML must contain and how the page gets fresh data. You choose.
+summary: Ask for a recommendation based on what the first HTML must contain and how the page gets fresh data. You choose the stack.
 ---
 
 ## Pick a renderer
 
-An existing app keeps its stack. For a new one, describe what someone should see when they open a link.
+For an existing app, ask the agent to keep its stack. For a new one, describe what someone should see when they open a link.
 
 - **A public article.** Astro can build the page in advance. Try following links with JavaScript off.
 - **An interactive planner.** A browser app with Reatom and React can update the plan as you edit. For direct updates to DOM nodes, the agent can use `@reatom/jsx`. Check that the cursor stays in place as you type.

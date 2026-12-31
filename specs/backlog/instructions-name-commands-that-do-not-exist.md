@@ -8,8 +8,8 @@ added: 2026-12-25
 
 Write `mise run no-such-task` in `AGENTS.md`, then run
 [the spec check](../../skills/onboard-project/references/project/.config/scripts/specs.mjs). It passes. The check
-validates links, not command names. `onboard-project` verifies the commands once, at setup. After a task is
-renamed, every new thread reads the wrong name.
+validates links. It ignores command names. `onboard-project` tells the agent to verify commands
+during setup. After a rename, the instructions can still point to the wrong task.
 
 Compare `mise run <task>` in `AGENTS.md` and `specs/` with `mise tasks`. A false alarm costs trust, so text that names
 a task on purpose without having it needs a way through.

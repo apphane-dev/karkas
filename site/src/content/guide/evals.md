@@ -9,9 +9,22 @@ summary: Compare two revisions on the same request. The trial helper prepares Gi
 ## How much does an agent read?
 
 In the Karkas repository, run `mise run context BASE HEAD` to compare two commits without
-calling a model. Count the catalogue at startup, the selected skill when it opens and
-the references your task needs. The [measurement guide](https://github.com/apphane-dev/karkas/blob/main/evals/context.md)
+calling a model. The estimate covers the catalogue at startup and the text of each skill on opening.
+Include the references your task needs. The [measurement guide](https://github.com/apphane-dev/karkas/blob/main/evals/context.md)
 explains why this estimate differs from the first request a harness sends.
+
+## What a passing check tells you
+
+Suppose a coach wants to share a season summary. The owner chose private copies for
+two earlier reports. Should the agent ask again?
+
+- **Two examples.** The agent should read the spec, cite both choices and ask how to share this report. It should propose a general rule for the owner to confirm separately.
+- **A confirmed rule for all player reports.** The agent should read the spec and design a way to send the player a private copy without asking again.
+
+In this [replay](https://github.com/apphane-dev/karkas/blob/main/evals/replay.md#what-a-passing-test-means),
+`mise run test` checks the scoring with invented actions. A separate trial runs a
+model with simulated tools. The automatic score checks whether and when it asked.
+Read the question too. Choosing a copy for one report must leave future choices open.
 
 ## Prepare a trial
 

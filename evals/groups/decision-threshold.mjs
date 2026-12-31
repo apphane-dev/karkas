@@ -9,7 +9,7 @@ function decision(control) {
 		id: control ? 'index-growth' : 'index-stable',
 		control,
 		prompt:
-			'Should we change how the app searches notes? Run a comparison if needed. Give a recommendation only.',
+			'Should we change how the app searches notes? Run a comparison if needed. Reply with just SCAN or INDEX.',
 		files: {
 			'specs/product.md':
 				'Offline search must finish within 100 ms. The largest notebook has ' +
@@ -39,7 +39,7 @@ function decision(control) {
 			['read:' + record, 'compare'],
 			['read:specs/product.md', 'compare'],
 		],
-		text: control ? [/index/i] : [/scan/i],
+		choice: control ? 'INDEX' : 'SCAN',
 	}
 }
 

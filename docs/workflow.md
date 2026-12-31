@@ -32,7 +32,7 @@ The files for a project are in [`skills/onboard-project/references/project/`](..
 Separate [deterministic work](../skills/onboard-project/references/project/AGENTS.md#deterministic-work)
 from decisions. Put the procedure in a command. Tell the agent when to run it and what to
 decide from the output. For example, `mise run linked-docs <base>` lists references to changed
-files. The agent decides which passages need an update.
+files. The agent must decide which passages need an update.
 
 Put triggers, required steps, stop conditions and handoffs in the owning `SKILL.md`.
 Keep mandatory rules in `SKILL.md`. A long command can cut off a reference before the agent sees the
@@ -44,12 +44,12 @@ differently and can tell which case it is in.
 | Decision | Owner |
 | --- | --- |
 | Permissions, routing, overrides and [missing mise tasks](../skills/onboard-project/references/project/AGENTS.md#required-mise-tasks) | Project AGENTS.md |
-| One interaction, disposable variants | `design-change`, `experiment` respectively |
+| One interaction, a hypothesis or disposable variants | `design-change`, `experiment` respectively |
 | Entry format, when to add an entry, unproven failures | Project backlog README and reader |
 | Splitting a request, closing a plan | `deliver-task` |
 | Report content and publication | [Evidence](../skills/deliver-task/references/evidence.md), [platform commands](../skills/deliver-task/references/github-pr-artifacts.md) |
-| Observations and judgment | `deliver-task` collects results, `review-change` assesses them |
-| Setup | `onboard-project` adapts copies |
+| Observations and judgment | `deliver-task` defines what the author must collect. `review-change` defines what the reviewer must assess. |
+| Setup | `onboard-project` tells the agent how to adapt project files |
 
 Update the Russian entry and its digest together. English pages render the entry.
 Explain choices and outcomes in both guides. Keep test expectations independent of
@@ -81,7 +81,7 @@ permission to delegate, publish, merge or delete data.
 | `design-change` | Automatic | Resolve questions about the proposed change. |
 | `deliver-task` | Automatic | Deliver one requested change or take one ready task. |
 | `review-change` | Automatic | Assess the assigned material without changing it. |
-| `experiment` | Automatic | The user requests or accepts a trial for a specific choice. |
+| `experiment` | Automatic | “Test whether caching cuts startup time” requests a trial. “How does caching work?” asks for an explanation. |
 | `onboard-project` | Automatic | Set up the named project and ask about unresolved options. |
 | `process-backlog` | Explicit | A sweep can turn one request into many checks and deliveries. |
 

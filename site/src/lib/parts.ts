@@ -20,12 +20,12 @@ export function parts(lang?: string) {
 			name: t("Specs", "Спецификации"),
 			short: t("Specs", "Спеки"),
 			what: t(
-				"What the app must do, in plain sentences with numbered scenarios. This is not spec-driven development. You ask for a feature, and the agent updates the spec together with the code.",
-				"Что приложение должно делать: обычные фразы и сценарии с номерами. Это не SDD. Вы просите функцию, а спецификацию агент обновляет вместе с кодом.",
+				"What the app must do, with numbered scenarios. Start with a request. The agent should update the spec and code together.",
+				"Требования к приложению и сценарии с номерами. Начните с просьбы. Агент должен обновить спецификацию вместе с кодом.",
 			),
 			without: t(
-				"You ask for a way to share a note. The agent guesses whether you mean a link, a copy or editing together. Nobody can say it guessed wrong, because nothing says what right is.",
-				"Вы просите: «Пусть заметкой можно будет поделиться». Ссылкой, копией или правкой вдвоём, агент додумает сам. И возразить нечего: нигде не записано, как правильно.",
+				"“Share a note” could mean a link, a copy or editing together. How would a reviewer know which one you chose?",
+				"«Поделиться заметкой» может означать ссылку, копию или совместную правку. Как ревьюеру узнать, что вы выбрали?",
 			),
 			from: "mise run check:specs",
 			proof: "specs/backlog/share-note.md: unknown scenario S9",
@@ -45,14 +45,14 @@ export function parts(lang?: string) {
 				"Всё, чем сейчас никто не занят: найденный по дороге дефект, план на потом, решение чего-то не делать. Чтобы начать работу, запись не нужна.",
 			),
 			without: t(
-				"“Let’s fix it later” stays in an old chat. The next review finds the same thing and asks you again.",
-				"«Потом исправим» осталось в старом чате. Следующее ревью находит то же самое и снова спрашивает вас.",
+				"If “let’s fix it later” stays in a chat, the next reviewer may raise the same question.",
+				"Если «потом исправим» осталось в чате, на следующем ревью вопрос может возникнуть снова.",
 			),
 			from: "mise run backlog",
 			proof: "signal (1)\n  shared-note-loses-long-text  (worth: later)",
 			note: t(
-				"The agent found this while it built something else. It waits until someone loses text.",
-				"Агент нашёл это, пока делал другое. Запись ждёт, когда кто-нибудь потеряет текст.",
+				"In this example, a report of lost text would be a reason to revisit the issue.",
+				"В этом примере повод вернуться к задаче появится, если кто-то сообщит о потере текста.",
 			),
 			href:
 				prefix + t("/docs/specs/#what-goes-into-the-backlog", "/docs/specs/#что-попадает-в-бэклог"),
@@ -63,12 +63,12 @@ export function parts(lang?: string) {
 			name: t("Rules", "Правила"),
 			short: t("Rules", "Правила"),
 			what: t(
-				"You set the rules. The agent records code constraints, who decides and where your documents are in AGENTS.md. These rules take precedence over a skill.",
-				"Вы задаёте правила. В AGENTS.md агент записывает ограничения для кода, кто что решает и где лежат документы. Эти правила важнее навыка.",
+				"You set the rules. Ask the agent to record code constraints, responsibilities and links in AGENTS.md. Project rules take precedence over a skill.",
+				"Вы задаёте правила. Попросите агента указать в AGENTS.md ограничения для кода, кто что решает и где лежат документы. Эти правила важнее навыка.",
 			),
 			without: t(
-				"The agent changes the format in which your app saves notes. Last month’s notes no longer open, and you hear it from a user.",
-				"Агент поменял формат, в котором приложение хранит заметки. Старые больше не открываются, и узнаёте вы об этом от пользователя.",
+				"A change to the file format could leave people unable to open last month’s notes.",
+				"После смены формата у пользователей могут перестать открываться старые заметки.",
 			),
 			from: "AGENTS.md",
 			proof: quote(
@@ -87,8 +87,8 @@ export function parts(lang?: string) {
 			name: t("Skills", "Навыки"),
 			short: t("Skills", "Навыки"),
 			what: t(
-				"Instructions for one kind of work each, such as building a change or reviewing it. The agent opens the one that matches your request.",
-				"Инструкции, каждая для своей работы: сделать изменение, проверить его. Агент открывает ту, что подходит к вашему запросу.",
+				"Each skill gives instructions for one kind of work, such as building a change or reviewing it. You can ask for a skill by name.",
+				"У каждого навыка своя задача, например разработка или ревью. Можно указать нужный навык по имени.",
 			),
 			without: t(
 				"You explain how to deliver a task. Tomorrow, in a new chat, you explain it again.",
@@ -97,8 +97,8 @@ export function parts(lang?: string) {
 			from: "skills/deliver-task/SKILL.md",
 			proof: quote(deliver, "Never disable a rule, lower a threshold or skip a test to pass."),
 			note: t(
-				"One line from the skill the agent uses to build a task.",
-				"Строка из навыка, по которому агент делает задачу: не отключать правила и не пропускать тесты.",
+				"The delivery skill forbids turning off rules or skipping tests to pass a check.",
+				"Навык разработки запрещает отключать правила и пропускать тесты ради успешной проверки.",
 			),
 			href: prefix + "/skills/",
 			link: t("Read the skills", "Прочитать навыки"),
@@ -108,8 +108,8 @@ export function parts(lang?: string) {
 			name: t("Checks", "Проверки"),
 			short: t("Checks", "Проверки"),
 			what: t(
-				"Commands that pass or fail: formatting, imports, types, specs, browser scenarios. You and the agent run the same ones.",
-				"Команды с однозначным ответом: формат, импорты, типы, спецификации, сценарии в браузере. Для вас и для агента они одни и те же.",
+				"Commands for formatting, imports, types, specs and browser scenarios. You and the agent can run the same checks.",
+				"Команды для проверки формата, импортов, типов, спецификаций и сценариев в браузере. Одни и те же проверки доступны вам и агенту.",
 			),
 			without: t(
 				"“Done” means the agent says it is done.",
@@ -129,12 +129,12 @@ export function parts(lang?: string) {
 			name: t("Review", "Ревью"),
 			short: t("Review", "Ревью"),
 			what: t(
-				"An agent that did not write the change looks for what breaks. A model from another vendor, if you have one.",
-				"Изменение смотрит агент, который его не писал. Лучше, если это модель другого разработчика.",
+				"The reviewer must be independent of the author. A model from another vendor is preferable when available.",
+				"Ревью нужно поручить агенту, который не писал изменение. Желательно выбрать модель другого разработчика.",
 			),
 			without: t(
-				"The author marks its own homework. It gets full marks.",
-				"Автор проверяет сам себя. И ставит себе пятёрку.",
+				"The author can miss the same mistake twice.",
+				"При повторной проверке автор может пропустить ту же ошибку.",
 			),
 			from: "skills/review-change/SKILL.md",
 			proof: quote(
@@ -142,11 +142,11 @@ export function parts(lang?: string) {
 				"an empty list, a second click, a reload, a deleted item that something still points at",
 			),
 			note: t(
-				"Where the reviewer looks after the scenarios pass.",
-				"Пустой список, второй клик, перезагрузка, ссылка на удалённое. Сюда ревьюер смотрит, когда сценарии уже пройдены.",
+				"Cases the review skill calls out even when the scenarios pass.",
+				"Даже если сценарии прошли, навык требует проверить пустой список, второй клик, перезагрузку и ссылку на удалённое.",
 			),
 			href: prefix + "/docs/opinions/",
-			link: t("What reviewers block", "За что ревьюер не пропустит"),
+			link: t("What should block approval", "Что мешает одобрить изменение"),
 		},
 	];
 }

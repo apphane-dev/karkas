@@ -7,15 +7,15 @@ const requests: Record<string, { ask: Text; result: Text }> = {
 	"deliver-task": {
 		ask: ["People should be able to share a note.", "Хочу, чтобы заметкой можно было поделиться"],
 		result: [
-			"You get a reviewed branch or pull request with the checks already run.",
-			"Вы получите ветку или PR: проверки пройдены, ревью проведено.",
+			"Look for the reviewed branch or pull request. Check which tests ran on that commit.",
+			"Найдите ветку или PR после ревью. Проверьте, какие тесты запускали на этом коммите.",
 		],
 	},
 	"design-change": {
 		ask: ["How should sharing a note work?", "Как должна работать отправка заметки?"],
 		result: [
-			"Before any code, the agent says what people will see, what can fail and which choice is yours.",
-			"До первой строки кода агент скажет, что увидит человек, что может сломаться и что решать вам.",
+			"Before coding, the agent should explain what people will see, what can fail and which choice is yours.",
+			"До начала работы над кодом агент должен объяснить, что увидит человек, что может сломаться и что решать вам.",
 		],
 	},
 	experiment: {
@@ -24,29 +24,29 @@ const requests: Record<string, { ask: Text; result: Text }> = {
 			"Дай попробовать два способа поделиться заметкой",
 		],
 		result: [
-			"You get two previews with the same sample data, and nothing in the product changes until you choose.",
-			"Вы получите две пробные версии с одинаковыми данными. Продукт не изменится, пока вы не выберете.",
+			"Compare both previews with the same sample data. The agent needs a separate request to change the product.",
+			"Сравните оба варианта на одних тестовых данных. Для изменения продукта агенту нужна отдельная просьба.",
 		],
 	},
 	"onboard-project": {
 		ask: ["Set up this project with a PR template.", "Настрой этот проект и добавь шаблон PR"],
 		result: [
-			"The agent checks the stack, commands and local rules, and writes them where other agents will look.",
-			"Агент проверит стек, команды и правила проекта и запишет их там, где их найдут другие агенты.",
+			"Check the PR template against your contribution guide. Look for your stack, commands and rules in the project docs.",
+			"Сверьте шаблон PR с правилами проекта. Проверьте стек, команды и правила в документации.",
 		],
 	},
 	"process-backlog": {
 		ask: ["/process-backlog map", "/process-backlog map"],
 		result: [
-			"If $ opens your skill menu, use $process-backlog map. The agent groups entries by user goal and suggests a first check.",
-			"Если меню навыков открывает символ $, введите $process-backlog map. Агент сгруппирует записи по целям пользователей и предложит первую проверку.",
+			"If $ opens your skill menu, use $process-backlog map. Look for groups by user goal and a suggested first check.",
+			"Если меню открывает символ $, введите $process-backlog map. Проверьте группировку по целям пользователей и предложение для первой проверки.",
 		],
 	},
 	"review-change": {
 		ask: ["Review this branch.", "Посмотри эту ветку"],
 		result: [
-			"You get a list of problems with the file, the line and what goes wrong for a person, then a verdict.",
-			"Вы получите список проблем: файл, строка, что пойдёт не так у человека. В конце вердикт.",
+			"Look for a verdict. Each finding should give the file, line and consequence for the user.",
+			"Проверьте вердикт. Для каждого замечания нужны файл, строка и последствия для пользователя.",
 		],
 	},
 };

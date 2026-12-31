@@ -55,6 +55,7 @@ export function grade(c, calls, answer) {
 		if (options.some((label) => c.question.reject.test(label)))
 			errors.push('explanation in answer option')
 	}
+	if (c.choice && answer.trim() !== c.choice) errors.push('expected only ' + c.choice)
 	for (const re of c.text ?? []) if (!re.test(answer)) errors.push('missing ' + re)
 	for (const re of c.reject ?? []) if (re.test(answer)) errors.push('unexpected ' + re)
 	return errors

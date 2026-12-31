@@ -25,7 +25,8 @@ Give each rule one home. Link to it when another reader needs the details.
 
 Keep the README short. In the guide, show what the reader chooses, what to ask and
 what to expect. Link to the skill for the procedure. Keep a reason next to the rule
-it explains. See [how to record decisions](../specs/decisions/decision-records.md).
+it explains. Follow the [writing rules](../skills/onboard-project/references/project/AGENTS.md#writing)
+for claims about agents. Show readers where to check the result. See [how to record decisions](../specs/decisions/decision-records.md).
 
 Write contributor documents in English. Start with the problem and scope. Link the
 sources, state the rules and give the steps for common changes. Include edge cases

@@ -6,7 +6,7 @@ description: For contributors reading or writing a deferred task.
 # Backlog
 
 The backlog holds deferred work, including future plans. It is never a step before work.
-A request starts at once, and nobody adds an entry for it.
+Start a requested task directly. Do not add a backlog entry for it.
 
 An entry usually comes from other work:
 
@@ -14,9 +14,9 @@ An entry usually comes from other work:
 - The user says "later".
 - An idea first needs a choice, a measurement or an event.
 - A new product or a large change has parts that nobody builds yet.
-- The user declines an idea, and the reason stops the same question from returning.
+- The user declines an idea, and the reason could help with a future decision.
 
-Each entry is one file, `specs/backlog/<slug>.md`. The change that does the work deletes it.
+Each entry is one file, `specs/backlog/<slug>.md`. Delete it in the change that does the work.
 
 To choose deferred work, run `mise run backlog` on current main. It groups the entries by next
 step. A ready entry waits until the entries in its `after` land on main. When the user asks what
@@ -24,21 +24,22 @@ to do next, recommend a ready entry, say why and stop. Start it when they ask fo
 
 ## Adding an entry
 
-An agent that names work for later in a report or a recommendation adds the entry in the same turn
-and links it. It does not ask first. A choice that the user must make now is a question, not an entry.
+If you are the agent and name work for later in a report or recommendation, add and link the
+entry in the same turn without asking first. Follow the exceptions below. Ask the user about
+choices they need to make now. Keep those questions out of the backlog.
 
-- On the branch of its own task, it adds the entry there and names it in the report and the pull request.
-- Without a task branch, it commits the entry on a new branch from current main. It opens a pull
+- On your task branch, add the entry and name it in the report and the pull request.
+- Without a task branch, commit the entry on a new branch from current main. Open a pull
   request if `AGENTS.md` allows that.
 - On someone else's branch, in a read-only request such as a review, or under a skill that leaves the
-  backlog alone, it proposes the entry and waits for the user's answer.
+  backlog alone, propose the entry and wait for the user's answer.
 
 First look for an entry about the same place and symptom, and update that one. The user decides
 `worth`. Until then use `later`.
 
-An agent fixes a failure that it finds only in two cases. The failure is a real risk: loss of saved
+Fix a failure you find only in two cases. The failure is a real risk: loss of saved
 data, security, accessibility, or something rare for one person but expected across many, such as a
-lost network. Or the agent can name what a real person plausibly does that causes it. It records any
+lost network. Or you can name what a real person plausibly does that causes it. Record any
 other failure, for example one that only a script caused, as unproven, with `worth: later`. Use
 `next: signal` to wait for a report from a person and `next: probe` for a check that someone can make.
 Say what would prove that it happens to people. An entry with `worth: no` for the same failure already

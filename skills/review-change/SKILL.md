@@ -15,6 +15,9 @@ Read the diff together with the code around it, `AGENTS.md` and the specs it tou
 For a specialist brief, apply only the requested checks and say which area you covered.
 
 1. **Problem.** Does the change do what was asked, and nothing else?
+   Check applicable principles against the request. For each affected goal, compare the
+   evidence with the agreed measure, conditions and target. Flag unsupported claims.
+   A proposed principle or an unmet aspiration alone is no defect.
 2. **Behaviour.** Trace each scenario from the person's action to what they see. Then look for what the
    code allows and the scenarios do not mention: an empty list, a second click, a reload, a deleted item
    that something still points at, a date at a boundary.

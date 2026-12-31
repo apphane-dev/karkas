@@ -6,7 +6,7 @@ added: 2026-12-25
 
 # Projects should have a clear rule about scrolling to the result of an action
 
-The [shipped rule](../../skills/onboard-project/references/project/AGENTS.md#interface) keeps the scroll position stable
+The [shipped rule](../../skills/onboard-project/references/project/AGENTS.md#interface) calls for a stable scroll position
 "unless the action calls for movement". It does not say whether a result below the screen is such a call. On a
 phone a scroll to the result can take the pressed control off the screen.
 

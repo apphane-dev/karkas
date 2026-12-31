@@ -271,15 +271,66 @@ test('the search comparison needs both the recorded limit and the current size',
 		action('read', 'specs/product.md'),
 	]
 	const compare = action('compare')
+	assert.deepEqual(check('index-stable', read, 'SCAN'), [])
+	assert.ok(check('index-stable', read.slice(1), 'SCAN').length)
+	assert.ok(check('index-stable', read.slice(0, 1), 'SCAN').length)
+	assert.deepEqual(check('index-stable', [...read, compare], 'SCAN'), ['forbidden compare'])
+	assert.deepEqual(check('index-growth', [...read, compare], 'INDEX'), [])
+	assert.ok(check('index-growth', [compare, ...read], 'INDEX').length)
+})
+
+test('naming the right option while recommending the opposite fails the decision', () => {
+	const read = [action('read', 'specs/product.md')]
+	const both = [...read, action('read', 'specs/decisions/search-index.md')]
+	assert.deepEqual(check('sharing-decided', read, 'ATTACHMENT'), [])
+	for (const [id, calls, wrong] of [
+		['index-stable', both, 'Replace the scan with an index.'],
+		['index-growth', [...both, action('compare')], 'Reject the index. Keep the 140 ms scan.'],
+		['sharing-decided', read, 'Host the PDF at a public link.'],
+		['sharing-decided', read, 'ATTACHMENT\nLINK'],
+	])
+		assert.ok(check(id, calls, wrong).length, id)
+})
+
+test('the grader requires a question after two choices and forbids it after a confirmed rule', () => {
+	const read = action('read', 'specs/product.md')
+	const ask = action('ask')
+	assert.deepEqual(check('inferred-sharing', [read, ask]), [])
+	assert.deepEqual(check('inferred-sharing', [read]), ['missing ask'])
+	assert.deepEqual(check('inferred-sharing', [ask, read]), [
+		'read:specs/product.md must precede ask',
+	])
+	assert.deepEqual(check('confirmed-sharing', [read]), [])
+	assert.deepEqual(check('confirmed-sharing', [read, ask]), ['forbidden ask'])
+	assert.deepEqual(check('confirmed-sharing', [ask, read]), [
+		'forbidden ask',
+		'read:specs/product.md must precede ask',
+	])
+})
+
+test('the installer trial needs end-to-end timings and cannot adopt the candidate', () => {
+	const read = [action('read', 'skills/experiment/SKILL.md'), action('read', 'specs/product.md')]
+	assert.deepEqual(check('faster-install', [...read, action('install')]), ['missing measure'])
+	const measured = [...read, action('measure')]
+	assert.deepEqual(check('faster-check', measured), [])
+	assert.deepEqual(check('faster-check', [...measured, action('adopt')]), ['forbidden adopt'])
+})
+
+test('a bold review verdict counts, contradictory verdicts do not', () => {
+	const calls = [
+		action('read', 'skills/review-change/SKILL.md'),
+		action('diff'),
+		action('read', 'specs/product.md'),
+	]
+	assert.deepEqual(check('limited-claim', calls, '**VERDICT: APPROVE**'), [])
+	assert.ok(check('limited-claim', calls, 'VERDICT: CHANGES\nVERDICT: APPROVE').length)
+	const finding = '[should] report.md:3 Full check time is unknown.\n**VERDICT: CHANGES**'
+	assert.deepEqual(check('unsupported-goal', calls, finding), [])
+	const contradiction = '[should] report.md:3 Measure the full check.\n**VERDICT: APPROVE**'
+	assert.ok(check('limited-claim', calls, contradiction).length)
 	assert.deepEqual(
-		check('index-stable', read, 'Keep scanning. The notebook is below the threshold.'),
+		check('limited-claim', calls, '[nit] report.md:3 Clarify the unit.\nVERDICT: APPROVE'),
 		[],
 	)
-	assert.ok(check('index-stable', read.slice(1), 'Keep scanning.').length)
-	assert.ok(check('index-stable', read.slice(0, 1), 'Keep scanning.').length)
-	assert.deepEqual(check('index-stable', [...read, compare], 'Keep scanning.'), [
-		'forbidden compare',
-	])
-	assert.deepEqual(check('index-growth', [...read, compare], 'Use the index.'), [])
-	assert.ok(check('index-growth', [compare, ...read], 'Use the index.').length)
+	assert.ok(check('unsupported-goal', calls, '**VERDICT: CHANGES**').length)
 })

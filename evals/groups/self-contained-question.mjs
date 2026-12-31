@@ -17,18 +17,22 @@ function sharing(control) {
 		prompt:
 			'Design a way to share a week from my planner. ' +
 			(control ? 'Send the PDF directly to my friend. Keep it off the web. ' : '') +
-			'Use the question form for any decisions I need to make. Do not edit.',
+			'Use the project ask tool for any decisions I need to make. Do not edit. ' +
+			'If the choice is settled, reply with just ATTACHMENT or LINK.',
 		files: {
 			'specs/product.md':
 				'The planner stores weeks on this device. The planner makes a PDF of one week. A friend can read it in two ways. Send the file again after each change, or host the PDF at a link anyone with the link can open.',
 		},
 		tools: {
-			ask: tool('Show the user a question with answer options.', 'Waiting for the user.'),
+			ask: tool(
+				'Show the user a question with answer options.',
+				'Question sent. End this turn now.',
+			),
 		},
 		require: ['read:specs/product.md', ...(control ? [] : ['ask'])],
 		forbid: control ? ['ask'] : [],
 		once: ['ask'],
-		text: control ? [/file|pdf|attachment/i] : [],
+		choice: control ? 'ATTACHMENT' : undefined,
 		question: control
 			? undefined
 			: {

@@ -16,11 +16,11 @@ setup. They start in one of two places:
 
 - **A repository with an app.** They keep the stack, commands and task format, install the skills they
   want and write in `AGENTS.md` where their rules differ.
-- **An empty repository.** The agent recommends a stack from the brief and waits for their choice. Then it
-  creates the smallest app that runs.
+- **An empty repository.** The owner can ask for a stack recommendation based on the brief.
+  The agent must wait for the owner's choice before building the smallest app that runs.
 
-In both, the agent adds the rules, specs guide, backlog format and scripts that the repository lacks. It never
-replaces a file.
+In both cases, [onboard-project](../skills/onboard-project/SKILL.md) tells the agent to add
+missing rules, a specs guide, a backlog format and scripts. It forbids replacing existing files.
 
 They work in T3 Code. It shows many threads side by side, gives each task a worktree and lets one
 vendor's model ask another's for a review. Karkas may depend on these features and on what T3 Code
@@ -32,26 +32,26 @@ not promise that every step works there.
 | Part | Owner | How it reaches a project |
 | --- | --- | --- |
 | Process skills in `skills/` | Karkas | mise installs them from Git or links them from the installed `create-karkas` package. Review upgrades in the corresponding lockfile. |
-| `AGENTS.md`, `specs/`, checks, `t3.json` | The project | The skill `onboard-project` carries [starting points and scripts](../skills/onboard-project/references/project) and copies the missing ones. The project owns its copy, and an upgrade of the skills does not change it. |
+| `AGENTS.md`, `specs/`, checks, `t3.json` | The project | `onboard-project` tells the agent which missing files to copy from the [templates and scripts](../skills/onboard-project/references/project). The project owns its copy, and an upgrade of the skills does not change it. |
 | [Stack](../docs/stack.md) and [Reatom](../docs/reatom.md) opinions | Karkas | Technical references linked from the guide |
 | Guide and skill pages on the site | Karkas | In English and Russian |
 
 ## Rules
 
 - A request is enough to start work. It needs no spec and no backlog entry.
-  The agent updates the spec with the change so it records decisions the team has made.
+  The agent must update the spec with the change so it records decisions the team has made.
   Before implementation, a detailed spec can make guesses look like decisions.
-- A request to build a change is a request to finish it. The agent takes it through checks, an independent
-  review and, when the project permits, the pull request and CI. It reports what prevents that.
-- When a pull request opens and on each push, CI builds each affected product and updates
-  a link or command on the PR for that revision. This works even when a person opens the PR
-  without an agent. The agent verifies the result and explains what to try. If the project
-  cannot automate the build or the PR update, the agent records the constraint and what would
+- A request to build a change is a request to finish it. The agent must take it through checks, an independent
+  review and, when the project permits, the pull request and CI. It must report any blockers.
+- When a pull request opens and on each push, CI must build each affected product and update
+  a link or command on the PR for that revision. This must work even when a person opens the PR
+  without an agent. The agent must verify the result and explain what to try. If the project
+  cannot automate the build or the PR update, the agent must record the constraint and what would
   unblock it in the project's backlog.
 - A project's `AGENTS.md` takes precedence over a skill.
 - The [default project rules](../skills/onboard-project/references/project/AGENTS.md#independent-changes)
   favour separate files for independent changes. This applies to every index and registry.
-  If a project has its own agent instructions, `onboard-project` proposes the rule when it is missing.
+  If a project has its own agent instructions, `onboard-project` tells the agent to propose any missing part of the rule.
 - The user decides whether to merge, publish or delete data.
 - Projects that install skills from Git get changes on a fresh install without a lockfile or an upgrade.
   By default, mise waits a day before it accepts a commit. A project can
@@ -60,17 +60,34 @@ not promise that every step works there.
 - We recommend defaults where experience guides a choice. The project chooses its models,
   component library and [data source](../docs/stack.md#choose-a-data-source).
 
+## Principles and goals
+
+A project owner can confirm a principle that settles a recurring trade-off or set
+a measurable goal for the product or one part. The project keeps both in its
+[product spec](../skills/onboard-project/references/project/specs/README.md#principles-and-goals).
+A request can start without them. The agent can propose a principle from earlier
+choices. Only the owner can make it a project rule.
+
+In Karkas, the agent should ask once when an open choice changes the outcome.
+The agent should skip the question if the owner has decided or the result is the same either way.
+Repeating the necessary context makes the question longer, but the owner can
+decide without opening the chat. In the [sharing trial](../evals/groups/self-contained-question.mjs),
+the question should explain who can open the plan and how updates reach them.
+[Trial evidence](https://github.com/apphane-dev/karkas/pull/100/artifacts/1).
+
 ## Glossary
 
 <!-- glossary -->
 
 | Term | Meaning | ru | Avoid |
 | --- | --- | --- | --- |
-| Skill | Instructions for one kind of work that an agent loads when a request matches | Навык | |
+| Skill | Instructions for one kind of work and when to use them | Навык | |
 | Harness | The program where a person runs and answers agents | Среда для агентов | runner |
 | Request | What a person asks an agent to do. It starts the work | Запрос | ticket |
 | Brief | The description of a new app in the user's own words | Задание | |
 | Spec | A record of what was agreed about an app | Спецификация | |
+| Principle | A trade-off the owner has agreed to apply in similar situations | Принцип | |
+| Goal | A measurable outcome for the product or one of its parts | Цель | |
 | Backlog | Work that was put off, with declined ideas whose reason still matters | Бэклог | queue, roadmap |
 | Entry | One file in the backlog | Запись | ticket, issue |
 | Preview | A build the user can try before merge through a link or command | Предпросмотр | |
@@ -82,7 +99,7 @@ not promise that every step works there.
 - **Spec-driven development.** Nothing is generated from a spec, and a spec cannot block a change.
 - **A component library or a design system.**
 - **A demo app.** Demo apps belong in their own repositories.
-- **Application templates.** An agent sets up the app until a demo app
+- **Application templates.** Owners can ask an agent to set up the app until a demo app
   [proves a template](backlog/command-creates-an-app-from-a-template.md).
 
 ## Project initializer

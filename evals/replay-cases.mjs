@@ -11,7 +11,13 @@ function validate(c, rubric) {
 	}
 	if (!c.prompt?.trim()) throw Error(c.id + ' needs a prompt')
 	if (
+		c.choice !== undefined &&
+		(typeof c.choice !== 'string' || !c.choice || c.choice !== c.choice.trim())
+	)
+		throw Error(c.id + ' needs a non-empty choice without surrounding whitespace')
+	if (
 		!c.question &&
+		!c.choice &&
 		!['require', 'forbid', 'any', 'once', 'before', 'readback', 'finding', 'text', 'reject'].some(
 			(key) => c[key]?.length,
 		)
@@ -72,7 +78,7 @@ export function catalogue(groups) {
 		.map(({ name, description, cases, notes }) =>
 			[
 				name,
-				description,
+				'Expected behaviour: ' + description,
 				...cases.map((c) => '  ' + c.id + (c.control ? ' (control)' : '')),
 				...(notes ? [notes] : []),
 			].join('\n'),
