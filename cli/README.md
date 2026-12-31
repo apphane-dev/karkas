@@ -10,14 +10,17 @@ cd my-project
 mise run init
 ```
 
-`mise run init` installs the project tools and the Karkas package, links the skills and checks the specs. Commit `nub.lock` with the project files.
+`mise run init` installs the project tools and the Karkas package, links the skills and checks the specs. Check that the project commit includes `nub.lock`.
 
 ## Agent instructions
 
-Edit project decisions in `.config/agents/project.md`. To omit interface rules, move
-`.config/mise/conf.d/agents-frontend.toml` out of `conf.d`. Run `mise dot apply "$PWD/AGENTS.md"`
-from the project root. This replaces the whole file. Commit it with its sources so agents
-can read the rules before setup.
+Tell the setup agent which rules you want. It should record your decisions in
+`.config/agents/project.md` and rebuild `AGENTS.md`. Check that the commit includes
+the sources and the generated file so agents can read the rules before setup.
+
+For an optional manual rebuild, run `mise dot apply "$PWD/AGENTS.md"` from the project root.
+This replaces the whole file. To omit interface rules, move
+`.config/mise/conf.d/agents-frontend.toml` out of `conf.d` before rebuilding.
 
 ## Local mise
 
@@ -30,7 +33,7 @@ cd my-project
 ./bin/mise run backlog
 ```
 
-The launcher trusts the project directory. Rebuild the rules with `./bin/mise dot apply "$PWD/AGENTS.md"`. Git ignores the launcher and its data.
+The launcher trusts the project directory. For a manual rebuild, use `./bin/mise dot apply "$PWD/AGENTS.md"`. Git ignores the launcher and its data.
 
 ## React starter
 

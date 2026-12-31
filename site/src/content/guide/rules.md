@@ -44,14 +44,22 @@ If the agent cannot automate a preview, it should record the reason and what wou
 
 ## How project rules change
 
-In projects created with `create-karkas`, the agent records your decisions in `.config/agents/project.md`.
-Each section of `AGENTS.md` names its source. For example, if your app has no interface, the agent
-moves `.config/mise/conf.d/agents-frontend.toml` out of `conf.d` and runs `mise dot apply "$PWD/AGENTS.md"`.
-With a local installation, the agent uses `./bin/mise` in place of `mise`.
-The interface section disappears. The agent commits the result with its sources so a new session can
-read the rules before setup.
+If you used `create-karkas`, ask the agent to record your decisions in `.config/agents/project.md`
+and rebuild `AGENTS.md`. Check that the commit includes both the source changes and the result.
+In `AGENTS.md`, each source comment applies until the next one or the end of the file.
+For example, the comment for `.config/agents/core.md` covers both Process and Writing.
 
-If your project already has a handwritten `AGENTS.md`, the agent edits it in place.
+If your app has no interface, ask the agent to disable the frontend module.
+Check that `agents-frontend.toml` is outside `.config/mise/conf.d/` and that the Interface
+section is gone. Your project rules should still be there.
+
+A module can also supply what a rule needs. For example, you can ask for either of these checks.
+
+- “After a form change, run `test:ui` and use the `verify-ui` skill to check keyboard navigation.”
+- “Add a `check:api` task that uses `jq` to check the sample response. Show me that it accepts
+  a numeric ID and rejects a string.”
+
+If your project has a handwritten `AGENTS.md`, ask the agent to edit it in place.
 
 ## Where agents look for rules
 

@@ -2,6 +2,6 @@
 "create-karkas": minor
 ---
 
-New projects build `AGENTS.md` from active mise modules. Edit project decisions in
-`.config/agents/project.md` and run `mise dot apply "$PWD/AGENTS.md"` from the project root.
-Commit the result with its sources. Existing projects can keep handwritten instructions.
+New projects include `AGENTS.md` and the mise modules that generate it. Tell the setup
+agent which rules you want. Check its commit for your decisions in `.config/agents/project.md`
+and the rebuilt `AGENTS.md`. Existing projects can keep handwritten instructions.

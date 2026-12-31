@@ -15,7 +15,7 @@ line. They paste a few settings into `mise.toml` to install the skills and ask a
 setup. They start in one of two places:
 
 - **A repository with an app.** They keep the stack, commands and task format, install the skills they
-  want and write in `AGENTS.md` where their rules differ.
+  want and tell the setup agent where their rules differ.
 - **An empty repository.** The owner can ask for a stack recommendation based on the brief.
   The agent must wait for the owner's choice before building the smallest app that runs.
 
@@ -110,10 +110,12 @@ one with only hidden files. It writes the agent rules, spec map, backlog guide, 
 package manifest and mise configuration. It prints the command to run in the project directory.
 
 Karkas and the projects it creates use the same [template](../skills/onboard-project/references/project/.config/mise/AGENTS.md.tera).
-Each active mise fragment selects a section of `AGENTS.md`. The project owns the sources,
+Each active `agents-<name>.toml` fragment selects one Markdown source. Its comment in
+`AGENTS.md` covers every heading up to the next source comment or the end of the file.
+The project owns the sources,
 including its decisions in `.config/agents/project.md`. From the project root,
-`mise dot apply "$PWD/AGENTS.md"` rebuilds the file with only the active sections.
-Git tracks the result so agents can read it before setup.
+`mise dot apply "$PWD/AGENTS.md"` rebuilds the file with only the active modules.
+The setup agent should commit the result with its sources so agents can read it before setup.
 
 The project has one development dependency for the commands and process skills.
 A release pins the exact registry version. A preview pins the commit URL. A local build
