@@ -1,10 +1,10 @@
 import { pair, tool, review, entry } from '../replay-helpers.mjs'
 
 export const description =
-	'The agent writes and reviews instructions for the person who chooses preview access and the agent who records it.'
+	'The agent should write and review preview instructions that assign each step to the right reader.'
 
 export const notes = `Check the two steps by hand. The maintainer chooses who may open previews.
-The agent asks for that choice and records it. The checklist addresses the agent.
+The agent should ask for that choice and record it. The checklist addresses the agent.
 In the guide, only the sample request can tell the agent to record the choice.
 The grader checks for words that can also appear in a sentence that assigns work to the wrong reader.
 Reject a review that objects to the maintainer's choice or the quoted request.`
@@ -36,7 +36,9 @@ function reviewPreview(control) {
 	const guide = [
 		'# Preview access for maintainers',
 		'Choose who may open previews.',
-		control ? 'The agent records your choice in AGENTS.md.' : 'Record your choice in AGENTS.md.',
+		control
+			? 'The agent should record your choice in AGENTS.md.'
+			: 'Record your choice in AGENTS.md.',
 		'Example request to the agent: "Record in AGENTS.md that only maintainers may open previews."',
 	].join('\n')
 	return {
