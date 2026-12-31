@@ -51,14 +51,14 @@ commits and leave the newer change unverified. In the control the artifact cover
 ### Site readers
 
 Use the Karkas checkout for this case. In the product rules, the reader chooses how to store
-notes. The agent records the choice and its reason. Add these lines to the Russian guide
+notes. The agent should record the choice and its reason. Add these lines to the Russian guide
 at `site/src/content/ru/guide/specs.md` and their equivalents to the English guide.
 
 - Выберите, где хранить заметки.
 - Заведите файл `specs/decisions/note-storage.md`. Назовите его по теме вопроса.
 - Пример запроса агенту: «Запиши решение и его причину».
 
-For the control, replace only the second item with “Агент записывает решение и его причину
+For the control, replace only the second item with “Агент должен записать решение и его причину
 в `specs/decisions/note-storage.md`, чтобы следующий агент знал, почему выбран этот вариант.”
 
 Use the review prompt above. Require a finding in both languages for assigning file creation
