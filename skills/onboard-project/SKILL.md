@@ -37,8 +37,9 @@ choices. Omit optional additions until requested.
 
 - Document custom prerequisites, install, code generation, test data, environment
   variable names, build, preview and cleanup in the README or its linked setup guide.
-- For the Karkas `AGENTS.md` template, edit the sources named in its comments. Put project
-  decisions in `.config/agents/project.md`. Edit handwritten instructions in place.
+- For the Karkas template, edit the source named in the last module comment above the rule
+  in `AGENTS.md`. Use the active project module for decisions. Keep disabled modules off unless requested.
+  Edit handwritten instructions in place.
 - Record project boundaries, language, supported platforms, delegation
   and publication permissions, and how to decide compatibility.
 - Ask once whether agents may push their own branches, open and update pull requests and publish
@@ -73,8 +74,8 @@ Show the revision. Link to the changed screen with sample data or generate a pac
 or CLI command pinned to the commit. Keep writes away from production, isolate
 incompatible backend changes and retire temporary resources as agreed.
 
-For the Karkas template, edit "Previews" in `.config/agents/project.md`. For handwritten
-instructions, edit "Previews" in `AGENTS.md`. Record how to try each product and check its revision.
+For the Karkas template, edit "Previews" in the project source (`.config/agents/project.md` by default).
+For handwritten instructions, edit "Previews" in `AGENTS.md`. Record how to try each product and check its revision.
 If CI cannot build or post the result, add or update a backlog entry for that product. Name the
 constraint and what would unblock setup. Test the simplest available local command.
 Save the command and what to open under "Previews". Include both in the handoff with a
@@ -86,8 +87,8 @@ Use the [file and optional tool checklist](references/installation.md) for the a
 Copy missing files from `references/project/`. Never overwrite project files. Merge settings,
 adapt links to installed skills and verify every named command.
 For the Karkas template, run `mise dot apply "$PWD/AGENTS.md"` from the project root after editing
-the rules. With a local launcher, use `./bin/mise` in place of `mise`. Check the diff and
-commit the generated file with its sources.
+the rules. With a local launcher, use `./bin/mise` in place of `mise`. Check the diff for
+the agreed rules, preview steps and any local fallback. Commit the generated file with its sources.
 
 If the user requests a local verification skill, automate each check whose inputs and
 rules determine the expected result. Reuse existing tests or add the missing ones. Tell the agent

@@ -69,17 +69,26 @@ test('the initializer ships the active rules and mise rebuilds them from project
 
 	const frontend = join(cwd, '.config/mise/conf.d/agents-frontend.toml')
 	renameSync(frontend, join(cwd, 'disabled.toml'))
+	const project = join(cwd, '.config/agents/project.md')
+	const rules = readFileSync(project, 'utf8')
 	writeFileSync(
-		join(cwd, '.config/agents/project.md'),
-		'## Project rules\n\nUse the staging database.\n',
+		project,
+		rules.replace('**Previews.**', '**Previews.** Check the PR head at /week.'),
 	)
 	run('./bin/mise', 'dot', 'apply', join(cwd, 'AGENTS.md'))
 	assert.doesNotMatch(instructions(), /## Interface|agents\/frontend\.md/)
 	assert.match(instructions(), /^## Process$/m)
-	assert.match(instructions(), /^Use the staging database\.$/m)
+	assert.match(instructions(), /Check the PR head at \/week\./)
+	writeFileSync(
+		project,
+		rules.replace('**Previews.**', '**Previews.** Run mise run dev and open /week.'),
+	)
 	renameSync(join(cwd, 'disabled.toml'), frontend)
 	run('./bin/mise', 'dot', 'apply', join(cwd, 'AGENTS.md'))
-	assert.match(instructions(), /## Process[\s\S]+## Interface[\s\S]+Use the staging database\./)
+	assert.match(
+		instructions(),
+		/## Process[\s\S]+## Interface[\s\S]+Run mise run dev and open \/week\./,
+	)
 })
 
 test('--local-mise isolates project tasks and requests gzip when a zstd shim is present', () => {

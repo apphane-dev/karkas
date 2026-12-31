@@ -57,7 +57,9 @@ Apply only the choices in the request. Explain any missing prerequisite.
   command, when to run it and what to judge from the result. Describe the test environment, how to
   sign in with a sample account, how to isolate storage and which services the tests check.
   Register the skill with mise using `source = "path:skills/verify-app"`
-  under `[skills.verify-app]`. Link it from "Process" in `AGENTS.md`. Check the installed copy.
+  under `[skills.verify-app]`. Link it from "Process" in the active source named above that
+  heading in `AGENTS.md` (by default `.config/agents/core.md`). For handwritten instructions,
+  add the link directly to `AGENTS.md`. Check the installed copy.
 - **Skills in installed packages.** After the package install in "Verify the setup", look for
   `skills/*/SKILL.md` in the packages that the project lists as dependencies. In the setup report, offer the
   skills that fit the project's work. Say that each linked skill can add to the context at startup, and link
@@ -76,5 +78,6 @@ Apply only the choices in the request. Explain any missing prerequisite.
   actions. For a custom app, map Prepare, App, Test and Validate to existing commands.
   Keep setup manual. Review the checkout before trusting and running it.
 - **Review specialists.** Match the selected skills to the affected parts of the
-  stack. Document the triggers, scope and severity rules in `AGENTS.md`. Follow the
-  user's limits on delegation.
+  stack. Record triggers, scope and severity under "Who reviews" in the active project
+  source (by default `.config/agents/project.md`) or in the handwritten `AGENTS.md`.
+  Follow the user's limits on delegation.
