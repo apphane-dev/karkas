@@ -233,8 +233,9 @@ where agents read `AGENTS.md`.
 
 The template sorts active `karkas_agents_` variables by name and reads files from this project's
 rules directory. To disable a module, move its TOML file out of `conf.d`. Keep `agents.toml`,
-which defines the output. From the project root run `mise dot apply "$PWD/AGENTS.md"`.
-It replaces the whole file. Check the diff and commit the result with its sources.
+which defines the output. From the project root run `mise dot diff "$PWD/AGENTS.md"`.
+Move custom rules found only in the output to an agreed active source before rebuilding.
+Run `mise dot apply "$PWD/AGENTS.md"` to replace the whole file. Check the diff and commit the result with its sources.
 To rebuild the copy shipped to new projects, run the same command from
 `skills/onboard-project/references/project/`.
 

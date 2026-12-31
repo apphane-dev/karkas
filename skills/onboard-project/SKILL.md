@@ -91,8 +91,10 @@ link to the entry. If local access also fails, say why.
 Use the [file and optional tool checklist](references/installation.md) for the agreed setup.
 Copy missing files from `references/project/`. Never overwrite project files. Merge settings,
 adapt links to installed skills and verify every named command.
-For the Karkas template, run `mise dot apply "$PWD/AGENTS.md"` from the project root after editing
-the rules. With a local launcher, use `./bin/mise` in place of `mise`. Check the diff for
+For the Karkas template, run `mise dot diff "$PWD/AGENTS.md"` from the project root before
+rebuilding. Move any custom rules found only in the output into an agreed active source.
+Keep intentionally disabled rules off. Run `mise dot apply "$PWD/AGENTS.md"`.
+With a local launcher, use `./bin/mise` for both commands. Check the diff for
 the agreed rules, preview steps and any local fallback. Commit the generated file with its sources.
 
 If the user requests a local verification skill, automate each check whose inputs and
