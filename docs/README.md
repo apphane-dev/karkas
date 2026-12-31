@@ -32,6 +32,24 @@ Write contributor documents in English. Start with the problem and scope. Link t
 sources, state the rules and give the steps for common changes. Include edge cases
 only where they affect the work. Prefer exact paths to excerpts.
 
+### Document scope
+
+Start each Markdown file in `docs/` with YAML front matter. Use these fields only.
+
+| Field | What to write |
+| --- | --- |
+| `type` | `Reference` for facts or `Playbook` for a procedure |
+| `description` | A sentence naming the reader and the questions the document answers |
+| `criteria` (optional) | A list of local rules for deciding what to include or omit |
+
+Use `criteria` when two authors could reasonably choose different details. For example,
+the [dependency reference](dependencies.md) distinguishes ordinary access from permissions
+that a team must arrange. Keep links to sources in the text where readers need them.
+
+`mise run test` checks the fields and rejects blank descriptions, empty lists and blank
+entries. Reviewers apply the [writing rules](../skills/onboard-project/references/project/AGENTS.md#writing)
+to the content.
+
 ## Workflows
 
 - For a rule change, edit its source. Check the passages that link to it with
