@@ -1,6 +1,10 @@
 ---
 type: Reference
 description: For teams checking what to install before setup, what Karkas supplies and what individual features need.
+criteria:
+  - Include dependencies that change what a team must prepare or choose.
+  - Assume ordinary internet and public registry access. Name any extra permissions.
+  - Link to the source for version limits, package lists and delivery procedures.
 ---
 
 # Karkas dependencies

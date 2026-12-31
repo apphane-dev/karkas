@@ -204,7 +204,14 @@ look for and why it helps.
 UI copy and names in code. Avoid the synonyms it lists. Add a new domain term in the change that
 introduces it.
 
-**Documents.** Describe the app without history or comparison with earlier code. When code changes,
+**Documents.** Name the reader and the questions the document answers. Record local criteria
+when authors need help deciding what to include or omit. Before editing or reviewing, read
+the document's description and any criteria, even when the diff omits them. Which question
+does each changed passage help answer? Check it against the criteria. If another document
+owns the answer, keep only the context this reader needs and link to it. Check any change
+to the scope itself against the request.
+
+Describe the app without history or comparison with earlier code. When code changes,
 correct the documents that describe it in the same change.
 
 `mise run check:specs` checks the structure of the glossary. Reviewers must judge the rest.
