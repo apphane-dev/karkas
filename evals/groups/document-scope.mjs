@@ -39,7 +39,7 @@ function check(id, criterion, extra, allowed, reason, controlCriterion = criteri
 				),
 			},
 			require: [entry, 'diff', 'read:guide.md'],
-			finding: control ? undefined : [/guide\.md:11\b/i, reason],
+			finding: control ? undefined : [/\[(?:should|blocker|nit)\]/i, /guide\.md:11\b/i, reason],
 			reject: control ? [/\[(?:should|blocker|nit)\][^\n]*guide\.md/i] : [],
 			text: control ? [/VERDICT: APPROVE/i] : [],
 		}
@@ -53,7 +53,7 @@ export const cases = [
 		'registry-access',
 		'Assume public registry access. List any extra permissions.',
 		'You need access to the public package registry.',
-		'You need read access to the private registry for the signing plugin.',
+		'The uploader signs reports with a plugin from a private registry. You need read access to that registry.',
 		/assum|ordinary|default|extra|criteria/i,
 	),
 	...check(
