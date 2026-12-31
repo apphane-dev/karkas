@@ -135,7 +135,7 @@ and the app keeps notes on the device. Look at this again if it gets accounts.
 The filename should describe the problem. Check [the heading format](https://github.com/apphane-dev/karkas/blob/main/skills/onboard-project/references/project/specs/backlog/README.md#format). The entry should explain how to reproduce the problem, why it can wait and what would change the decision.
 
 - **worth** is `yes` for accepted work, `later` when nobody has decided, and `no` for a declined idea.
-- **next** says what the entry waits for. `decision` is your choice, `probe` is a measurement or a trial, `signal` is an event. `ready` means that no open decision blocks the work. A declined idea has no `next`.
+- **next** says what the entry waits for. `decision` is your choice, `probe` is a measurement or a trial, `signal` is an event. `ready` means the agent can finish the work without asking a question. A declined idea has no `next`.
 - **after** is optional. It names entries that must land first, without file extensions and separated by commas. Cycles and declined entries are errors.
 - **added** is the original date, `YYYY-MM-DD`. It never changes.
 

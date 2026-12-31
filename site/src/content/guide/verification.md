@@ -65,6 +65,6 @@ On GitHub, look in the **Artifacts** tab of the pull request. The agent needs th
 
 ## What a product test should show
 
-Look for observations from the built app, sample data, live services and gaps. The agent should test a narrow screen and keyboard navigation. To check a saved note, it can reload the page and compare the note with the original. For date changes it can advance the browser clock.
+Check what the agent observed in the built app. The report should say which checks used sample data, which calls reached live services and what remains unverified. The agent should test a narrow screen and keyboard navigation. To check a saved note, it can reload the page and compare the note with the original. For date changes it can advance the browser clock.
 
 To spot layout shifts, ask the agent to scroll down, switch between short and long explanations and reset the choice. Ask for the same check with the keyboard. Compare the scroll position and the next heading in the evidence before, during and after each action. [Cumulative Layout Shift (CLS)](https://web.dev/articles/cls) can exclude shifts within 500 ms of a click or keypress.

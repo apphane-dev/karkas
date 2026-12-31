@@ -8,7 +8,7 @@ const requests: Record<string, { ask: Text; result: Text }> = {
 		ask: ["People should be able to share a note.", "Хочу, чтобы заметкой можно было поделиться"],
 		result: [
 			"Look for the reviewed branch or pull request. Check which tests ran on that commit.",
-			"Проверьте, какую ветку или PR одобрил ревьюер и какие тесты прошли на этом коммите.",
+			"Найдите ветку или PR после ревью. Проверьте, какие тесты запускали на этом коммите.",
 		],
 	},
 	"design-change": {

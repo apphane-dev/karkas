@@ -16,7 +16,7 @@ For each additional [skill](/skills/), copy that section and change the name in 
 
 Ask the agent to [set up the project](/docs/setup/#ask-for-the-setup). Point it to your contribution guide and task list. If tasks live in `work/`, for example, the agent can keep your reader and link to `work/README.md` from the [project rules](/docs/rules/).
 
-In a Git repository, the delivery and review skills require `mise run linked-docs <base>`. During setup, the agent should add the [task and script](https://github.com/apphane-dev/karkas/blob/main/docs/tooling.md#linked-documents) if missing. If you skip onboarding, ask the agent to add them when you install either skill. For a custom report, ask the agent to adapt local copies of the skills and evidence rules.
+In a Git repository, the delivery skill requires `mise run linked-docs <base>`. The review skill requires this command only when the reviewed range ends at `HEAD`. During setup, the agent should add the [task and script](https://github.com/apphane-dev/karkas/blob/main/docs/tooling.md#linked-documents) if missing. If you skip onboarding, ask the agent to add them when you install either skill. For a custom report, ask the agent to adapt local copies of the skills and evidence rules.
 
 Ask “What can start now?” Check the recommendation against the task list. Try a read-only review before you request a change.
 

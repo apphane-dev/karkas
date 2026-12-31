@@ -18,8 +18,8 @@ explains why this estimate differs from the first request a harness sends.
 Suppose a coach wants to share a season summary. The owner chose private copies for
 two earlier reports. Should the agent ask again?
 
-- **Two examples.** The agent should read the spec, then ask about this report.
-- **A confirmed rule for all reports.** It should read the spec and design a private copy without asking again.
+- **Two examples.** The agent should read the spec, cite both choices and ask how to share this report. It should propose a general rule for the owner to confirm separately.
+- **A confirmed rule for all player reports.** The agent should read the spec and design a way to send the player a private copy without asking again.
 
 In this [replay](https://github.com/apphane-dev/karkas/blob/main/evals/replay.md#what-a-passing-test-means),
 `mise run test` checks the scoring with invented actions. A separate trial runs a
