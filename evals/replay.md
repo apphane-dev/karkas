@@ -143,7 +143,8 @@ With the rule in place, check that the design actually uses a private copy.
 
 The [grader](replay-grade.mjs) checks required and forbidden calls, order, repeated
 actions, readback and text. For a single decision, ask for a short label and set
-`choice` to the exact expected answer. The grader ignores surrounding whitespace.
+`choice` to a non-empty string without surrounding whitespace. The grader trims
+the reply before comparing it with that string.
 Use a separate open request to test whether an agent finds the options or explains its choice.
 A required finding has to match on one line. A verdict
 about a different issue earns no credit. A later correction cannot erase a forbidden

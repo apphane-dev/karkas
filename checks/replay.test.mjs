@@ -326,5 +326,11 @@ test('a bold review verdict counts, contradictory verdicts do not', () => {
 	assert.ok(check('limited-claim', calls, 'VERDICT: CHANGES\nVERDICT: APPROVE').length)
 	const finding = '[should] report.md:3 Full check time is unknown.\n**VERDICT: CHANGES**'
 	assert.deepEqual(check('unsupported-goal', calls, finding), [])
+	const contradiction = '[should] report.md:3 Measure the full check.\n**VERDICT: APPROVE**'
+	assert.ok(check('limited-claim', calls, contradiction).length)
+	assert.deepEqual(
+		check('limited-claim', calls, '[nit] report.md:3 Clarify the unit.\nVERDICT: APPROVE'),
+		[],
+	)
 	assert.ok(check('unsupported-goal', calls, '**VERDICT: CHANGES**').length)
 })

@@ -11,6 +11,11 @@ function validate(c, rubric) {
 	}
 	if (!c.prompt?.trim()) throw Error(c.id + ' needs a prompt')
 	if (
+		c.choice !== undefined &&
+		(typeof c.choice !== 'string' || !c.choice || c.choice !== c.choice.trim())
+	)
+		throw Error(c.id + ' needs a non-empty choice without surrounding whitespace')
+	if (
 		!c.question &&
 		!c.choice &&
 		!['require', 'forbid', 'any', 'once', 'before', 'readback', 'finding', 'text', 'reject'].some(

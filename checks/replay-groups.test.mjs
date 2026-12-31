@@ -53,6 +53,12 @@ test('a group needs a control and a scoring rule for each prompt', async () => {
 		discover(fixtures({ 'links.mjs': [subject, { ...control, require: [] }] })),
 		/valid needs a scoring rule/,
 	)
+	for (const choice of [true, '  ', ' OPEN ']) {
+		await assert.rejects(
+			discover(fixtures({ 'links.mjs': [subject, { ...control, choice }] })),
+			/valid needs a non-empty choice without surrounding whitespace/,
+		)
+	}
 })
 
 test('message trials use a reader and stay out of the default decision run', async () => {
