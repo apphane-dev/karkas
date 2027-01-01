@@ -36,7 +36,7 @@ This option requires mise 2026.12.17 or later for everyone on the project and in
 
 ## Specialist reviews
 
-Choose specialists according to risk. A public summary may need a privacy review. A dialog needs keyboard and focus checks. Ask the agent to record what to review, how to rate findings and when to repeat the review. For generated instructions, it should edit the agreed active source and rebuild the file. For handwritten instructions, it should edit the file in place. Check those rules in `AGENTS.md`. Delegation requires permission.
+Choose specialists according to risk. A public summary may need a privacy review. A dialog needs keyboard and focus checks. Ask the agent to record which changes need a specialist, what to review, how to rate findings and when to repeat the review. For generated instructions, it should edit the agreed active source and rebuild the file. For handwritten instructions, it should edit the file in place. Check those rules in `AGENTS.md`. Delegation requires permission.
 
 ## Publish an npm package
 
