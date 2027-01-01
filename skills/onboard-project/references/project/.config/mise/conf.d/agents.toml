@@ -1,0 +1,7 @@
+[vars]
+karkas_rules = "{{ config_root }}/.config/agents/"
+
+[dotfiles.karkas-agents]
+source = "../AGENTS.md.tera"
+mode = "template"
+variants = [{ default = true, target = "{{ config_root }}/AGENTS.md" }]

@@ -1,0 +1,2 @@
+[vars]
+karkas_agents_project = "{{ config_root }}/.config/agents/project.md"

@@ -1,0 +1,2 @@
+[vars]
+karkas_agents_review = "{{ config_root }}/.config/agents/review.md"

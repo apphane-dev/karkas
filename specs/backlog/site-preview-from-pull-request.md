@@ -10,7 +10,7 @@ The [site workflow](../../.github/workflows/deploy.yml) publishes automatically 
 `main`. To try a change before merge, a reader starts the Site action in the worktree
 and opens the route from **Try it**.
 
-The [publication rules](../../AGENTS.md#decisions) require explicit permission to publish
+The [publication rules](../../.config/agents/project.md#decisions) require explicit permission to publish
 from a branch. The owner can allow a site preview for pull requests from this repository
 or keep the site local. Before enabling publication, agree on who can open the link, the
 cost limit and when to remove the build.

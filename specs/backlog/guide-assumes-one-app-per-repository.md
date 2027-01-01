@@ -14,7 +14,7 @@ reader has to work out alone:
   `[deps.skills]` entry at the root avoids;
 - how to state different checks for different folders.
 
-This repository keeps one set at the root and a table of checks per folder in [AGENTS.md](../../AGENTS.md#checks).
+This repository keeps one set at the root and a [table of checks per folder](../../.config/agents/project.md#checks).
 
 Options: add a short section to the guide with that layout (recommended), or first try it in a monorepo with
 several apps.

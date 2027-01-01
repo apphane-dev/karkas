@@ -21,6 +21,6 @@ You can install Karkas and run its checks without T3 Code.
 
 | Feature | What it needs |
 | --- | --- |
-| [Agent workflow](../specs/product.md#who-it-is-for) | Karkas assumes T3 Code threads and Git worktrees. In another tool, [independent review](../skills/onboard-project/references/project/AGENTS.md#process) needs a subagent with a fresh context. |
+| [Agent workflow](../specs/product.md#who-it-is-for) | Karkas assumes T3 Code threads and Git worktrees. In another tool, [independent review](../skills/onboard-project/references/project/.config/agents/project.md#project-rules) needs a subagent with a fresh context. |
 | [Backlog and spec checks](../skills/onboard-project/references/installation.md) | The npm package includes the checkers and their dependencies. For projects that copy the scripts, the backlog task supplies Node.js and the spec checker needs extra development packages. |
 | [Pull request artifacts](../skills/deliver-task/references/github-pr-artifacts.md) | The `pr-artifact` extension for `gh`. Media uploads require write access to the repository. |

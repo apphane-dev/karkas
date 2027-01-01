@@ -12,7 +12,18 @@ function create(directory, localMise) {
 		)
 
 	const project = new URL('./skills/onboard-project/references/project/', import.meta.url)
-	for (const path of ['AGENTS.md', 'CLAUDE.md', 'specs']) {
+	const fragments = '.config/mise/conf.d/'
+	const rules = readdirSync(new URL(fragments, project))
+		.filter((name) => /^agents(?:-.+)?\.toml$/.test(name))
+		.map((name) => fragments + name)
+	for (const path of [
+		'AGENTS.md',
+		'CLAUDE.md',
+		'specs',
+		'.config/agents',
+		'.config/mise/AGENTS.md.tera',
+		...rules,
+	]) {
 		cpSync(new URL(path, project), `${directory}/${path}`, {
 			recursive: true,
 			force: false,
@@ -56,8 +67,8 @@ node_modules/
 		)
 	}
 	const mise = localMise ? './bin/mise' : 'mise'
-	const files = localMise ? 'bin/mise and .config/mise/config.toml' : '.config/mise/config.toml'
-	console.log(`In ${directory}, review ${files} before running:
+	const files = localMise ? 'bin/mise and .config/mise/' : '.config/mise/'
+	console.log(`In ${directory}, review ${files}. If you trust the setup, run
   ${mise} run init`)
 }
 

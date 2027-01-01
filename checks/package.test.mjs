@@ -24,6 +24,13 @@ const pack = (sha, ...flags) =>
 	}).trim()
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 
+test('the checked-in Karkas instructions match the active modules', () => {
+	assert.equal(
+		execFileSync('mise', ['dot', 'diff', join(process.cwd(), 'AGENTS.md')], { encoding: 'utf8' }),
+		'',
+	)
+})
+
 test('the release pins the generated project to the published package version', () => {
 	checkArchive(pack('', '--release'), metadata.version)
 })
@@ -38,7 +45,7 @@ test('the preview installs the same revision that created the project', () => {
 	})
 })
 
-test('--local-mise isolates project tasks and requests gzip when a zstd shim is present', () => {
+function localProject() {
 	const home = mkdtempSync(join(dist, 'local-home-'))
 	const cwd = mkdtempSync(join(home, 'karkas local-'))
 	const env = {
@@ -49,6 +56,43 @@ test('--local-mise isolates project tasks and requests gzip when a zstd shim is 
 	}
 	const run = (command, ...args) => execFileSync(command, args, { cwd, env, encoding: 'utf8' })
 	const output = run('npx', '--yes', '--package', pack(''), 'create-karkas', '--local-mise', '.')
+	return { home, cwd, run, output }
+}
+
+test('the initializer ships the active rules and mise rebuilds them from project sources', () => {
+	const { cwd, run } = localProject()
+	const instructions = () => readFileSync(join(cwd, 'AGENTS.md'), 'utf8')
+	const initial = instructions()
+	assert.match(initial, /^## Interface$/m)
+	run('./bin/mise', 'dot', 'apply', join(cwd, 'AGENTS.md'))
+	assert.equal(instructions(), initial)
+
+	const frontend = join(cwd, '.config/mise/conf.d/agents-frontend.toml')
+	renameSync(frontend, join(cwd, 'disabled.toml'))
+	const project = join(cwd, '.config/agents/project.md')
+	const rules = readFileSync(project, 'utf8')
+	writeFileSync(
+		project,
+		rules.replace('**Previews.**', '**Previews.** Check the PR head at /week.'),
+	)
+	run('./bin/mise', 'dot', 'apply', join(cwd, 'AGENTS.md'))
+	assert.doesNotMatch(instructions(), /## Interface|agents\/frontend\.md/)
+	assert.match(instructions(), /^## Process$/m)
+	assert.match(instructions(), /Check the PR head at \/week\./)
+	writeFileSync(
+		project,
+		rules.replace('**Previews.**', '**Previews.** Run mise run dev and open /week.'),
+	)
+	renameSync(join(cwd, 'disabled.toml'), frontend)
+	run('./bin/mise', 'dot', 'apply', join(cwd, 'AGENTS.md'))
+	assert.match(
+		instructions(),
+		/## Process[\s\S]+## Interface[\s\S]+Run mise run dev and open \/week\./,
+	)
+})
+
+test('--local-mise isolates project tasks and requests gzip when a zstd shim is present', () => {
+	const { home, cwd, run, output } = localProject()
 	assert.match(output, /\.\/bin\/mise run init/)
 	assert.equal(
 		run('./bin/mise', 'cache', 'path').trim(),

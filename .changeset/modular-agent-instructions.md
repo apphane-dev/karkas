@@ -1,0 +1,7 @@
+---
+"create-karkas": minor
+---
+
+New projects include `AGENTS.md` and the mise modules that generate it. Tell the setup
+agent which rules you want. Check its commit for the active module sources and the
+rebuilt `AGENTS.md`. Existing projects can keep handwritten instructions.

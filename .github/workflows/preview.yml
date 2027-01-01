@@ -67,9 +67,11 @@ jobs:
           ## Try it
 
           Use Node.js 24 or later and mise 2026.12.17 or later. Choose an empty destination.
+          Review the PR revision before running its code. If you trust it, run
 
               npx $package@$sha preview-project
 
-          In \`preview-project\`, review \`.config/mise/config.toml\`. If you trust it, run \`mise run init\`.
+          In \`preview-project\`, review \`.config/mise/config.toml\` and the fragments in \`.config/mise/conf.d/\`.
+          If you trust them, run \`mise run init\`.
           Check that \`.agents/skills/onboard-project/SKILL.md\` opens.
           EOF

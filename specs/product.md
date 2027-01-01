@@ -15,7 +15,7 @@ line. They paste a few settings into `mise.toml` to install the skills and ask a
 setup. They start in one of two places:
 
 - **A repository with an app.** They keep the stack, commands and task format, install the skills they
-  want and write in `AGENTS.md` where their rules differ.
+  want and tell the setup agent where their rules differ.
 - **An empty repository.** The owner can ask for a stack recommendation based on the brief.
   The agent must wait for the owner's choice before building the smallest app that runs.
 
@@ -107,7 +107,16 @@ the question should explain who can open the plan and how updates reach them.
 A person runs the initializer in an empty directory or supplies a destination path.
 The initializer creates missing directories and refuses a nonempty destination, including
 one with only hidden files. It writes the agent rules, spec map, backlog guide, ignore rules,
-package manifest and mise configuration. The person reviews the configuration before running it.
+package manifest and mise configuration. It names the files to review and prints the command to run if the owner trusts the setup.
+
+Karkas and the projects it creates use the same [template](../skills/onboard-project/references/project/.config/mise/AGENTS.md.tera).
+Each active `agents-<name>.toml` fragment selects one Markdown source. Its comment in
+`AGENTS.md` covers every heading up to the next source comment or the end of the file.
+The project owns the sources. The default project module stores decisions in
+`.config/agents/project.md`. If that module is off, the setup agent must use an agreed
+active source or ask the owner where to record decisions. From the project root,
+`mise dot apply "$PWD/AGENTS.md"` rebuilds the file with only the active modules.
+The setup agent should commit the result with its sources so agents can read it before setup.
 
 The project has one development dependency for the commands and process skills.
 A release pins the exact registry version. A preview pins the commit URL. A local build

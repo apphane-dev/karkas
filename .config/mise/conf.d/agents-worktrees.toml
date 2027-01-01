@@ -1,0 +1,2 @@
+[vars]
+karkas_agents_worktrees = "{{ config_root }}/.config/agents/worktrees.md"

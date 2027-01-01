@@ -1,0 +1,2 @@
+[vars]
+karkas_agents_core = "{{ config_root }}/.config/agents/core.md"
