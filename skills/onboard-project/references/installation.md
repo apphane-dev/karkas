@@ -10,7 +10,7 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 
 | Files | Add them when |
 | --- | --- |
-| `AGENTS.md`, `.config/agents/`, `.config/mise/AGENTS.md.tera` and `.config/mise/conf.d/agents*.toml` | The project has no agent instructions. Copy the sources and the generated file together |
+| `AGENTS.md`, `.config/agents/`, `.config/mise/AGENTS.md.tera` and `.config/mise/conf.d/agents*.toml` | The project has no agent instructions. Copy the sources and output together after checking the policy below |
 | `CLAUDE.md`, which imports `AGENTS.md` | The project has none, and the user's harness reads that name |
 | `specs/backlog/README.md`, `.config/scripts/backlog.mts`, task `backlog` | The project has no task format |
 | `specs/README.md` | The project has no place for product rules |
@@ -22,6 +22,9 @@ the same path. A copy belongs to the project, and a skill upgrade does not chang
 | `.oxlintrc.json`, `.oxfmtrc.json` | A new app uses these tools |
 | Skills other than `karkas` in `mise.toml` | The user agrees to them. They come from other authors. `modern-web-guidance` also needs its tool, the task `web-guidance` and `.config/mise/modern-web-guidance.patch` |
 
+- In an existing app, get the user's decision on [Generated files](project/AGENTS.md#generated-files)
+  before copying instructions. Unless the user approves that section, omit it from the copies
+  of both `.config/agents/core.md` and `AGENTS.md`. Move existing outputs only with permission.
 - Keep existing instructions and their source files. Add the missing parts of
   [Karkas values](project/AGENTS.md#karkas-values) and [Process](project/AGENTS.md#process).
   Keep the project's rules where they differ. Add other rules only with the user's agreement.

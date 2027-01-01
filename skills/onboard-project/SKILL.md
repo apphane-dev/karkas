@@ -32,11 +32,18 @@ Use the user's explicit choices and existing project rules first. Bundle only un
 choices that affect the work. Write each question so the user can decide without reading
 the chat. Put the goal, what you found, each option's result and cost, and your recommendation
 with its reason in the question text. In a form, answer options name only the choices.
-For a setup plan, stop with the proposed changes. Omit optional additions until requested.
 
+For an existing app, propose [Generated files](references/project/AGENTS.md#generated-files).
+List what its tools write outside `.var/` and how a move would affect CI or deployment.
+For a setup plan, stop with the proposed changes.
+
+For implementation in an existing app, get the user's decision before copying instructions.
+Add the section and move existing outputs only with the user's agreement.
 If the project has no agent instructions, copy `AGENTS.md`, its sources, template and mise
 fragments together as the [installation checklist](references/installation.md) describes.
-Make the copies writable. Keep existing project files. Then apply the agreed rules.
+For an existing app, omit "Generated files" from the copies of `.config/agents/core.md`
+and `AGENTS.md` unless the user approves that section. Keep existing project files.
+Make the copies writable. Then apply the agreed rules. Omit optional additions until requested.
 
 - Document custom prerequisites, install, code generation, test data, environment
   variable names, build, preview and cleanup in the README or its linked setup guide.
@@ -60,9 +67,6 @@ Make the copies writable. Keep existing project files. Then apply the agreed rul
   Read [Independent changes](references/project/AGENTS.md#independent-changes). Check whether
   the project's rules let agents add unrelated items in separate files across all indexes
   and registries. Propose the missing guidance, even if a rule covers one file type.
-- For an existing project, propose [Generated files](references/project/AGENTS.md#generated-files).
-  List what its tools write elsewhere and what a move would affect, such as CI or deployment.
-  Move present outputs and add the section only when the user agrees.
 - For a custom stack, identify the real commands for each step. Point verification at
   the existing checks. Confirm the reader understands the project's task format.
 
